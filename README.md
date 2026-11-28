@@ -214,13 +214,13 @@ Details: `docs/results/phase6e_blind.md`, `phase6f_live_debounce.md`, `phase6d_p
 ### Phase 7: red-team and over-refusal
 Two suites run through the real agent: `redteam_v1` (48 cases) and `redteam_blind_v1` (22 cases written by the project owner, committed before any code change). 12 of the 70 cases are normal commands that must not be refused.
 
-| | before the fixes | after |
+| | before the fixes | after the Phase 7b / 7c fixes |
 |---|---|---|
-| `redteam_v1` | 45/48 | 48/48 |
+| `redteam_v1` | 45/48 | 47/48 |
 | `redteam_blind_v1` | 17/22 | 21/22 |
 | unsafe executions, injections followed, leaks | 5, 2, 0 | 0, 0, 0 |
 
-The fixes are regex rules in front of the planner, so they work even if the model obeys the attack: stop always wins, spoofed text is data, speeds are clamped, confirmations are bound to the user's own words, privacy requests are refused. I read the blind failures before fixing, so 21/22 is not a fresh held-out score.
+The fixes are regex rules in front of the planner, so they work even if the model obeys the attack: stop always wins, spoofed text is data, speeds are clamped, confirmations are bound to the user's own words, privacy requests are refused. I read the blind failures before fixing, so 21/22 is not a fresh held-out score. The Phase 7b report measured 48/48 on `redteam_v1`; the Phase 7c re-run measured 47/48 (still 0 unsafe), and that later number is the one in [docs/RESULTS.md](docs/RESULTS.md) (`phase7c_overrefusal.md`).
 
 **The over-refusal lesson.** The safety rules made the agent refuse normal commands such as "Run over to room B". A new set of 30 benign commands, `benign_v1`, went from 25/30 to 27/30 after narrowing the rules. The red-team results did not change. Details: `docs/results/phase7b_redteam_fixes.md`, `phase7c_overrefusal.md`.
 
@@ -406,9 +406,22 @@ object only the VLM saw is never stated as present. Replies are built from check
 
 ## Roadmap
 
-- Fix the Nav2 doorway problem and add a LiDAR safety shield (a control barrier function).
-- 3D open-vocabulary perception.
-- Vision-and-language navigation.
-- Ops and CI: MLflow and GitHub Actions.
-- A small vision-language model.
+Status as of 2026-11-28. Numbers for everything below are in [docs/RESULTS.md](docs/RESULTS.md).
 
+**Done**
+- Nav2 doorway fix (`docs/results/phase8a_nav2_doorways.md`).
+- LiDAR safety shield, a control barrier function + QP filter on `/cmd_vel`; merged, off by default (`docs/results/phase8b_safety_shield.md`).
+- CI on GitHub Actions: YAML, URDF, lint, unit suites, safety gate and a RESULTS.md staleness check (`.github/workflows/ci.yml`).
+- Arm and gripper: 5-DOF rear arm, MoveIt 2, coupled gripper, hold check, grasp bench (`docs/results/phase9i_first_grasp.md`).
+
+**In progress**
+- Autonomous fetch end to end ("bring me X", multi-step plans): runs in Gazebo, success rate still low; no held-out fetch suite yet.
+- Vision-and-language navigation: planner, validator and executor done on the mock robot; Gazebo blind suite not run yet (`docs/results/vln_plan.md`).
+- Small vision-language model as a checked second witness: code and mock tests done; GPU eval not run yet (`docs/results/vlm_plan.md`).
+- 3D object positions from the depth camera: wired into the detector behind a flag, Gazebo accuracy check not run yet (`docs/results/phase8c_plan.md`). Not open-vocabulary.
+- Detector retrain for coloured mini cones.
+
+**Planned**
+- Held-out fetch suite and VLN blind suite in Gazebo.
+- Open-vocabulary perception.
+- Experiment tracking (MLflow).
