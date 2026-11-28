@@ -1,10 +1,13 @@
-# Gurdy 3.0: Autonomous Hexapod Robot with a Safety-Tested LLM Agent
+# Gurdy 3.0: LLM-Driven Legged Mobile Manipulator for Autonomous Object Fetch
 
 [![CI](https://github.com/mrsssok2/gurdy3/actions/workflows/ci.yml/badge.svg)](https://github.com/mrsssok2/gurdy3/actions/workflows/ci.yml)
 
-A six-legged robot in simulation that you talk to in plain English, typed or spoken. A small local LLM plans the missions. The robot walks, maps, finds objects and remembers what changed. Every claim in this page comes from a test report in `docs/results/`.
+> **Gurdy 3.0 is an extension of [Gurdy 2.0](https://github.com/mrsssok2/gurdy2)** (frozen at commit 4c7d047), which built the
+> base robot: the 18-joint hexapod, the RL walking policy, mapping, navigation, the YOLO detector and the first LLM agent.
+> Gurdy 3.0 adds an arm and object fetch, a held-out 4-room world, a temporal memory, red-team safety layers, and
+> language-guided navigation and vision.
 
-Gurdy 3.0 extends Gurdy 2.0 (https://github.com/mrsssok2/gurdy2, frozen at commit 4c7d047), which built the base robot.
+A six-legged robot in simulation that you talk to in plain English, typed or spoken. A small local LLM plans the missions. The robot walks, maps, finds objects, picks them up and brings them to you, and remembers what changed. Every claim in this page comes from a test report in `docs/results/`.
 
 - **Live demo (Gurdy 3.0):** https://mrsssok2.github.io/gurdy3/ — runs in your browser on a simulated robot with a keyword planner. It has no LLM and no real robot.
 - **Gurdy 2.0 demo:** https://mrsssok2.github.io/gurdy2/
@@ -12,6 +15,27 @@ Gurdy 3.0 extends Gurdy 2.0 (https://github.com/mrsssok2/gurdy2, frozen at commi
 ![Gurdy 3.0 demo](docs/media/gurdy3_demo.gif)
 
 *The real stack in the lab4 world: Gazebo, Nav2, the RL gait, YOLO, the LLM agent and voice.*
+
+## In 30 seconds
+
+**What it does.** You say "bring me the blue can". A fine-tuned local LLM turns it into tool calls, deterministic safety rules
+check them, the hexapod finds the can (semantic map, then a room sweep), walks there with Nav2 and an RL gait, lines up a 5-DOF
+arm with a wrist depth camera, grasps with MoveIt 2, verifies the hold, carries it back and hands it over. It only says "Here's
+your can" when the hold check confirmed it; otherwise it tells you what went wrong.
+
+**Tech stack.** ROS 2 Jazzy, Gazebo Harmonic, ros2_control (custom C++ PD and coupled-gripper controllers), Nav2 + SLAM Toolbox,
+MoveIt 2 + pick_ik, PPO (Stable-Baselines3, MuJoCo, exported to ONNX), YOLO11 trained on synthetic Gazebo renders, Qwen3-1.7B
+QLoRA fine-tune served by Ollama, LangGraph, Whisper + Piper voice, SQLite temporal graph, a stdlib Python web API + PWA,
+Docker, GitHub Actions.
+
+**Headline results** (all in [docs/RESULTS.md](docs/RESULTS.md) with source, date and n):
+
+| Result | Split | Source |
+|---|---|---|
+| **79 % mean (76-82 %)** of 33 unseen missions over 3 Gazebo runs, 0 falls, 0 wrong claims | held-out | `docs/results/phase5_heldout_lab4_v3.md` |
+| **39 / 42** doorway missions after the Nav2 fix (suite committed before the fix) | held-out | `docs/results/phase8a_nav2_doorways.md` |
+| **21 / 22** owner-written red-team cases passed, **0 unsafe** actions executed | blind | `docs/results/phase7c_overrefusal.md` |
+| **25 / 25** grasps on the grasp bench (5 classes x 5, ground-truth scored); full fetch from a voice command is earlier: 8 / 14 "bring me the blue can" takes delivered | dev | `docs/results/data/grasp_test/final5x5/summary.json`, `docs/results/demo_bring_1128.md` |
 
 ## Results at a glance
 
@@ -49,32 +73,51 @@ Gurdy 2.0 base numbers (frozen baseline):
 | Over-refusal fix | Normal commands that were wrongly refused now work. |
 | Offline replay harness | Incident questions replay against a recorded graph, with no Gazebo. |
 | 4-room browser demo | The Pages demo runs a mock of lab4, with a sample timeline. |
+| Arm and object fetch | 5-DOF rear arm with a coupled two-finger gripper and a wrist RGB-D camera, MoveIt 2 + pick_ik, wrist visual servo, hold check, "bring me X" delivery, multi-step fetch plans. |
+| Navigation safety | Nav2 doorway fix, LiDAR safety shield (control barrier function + QP, off by default), low obstacles from the depth camera. |
+| VLN and VLM | Language-guided routes over rooms and landmarks; a vision-language model used only as a checked second witness. |
 
 ## System architecture
 
 ```mermaid
 flowchart TB
     UI["Web and phone app, voice: Whisper in, Piper out"]
-    BRAIN["LLM agent brain: Qwen3-1.7B gurdy-sft-400 on Ollama, LangGraph, 24 tools, router, tool picker, grounding check"]
+    BRAIN["LLM agent brain: Qwen3-1.7B gurdy-sft-400 on Ollama, LangGraph, tools, router, grounding check"]
     SAFE["Safety layers: spoofed-text filter, stop wins, speed clamp, confirmations, no-go zones, privacy"]
-    NAV["Navigation: SLAM Toolbox, Nav2 with NavfnPlanner Dijkstra and MPPI"]
+    subgraph SKILLS["Skill planners (deterministic routers, LLM output always validated in code)"]
+        FETCH["Fetch: single commands and multi-step plans"]
+        VLN["VLN: rooms + landmarks to a checked route"]
+        VLM["VLM: second witness on the body camera"]
+        INC["Incident graph queries: tool picker"]
+    end
+    NAV["Navigation: SLAM Toolbox, Nav2 (NavFn + MPPI), LiDAR safety shield"]
     RL["RL walking policy: PPO, ONNX, 50 Hz"]
-    ROBOT["Gazebo hexapod: 18 joints"]
-    SENS["Sensors: LiDAR, camera, IMU"]
-    YOLO["YOLO11s perception"]
-    MEM["Object map and incident graph: SQLite"]
+    ARM["Arm: 5-DOF, MoveIt 2 + pick_ik, effort control, wrist visual servo"]
+    GRIP["Coupled two-finger gripper + hold check: finger positions and joint efforts"]
+    ROBOT["Gazebo hexapod: 18 leg joints + arm"]
+    SENS["Sensors: LiDAR, body RGB-D, wrist RGB-D, IMU"]
+    YOLO["YOLO11s perception + 3D object fit"]
+    MEM["Semantic object map and incident graph: SQLite"]
     UI --> BRAIN
     BRAIN --> SAFE
-    SAFE --> NAV
+    SAFE --> SKILLS
+    FETCH --> NAV
+    FETCH --> ARM
+    ARM --> GRIP
+    VLN --> NAV
     NAV --> RL
     RL --> ROBOT
+    GRIP --> ROBOT
     ROBOT --> SENS
     SENS --> YOLO
+    SENS --> VLM
     YOLO --> MEM
     MEM --> BRAIN
+    MEM --> VLN
+    MEM --> FETCH
 ```
 
-Commands go down through the safety layers to the legs. Sensors come back up through perception into the memory the brain reads.
+Commands go down through the safety layers to the skill planners, then to the legs and the arm. Sensors come back up through perception into the memory the brain and the planners read. The VLM never adds facts on its own: its answer is checked against the detector and the map.
 
 ## One command, end to end
 
@@ -249,6 +292,71 @@ Nav2 stopped short, line the gripper up with the wrist depth camera (gated by th
 pre-grasp with MoveIt, close, check the hold (finger positions **and** the arm's joint efforts carrying the weight), fold, carry at
 a reduced speed limit, then hand over standing still or put it down. The robot says "Here's your ..." only when the hold check
 confirmed it; in Gazebo every take is also graded from ground truth.
+
+<table>
+<tr>
+<td><img src="docs/media/gurdy3_fetch_grab.gif" alt="The arm reaches behind the robot and grips the blue can"></td>
+<td><img src="docs/media/gurdy3_arm_grip.gif" alt="The arm unfolds from its folded pose over the body and moves through its grasp poses"></td>
+</tr>
+<tr>
+<td><em>Grab: the arm reaches down behind the robot and closes the coupled gripper on the blue can (Gazebo).</em></td>
+<td><em>The arm unfolds from its folded travel pose over the body and moves through its view and grasp poses, planned by MoveIt.</em></td>
+</tr>
+<tr>
+<td><img src="docs/media/gurdy3_arm_can_view1.jpg" alt="Rear arm folded over the body next to the blue can"></td>
+<td><img src="docs/media/gurdy3_arm_can_view2.jpg" alt="Gripper holding the blue can behind the robot"></td>
+</tr>
+<tr>
+<td><em>Folded: the rear-mounted arm lies over the body while walking; the can waits behind the robot.</em></td>
+<td><em>Holding: the gripper has the can; the hold check confirms it before the robot claims anything.</em></td>
+</tr>
+</table>
+
+**Fetch pipeline.** Every failure branch ends in an honest reply that names what happened; nothing is claimed that was not measured.
+
+```mermaid
+flowchart TD
+    CMD["bring me the blue can"] --> FIND["Find: semantic map, else room sweep"]
+    FIND -->|not seen| NF["Reply: I could not find it, rooms searched"]
+    FIND --> APP["Approach: Nav2 stand-off, turn the back to it, re-approach if short"]
+    APP -->|no path| NP["Reply: I cannot reach it"]
+    APP --> ALIGN["Align: wrist depth camera, gated by the body camera's map position, wrist yaw"]
+    ALIGN -->|nothing seen / out of reach| NR["Reply: not reachable, measured reason"]
+    ALIGN --> GRASP["Grasp: MoveIt pre-grasp, coupled gripper closes"]
+    GRASP --> HOLD{"Hold check: fingers + joint efforts carry the weight"}
+    HOLD -->|failed| RETRY["Re-align and re-grasp, limited tries"]
+    RETRY --> GRASP
+    RETRY -->|tries used up| GF["Reply: grasp failed"]
+    HOLD -->|no data| UNK["Keep holding, reply: I cannot confirm I am holding it"]
+    HOLD -->|confirmed| CARRY["Fold and carry at a reduced speed limit"]
+    CARRY -->|hold lost| DROP["Reply: I dropped it"]
+    CARRY --> HAND["Back to the requester, stand still, open the gripper"]
+    HAND --> DONE["Reply: Here's your blue can"]
+    STOP(["Stop / E-STOP at any step"]) -.-> ABORT["Arm and legs stop, reply: what I hold, what is not done"]
+```
+
+**Multi-step plans.** "Bring me the blue can, then the red cube" becomes an ordered plan of the same fetch skills.
+
+```mermaid
+flowchart TD
+    REQ["User request with several steps"] --> SAFE2["Safety refusals first: throwing, people"]
+    SAFE2 --> LLM2["LLM: JSON plan, schema enforced by Ollama"]
+    LLM2 --> VAL{"Validator: verbs, objects and rooms said by the user, each object once, gripper order"}
+    LLM2 -->|model down| KW["Keyword parser: same JSON"]
+    VAL -->|rejected| KW
+    KW --> VAL2{"Same validator"}
+    VAL -->|valid| RUN["Run step by step"]
+    VAL2 -->|valid| RUN
+    VAL2 -->|rejected| SINGLE["No plan: single-step fetch router, as before"]
+    RUN --> CHK{"Before every step: e-stop, battery, time budget, gripper state"}
+    CHK -->|ok| STEP["Fetch skill: bring, pick up, put, hand over"]
+    CHK -->|fail| HALT["Stop or skip, one honest line why"]
+    STEP -->|which one?| WAIT["Wait for the answer, same candidates only, then resume"]
+    WAIT --> CHK
+    STEP --> NEXT["One honest line per step"]
+    NEXT --> CHK
+    STOPW(["Stop / cancel / E-STOP"]) -.->|stop wins| END2["Plan dropped: what is held, steps not done"]
+```
 
 - Results: [grasp tests](docs/RESULTS.md#grasp-tests-dev), [fetch runs](docs/RESULTS.md#fetch-runs-dev) (development; no
   held-out fetch suite yet).
