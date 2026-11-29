@@ -33,6 +33,28 @@ def test_exact_colour_wins_and_brown_stays_exact():
 
 
 def test_no_votes_no_tolerance():
-    assert candidates(robot(cone("obj1", "brown", {"brown": 20, "orange": 1})), "orange") == []
+    assert candidates(robot(cone("obj1", "brown", {"brown": 20, "orange": 1})), "orange") == []          # 1 vote < VOTES_MIN 2
     o = Obj("obj3", "mini_cone", "brown", 1.0, 0.5, 0.03, True)                       # mock object: no track, no votes
     assert candidates(robot(o), "orange") == []
+
+
+def test_reply_uses_the_asked_colour_after_a_tolerant_match():
+    """retest_1129b_r2: 'pick up the orange mini cone' -> 'I picked up the brown mini cone ...' (the track's argmax colour)."""
+    from brain.fetch.replies import describe
+    o = cone("obj7", "brown", {"brown": 32, "orange": 15})
+    s = FetchSession.__new__(FetchSession)
+    s._said_color = {}
+    s._note_said(o, "orange")
+    assert describe(o, s._said_color) == "the orange mini cone"
+    assert describe(o) == "the brown mini cone"                      # without the note: unchanged
+    exact = cone("obj8", "orange", {"orange": 9})
+    s._note_said(exact, "orange")                                    # an exact match needs no note
+    assert "obj8" not in s._said_color
+
+
+def test_outcome_reply_passes_the_note_through():
+    from brain.fetch.machine import Outcome
+    from brain.fetch.replies import outcome_reply
+    o = cone("obj7", "brown", {"brown": 32, "orange": 15})
+    out = Outcome("holding", obj="obj7", where="room C", confirmed={"picked"})
+    assert outcome_reply(out, {"obj7": o}, said={"obj7": "orange"}).startswith("I picked up the orange mini cone in room C")

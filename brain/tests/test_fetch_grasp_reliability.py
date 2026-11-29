@@ -108,3 +108,13 @@ def test_approach_record_has_ordered_phase_stamps_on_the_sim_clock():
     rec = next(x for x in rob.log if x.get("approach") == "done")
     ts = [rec[k] for k in ("t_nav_start", "t_nav_done", "t_turn_done", "t_backup_done", "t_reapproach_done")]
     assert ts == sorted(ts) and ts[0] < ts[-1] <= rec["t"] + 0.1
+
+
+def test_rejections_are_recorded_with_map_cell_and_state():
+    s, rob, arm, fp = rig()
+    fp.map_cell = lambda x, y: "occupied"                               # nothing is free
+    r = s.handle("pick up the blue can")
+    rec = next(x for x in rob.log if x.get("approach") == "no_spot")
+    assert "no free spot" in r
+    assert len(rec["rejected"]) == 16 and rec["summary"] == {"map": 16, "no path": 0}
+    assert all(x["why"] == "map" and x["state"] == "occupied" and len(x["cell"]) == 2 for x in rec["rejected"])

@@ -42,6 +42,7 @@ class FetchSession:
         self.plan_log: list = []       # last multi-step run: [{step, status, reply}]
         self.plan_pending: dict | None = None   # a plan waiting for the answer to "which one?": {steps, i, t0, asked}
         self._note: str | None = None          # a reply to announce through poll() (a cancel from the e-stop button / host)
+        self._said_color: dict = {}            # object name -> the colour the user asked for, when it matched TOLERANTLY
         import time as _time
         self.clock = _time.monotonic   # wall clock of the question timeout (tests inject a fake one)
         self.m = FetchMachine(robot)
@@ -62,7 +63,7 @@ class FetchSession:
 
     def _clarify(self, intent, cands):
         self.pending = (intent, cands)
-        opts = " or ".join(f"{describe(o)} in {o.room}" for o in cands)
+        opts = " or ".join(f"{describe(o, self._said_color)} in {o.room}" for o in cands)
         noun = label(cands[0].cls) if len({o.cls for o in cands}) == 1 else "of those"
         return f"I know more than one {noun}: {opts}. Which one?"
 
@@ -85,6 +86,7 @@ class FetchSession:
             pick = best_color_matches(col, pick, lambda o: o.color, _color_counts, lambda o: o.cls)
         if (col or room) and len(pick) == 1:
             self.pending = None
+            self._note_said(pick[0], col)
             return intent, pick[0]
         if (narrowed or col or room) and len(pick) > 1:
             return "ask", pick                                       # still ambiguous: ask again with fewer options
@@ -136,7 +138,7 @@ class FetchSession:
         except FetchAborted as e:                        # e-stop during a real-robot primitive: stop everything, say what is true
             self.queue, self.pending = [], None
             held = self.r.carrying
-            what = f"I'm still holding {describe(self.r.objects[held])}." if held and held in self.r.objects else \
+            what = f"I'm still holding {describe(self.r.objects[held], self._said_color)}." if held and held in self.r.objects else \
                 "I'm not holding anything."
             return f"I stopped ({e}). {what}"
 
@@ -153,7 +155,7 @@ class FetchSession:
             return "stop", f"This request has taken {(self.r.now() - t0) / 60:.0f} minutes, so I stopped before the next step."
         held = self.r.carrying
         if step["skill"] in ("bring", "pick_up") and held:
-            return "skip", f"I'm still holding {describe(self.r.objects[held])}, so I didn't start this one."
+            return "skip", f"I'm still holding {describe(self.r.objects[held], self._said_color)}, so I didn't start this one."
         if step["skill"] in ("put", "hand_over") and not held:
             return "skip", "I'm not holding anything, so there was nothing to take there."
         return None, None
@@ -196,7 +198,7 @@ class FetchSession:
             return None
         pp, self.plan_pending, self.pending = self.plan_pending, None, None
         held = self.r.carrying
-        h = f"I'm still holding {describe(self.r.objects[held])}." if held and held in self.r.objects else "I'm not holding anything."
+        h = f"I'm still holding {describe(self.r.objects[held], self._said_color)}." if held and held in self.r.objects else "I'm not holding anything."
         self.plan_log.append({"step": self._rest(pp["steps"], pp["i"]).split("; ")[0], "status": "cancelled", "reply": why})
         msg = f"I dropped the plan ({why}). {h} Not done: {self._rest(pp['steps'], pp['i'])}."
         if announce:
@@ -258,7 +260,7 @@ class FetchSession:
                 reply = self._run(self._intent_of(step), chosen_first if i == i0 else None)
             except FetchAborted as e:                          # stop wins: nothing after it runs
                 held = self.r.carrying
-                h = f"I'm still holding {describe(self.r.objects[held])}." if held and held in self.r.objects else "I'm not holding anything."
+                h = f"I'm still holding {describe(self.r.objects[held], self._said_color)}." if held and held in self.r.objects else "I'm not holding anything."
                 rest = "; ".join(step_text(s, names_rev) for s in steps[i:])
                 parts.append(f"I stopped ({e}) during: {what}. {h} Not done: {rest}.")
                 self.plan_log.append({"step": what, "status": "stopped", "reply": str(e)})
@@ -340,6 +342,7 @@ class FetchSession:
             if len(cands) > 1:
                 return self._clarify(intent, cands)
             chosen = cands[0]
+            self._note_said(chosen, obj.get("color"))
         bad = object_allowed(chosen.cls, chosen.mass)
         if bad:
             return bad[1]
@@ -387,7 +390,12 @@ class FetchSession:
         held = self.r.carrying is not None                 # verified by an earlier VERIFY_GRASP of this session
         confirmed = out.confirmed | ({"picked"} if held else set())
         text = getattr(self.r, "handover_text", "Here you are: {what}.")
-        return safe(outcome_reply(out, self.r.objects, text), confirmed, held)
+        return safe(outcome_reply(out, self.r.objects, text, self._said_color), confirmed, held)
+
+    def _note_said(self, o, asked):
+        """Remember the user's colour for an object chosen by a TOLERANT colour match, for the replies."""
+        if asked and o is not None and o.color != asked:
+            self._said_color[o.name] = asked
 
 
 def _cap(s: str) -> str:

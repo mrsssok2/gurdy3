@@ -12,7 +12,8 @@ def test_brown_cone_with_orange_votes_is_an_orange_cone():
 
 
 def test_confusion_needs_own_votes_and_is_one_way_and_per_class():
-    assert color_match("orange", "brown", {"brown": 20, "orange": 2}, "mini_cone") == 0      # < 3 orange votes
+    assert color_match("orange", "brown", {"brown": 17, "orange": 2}, "mini_cone") == 1      # retest_1129b_r1: 2 votes are enough
+    assert color_match("orange", "brown", {"brown": 20, "orange": 1}, "mini_cone") == 0      # a single orange reading is not
     assert color_match("orange", "brown", None, "mini_cone") == 0                             # no votes known
     assert color_match("brown", "orange", {"orange": 17, "brown": 3}, "mini_cone") == 0      # asking 'brown' stays exact
     assert color_match("orange", "brown", {"brown": 41, "orange": 7}, "mini_toolbox") == 0   # smoke_1128b: cone mis-classed

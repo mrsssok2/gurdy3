@@ -44,6 +44,8 @@ def test_first_disturbance_and_phase():
     assert G.phase_of(432.0, [rec]) == "re-approach (walk to the grasp zone)"
     assert G.phase_of(425.0, [rec]) == "turn round"
     assert G.phase_of(440.0, [rec, {"t": 450.0, "align": "OCCLUDED"}]) == "wrist alignment / grasp"
+    assert G.phase_of(460.0, [rec, {"t": 450.0, "align": "ALIGNED"}]) == "after the approach (alignment / grasp / lift)"
+    assert G.phase_of(390.0, [rec]) == "unknown (no phase stamps cover it)"           # before any approach
     assert G.first_disturbance(S[:2], "f_t") is None
 
 

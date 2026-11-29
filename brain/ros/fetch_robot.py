@@ -317,7 +317,10 @@ class RosFetchRobot:
             return False, "not in the semantic map"
         return True, o.room
 
-    def _approach_candidates(self, o, zone):
+    def _approach_candidates(self, o, zone, rejected: list | None = None):
+        """Stand-off candidates (16 headings). `rejected` (a list) collects WHY each heading was dropped: the first map cell of the
+        footprint ring that is not free (which point, its state) or 'no path' (2026-11-29, retest_1129b_r1: 'no free spot next to
+        the mini_toolbox' at a placement that had worked twice, not explainable without it)."""
         out = []
         for k in range(16):
             yaw = -math.pi + 2 * math.pi * k / 16
@@ -326,10 +329,16 @@ class RosFetchRobot:
             sx, sy = bx + c * BACKUP_M, by + s * BACKUP_M           # stand-off: further from the object (it is behind, at -x)
             ring = [(px + 0.34 * math.cos(a), py + 0.34 * math.sin(a)) for px, py in ((bx, by), (sx, sy))
                     for a in np.linspace(0, 2 * math.pi, 12, endpoint=False)]
-            if any(self.p.map_cell(px, py) not in (None, "free") for px, py in ring + [(bx, by), (sx, sy)]):
+            bad = next(((px, py, st) for px, py in ring + [(bx, by), (sx, sy)]
+                        if (st := self.p.map_cell(px, py)) not in (None, "free")), None)
+            if bad is not None:
+                if rejected is not None:
+                    rejected.append({"yaw": round(yaw, 3), "why": "map", "cell": [round(bad[0], 2), round(bad[1], 2)], "state": bad[2]})
                 continue
             path = self.p.compute_path(sx, sy)
             if path is None:
+                if rejected is not None:
+                    rejected.append({"yaw": round(yaw, 3), "why": "no path", "stand": [round(sx, 2), round(sy, 2)]})
                 continue
             out.append((path["length_m"], yaw, (bx, by), (sx, sy)))
         return sorted(out)
@@ -338,8 +347,16 @@ class RosFetchRobot:
         from gurdy_core.visual_servo import CLASS_INFO
         o = self.objects[name]
         zone = CLASS_INFO[o.cls][3]
-        cands = self._approach_candidates(o, zone)
+        rejected: list = []
+        cands = self._approach_candidates(o, zone, rejected)
         if not cands:
+            rec = {"t": round(self.now(), 1), "approach": "no_spot", "object": name, "obj_xy": [round(o.x, 3), round(o.y, 3)],
+                   "rejected": rejected,
+                   "summary": {w: sum(1 for r in rejected if r["why"] == w) for w in ("map", "no path")}}
+            self.log.append(rec)
+            if self.cfg.attempt_log:
+                with open(align_log_path(self.cfg.attempt_log), "a") as fh:
+                    fh.write(json.dumps(rec) + "\n")
             return False, f"no free spot next to the {o.cls}"
         if self.cfg.approach == "teleport" and self.truth is not None:
             # retest variant A: put the robot where grasp_test starts (object in the class zone behind it), no Nav2

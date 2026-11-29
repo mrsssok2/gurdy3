@@ -107,6 +107,9 @@ def phase_of(sim: float, align_records: list[dict]) -> str:
     aligns = [r for r in align_records if "align" in r]
     if aligns and sim <= max(r["t"] for r in aligns):
         return "wrist alignment / grasp"
+    done = [r["t"] for r in align_records if r.get("approach") == "done" and "t_nav_start" in r and sim > r["t"]]
+    if done:              # the grasp / lift / carry come after the last alignment record (retest_1129b_r2: robot standing still)
+        return "after the approach (alignment / grasp / lift)"
     return "unknown (no phase stamps cover it)"
 
 

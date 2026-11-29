@@ -10,7 +10,7 @@ D = ROOT / "docs/results/data"
 
 
 def dirs():
-    out = [D / "overnight_1128", D / "retest_1129"] + sorted(p for p in D.glob("smoke_1128*/*") if (p / "fetch/tries.jsonl").exists())
+    out = [D / "overnight_1128", D / "retest_1129", D / "retest_1129b_r1", D / "retest_1129b_r2"] + sorted(p for p in D.glob("smoke_1128*/*") if (p / "fetch/tries.jsonl").exists())
     out += sorted(p for p in D.glob("demo_bring_1128*") if (p / "result.json").exists() and (p / "raw/chat/sightings.jsonl").exists())
     return [p for p in out if p.exists()]
 
@@ -29,7 +29,7 @@ def rows():
 
 
 def test_no_new_wrong_object_match_anywhere(rows):
-    assert len(rows) >= 50                                           # 15 overnight + 6 retest + 15 smoke + 14 demo (2026-11-29)
+    assert len(rows) >= 54                                           # 15 overnight + 6 + 4 retest + 15 smoke + 14 demo (2026-11-29)
     assert sum(r["new"][1] for r in rows.values()) == sum(r["old"][1] for r in rows.values())
     for k, r in rows.items():
         assert r["new"][1] <= r["old"][1], k
@@ -37,7 +37,8 @@ def test_no_new_wrong_object_match_anywhere(rows):
 
 
 def test_brown_confirmed_orange_cones_are_found(rows):
-    r = rows["retest_1129/mini_cone_3"]
-    assert r["target_first_s"]["old"] is None and r["target_first_s"]["new"] is not None
+    for k in ("retest_1129/mini_cone_3", "retest_1129b_r1/mini_cone_3"):     # 3 / 2 orange votes on a brown track
+        r = rows[k]
+        assert r["target_first_s"]["old"] is None and r["target_first_s"]["new"] is not None, k
     for k in ("overnight_1128/mini_cone_1", "retest_1129/mini_cone_1"):
         assert rows[k]["target_first_s"]["new"] < rows[k]["target_first_s"]["old"], k

@@ -15,7 +15,9 @@ from __future__ import annotations
 # detector had mis-classed as a brown mini toolbox (smoke_1128b/cube). Add a class here only with a replay that shows no new
 # wrong-object match.
 CONFUSIONS = {"mini_cone": {"orange": {"brown"}}}
-VOTES_MIN = 3
+# 3 -> 2 (2026-11-29): retest_1129b_r1 mini_cone_3 was confirmed with 17 brown / 2 orange votes and not found; replay of 52 logs:
+# 2 (and 1) add no wrong match, 2 matches that cone at 410.7 s sim. 2 still needs more than a single orange reading.
+VOTES_MIN = 2
 
 
 def color_match(asked: str, color: str, counts: dict | None = None, cls: str | None = None) -> int:

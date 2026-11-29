@@ -29,14 +29,17 @@ def ground(reply: str, confirmed: set, holding: bool) -> list[str]:
     return v
 
 
-def describe(obj) -> str:
-    c = f"{obj.color} " if obj.color else ""
+def describe(obj, said: dict | None = None) -> str:
+    """'the red can'. said = {object name: colour the user asked for} when the colour match was tolerant (a brown-named track that
+    is the orange cone): the reply then uses the user's colour, not the detector's confusion (2026-11-29, retest_1129b_r2)."""
+    col = (said or {}).get(getattr(obj, "name", None)) or obj.color
+    c = f"{col} " if col else ""
     return f"the {c}{label(obj.cls)}"
 
 
-def outcome_reply(out, objects, handover_text: str = "Here you are: {what}.") -> str:
+def outcome_reply(out, objects, handover_text: str = "Here you are: {what}.", said: dict | None = None) -> str:
     o = objects.get(out.obj) if out.obj else None
-    what = describe(o) if o else "it"
+    what = describe(o, said) if o else "it"
     if out.status == "handed_over":
         if "handed_over" not in out.confirmed:
             return "I could not confirm the hand-over."
