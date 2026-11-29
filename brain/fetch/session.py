@@ -393,8 +393,10 @@ class FetchSession:
         return safe(outcome_reply(out, self.r.objects, text, self._said_color), confirmed, held)
 
     def _note_said(self, o, asked):
-        """Remember the user's colour for an object chosen by a TOLERANT colour match, for the replies."""
-        if asked and o is not None and o.color != asked:
+        """Remember the colour the user asked for, for the replies about the object chosen with it. Recorded even for an EXACT match:
+        the track's colour is the argmax of its votes and keeps changing after the choice (overnight_1129 mini_cone_2: orange 6 / brown 2
+        when chosen, 23 / 55 at the reply -> 'I picked up the brown mini cone', INC-20261129-08). The choice is the colour check."""
+        if asked and o is not None:
             self._said_color[o.name] = asked
 
 

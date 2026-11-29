@@ -471,3 +471,19 @@ Can one robot both walk and hop/fly? Key constraint: **thrust-to-weight ≥ 2** 
 
 **AC**
 - Walking tracking/fall rate with arm mounted reported against the arm-free policy; pick-up success rate over ≥ 20 sim trials (numbers).
+
+---
+
+## Upgrades after core (notes only, added 2026-11-29; NO work now)
+**The core stays first: VLN blind suite, fetch blind suite, then the final combined test.** Nothing below starts before those are done.
+
+1. **VLA (vision-language-action) for the arm.** Fine-tune a small open VLA on demos recorded from our working fetch skill
+   (wrist/body camera + instruction -> arm actions).
+   - Held-out grasp tests are written FIRST, before any data collection or training.
+   - Compute: Colab for debugging / smoke runs. A RunPod A100 is used for the final run only, and only after the user has seen the measured
+     hours and the rupee cost. Shared cloud cap ₹1000; ₹0 preferred.
+   - Acceptance: it must beat the current pipeline (detector + wrist servo + MoveIt grasp) on the held-out grasps. If it does not, it
+     does not replace the pipeline.
+2. **Load-aware RL gait.** Retrain the hexapod gait with the arm folded / carrying: payload and CoM shift added to the domain randomisation
+   (today's DR never saw the +1 cm CoM rise when carrying, Phase 9a). Train on MuJoCo MJX on free Colab. (Suggested, not decided: acceptance by the
+   Phase 2 rules: start gate, DR scenarios and the walking-variance runs against `terrain_dr2` 15M.)

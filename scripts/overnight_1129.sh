@@ -25,7 +25,13 @@ cd "$(dirname "$0")/.."
 OUT=""
 while [ $# -gt 0 ]; do case "$1" in --out) OUT=$2; shift ;; *) echo "unknown argument $1 (--out DIR)"; exit 2 ;; esac; shift; done
 OUT=${OUT:-docs/results/data/overnight_1129}
-SUMMARY_MD=docs/results/overnight_1129.md; [ "${DRY_RUN:-0}" = 1 ] && SUMMARY_MD=$OUT/summary.md
+SUMMARY_MD=${SUMMARY_MD:-docs/results/overnight_1129.md}; [ "${DRY_RUN:-0}" = 1 ] && SUMMARY_MD=$OUT/summary.md
+# Every script a block EXECUTES (not sources) must be executable: overnight_1129 lost b) + c) to rc=126 (INC-20261129-07: core.filemode
+# false + index mode 100644 -> the merge checked them out 644; the DRY stubs never exec them). Checked in DRY_RUN too, before the lock.
+EXEC_CALLEES=(scripts/overnight_1128.sh scripts/vln_dev_run.sh scripts/vln_eval.sh scripts/vlm_eval.sh)
+for f in "${EXEC_CALLEES[@]}"; do
+  [ -x "$f" ] || { echo "PREFLIGHT: $f is not executable (chmod +x; git update-index --chmod=+x): not starting"; exit 126; }
+done
 if [ "${DRY_RUN:-0}" != 1 ]; then
   source scripts/gpu_lock.sh && gpu_lock_acquire "gurdy3:$(basename "$0")" || exit 1
 fi
@@ -53,7 +59,7 @@ finish() {
   if [ "${DRY_RUN:-0}" != 1 ] && [ "${NO_COMMIT:-0}" != 1 ]; then
     python3 scripts/redact_logs.py inplace "$OUT" >/dev/null 2>&1
     local extra=(); for f in "$SUMMARY_MD" docs/results/overnight_1129_fetch.md; do [ -e "$f" ] && extra+=("$f"); done
-    git add -- "$OUT" "${extra[@]}" && git commit -q -m "Overnight 2026-11-29: fetch retest (toolboxes / cones, GT pose track) + first VLN Gazebo dev run + VLM GPU eval (results + summary)
+    git add -- "$OUT" "${extra[@]}" && git commit -q -m "${COMMIT_TITLE:-Overnight 2026-11-29: fetch retest (toolboxes / cones, GT pose track) + first VLN Gazebo dev run + VLM GPU eval (results + summary)}
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- "$OUT" "${extra[@]}" && git pull --no-rebase -q && git push -q \
       && log "committed + pushed" || log "WARNING: commit / push failed (results are on disk)"

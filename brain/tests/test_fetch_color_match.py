@@ -47,9 +47,19 @@ def test_reply_uses_the_asked_colour_after_a_tolerant_match():
     s._note_said(o, "orange")
     assert describe(o, s._said_color) == "the orange mini cone"
     assert describe(o) == "the brown mini cone"                      # without the note: unchanged
-    exact = cone("obj8", "orange", {"orange": 9})
-    s._note_said(exact, "orange")                                    # an exact match needs no note
-    assert "obj8" not in s._said_color
+    s._note_said(cone("obj9", "orange", {"orange": 3}), None)        # no colour asked: nothing noted
+    assert "obj9" not in s._said_color
+
+
+def test_asked_colour_kept_when_the_track_colour_flips_after_an_exact_match():
+    """overnight_1129 mini_cone_2: chosen while the track said orange (6 / 2), reply after the votes flipped to brown (23 / 55)."""
+    from brain.fetch.replies import describe
+    o = cone("obj8", "orange", {"orange": 6, "brown": 2})
+    s = FetchSession.__new__(FetchSession)
+    s._said_color = {}
+    s._note_said(o, "orange")                                        # exact at choice time
+    o.color, o.track = "brown", {"color": "brown", "colors": {"orange": 23, "brown": 55}}
+    assert describe(o, s._said_color) == "the orange mini cone"
 
 
 def test_outcome_reply_passes_the_note_through():
