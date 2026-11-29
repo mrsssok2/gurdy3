@@ -312,3 +312,48 @@ def test_relation_goal_keeps_the_exact_point(tmp_path):
         "kind": "go", "steps": [{"action": "stop", "target": {"relation": "left_of", "of": [{"class": "mannequin"}]}}], "avoid": []}}]}))
     s = G.load_suite(f)
     assert G.reference(s["episodes"][0], G.gt_world(s), start=(0.0, 0.0)).goal["kind"] == "point"
+
+
+# ------------------------------------------------------------------ INC-20261129-09: the world-installed check on a SYMLINK install
+def _symlink_install(tmp_path, target):
+    d = tmp_path / "install" / "gurdy_gazebo/share/gurdy_gazebo/worlds"
+    d.mkdir(parents=True)
+    (d / "lab4_vln.sdf").symlink_to(target)            # what colcon --symlink-install leaves: an absolute IN-CONTAINER path
+    return tmp_path / "install"
+
+
+def test_symlink_install_to_the_container_path_counts_as_installed(tmp_path, cleanup_runs):
+    """overnight_1129_bc: `[ -e ]` followed the link to /home/ubuntu/gurdy2/... (dangling on the host) -> 'not installed' -> build ->
+    still dangling -> exit 1 after ~9 s, 3 times. A link into this checkout's source tree is installed: no build, episodes run."""
+    inst = _symlink_install(tmp_path, "/home/ubuntu/gurdy2/ros2_ws/src/gurdy_gazebo/worlds/lab4_vln.sdf")
+    assert not (inst / "gurdy_gazebo/share/gurdy_gazebo/worlds/lab4_vln.sdf").exists()           # dangling here, as on the host
+    r, run = _host(tmp_path, "exit 5", extra_env={"SKIP_BUILD": "0", "INSTALL_DIR": str(inst), "ONLY": "dev_unknown_sofa", "ATTEMPTS": "1"})
+    calls = (tmp_path / "docker_calls.txt").read_text()
+    assert "colcon build" not in calls and calls.count("compose run") == 1, r.stdout + r.stderr
+    assert "not installed" not in (run / "run.log").read_text()
+
+
+def test_symlink_to_a_missing_source_still_builds(tmp_path, cleanup_runs):
+    inst = _symlink_install(tmp_path, "/home/ubuntu/gurdy2/ros2_ws/src/gurdy_gazebo/worlds/no_such_world.sdf")
+    r, run = _host(tmp_path, "exit 0", extra_env={"SKIP_BUILD": "0", "INSTALL_DIR": str(inst), "ONLY": "dev_unknown_sofa", "ATTEMPTS": "1"})
+    assert "colcon build" in (tmp_path / "docker_calls.txt").read_text()
+    assert r.returncode == 1 and "build did not install" in (run / "run.log").read_text()
+
+
+@pytest.mark.skipif(not (ROOT / "ros2_ws/install/gurdy_gazebo").exists(), reason="no colcon install in this checkout (clean CI tree)")
+def test_real_vln_dev_run_start_up_reaches_the_first_episode(tmp_path, cleanup_runs):
+    """The REAL start-up path of scripts/vln_dev_run.sh -> vln_eval.sh (exec bit, suite parsing, lock, preflight, the world check on
+    THIS checkout's real ros2_ws/install), stubbing only docker and the lock file: it must reach the first episode's `compose run`."""
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    _stub(bindir, "docker", f'''echo "$@" >> "{tmp_path}/docker_calls.txt"
+case "$1" in ps) ;; rm) exit 0 ;; compose) exit 5 ;; esac''')
+    run = ROOT / "brain/runs/vln_eval" / f"_selftest_{os.getpid()}_{tmp_path.name}"
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GPU_LOCK") and k not in ("SKIP_BUILD", "INSTALL_DIR")}
+    env.update({"PATH": f"{bindir}:{env['PATH']}", "GPU_LOCK": str(tmp_path / "lock"), "RUN_DIR": str(run), "ATTEMPTS": "1",
+                "ONLY": "dev_unknown_sofa", "WALL_MIN": "5", "RETRY_SLEEP": "0", "MODEL": "keyword"})
+    r = subprocess.run([str(ROOT / "scripts/vln_dev_run.sh")], cwd=tmp_path, env=env, capture_output=True, text=True, timeout=120)
+    calls = (tmp_path / "docker_calls.txt").read_text()
+    log = (run / "run.log").read_text()
+    assert "colcon build" not in calls and "not installed" not in log, log + r.stderr
+    assert "dev_unknown_sofa: attempt 1/1" in log and calls.count("compose run") == 1

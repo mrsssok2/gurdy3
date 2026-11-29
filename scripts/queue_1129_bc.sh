@@ -5,6 +5,8 @@
 # (blocking) for the whole batch. Results: docs/results/data/overnight_1129_bc + docs/results/overnight_1129_bc.md, committed + pushed.
 #   nohup scripts/queue_1129_bc.sh > /tmp/queue_1129_bc.out 2>&1 &
 #   DRY_RUN=1 SETTLE_S=0 scripts/queue_1129_bc.sh      (no lock wait, overnight_1129 DRY stubs)
+#   VLN only (after INC-20261129-09): SKIP_VLM=1 OUT=docs/results/data/overnight_1129_vln SUMMARY_MD=docs/results/overnight_1129_vln.md \
+#     COMMIT_TITLE="..." nohup scripts/queue_1129_bc.sh > /tmp/queue_1129_vln.out 2>&1 &
 set -uo pipefail
 cd "$(dirname "$0")/.."
 SETTLE_S=${SETTLE_S:-600}; OUT=${OUT:-docs/results/data/overnight_1129_bc}
@@ -25,6 +27,6 @@ while [ "${DRY_RUN:-0}" != 1 ]; do
 done
 log "starting overnight_1129 with SKIP_FETCH=1 -> $OUT"
 SKIP_FETCH=1 SUMMARY_MD=${SUMMARY_MD:-docs/results/overnight_1129_bc.md} \
-  COMMIT_TITLE="Overnight 2026-11-29 re-run of b) VLN dev run + c) VLM eval (after the rc=126 fix, INC-20261129-07): results + summary" \
+  COMMIT_TITLE="${COMMIT_TITLE:-Overnight 2026-11-29 re-run of b) VLN dev run + c) VLM eval (after the rc=126 fix, INC-20261129-07): results + summary}" \
   scripts/overnight_1129.sh --out "$OUT"
 rc=$?; log "overnight_1129 (b + c) rc=$rc"; exit $rc

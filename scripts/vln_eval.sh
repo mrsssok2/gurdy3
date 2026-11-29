@@ -50,10 +50,21 @@ for d in "$HOME" /mnt/c; do
   free=$(df -BG --output=avail "$d" 2>/dev/null | tail -1 | tr -dc 0-9)
   [ -n "$free" ] && [ "$free" -lt 5 ] && { log "less than 5 GB free on $d: refusing to start"; exit 1; }
 done
-if [ "${SKIP_BUILD:-0}" != 1 ] && [ ! -e "$INSTALL_DIR/gurdy_gazebo/share/gurdy_gazebo/worlds/$WORLD.sdf" ]; then
+# `colcon build --symlink-install` runs IN the container: the installed world is a symlink to the IN-CONTAINER path
+# (/home/ubuntu/gurdy2/ros2_ws/src/...), dangling on the host, so a plain `[ -e ]` on the host is always false (INC-20261129-09:
+# overnight_1129_bc lost block b to 'build did not install lab4_vln.sdf' 3x). Resolve the container prefix to this checkout.
+CONTAINER_REPO=${CONTAINER_REPO:-/home/ubuntu/gurdy2}
+world_installed() {      # world_installed DIR -> 0 when $WORLD.sdf is installed there (real file, or a symlink valid inside the container)
+  local f="$1/gurdy_gazebo/share/gurdy_gazebo/worlds/$WORLD.sdf" t
+  [ -e "$f" ] && return 0
+  [ -L "$f" ] || return 1
+  t=$(readlink "$f")
+  case "$t" in "$CONTAINER_REPO"/*) [ -e "$PWD/${t#"$CONTAINER_REPO"/}" ] ;; *) return 1 ;; esac
+}
+if [ "${SKIP_BUILD:-0}" != 1 ] && ! world_installed "$INSTALL_DIR"; then
   log "world $WORLD not installed in $INSTALL_DIR: building the workspace in the container (once)"
   docker compose run --rm -T --name gurdy3_vln_build sim bash -c 'cd ~/gurdy2/ros2_ws && colcon build --symlink-install' > "$RUN/logs/colcon_build.log" 2>&1
-  [ -e "$INSTALL_DIR/gurdy_gazebo/share/gurdy_gazebo/worlds/$WORLD.sdf" ] || { log "build did not install $WORLD.sdf (see $RUN/logs/colcon_build.log)"; exit 1; }
+  world_installed "$INSTALL_DIR" || { log "build did not install $WORLD.sdf (see $RUN/logs/colcon_build.log)"; exit 1; }
 fi
 OLLAMA_ARG=""
 if [ "$MODEL" != keyword ]; then
