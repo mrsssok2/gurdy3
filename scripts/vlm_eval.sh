@@ -8,6 +8,9 @@
 # Unloads the planner LLM from VRAM first (keep_alive 0), so the VRAM peak is the VLM's own.
 # Frames: Gazebo renders with per-image ground truth (default: datasets/cone_check_normals + datasets/synth_v31_body of the main
 # checkout). Result: docs/results/data/vlm_eval/<ts>/{summary.json,report.md,calls_<model>.jsonl}.
+# Body in main() (INC-20261129-12): bash reads a script by byte offset while it runs, so an edit to this file during a run made
+# the running copy execute garbage; a function body is parsed completely before it starts. Do not edit while it runs anyway.
+main() {
 set -uo pipefail
 cd "$(dirname "$0")/.."
 source scripts/gpu_lock.sh && gpu_lock_acquire "gurdy3:$(basename "$0")" || exit 1
@@ -51,3 +54,5 @@ rc=${PIPESTATUS[0]}
 for m in "${MODELS[@]}"; do curl -s "$API/api/generate" -d "{\"model\":\"$m\",\"keep_alive\":0}" >/dev/null; done      # free the VRAM again
 log "done (rc $rc): $OUT/report.md"
 exit "$rc"
+}
+main "$@"; exit $?

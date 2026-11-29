@@ -20,6 +20,9 @@
 # THIS start) and every block runs with a wall budget (timeout -> its own clean-up, then `docker rm -f` of its known container);
 # at the end: summary docs/results/overnight_1129.md, logs redacted, commit + push (NO_COMMIT=1: leave on disk).
 # Env: DEADLINE_H (10), SKIP_FETCH / SKIP_VLN / SKIP_VLM (=1), VLM_PULL (0), VLM_N (60), FETCH_IDS (the 6 above).
+# Body in main() (INC-20261129-12): bash reads a script by byte offset while it runs, so an edit to this file during a run made
+# the running copy execute garbage; a function body is parsed completely before it starts. Do not edit while it runs anyway.
+main() {
 set -uo pipefail
 cd "$(dirname "$0")/.."
 OUT=""
@@ -138,3 +141,5 @@ still=$(ollama_unload_all)
 event ollama_unloaded still_loaded="$still"
 log "Ollama: models still loaded after the unload: ${still:-none}"
 log "all blocks done"
+}
+main "$@"; exit $?

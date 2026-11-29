@@ -18,6 +18,9 @@
 # Rules: a block is skipped after 3 failed stack starts IN A ROW; a unit is not started when it could overrun the deadline
 # (DEADLINE_H, default 10 h from THIS start); every saved log passes scripts/redact_logs.py; the token is random, memory only.
 # Env: TRY_TIMEOUT_S (1800: the map-sized search limit is ~470 s), DEADLINE_H (10), EPOCHS (40), SKIP_CONE=1, SKIP_FETCH=1.
+# Body in main() (INC-20261129-12): bash reads a script by byte offset while it runs, so an edit to this file during a run made
+# the running copy execute garbage; a function body is parsed completely before it starts. Do not edit while it runs anyway.
+main() {
 set -uo pipefail
 cd "$(dirname "$0")/.."
 source scripts/gpu_lock.sh && gpu_lock_acquire "gurdy3:$(basename "$0")" || exit 1   # shared GPU lock for the whole run (scripts/gpu_lock.sh)
@@ -183,3 +186,5 @@ print(p['class'], p['model'], p['x'], p['y'], p['yaw'], p['command'].replace(' '
   event block_end block=fetch
 fi
 log "all blocks done"
+}
+main "$@"; exit $?

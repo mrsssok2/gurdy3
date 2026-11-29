@@ -7,6 +7,9 @@
 #   nohup scripts/queue_1129_retest.sh > /tmp/queue_1129_retest.out 2>&1 &
 #   IDS="mini_cone_3 mini_toolbox_3" ROUNDS=2 RETEST_NAME=retest_1129b nohup scripts/queue_1129_retest.sh > /tmp/queue_1129b.out 2>&1 &
 #   DRY_RUN=1 scripts/queue_1129_retest.sh      (no lock, no Docker: prints the commands)
+# Body in main() (INC-20261129-12): bash reads a script by byte offset while it runs, so an edit to this file during a run made
+# the running copy execute garbage; a function body is parsed completely before it starts. Do not edit while it runs anyway.
+main() {
 set -uo pipefail
 cd "$(dirname "$0")/.."
 RETEST_NAME=${RETEST_NAME:-retest_1129}; ROUNDS=${ROUNDS:-1}
@@ -38,3 +41,5 @@ for k in $(seq "$ROUNDS"); do
   log "2) round $k rc=$? (summary $(summary "$k"); NOT committed)"
 done
 log "done; docker ps: $(docker ps -q | wc -l) containers"
+}
+main "$@"; exit $?

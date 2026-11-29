@@ -12,6 +12,9 @@
 # SKIP_BUILD=1 skips the check). Infrastructure failures (stack never ready, Gazebo hang, wall timeout) are retried ATTEMPTS
 # times and then recorded, outside the rates.
 # Results: $RUN/{meta.json,run.log,status.txt,episodes/<id>.json,logs/,scores.json,summary.json,report.md}.
+# Body in main() (INC-20261129-12): bash reads a script by byte offset while it runs, so an edit to this file during a run made
+# the running copy execute garbage; a function body is parsed completely before it starts. Do not edit while it runs anyway.
+main() {
 set -uo pipefail
 cd "$(dirname "$0")/.."
 SUITE_FILE=${1:?usage: scripts/vln_eval.sh SUITE.yaml}
@@ -132,3 +135,5 @@ done
 $PY -m brain.vln.gazebo_eval "$RUN" "$SUITE_FILE" 2>&1 | tee -a "$RUN/run.log"
 echo "DONE $N/$N ($(date -u +%H:%M:%S))" > "$RUN/status.txt"
 log "finished: $RUN/report.md"
+}
+main "$@"; exit $?
