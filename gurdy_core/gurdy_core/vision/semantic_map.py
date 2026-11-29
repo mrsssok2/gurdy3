@@ -98,7 +98,7 @@ class Track:
     def to_dict(self) -> dict:
         p = self.xyz
         d = {"id": self.id, "class": self.cls, "x": float(p[0]), "y": float(p[1]),
-             "z": float(p[2]), "color": self.color, "hits": self.hits, "score": round(self.mean_score, 3),
+             "z": float(p[2]), "color": self.color, "colors": dict(self.colors), "hits": self.hits, "score": round(self.mean_score, 3),
              "sigma_m": round(self.sigma, 3), "first_seen": self.first_seen, "last_seen": self.last_seen}
         if self.has3d:
             d.update(self.summary3d())
@@ -214,7 +214,10 @@ class SemanticMap:
 
     def find(self, cls: str, near=None, color: str = "") -> list:
         """Confirmed tracks of a class, best first (nearest to `near` xy if given, else highest mean score)."""
-        c = [t for t in self.confirmed() if t.cls == cls and (not color or t.color == color)]
+        c = [t for t in self.confirmed() if t.cls == cls]
+        if color:                   # exact colour first, else the detector's confusions / colour votes (color_match.py)
+            from .color_match import best_color_matches
+            c = best_color_matches(color, c, lambda t: t.color, lambda t: t.colors, lambda t: t.cls)
         if near is not None:
             return sorted(c, key=lambda t: float(np.linalg.norm(t.xyz[:2] - np.asarray(near)[:2])))
         return sorted(c, key=lambda t: -t.mean_score)

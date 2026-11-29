@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import re
 
+from gurdy_core.vision.color_match import best_color_matches
+
 from .catalog import COLOURS, label
 from .machine import FetchAborted, FetchMachine, Outcome
 from .mock import ROOMS, room_of
@@ -21,6 +23,12 @@ from .specs import check
 FAMILY = {"traffic_cone": "mini_cone", "fire_extinguisher": "mini_extinguisher", "toolbox": "mini_toolbox", "box": "small_box"}
 SIZE_WORDS = re.compile(r"\b(big|large|huge|tall|traffic|fire|full[- ]size)\b", re.I)
 
+
+
+def _color_counts(o):
+    """Colour votes of the object's semantic-map track (real robot: Obj.track = the track dict), None for mock objects."""
+    t = getattr(o, "track", None)
+    return t.get("colors") if isinstance(t, dict) else None
 
 class FetchSession:
     MIN_BATTERY_PCT = 25.0             # multi-step plans: no new step below this battery level
@@ -46,8 +54,8 @@ class FetchSession:
     def _candidates(self, obj: dict, classes=None):
         classes = classes or {obj["class"]}
         c = [o for o in self.r.objects.values() if o.cls in classes and o.name in self.r.known and not o.with_user]
-        if obj.get("color"):
-            c = [o for o in c if o.color == obj["color"]]
+        if obj.get("color"):        # exact colour first, else the detector's confusions / colour votes (INC-20261129-05)
+            c = best_color_matches(obj["color"], c, lambda o: o.color, _color_counts, lambda o: o.cls)
         if obj.get("room"):
             c = [o for o in c if o.room == obj["room"]]
         return c
@@ -72,7 +80,9 @@ class FetchSession:
         col = next((c for c in COLOURS if re.search(rf"\b{c}\b", t)), None)
         m = re.search(r"\broom\s+([a-d])\b", t)
         room = f"room {m.group(1).upper()}" if m else None
-        pick = [o for o in cands if (col is None or o.color == col) and (room is None or o.room == room)]
+        pick = [o for o in cands if room is None or o.room == room]
+        if col is not None:
+            pick = best_color_matches(col, pick, lambda o: o.color, _color_counts, lambda o: o.cls)
         if (col or room) and len(pick) == 1:
             self.pending = None
             return intent, pick[0]
@@ -314,7 +324,9 @@ class FetchSession:
             if not cands:
                 # not in the map: the machine's FIND step searches (and may fail with NOT_FOUND)
                 unseen = [o for o in self.r.objects.values() if o.cls == obj["class"] and o.name not in self.r.known
-                          and (not obj.get("color") or o.color == obj["color"]) and (not obj.get("room") or o.room == obj["room"])]
+                          and (not obj.get("room") or o.room == obj["room"])]
+                if obj.get("color"):
+                    unseen = best_color_matches(obj["color"], unseen, lambda o: o.color, _color_counts, lambda o: o.cls)
                 if not unseen and callable(getattr(self.r, "search", None)):
                     # real robot (brain/ros/fetch_robot.py): nobody has seen one yet -> search the rooms, then look again
                     ref = {"class": obj["class"], **({"color": obj["color"]} if obj.get("color") else {})}

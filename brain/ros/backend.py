@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
+from gurdy_core.vision.color_match import best_color_matches
+
 from ..agent import templates
 from ..mock.backend import STALE_AFTER_S, _norm, _wrap
 from ..tools.schema import validate
@@ -202,8 +204,9 @@ class RosBackend:
         a cone remembered in room A does not count)."""
         x, y, _ = self._pose() or (0, 0, 0)
         out = [t for t in self._tracks() if t["class"] == ref["class"]
-               and (not ref.get("color") or (t.get("color") or "").lower() == ref["color"].lower())
                and (in_place is None or self._inside(in_place, t["x"], t["y"]))]
+        if ref.get("color"):        # exact colour first, else the detector's confusions / colour votes (INC-20261129-05)
+            out = best_color_matches(ref["color"], out, lambda t: t.get("color") or "", lambda t: t.get("colors"), lambda t: t["class"])
         return sorted(out, key=lambda t: math.hypot(t["x"] - x, t["y"] - y))
 
     def _inside(self, place: str, x: float, y: float) -> bool:

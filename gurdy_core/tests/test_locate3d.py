@@ -197,7 +197,8 @@ def test_semantic_map_without_3d_is_unchanged():
     for k in range(3):
         m.update("barrel", [1.0 + 0.01 * k, 2.0, 0.3], 0.9, float(k), range_m=2.0)
     (o,) = json.loads(m.to_json())["objects"]
-    assert set(o) == {"id", "class", "x", "y", "z", "color", "hits", "score", "sigma_m", "first_seen", "last_seen"}
+    # + "colors" (colour vote counts, 2026-11-29: the fetch colour match needs them, INC-20261129-05)
+    assert set(o) == {"id", "class", "x", "y", "z", "color", "colors", "hits", "score", "sigma_m", "first_seen", "last_seen"}
     t = m.tracks[0]
     assert not t.has3d and np.allclose(t.xyz, t.pos)
 
