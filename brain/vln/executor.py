@@ -26,6 +26,7 @@ from .metrics import in_goal
 from .plan import PASS_CHECK, validate
 
 REOBSERVE_M = 0.5
+PASS_THROUGH_M = 0.5        # pass_through: an intermediate waypoint is done once the robot is this close (Nav2 goal tolerance 0.12 m)
 _ids = itertools.count(1)
 
 
@@ -43,8 +44,14 @@ class VLNResult:
 
 
 class VLNExecutor:
-    def __init__(self, backend, world_fn, dt: float = 0.5, leg_timeout_s: float = 400.0, max_replans: int = 1):
+    def __init__(self, backend, world_fn, dt: float = 0.5, leg_timeout_s: float = 400.0, max_replans: int = 1,
+                 pass_through: bool = False):
+        """pass_through (default off, 2026-11-29): intermediate waypoints (doors, room entries, 'pass' landmarks) are not stopped at:
+        within PASS_THROUGH_M (and, for a 'pass' landmark, after the PASS_CHECK distance was met) the leg ends via the backend's
+        pass_through() and the next leg starts at once. overnight_1129_vln: stopping at every waypoint cost 50-57 s and 2.4-3.0 m on
+        legs of 0.6-1.8 m. The FINAL waypoint is always a normal arrival. Backends without pass_through(): unchanged behaviour."""
         self.b, self.world_fn, self.dt, self.leg_timeout_s, self.max_replans = backend, world_fn, dt, leg_timeout_s, max_replans
+        self.pass_through = bool(pass_through) and callable(getattr(backend, "pass_through", None))
 
     # ---- backend access (mock today; the same names exist on RosBackend except pose / time)
     def _pose(self):
@@ -147,7 +154,8 @@ class VLNExecutor:
         """All legs; None when every leg finished as planned, else the failure VLNResult."""
         self._sample(world)
         pointer = 0                                       # index in plan.rooms of the room the robot is in
-        for wp in plan.waypoints:
+        for k, wp in enumerate(plan.waypoints):
+            through = self.pass_through and k < len(plan.waypoints) - 1
             if self._estop():
                 return VLNResult(False, "ESTOP", self._stop_reply("emergency stop"))
             r = self.b.go_to(point={"x": wp["x"], "y": wp["y"]})
@@ -159,6 +167,7 @@ class VLNExecutor:
             mine_cancel = False
             min_d = math.inf
             t0 = self.b.now()
+            leg["passed_through"] = False
             while self.b.task is not None:
                 if self._estop():
                     self.b.stop()
@@ -188,6 +197,11 @@ class VLNExecutor:
                 if wp.get("landmark") and wp["kind"] == "pass":
                     L = wp["landmark"]
                     min_d = min(min_d, math.hypot(x - L["x"], y - L["y"]))
+                if through and math.hypot(x - wp["x"], y - wp["y"]) <= PASS_THROUGH_M \
+                        and not (wp["kind"] == "pass" and wp.get("landmark") and min_d > PASS_CHECK) and self.b.task is not None \
+                        and self.b.task.id == tid and self.b.pass_through():
+                    leg["passed_through"] = True
+                    break
             m = next((m for m in reversed(self.b.missions) if m["id"] == tid), None)
             state = m["state"] if m else "unknown"
             if self._estop() or state == "estop":           # the backend ended the leg because of the e-stop (RosBackend.estop)

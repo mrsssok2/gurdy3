@@ -594,7 +594,8 @@ class Agent:
                 return None                                   # not navigation / rejected: the planner handles the text as before
             if not plan.ok:
                 return {"reply_parts": [plan.reply], "next": "finish", "verdicts": verdict, "has_query": False}
-            res = VLNExecutor(be, lambda: VLNWorld.from_backend(be)).run(plan, self.vln.last_raw, text)
+            res = VLNExecutor(be, lambda: VLNWorld.from_backend(be),
+                              pass_through=getattr(self.vln, "pass_through", False)).run(plan, self.vln.last_raw, text)
         except Exception as e:                                # noqa: BLE001  (a VLN bug must not take the agent down)
             self.errors.append(f"vln route failed: {e}")
             try:

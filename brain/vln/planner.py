@@ -76,6 +76,7 @@ class VLNPlanner:
             llm = _ollama_vln(model, **kw)
         self.llm = llm or None                              # False -> keyword only
         self.fallback = fallback
+        self.pass_through = False                           # executor flag (brain/vln/executor.py), default off
         self.calls = self.failures = self.rejected = self.keyword_used = 0
         self.latencies: list[float] = []
         self.last_raw = None

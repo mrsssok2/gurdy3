@@ -165,6 +165,10 @@ def run(planner: VLNPlanner, verbose=True) -> dict:
     out = {"n": len(DEV), "ok": n_ok, "by_type": {names[k]: f"{v[0]}/{v[1]}" for k, v in by.items()},
            "calls": planner.calls, "failures": planner.failures, "rejected": planner.rejected,
            "keyword_used": getattr(planner, "keyword_used", 0), "rows": rows}
+    lat = sorted(getattr(planner, "latencies", []) or [])
+    if lat:                                      # model calls only (the keyword parser takes no measurable time)
+        out["latency_p50_s"] = round(lat[len(lat) // 2], 3)
+        out["latency_p95_s"] = round(lat[min(len(lat) - 1, int(0.95 * len(lat)))], 3)
     if verbose:
         print({k: v for k, v in out.items() if k != "rows"})
     return out

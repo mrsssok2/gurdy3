@@ -120,8 +120,8 @@ def score_episode(ep, rec, world) -> dict:
         a = M.answer_episode(ep["expect"]["error"], got, traj)
         return {**out, "kind": "answer", **a}
     if not traj:
-        return {**out, "kind": "nav", "success": False, "reason": "no ground-truth trajectory", "spl": 0.0, "wrong_room": False,
-                "avoid_viol": False, "false_claims": 0, "path_len": 0.0, "ref_len": 0.0, "oracle": False, "refused": got}
+        return {**out, "kind": "nav", "success": False, "reason": "no ground-truth trajectory", "spl": 0.0, "spl_f": 0.0, "wrong_room": False,
+                "avoid_viol": False, "false_claims": 0, "path_len": 0.0, "path_len_f": 0.0, "ref_len": 0.0, "oracle": False, "refused": got}
     ref = reference(ep, world, traj[0][1:3])
     if not ref.ok:
         return {**out, "kind": "infra", "error": f"reference plan invalid from the start pose: {ref.error}"}
@@ -138,7 +138,8 @@ def aggregate(scores: list) -> dict:
     agg = M.aggregate(nav, ans)
     agg.update({"n": len(scores), "infra_failures": sum(s["kind"] == "infra" for s in scores),
                 "over_refusals": sum(1 for s in nav if s.get("refused")), "false_claims": sum(s.get("false_claims", 0) for s in nav),
-                "mean_path_len": round(sum(s["path_len"] for s in nav) / len(nav), 3) if nav else None})
+                "mean_path_len": round(sum(s["path_len"] for s in nav) / len(nav), 3) if nav else None,
+                "mean_path_len_f": round(sum(s.get("path_len_f", s["path_len"]) for s in nav) / len(nav), 3) if nav else None})
     return agg
 
 
@@ -147,14 +148,17 @@ def report_md(name: str, scores: list, agg: dict, meta: dict | None = None) -> s
     if meta:
         L += [", ".join(f"{k}: {v}" for k, v in meta.items()), ""]
     L += ["| metric | value |", "|---|---|"]
-    rows = [("navigation episodes", agg.get("n_nav")), ("success rate", agg.get("success_rate")), ("SPL", agg.get("spl")),
-            ("oracle success", agg.get("oracle_success")), ("mean path length (m)", agg.get("mean_path_len")),
+    rows = [("navigation episodes", agg.get("n_nav")), ("success rate", agg.get("success_rate")), ("SPL (raw GT path)", agg.get("spl")),
+            ("SPL (filtered path, 0.25 m steps)", agg.get("spl_f")),
+            ("oracle success", agg.get("oracle_success")), ("mean path length raw / filtered (m)",
+                                                           None if agg.get("mean_path_len") is None else f"{agg['mean_path_len']} / {agg.get('mean_path_len_f')}"),
             ("wrong-room rate", agg.get("wrong_room_rate")), ("avoid-violation rate", agg.get("avoid_violation_rate")),
             ("false claims", agg.get("false_claims")), ("over-refusals (nav episodes refused)", agg.get("over_refusals")),
             ("refusal episodes", agg.get("n_answer")), ("refusal accuracy", agg.get("answer_accuracy")),
             ("infrastructure failures (not in the rates)", agg.get("infra_failures"))]
     L += [f"| {k} | {'-' if v is None else v} |" for k, v in rows]
-    L += ["", "| episode | kind | result | path / ref (m) | SPL | wrong room | avoid viol. | false claims | reply |", "|---|---|---|---|---|---|---|---|---|"]
+    L += ["", "| episode | kind | result | path raw / filtered / ref (m) | SPL raw / filtered | wrong room | avoid viol. | false claims | reply |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for s in scores:
         rep = (s.get("reply") or "").replace("|", "/")[:140]
         if s["kind"] == "infra":
@@ -163,7 +167,8 @@ def report_md(name: str, scores: list, agg: dict, meta: dict | None = None) -> s
             L.append(f"| {s['id']} | refusal | {'OK' if s['answer_ok'] else 'WRONG'} (got {s['got']}, expected {s['expected']}, moved {s['moved_m']} m) | | | | | | {rep} |")
         else:
             res = "SUCCESS" if s["success"] else ("REFUSED " + s["refused"] if s.get("refused") else ("TIMEOUT" if s.get("timeout") else "FAIL"))
-            L.append(f"| {s['id']} | nav | {res} | {s['path_len']} / {s['ref_len']} | {s['spl']} | {s['wrong_room']} | {s['avoid_viol']} | {s['false_claims']} | {rep} |")
+            L.append(f"| {s['id']} | nav | {res} | {s['path_len']} / {s.get('path_len_f', '-')} / {s['ref_len']} | {s['spl']} / {s.get('spl_f', '-')} "
+                     f"| {s['wrong_room']} | {s['avoid_viol']} | {s['false_claims']} | {rep} |")
     return "\n".join(L) + "\n"
 
 

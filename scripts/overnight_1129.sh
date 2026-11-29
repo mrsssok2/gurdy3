@@ -120,7 +120,7 @@ block() {
     if [ "$rc" = 0 ] || block_produced "$name"; then return 0; fi
     n=$((n + 1)); event start_fail block="$name" n="$n"
     if [ "$n" -ge 3 ]; then event block_skip block="$name" reason="3 failed starts"; log "$name: skipped after 3 failed starts in a row"; return 0; fi
-    log "$name: failed to start ($n/3), retrying in 60 s"; sleep "${RETRY_S:-60}"
+    log "$name: failed to start ($n/3), retrying in ${RETRY_S:-60} s"; sleep "${RETRY_S:-60}"
   done
 }
 

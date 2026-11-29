@@ -200,6 +200,9 @@ class FakePort:
         return "active" if self.lifecycle is None else self.lifecycle.get(node)
 
     def nav_send(self, x, y, yaw):
+        for g in self.goals.values():                # Nav2 NavigateToPose: a new goal preempts the running one
+            if g["state"] == NAV_RUNNING:
+                g["state"] = NAV_CANCELED
         self._h += 1
         self.nav_log.append((x, y, yaw))
         self.goals[self._h] = {"x": x, "y": y, "yaw": yaw, "state": NAV_RUNNING, "t0": self.t, "blocked": self._near(self.blocked, x, y)}

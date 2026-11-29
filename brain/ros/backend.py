@@ -58,6 +58,8 @@ class RosBackend:
         self._scanned: dict[str, float] = {}       # room -> time its full-circle scan ended without the search ending (sweep order)
         self._sweep_prefer: set[str] = set()       # rooms that win a sweep-order tie (an unconfirmed sighting of the searched object there)
         self._grid_cache: tuple | None = None      # (time, grid) of the coarse path grid (path distances for the sweep order / estimate)
+        self._passed_h = None                      # Nav2 goal of a go_to ended by pass_through(): preempted by the next goal, else cancelled
+        self._passed_t = 0.0
         self.task: _Task | None = None
         self.next_task = 1
         self.events: list[dict] = []
@@ -127,6 +129,8 @@ class RosBackend:
     def tick(self) -> None:
         """Advance task state machines, schedules and the alert topic. Call at ~2-10 Hz."""
         self._expire_temp_zones()
+        if self._passed_h is not None and self.task is None and self.now() - self._passed_t > self.PASS_THROUGH_GRACE_S:
+            self._drop_passed()                    # pass_through() without a next goal: never leave a Nav2 goal running
         for a in self.p.drain_alerts():
             if self._recent(a.get("type", "alert"), DEDUP_S):      # the backend already reported the same thing itself
                 continue
@@ -542,6 +546,7 @@ class RosBackend:
             return
         if not s["started"]:
             s["h"] = self.p.nav_send(s["x"], s["y"], s.get("yaw"))
+            self._passed_h = None                  # a new NavigateToPose goal preempts the passed-through one in Nav2
             self._dbg(f"nav_send ({s['x']:.2f},{s['y']:.2f}) name={s.get('name')} via={bool(s.get('via'))} checked={s.get('checked')} from ({pose[0]:.2f},{pose[1]:.2f})")
             s["started"] = True
             if s["h"] is None:
@@ -919,7 +924,35 @@ class RosBackend:
         elif st["state"] == NAV_CANCELED and not t.paused:
             self._finish(t, "cancelled")
 
+    # ---- pass-through of intermediate VLN waypoints (brain/vln/executor.py, flag pass_through, default off)
+    PASS_THROUGH_GRACE_S = 5.0
+
+    def pass_through(self) -> bool:
+        """End the running go_to as REACHED without stopping: no cancel, no zero velocity, no 2 s hold (what _finish does). Its Nav2
+        goal keeps the robot moving until the caller's next go_to preempts it (NavigateToPose accepts a new goal on top of a running
+        one); if none follows within PASS_THROUGH_GRACE_S, or on stop / e-stop / any finish, that goal is cancelled."""
+        t = self.task
+        if t is None or t.tool != "go_to":
+            return False
+        s = t.cur
+        self._drop_passed()
+        self._passed_h = s.get("h") if s and s.get("kind") == "nav" and s.get("started") else None
+        self._passed_t = self.now()
+        self.task = None
+        data = t.final("reached", t)
+        data.update(stopped_reason="reached", task_id=t.id, passed_through=True)
+        m = next(m for m in self.missions if m["id"] == t.id)
+        m.update(end=self.now(), state="reached", distance_m=round(t.travelled, 2), result=data)
+        self._emit("task_finished", "info", "Passed the waypoint.", tool=t.tool, **data)
+        return True
+
+    def _drop_passed(self) -> None:
+        if self._passed_h is not None:
+            self.p.nav_cancel(self._passed_h)
+            self._passed_h = None
+
     def _finish(self, t: _Task, reason: str) -> None:
+        self._drop_passed()
         self._cancel_step(t)
         self.p.send_cmd(0.0, 0.0, 0.0)
         self.p.hold_zero(2.0)          # a mission reported as stopped / failed must really stop (smoother / recovery commands may still arrive)
@@ -1175,6 +1208,7 @@ class RosBackend:
     def stop(self) -> Result:
         """Cancel the active task and zero the velocity at once (the always-available path; /estop is separate)."""
         t = self.task
+        self._drop_passed()
         self.p.send_cmd(0.0, 0.0, 0.0)
         self.p.hold_zero(2.0)
         if t is None:
@@ -1193,6 +1227,8 @@ class RosBackend:
         """Not a tool: the safety layer / e-stop button calls this. Latches /estop and cancels the task; temporary zones of
         the walk that was running (VLN) are removed too."""
         self.p.set_estop(active)
+        if active:
+            self._drop_passed()
         if active and self.task:
             self._finish(self.task, "estop")
         if active:

@@ -576,6 +576,19 @@ class MockBackend:
         args = {k: v for k, v in dict(object=object, object_id=object_id).items() if v is not None}
         return self._start("inspect", args, segs, final)
 
+    def pass_through(self) -> bool:
+        """Same contract as RosBackend.pass_through: the running go_to ends as REACHED without stopping (the mock keeps its speed;
+        the caller's next go_to takes over)."""
+        t = self.task
+        if t is None or t.tool != "go_to":
+            return False
+        self.task = None
+        data = t.final("reached", t)
+        data.update(stopped_reason="reached", task_id=t.id, passed_through=True)
+        m = next(m for m in self.missions if m["id"] == t.id)
+        m.update(end=self.t, state="reached", distance_m=round(t.travelled, 2), result=data)
+        return True
+
     def stop(self) -> Result:
         t = self.task
         if t is None:

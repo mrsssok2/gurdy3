@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-BATCHES = ["scripts/overnight_1129.sh", "scripts/overnight_1128.sh", "scripts/queue_1129_retest.sh", "scripts/queue_1129_bc.sh"]
+BATCHES = ["scripts/overnight_1129.sh", "scripts/overnight_1128.sh", "scripts/queue_1129_retest.sh", "scripts/queue_1129_bc.sh", "scripts/vln_planner_dev.sh"]
 REF = re.compile(r"(?<![\w./-])(scripts/[\w./-]+\.(?:sh|py))")
 # a reference preceded by one of these is run through an interpreter or sourced: no execute bit needed
 NOT_EXEC = re.compile(r"(?:\bsource|(?:^|[\s;&|(])\.|\bbash|\bsh|\bpython3?|\$PY|\$P|\{PY\}|\$\{PY\}|\bcat|\bgrep|\bhead|\[ -[a-z]|\bgit \w+)\s+(?:-\S+\s+)*\"?$")
