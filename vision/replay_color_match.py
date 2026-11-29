@@ -52,7 +52,9 @@ def replay(paths):
         for run, t, log in RFS.runs([p]):
             objs = RFS.ground_truth(t)
             tgt = next((o for o in objs if o.get("target")), None) or next(o for o in objs if o["model"] == t["model"])
-            key = f"{Path(p).name}/{t['id']}" if (Path(p) / "fetch").exists() else Path(p).name
+            pp = Path(p)
+            base = pp.name if pp.parent.name == "data" else f"{pp.parent.name}/{pp.name}"     # smoke_1128b/can_1: unique keys
+            key = f"{base}/{t['id']}" if (pp / "fetch").exists() else base
             m = SemanticMap(**NODE)
             res = {"key": key, "old": [0, 0], "new": [0, 0], "target_first_s": {"old": None, "new": None}}
             nxt = 0.0

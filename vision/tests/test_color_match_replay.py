@@ -22,11 +22,14 @@ def rows():
     spec = importlib.util.spec_from_file_location("rcm", ROOT / "vision/replay_color_match.py")
     R = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(R)
-    return {r["key"]: r for r in R.replay([str(p) for p in dirs()])}
+    rows = R.replay([str(p) for p in dirs()])
+    keyed = {r["key"]: r for r in rows}
+    assert len(keyed) == len(rows)                                   # keys unique (smoke runs reuse try names)
+    return keyed
 
 
 def test_no_new_wrong_object_match_anywhere(rows):
-    assert len(rows) >= 40
+    assert len(rows) >= 50                                           # 15 overnight + 6 retest + 15 smoke + 14 demo (2026-11-29)
     assert sum(r["new"][1] for r in rows.values()) == sum(r["old"][1] for r in rows.values())
     for k, r in rows.items():
         assert r["new"][1] <= r["old"][1], k
