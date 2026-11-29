@@ -66,3 +66,26 @@ def test_approach_lateral_report_reproduces_the_toolbox_falls():
     assert tb["retest_1129/fetch/mini_toolbox_3"]["fell"] and tb["overnight_1128/fetch/mini_toolbox_2"]["fell"]
     assert sum(1 for r in rs if r["fell"]) == 2                   # nothing else fell over
     assert abs(A.REAR_FOOT[0] + 0.229) < 0.002 and abs(A.REAR_FOOT[1] - 0.169) < 0.002
+
+
+def test_stream_mode_keeps_one_message_per_period_and_skips_the_rest(tmp_path):
+    """Default mode: ONE subscription; 200 messages arrive in ~1 s, with period 0.25 s only a handful are parsed and written
+    (poll mode -- one gz process per sample -- halved the sim speed in retest_1129b_r1)."""
+    import json
+    import sys
+    msgs = "".join(pose_v(10.0 + 0.01 * k, {"gurdy": (0.01 * k, 0.0, 0.108, (0, 0, 0, 1)),
+                                           "f_red_cube": (1.2, -1.4, 0.0, (0, 0, 0, 1)), "wall_3": (1, 1, 1, (0, 0, 0, 1))})
+                   for k in range(200))
+    src = tmp_path / "msgs.txt"
+    src.write_text(msgs)
+    feeder = [sys.executable, "-c", "import sys,time\nfor ln in open(sys.argv[1]):\n    sys.stdout.write(ln)\n    "
+              "sys.stdout.flush()\n    time.sleep(0.0004)", str(src)]
+    out = tmp_path / "gt.jsonl"
+    G.stream_loop(str(out), 0.25, "lab4_fetch", "x", {"gurdy"}, cmd=feeder)
+    rows = [json.loads(x) for x in out.read_text().splitlines()]
+    assert 2 <= len(rows) <= 60                                         # a fraction of the 200 messages
+    gaps = [b["wall"] - a["wall"] for a, b in zip(rows[:-2], rows[1:-1])]   # the last row = the stream's end
+    assert all(g >= 0.25 - 0.02 for g in gaps), gaps                    # never more than one kept message per period
+    assert all(set(r["poses"]) == {"gurdy", "f_red_cube"} for r in rows)
+    sims = [r["sim"] for r in rows]
+    assert sims == sorted(sims) and sims[0] == 10.0                     # each kept message parsed whole, in order

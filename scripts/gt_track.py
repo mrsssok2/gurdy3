@@ -2,13 +2,16 @@
 """Ground-truth object poses OVER TIME during a fetch try (sim only, grader side; 2026-11-29, INC-20261129-04: the toolbox was
 knocked over in 2 of 4 approaches and the before / after poses could not say which motion did it).
 
-Every PERIOD s (wall) one snapshot of /world/<world>/pose/info (the same `gz topic -e -n 1` that gt_pose() in
-scripts/lib_fetch_run.sh uses), one JSON line per snapshot, fsync'd:
+ONE long-lived subscription (mode "stream", default): a single `docker exec ... gz topic -e -t /world/<world>/pose/info` for the
+whole try; every PERIOD s (wall) the NEXT complete message is parsed and written, all others are skipped unparsed. (Mode "poll" =
+one `gz topic -e -n 1` per sample, as gt_pose() in scripts/lib_fetch_run.sh: retest_1129b_r1 measured it at ~2.1 s per sample and
+the sim fell from ~0.55-0.6 to 0.25 x real time, load1 20 -> 28 on 12 CPUs -- the try then ran out of wall time. Do not use poll for
+whole tries.) One JSON line per kept message, fsync'd:
   {"wall": unix s, "sim": header stamp s, "poses": {name: [x, y, z, yaw, tilt_deg]}}   for the robot + every model in NAMES / f_*
 tilt_deg = angle between the model's z axis and the world's (0 standing, 90 on its side). The robot's own clock (/clock) is the sim
 stamp, so the samples line up with the fetch logs (attempts_align.jsonl 't', sightings 't' are sim seconds too).
 
-  python3 scripts/gt_track.py OUT.jsonl [--period 1.0] [--world lab4_fetch] [--container gurdy3_agent] [--names gurdy f_red_cube]
+  python3 scripts/gt_track.py OUT.jsonl [--period 1.0] [--mode stream|poll] [--world lab4_fetch] [--container gurdy3_agent] [--names ...]
   (SIGTERM / SIGINT: clean stop)
 
   python3 scripts/gt_track.py --report OUT.jsonl --model f_yellow_mini_toolbox [--align attempts_align.jsonl]
@@ -107,6 +110,45 @@ def phase_of(sim: float, align_records: list[dict]) -> str:
     return "unknown (no phase stamps cover it)"
 
 
+def stream_loop(out, period, world, container, names, cmd=None):
+    """One subscription for the whole try; keeps the first complete message after each period, skips the rest unparsed.
+    `cmd` replaces the docker / gz command (tests feed synthetic messages through the same code path)."""
+    keep = lambda n: n in names or n.startswith("f_") or n == "gurdy"       # noqa: E731
+    cmd = cmd or ["docker", "exec", container, "/entrypoint.sh", "gz", "topic", "-e", "-t", f"/world/{world}/pose/info"]
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, text=True, bufsize=1)
+
+    def stop(*_):
+        proc.terminate()
+    for sg in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(sg, stop)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+    due = 0.0
+    try:
+        buf, collecting = [], False
+        for ln in proc.stdout:
+            if ln.startswith("header {"):                 # a new message starts: finish the one being collected
+                if collecting and buf:
+                    d = {"wall": round(time.time(), 2), **parse_pose_info("".join(buf), keep)}
+                    os.write(fd, (json.dumps(d) + "\n").encode())
+                    os.fsync(fd)
+                    due = time.time() + period
+                buf, collecting = [], time.time() >= due
+            if collecting:
+                buf.append(ln)
+        if collecting and buf:                            # the stream ended (stop / container gone): keep the last message
+            os.write(fd, (json.dumps({"wall": round(time.time(), 2), **parse_pose_info("".join(buf), keep)}) + "\n").encode())
+            os.fsync(fd)
+    finally:
+        os.close(fd)
+        if proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+
+
 def sample_loop(out, period, world, container, names):
     keep = lambda n: n in names or n.startswith("f_") or n == "gurdy"       # noqa: E731
     stop = threading.Event()
@@ -136,6 +178,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out", nargs="?")
     ap.add_argument("--period", type=float, default=1.0)
+    ap.add_argument("--mode", choices=("stream", "poll"), default="stream")
     ap.add_argument("--world", default="lab4_fetch")
     ap.add_argument("--container", default="gurdy3_agent")
     ap.add_argument("--names", nargs="*", default=[])
@@ -156,7 +199,7 @@ def main():
         return
     if not a.out:
         ap.error("OUT.jsonl required")
-    sample_loop(a.out, a.period, a.world, a.container, set(a.names))
+    (stream_loop if a.mode == "stream" else sample_loop)(a.out, a.period, a.world, a.container, set(a.names))
 
 
 if __name__ == "__main__":

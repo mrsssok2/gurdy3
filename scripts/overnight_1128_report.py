@@ -143,11 +143,13 @@ def main():
             d = GT.first_disturbance(samples, t["model"])
             ap = D / "fetch" / t["id"] / "chat" / "attempts_align.jsonl"
             recs = [json.loads(x) for x in ap.read_text().splitlines() if x.strip()] if ap.exists() else []
+            rtf = (samples[-1]["sim"] - samples[0]["sim"]) / max(1e-6, samples[-1]["wall"] - samples[0]["wall"]) if len(samples) > 1 else None
+            n_s = f"{len(samples)} (sim/wall {rtf:.2f})" if rtf is not None else str(len(samples))   # the sampler must not slow the sim
             if d is None:
-                dist.append(f"| {t['id']} | {len(samples)} | not disturbed before the pick | - | - |")
+                dist.append(f"| {t['id']} | {n_s} | not disturbed before the pick | - | - |")
             else:
                 ph = GT.phase_of(d["sim"], recs) if recs else "unknown (no attempts_align)"
-                dist.append(f"| {t['id']} | {len(samples)} | sim {d['sim_before']}-{d['sim']} s: moved {d['moved_m']} m, tilt {d['tilt_deg']} deg | "
+                dist.append(f"| {t['id']} | {n_s} | sim {d['sim_before']}-{d['sim']} s: moved {d['moved_m']} m, tilt {d['tilt_deg']} deg | "
                             f"{d['robot']} | {ph} |")
         if dist:
             L += ["GT target pose over time (1 s samples): first disturbance (> 2 cm or > 10 deg tilt; a pick also counts):", "",
