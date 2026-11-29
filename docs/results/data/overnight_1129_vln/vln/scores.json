@@ -1,0 +1,51 @@
+[
+ {
+  "id": "dev_kitchen_chair_barrel",
+  "text": "go to the kitchen, past the chair, stop near the red barrel",
+  "status": "ok",
+  "reply": "I'm at the red barrel in room D (the kitchen). On the way I went past the chair in room D (the kitchen).",
+  "kind": "nav",
+  "success": true,
+  "oracle": true,
+  "path_len": 18.387,
+  "ref_len": 8.02,
+  "spl": 0.4362,
+  "wrong_room": false,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": "ARRIVED",
+  "timeout": false
+ },
+ {
+  "id": "dev_kitchen_avoid_office",
+  "text": "go to the kitchen but stay out of the office",
+  "status": "ok",
+  "reply": "I'm in room D (the kitchen).",
+  "kind": "nav",
+  "success": true,
+  "oracle": true,
+  "path_len": 16.741,
+  "ref_len": 7.6,
+  "spl": 0.454,
+  "wrong_room": false,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": "ARRIVED",
+  "timeout": false
+ },
+ {
+  "id": "dev_unknown_sofa",
+  "text": "go past the sofa to the office",
+  "status": "ok",
+  "reply": "I don't know a place or landmark called the sofa, so I can't plan that walk. The rooms are room A (the hallway), room B (the office), room C (the living room), room D (the kitchen).",
+  "kind": "answer",
+  "answer_ok": true,
+  "moved_m": 0.0,
+  "expected": "UNKNOWN_LANDMARK",
+  "got": "UNKNOWN_LANDMARK"
+ }
+]
