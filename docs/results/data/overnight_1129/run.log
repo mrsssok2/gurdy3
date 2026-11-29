@@ -1,0 +1,28 @@
+13:12:01 overnight_1129 start (dry=0, deadline 10 h, out docs/results/data/overnight_1129); NO training in this run
+13:12:01 estimate: a) fetch x6 ~100 min (worst 200), b) VLN dev x3 ~60 (worst 150), c) VLM eval ~20 (worst 90, + download if VLM_PULL=1); total ~3.0 h
+13:12:01 monitor: pid 784627 -> docs/results/data/overnight_1129/monitor/sysmon_20261129_131200.jsonl (10 s)
+13:12:01 fetch: start (budget 200 min, typical 100 min)
+14:48:38 fetch: rc=0 after 96 min; docker ps 0
+14:48:38 vln: start (budget 150 min, typical 60 min)
+14:48:38 vln: rc=126 after 0 min; docker ps 0
+14:48:38 vln: failed to start (1/3), retrying in 60 s
+14:49:38 vln: start (budget 150 min, typical 60 min)
+14:49:38 vln: rc=126 after 0 min; docker ps 0
+14:49:38 vln: failed to start (2/3), retrying in 60 s
+14:50:38 vln: start (budget 150 min, typical 60 min)
+14:50:39 vln: rc=126 after 0 min; docker ps 0
+14:50:39 vln: skipped after 3 failed starts in a row
+14:50:39 vlm: start (budget 90 min, typical 20 min)
+14:50:39 vlm: rc=126 after 0 min; docker ps 0
+14:50:39 vlm: failed to start (1/3), retrying in 60 s
+14:51:39 vlm: start (budget 90 min, typical 20 min)
+14:51:39 vlm: rc=126 after 0 min; docker ps 0
+14:51:39 vlm: failed to start (2/3), retrying in 60 s
+14:52:39 vlm: start (budget 90 min, typical 20 min)
+14:52:39 vlm: rc=126 after 0 min; docker ps 0
+14:52:39 vlm: skipped after 3 failed starts in a row
+14:52:39 Ollama: models still loaded after the unload: none
+14:52:39 all blocks done
+14:52:39 monitor (pid 784627) stopped
+14:52:39 summary: docs/results/overnight_1129.md
+14:52:39 end after 100 min; docker ps: 0 containers
