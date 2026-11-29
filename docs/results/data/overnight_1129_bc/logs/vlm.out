@@ -1,0 +1,5 @@
+starting Ollama on :11435 (listening on all addresses) ...
+15:44:56 VLM eval: --model moondream --model qwen2.5vl:3b on 60 frames -> docs/results/data/overnight_1129_bc/vlm
+moondream {"vlm_alone": {"calls": 60, "json_ok": 35, "vlm_objects": 30, "in_frame": 13, "hallucinated": 17, "outside": 44, "gt": 77, "recalled": 13, "colour_n": 13, "colour_ok": 7, "json_valid_rate": 0.5833, "precision": 0.4333, "hallucination_rate": 0.5667, "recall": 0.1688, "colour_accuracy": 0.5385, "outside_nouns_per_frame": 0.7333}, "latency_s": {"p50": 1.906, "p95": 5.057}, "vram_peak_mib": 3013}
+qwen2.5vl:3b {"vlm_alone": {"calls": 60, "json_ok": 53, "vlm_objects": 34, "in_frame": 20, "hallucinated": 14, "outside": 67, "gt": 129, "recalled": 20, "colour_n": 19, "colour_ok": 5, "json_valid_rate": 0.8833, "precision": 0.5882, "hallucination_rate": 0.4118, "recall": 0.155, "colour_accuracy": 0.2632, "outside_nouns_per_frame": 1.1167}, "latency_s": {"p50": 1.082, "p95": 4.595}, "vram_peak_mib": 4906}
+16:14:42 done (rc 0): docs/results/data/overnight_1129_bc/vlm/report.md

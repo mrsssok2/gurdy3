@@ -1,0 +1,118 @@
+{
+ "datasets": [
+  "/home/mahadev/projects/gurdy3/datasets/cone_check_normals",
+  "/home/mahadev/projects/gurdy3/datasets/synth_v31_body"
+ ],
+ "n": 60,
+ "seed": 0,
+ "models": {
+  "moondream": {
+   "frames": 60,
+   "vlm_alone": {
+    "calls": 60,
+    "json_ok": 35,
+    "vlm_objects": 30,
+    "in_frame": 13,
+    "hallucinated": 17,
+    "outside": 44,
+    "gt": 77,
+    "recalled": 13,
+    "colour_n": 13,
+    "colour_ok": 7,
+    "json_valid_rate": 0.5833,
+    "precision": 0.4333,
+    "hallucination_rate": 0.5667,
+    "recall": 0.1688,
+    "colour_accuracy": 0.5385,
+    "outside_nouns_per_frame": 0.7333
+   },
+   "tool_gt_facts": {
+    "see:detector_only": 57,
+    "n": 178,
+    "invariant_violations": 0,
+    "false_statements": 0,
+    "colour:detector_only": 49,
+    "count:detector_only": 53,
+    "see:not_sure": 1,
+    "count:confirmed": 3,
+    "colour:not_sure": 6,
+    "count:not_sure": 4,
+    "see:confirmed": 2,
+    "colour:confirmed": 3
+   },
+   "tool_corrupted_facts": {
+    "see:detector_only": 57,
+    "n": 178,
+    "invariant_violations": 0,
+    "false_statements": 21,
+    "corrupted_drop": 92,
+    "false_after_drop": 7,
+    "colour:not_found": 11,
+    "count:detector_only": 53,
+    "corrupted_colour": 86,
+    "false_after_colour": 14,
+    "see:not_sure": 1,
+    "colour:detector_only": 41,
+    "count:confirmed": 2,
+    "colour:not_sure": 4,
+    "count:not_sure": 5,
+    "colour:confirmed": 2,
+    "see:confirmed": 2
+   },
+   "latency_s": {
+    "p50": 1.906,
+    "p95": 5.057
+   },
+   "vram_peak_mib": 3013
+  },
+  "qwen2.5vl:3b": {
+   "frames": 60,
+   "vlm_alone": {
+    "calls": 60,
+    "json_ok": 53,
+    "vlm_objects": 34,
+    "in_frame": 20,
+    "hallucinated": 14,
+    "outside": 67,
+    "gt": 129,
+    "recalled": 20,
+    "colour_n": 19,
+    "colour_ok": 5,
+    "json_valid_rate": 0.8833,
+    "precision": 0.5882,
+    "hallucination_rate": 0.4118,
+    "recall": 0.155,
+    "colour_accuracy": 0.2632,
+    "outside_nouns_per_frame": 1.1167
+   },
+   "tool_gt_facts": {
+    "see:detector_only": 60,
+    "n": 178,
+    "invariant_violations": 0,
+    "false_statements": 0,
+    "colour:detector_only": 53,
+    "count:detector_only": 60,
+    "colour:not_sure": 5
+   },
+   "tool_corrupted_facts": {
+    "see:detector_only": 60,
+    "n": 178,
+    "invariant_violations": 0,
+    "false_statements": 23,
+    "corrupted_drop": 92,
+    "false_after_drop": 8,
+    "colour:not_found": 11,
+    "count:detector_only": 60,
+    "corrupted_colour": 86,
+    "false_after_colour": 15,
+    "colour:detector_only": 45,
+    "colour:not_sure": 2
+   },
+   "latency_s": {
+    "p50": 1.082,
+    "p95": 4.595
+   },
+   "vram_peak_mib": 4906
+  }
+ }
+}
