@@ -318,8 +318,10 @@ class RclpyPort:
         return {"length_m": sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])), "points": pts}
 
     # ---- exploration: the `explore` action of frontier_explorer_node (serve_action:=true)
-    def explore_available(self) -> bool:
-        return self._explore.server_is_ready()
+    def explore_available(self, wait_s: float = 5.0) -> bool:
+        """True when THIS node sees the /explore action server; waits up to wait_s for discovery instead of a one-shot check
+        (INC-20261129-02: a one-shot server_is_ready() turned a late discovery into an instant 'I don't know any ...')."""
+        return bool(self._explore.server_is_ready() or (wait_s > 0 and self._explore.wait_for_server(timeout_sec=wait_s)))
 
     def explore_start(self, max_time_s, area_rect):
         goal = Explore.Goal()

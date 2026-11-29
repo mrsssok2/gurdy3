@@ -35,6 +35,8 @@ def main() -> None:
                     "temporary no-go zones and progress checks). Needs a places file with room rectangles. Default off")
     ap.add_argument("--fetch", action="store_true", help="Phase 9h: fetch commands on the real arm (needs the stack with arm:=true "
                     "object3d:=true; brain/ros/fetch_robot.py). Default off: fetch phrases go to the planner as before")
+    ap.add_argument("--servers-timeout", type=float, default=60.0,
+                    help="with --fetch: wait up to N s (wall) until this agent sees /explore + /move_action, else exit 3 (0 = no gate)")
     # fetch retest diagnostics (scripts/fetch_retest.sh), all off by default
     ap.add_argument("--fetch-log", default=None, metavar="JSONL", help="one diagnostics record per grasp attempt")
     ap.add_argument("--fetch-gt", choices=("off", "log", "use"), default="off",
@@ -88,6 +90,13 @@ def main() -> None:
                 print(f"fetch diagnostics: log {a.fetch_log}, gt {a.fetch_gt}, approach {a.fetch_approach}")
             if a.fetch_bring_me:
                 print(f"fetch bring-me delivery: ON (ground truth {'yes' if be.fetch_session.r.truth else 'no: state only'})")
+            if a.servers_timeout > 0:          # INC-20261129-02: never report ready while THIS agent cannot see the servers fetch needs
+                from .readiness import wait_servers
+                r = wait_servers({"/explore": port.explore_available, "/move_action": arm.moveit_available}, timeout_s=a.servers_timeout)
+                if not r["ready"]:
+                    print(f"NOT READY: this agent does not see {', '.join(r['missing'])} after {r['wall_s']} s: exiting (the start fails and is retried)")
+                    sys.exit(3)
+                print(f"servers seen by the agent: /explore, /move_action ({r['wall_s']} s)")
             print(f"fetch: ON (MoveIt {'yes' if arm.moveit_available() else 'no: direct joint goals'})")
     if a.ollama:
         from ..agent.ollama_llm import OllamaLLM
