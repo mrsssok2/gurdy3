@@ -1,0 +1,17 @@
+10:04:24 overnight_1128 start (dry=0, resumed=0, deadline 10 h, out docs/results/data/retest_1129b_r2, detector det_v32_s.onnx)
+10:04:24 monitor: pid 529391 -> docs/results/data/retest_1129b_r2/monitor/sysmon_20261129_100424.jsonl (10 s)
+10:04:24 estimate a) cone retrain: make ~5 + render ~68 + train 40 epochs ~33 (+10 load / export) + eval ~10 min = ~2 h, worst 253 min
+10:04:24 estimate b) fetch: 15 tries x ~10 min = ~150 min, worst 600 min; total ~4.5 h, hard limit 10 h
+10:04:24 b) mini_toolbox_3: pick up the yellow mini toolbox at (0.1, 2.3), 2.3 m
+10:05:14 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+10:28:15   -> 1361s: I picked up the yellow mini toolbox in room C and I'm holding it with the arm folded.
+10:29:21 saved docs/results/data/retest_1129b_r2/fetch/mini_toolbox_3 (redact_logs: 1 replacement(s))
+10:29:21 b) mini_cone_3: pick up the orange mini cone at (0.8, 2.2), 2.34 m
+10:30:21 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+10:51:03   -> 1222s: I picked up the brown mini cone in room C and I'm holding it with the arm folded.
+10:52:08 saved docs/results/data/retest_1129b_r2/fetch/mini_cone_3 (redact_logs: 1 replacement(s))
+10:52:08 all blocks done
+10:52:08 monitor (pid 529391) stopped
+10:52:09 summary: docs/results/retest_1129b_r2.md
+10:52:09 end after 47 min; docker ps: 0 containers
+10:52:09 NO_COMMIT=1: results left on disk (docs/results/data/retest_1129b_r2, docs/results/retest_1129b_r2.md)
