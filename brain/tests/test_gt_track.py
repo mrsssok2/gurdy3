@@ -52,3 +52,17 @@ def test_harness_starts_and_stops_the_sampler_per_try_but_never_in_dry_run():
     start = src.index('python3 scripts/gt_track.py "$raw/gt_track.jsonl"')
     assert 'DRY_RUN:-0}" != 1 ] && [ "${GT_TRACK:-1}" = 1 ]' in src[start - 200:start]
     assert src.index('kill -TERM "$gtp"') > src.index('at5=$(gt_pose "$model")')
+
+
+def test_approach_lateral_report_reproduces_the_toolbox_falls():
+    import pytest
+    if not (ROOT / "docs/results/data/retest_1129/fetch/mini_toolbox_3/chat/attempts_align.jsonl").exists():
+        pytest.skip("fetch logs not in this checkout")
+    spec2 = importlib.util.spec_from_file_location("alr", ROOT / "scripts/approach_lateral_report.py")
+    A = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(A)
+    rs = [r for r in A.rows(ROOT / "docs/results/data") if "cube_gui" not in r["try"]]
+    tb = {r["try"]: r for r in rs if r["class"] == "mini_toolbox"}
+    assert tb["retest_1129/fetch/mini_toolbox_3"]["fell"] and tb["overnight_1128/fetch/mini_toolbox_2"]["fell"]
+    assert sum(1 for r in rs if r["fell"]) == 2                   # nothing else fell over
+    assert abs(A.REAR_FOOT[0] + 0.229) < 0.002 and abs(A.REAR_FOOT[1] - 0.169) < 0.002
