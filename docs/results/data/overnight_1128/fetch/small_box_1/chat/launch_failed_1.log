@@ -1,0 +1,838 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-29-03-40-20-774488-9c68ef72d862-36
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [odom_tf_node-1]: process started with pid [42]
+[INFO] [scan_self_filter_node-2]: process started with pid [43]
+[INFO] [map_server-3]: process started with pid [44]
+[INFO] [amcl-4]: process started with pid [45]
+[INFO] [lifecycle_manager-5]: process started with pid [46]
+[INFO] [controller_server-6]: process started with pid [47]
+[INFO] [smoother_server-7]: process started with pid [48]
+[INFO] [planner_server-8]: process started with pid [49]
+[INFO] [route_server-9]: process started with pid [50]
+[INFO] [behavior_server-10]: process started with pid [51]
+[INFO] [bt_navigator-11]: process started with pid [52]
+[INFO] [waypoint_follower-12]: process started with pid [53]
+[INFO] [velocity_smoother-13]: process started with pid [54]
+[INFO] [collision_monitor-14]: process started with pid [57]
+[INFO] [opennav_docking-15]: process started with pid [58]
+[INFO] [lifecycle_manager-16]: process started with pid [59]
+[INFO] [cmd_vel_min_speed_node-17]: process started with pid [60]
+[INFO] [gazebo-18]: process started with pid [63]
+[INFO] [robot_state_publisher-19]: process started with pid [72]
+[INFO] [parameter_bridge-20]: process started with pid [80]
+[INFO] [create-21]: process started with pid [83]
+[INFO] [parameter_bridge-22]: process started with pid [84]
+[INFO] [policy_node-23]: process started with pid [85]
+[INFO] [estop_gate_node-24]: process started with pid [88]
+[INFO] [detector_node-25]: process started with pid [137]
+[lifecycle_manager-16] [INFO] [1795923621.867653994] [lifecycle_manager_navigation]: Creating
+[planner_server-8] [INFO] [1795923621.916810137] [planner_server]: 
+[planner_server-8] 	planner_server lifecycle node launched. 
+[planner_server-8] 	Waiting on external lifecycle transitions to activate
+[planner_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-16] [INFO] [1795923621.931089956] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[route_server-9] [INFO] [1795923621.943925281] [route_server]: 
+[route_server-9] 	route_server lifecycle node launched. 
+[route_server-9] 	Waiting on external lifecycle transitions to activate
+[route_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-8] [INFO] [1795923621.950259293] [planner_server]: Creating
+[velocity_smoother-13] [INFO] [1795923621.965611476] [velocity_smoother]: 
+[velocity_smoother-13] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-13] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[parameter_bridge-22] [INFO] [1795923621.971614157] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/image (gz.msgs.Image) -> /wrist_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-22] [INFO] [1795923621.979686515] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/depth_image (gz.msgs.Image) -> /wrist_camera/depth_image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-22] [INFO] [1795923621.982928577] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/camera_info (gz.msgs.CameraInfo) -> /wrist_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-22] [INFO] [1795923621.984195618] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/wrist_camera/trigger (std_msgs/msg/Bool) -> /wrist_camera/trigger (gz.msgs.Boolean)] (Lazy 0)
+[behavior_server-10] [INFO] [1795923622.000206749] [behavior_server]: 
+[behavior_server-10] 	behavior_server lifecycle node launched. 
+[behavior_server-10] 	Waiting on external lifecycle transitions to activate
+[behavior_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-5] [INFO] [1795923622.000329219] [lifecycle_manager_localization]: Creating
+[robot_state_publisher-19] [INFO] [1795923622.005363280] [robot_state_publisher]: Robot initialized
+[amcl-4] [INFO] [1795923622.008454583] [amcl]: 
+[amcl-4] 	amcl lifecycle node launched. 
+[amcl-4] 	Waiting on external lifecycle transitions to activate
+[amcl-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-4] [INFO] [1795923622.016105347] [amcl]: Creating
+[lifecycle_manager-5] [INFO] [1795923622.038226805] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[smoother_server-7] [INFO] [1795923622.051305282] [smoother_server]: 
+[smoother_server-7] 	smoother_server lifecycle node launched. 
+[smoother_server-7] 	Waiting on external lifecycle transitions to activate
+[smoother_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[collision_monitor-14] [INFO] [1795923622.056940175] [collision_monitor]: 
+[collision_monitor-14] 	collision_monitor lifecycle node launched. 
+[collision_monitor-14] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1795923622.070740039] [waypoint_follower]: 
+[waypoint_follower-12] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-12] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-7] [INFO] [1795923622.072599648] [smoother_server]: Creating smoother server
+[waypoint_follower-12] [INFO] [1795923622.080578210] [waypoint_follower]: Creating
+[controller_server-6] [INFO] [1795923622.086651642] [controller_server]: 
+[controller_server-6] 	controller_server lifecycle node launched. 
+[controller_server-6] 	Waiting on external lifecycle transitions to activate
+[controller_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-8] [INFO] [1795923622.099200595] [global_costmap.global_costmap]: 
+[planner_server-8] 	global_costmap lifecycle node launched. 
+[planner_server-8] 	Waiting on external lifecycle transitions to activate
+[planner_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[create-21] [INFO] [1795923622.104764761] [ros_gz_sim]: Requesting list of world names.
+[planner_server-8] [INFO] [1795923622.106268645] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-6] [INFO] [1795923622.108867883] [controller_server]: Creating controller server
+[opennav_docking-15] [INFO] [1795923622.122181612] [docking_server]: 
+[opennav_docking-15] 	docking_server lifecycle node launched. 
+[opennav_docking-15] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-15] [INFO] [1795923622.122398199] [docking_server]: Creating docking_server
+[map_server-3] [INFO] [1795923622.194197765] [map_server]: 
+[map_server-3] 	map_server lifecycle node launched. 
+[map_server-3] 	Waiting on external lifecycle transitions to activate
+[map_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-3] [INFO] [1795923622.195245986] [map_server]: Creating
+[bt_navigator-11] [INFO] [1795923622.228901561] [bt_navigator]: 
+[bt_navigator-11] 	bt_navigator lifecycle node launched. 
+[bt_navigator-11] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1795923622.233600869] [bt_navigator]: Creating
+[controller_server-6] [INFO] [1795923622.245245701] [local_costmap.local_costmap]: 
+[controller_server-6] 	local_costmap lifecycle node launched. 
+[controller_server-6] 	Waiting on external lifecycle transitions to activate
+[controller_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-6] [INFO] [1795923622.246208208] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-16] [INFO] [1795923622.304608821] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-16] [INFO] [1795923622.304676653] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-6] [INFO] [1795923622.307997202] [controller_server]: Configuring controller interface
+[controller_server-6] [INFO] [1795923622.308994385] [controller_server]: getting progress checker plugins..
+[controller_server-6] [INFO] [1795923622.309823114] [controller_server]: getting goal checker plugins..
+[controller_server-6] [INFO] [1795923622.309989765] [controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-6] [INFO] [1795923622.310043092] [local_costmap.local_costmap]: Configuring
+[controller_server-6] [INFO] [1795923622.332741426] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-6] [INFO] [1795923622.352760511] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-6] [INFO] [1795923622.370472587] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-6] [INFO] [1795923622.370527142] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-6] [INFO] [1795923622.377614616] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-6] [INFO] [1795923622.438017067] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-6] [INFO] [1795923622.440103623] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-6] [INFO] [1795923622.444637576] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-6] [INFO] [1795923622.447370617] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-6] [INFO] [1795923622.453800667] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-6] [INFO] [1795923622.461332847] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-6] [INFO] [1795923622.466860444] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-6] [INFO] [1795923622.466915310] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-6] [INFO] [1795923622.473550945] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-6] [INFO] [1795923622.473656707] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-6] [INFO] [1795923622.476277945] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-6] [INFO] [1795923622.476327826] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-6] [INFO] [1795923622.477304516] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-6] [INFO] [1795923622.477350873] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-6] [INFO] [1795923622.477939843] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-6] [INFO] [1795923622.477977813] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-6] [INFO] [1795923622.478220776] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-6] [INFO] [1795923622.478700808] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-6] [INFO] [1795923622.478737337] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-6] [INFO] [1795923622.480951368] [controller_server]: Optimizer reset
+[controller_server-6] [INFO] [1795923622.503412728] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-6] [INFO] [1795923622.503460741] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-16] [INFO] [1795923622.532148154] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-7] [INFO] [1795923622.532565803] [smoother_server]: Configuring smoother server
+[smoother_server-7] [INFO] [1795923622.559368734] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-7] [INFO] [1795923622.559931177] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-16] [INFO] [1795923622.612822042] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-8] [INFO] [1795923622.616944697] [planner_server]: Configuring
+[planner_server-8] [INFO] [1795923622.617094283] [global_costmap.global_costmap]: Configuring
+[lifecycle_manager-5] [INFO] [1795923622.625553745] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-5] [INFO] [1795923622.625657077] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-3] [INFO] [1795923622.626128494] [map_server]: Configuring
+[map_server-3] [INFO] [1795923622.626720779] [map_io]: Loading yaml file: /home/ubuntu/gurdy2/maps/lab4_map.yaml
+[map_server-3] [INFO] [1795923622.627603983] [map_io]: resolution: 0.05
+[map_server-3] [INFO] [1795923622.627665323] [map_io]: origin[0]: -2.10602
+[map_server-3] [INFO] [1795923622.627672808] [map_io]: origin[1]: -2.06765
+[map_server-3] [INFO] [1795923622.627676987] [map_io]: origin[2]: 0
+[map_server-3] [INFO] [1795923622.627679987] [map_io]: free_thresh: 0.196
+[map_server-3] [INFO] [1795923622.627682918] [map_io]: occupied_thresh: 0.65
+[map_server-3] [INFO] [1795923622.627686412] [map_io]: mode: trinary
+[map_server-3] [INFO] [1795923622.627690196] [map_io]: negate: 0
+[map_server-3] [INFO] [1795923622.629683164] [map_io]: Loading image_file: /home/ubuntu/gurdy2/maps/lab4_map.pgm
+[map_server-3] [INFO] [1795923622.632000205] [map_io]: Read map /home/ubuntu/gurdy2/maps/lab4_map.pgm: 163 X 162 map @ 0.05 m/cell
+[lifecycle_manager-5] [INFO] [1795923622.645429004] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-4] [INFO] [1795923622.646097106] [amcl]: Configuring
+[amcl-4] [INFO] [1795923622.646204964] [amcl]: initTransforms
+[planner_server-8] [INFO] [1795923622.671926814] [global_costmap.global_costmap]: Using plugin "static_layer"
+[amcl-4] [INFO] [1795923622.675563463] [amcl]: initPubSub
+[planner_server-8] [INFO] [1795923622.683185514] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-8] [INFO] [1795923622.689584764] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-8] [INFO] [1795923622.689649614] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-8] [INFO] [1795923622.690236068] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-8] [INFO] [1795923622.712030415] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-8] [INFO] [1795923622.712124040] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-8] [INFO] [1795923622.713849726] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[amcl-4] [INFO] [1795923622.714574864] [amcl]: Subscribed to map topic.
+[planner_server-8] [INFO] [1795923622.822167955] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-8] [INFO] [1795923622.822232502] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[policy_node-23] [INFO] [1795923622.823953510] [policy_node]: policy node: mode=policy model=terrain_dr2_15M.onnx (checkpoint rl/runs/terrain_dr2/checkpoints/ppo_latest.zip) 50 Hz
+[planner_server-8] [INFO] [1795923622.825336516] [planner_server]: Planner Server has GridBased  planners available.
+[amcl-4] [WARN] [1795923622.838233245] [amcl.rclcpp]: failed to send response to /amcl/get_state (timeout): client will not receive response, at ./src/rmw_response.cpp:153, at ./src/rcl/service.c:400
+[lifecycle_manager-16] [INFO] [1795923622.896515593] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[route_server-9] [INFO] [1795923622.897809197] [route_server]: Configuring
+[route_server-9] [INFO] [1795923622.956213263] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-9] [INFO] [1795923622.956437706] [route_server]: Configuring geojson graph file loader
+[route_server-9] [INFO] [1795923622.956466714] [route_server]: No graph file provided to load yet.
+[route_server-9] [INFO] [1795923622.964340038] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-9] [INFO] [1795923622.964409590] [route_server]: Configuring distance scorer.
+[route_server-9] [INFO] [1795923622.965511639] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[route_server-9] [INFO] [1795923622.965574997] [route_server]: Configuring costmap scorer.
+[route_server-9] [INFO] [1795923622.971433766] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-9] [INFO] [1795923622.971502451] [route_server]: Configuring Adjust speed limit operation.
+[route_server-9] [INFO] [1795923622.975118004] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-9] [INFO] [1795923622.975197320] [route_server]: Configuring Rerouting service operation.
+[route_server-9] [INFO] [1795923622.978276879] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[route_server-9] [INFO] [1795923622.978535152] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[lifecycle_manager-16] [INFO] [1795923622.985918333] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-10] [INFO] [1795923622.986351527] [behavior_server]: Configuring
+[behavior_server-10] [INFO] [1795923622.993354187] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-10] [INFO] [1795923622.996353960] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-10] [INFO] [1795923622.999617759] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-10] [INFO] [1795923623.002917014] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[behavior_server-10] [INFO] [1795923623.006771970] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-10] [INFO] [1795923623.019303006] [behavior_server]: Configuring spin
+[behavior_server-10] [INFO] [1795923623.032743043] [behavior_server]: Configuring backup
+[behavior_server-10] [INFO] [1795923623.043394962] [behavior_server]: Configuring drive_on_heading
+[parameter_bridge-20] [INFO] [1795923623.053479241] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[behavior_server-10] [INFO] [1795923623.054173329] [behavior_server]: Configuring assisted_teleop
+[parameter_bridge-20] [INFO] [1795923623.057186802] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu (gz.msgs.IMU) -> /imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-20] [INFO] [1795923623.064839089] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/gurdy/odometry (gz.msgs.Odometry) -> /odom/ground_truth (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-20] [INFO] [1795923623.070330517] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/image (gz.msgs.Image) -> /camera/image (sensor_msgs/msg/Image)] (Lazy 1)
+[behavior_server-10] [INFO] [1795923623.073934140] [behavior_server]: Configuring wait
+[parameter_bridge-20] [INFO] [1795923623.074286001] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/depth_image (gz.msgs.Image) -> /camera/depth_image (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-20] [INFO] [1795923623.076463120] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 1)
+[parameter_bridge-20] [INFO] [1795923623.081873212] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/points (gz.msgs.PointCloudPacked) -> /camera/points (sensor_msgs/msg/PointCloud2)] (Lazy 1)
+[parameter_bridge-20] [INFO] [1795923623.086393934] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan_raw (sensor_msgs/msg/LaserScan)] (Lazy 1)
+[lifecycle_manager-16] [INFO] [1795923623.089920072] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1795923623.090402743] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-16] [INFO] [1795923623.098683094] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-14] [INFO] [1795923623.099205200] [collision_monitor]: Configuring
+[collision_monitor-14] [INFO] [1795923623.107860038] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-14] [INFO] [1795923623.111877462] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-14] [INFO] [1795923623.112174178] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-14] [INFO] [1795923623.113931659] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[lifecycle_manager-16] [INFO] [1795923623.138426456] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1795923623.138930707] [bt_navigator]: Configuring
+[bt_navigator-11] [INFO] [1795923623.152503320] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-11] [INFO] [1795923623.383539345] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-16] [INFO] [1795923623.459038380] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1795923623.459798127] [waypoint_follower]: Configuring
+[waypoint_follower-12] [INFO] [1795923623.519519594] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-16] [INFO] [1795923623.522522836] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[opennav_docking-15] [INFO] [1795923623.523319820] [docking_server]: Configuring docking_server
+[opennav_docking-15] [INFO] [1795923623.523415600] [docking_server]: Controller frequency set to 50.0000Hz
+[detector_node-25] [INFO] [1795923623.523911092] [detector_node]: detector det_v32_s.onnx on CPUExecutionProvider, input (256, 320)
+[detector_node-25] [INFO] [1795923623.536866744] [detector_node]: position method object3d (floor prior z -0.11, fit True, shape fit True)
+[create-21] [INFO] [1795923623.554769841] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-21] [INFO] [1795923623.573640961] [ros_gz_sim]: Entity creation successful.
+[opennav_docking-15] [INFO] [1795923623.601701833] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-15] [WARN] [1795923623.617307186] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-15] [INFO] [1795923623.617377858] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-16] [INFO] [1795923623.621535118] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-6] [INFO] [1795923623.621929069] [controller_server]: Activating
+[controller_server-6] [INFO] [1795923623.622125320] [local_costmap.local_costmap]: Activating
+[controller_server-6] [INFO] [1795923623.622143356] [local_costmap.local_costmap]: Checking transform
+[controller_server-6] [INFO] [1795923623.622185607] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [create-21]: process has finished cleanly [pid 83]
+[INFO] [spawner-26]: process started with pid [461]
+[controller_server-6] [INFO] [1795923624.122310871] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawner-26] [INFO] [1795923624.418018480] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[controller_server-6] [INFO] [1795923624.622325732] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="gurdy"]/link[@name="base_link"]/sensor[@name="depth_camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-18] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="gurdy"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-18] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="gurdy"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-18] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="gurdy"]/link[@name="arm_palm_link"]/sensor[@name="wrist_camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[lifecycle_manager-5] [ERROR] [1795923624.737976649] [lifecycle_manager_localization]: Failed to change state for node: amcl. Exception: amcl/get_state service client: async_send_request failed.
+[lifecycle_manager-5] [ERROR] [1795923624.738162374] [lifecycle_manager_localization]: Failed to bring up all requested nodes. Aborting bringup.
+[gazebo-18] [INFO] [1795923624.880978335] [gz_ros_control]: Loading controller_manager
+[gazebo-18] [INFO] [1795923624.909729234] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-18] [WARN] [1795923624.909802502] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-18] [INFO] [1795923624.920930226] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gazebo-18] [WARN] [1795923624.921027528] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[controller_server-6] [INFO] [1795923625.122341175] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [INFO] [1795923625.577599688] [controller_manager]: Received robot description from topic.
+[gazebo-18] [INFO] [1795923625.577687020] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[gazebo-18] [INFO] [1795923625.584188161] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-18] [INFO] [1795923625.584316968] [gz_ros_control]: Loading joint: lf_hip_yaw
+[gazebo-18] [INFO] [1795923625.584328919] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584334314] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584345435] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795923625.584356140] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584365034] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584369466] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584373317] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584391578] [gz_ros_control]: Loading joint: lf_hip_pitch
+[gazebo-18] [INFO] [1795923625.584394480] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584396684] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584399045] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1795923625.584401994] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584404816] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584406856] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584408762] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584415295] [gz_ros_control]: Loading joint: lf_knee
+[gazebo-18] [INFO] [1795923625.584417658] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584419727] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584421788] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1795923625.584424160] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584426255] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584428999] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584430984] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584437125] [gz_ros_control]: Loading joint: lm_hip_yaw
+[gazebo-18] [INFO] [1795923625.584439621] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584441664] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584443664] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795923625.584448051] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584450261] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584452332] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584454297] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584459485] [gz_ros_control]: Loading joint: lm_hip_pitch
+[gazebo-18] [INFO] [1795923625.584461640] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584463605] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584465562] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1795923625.584467913] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584469873] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584471854] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584473782] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584479864] [gz_ros_control]: Loading joint: lm_knee
+[gazebo-18] [INFO] [1795923625.584482064] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584484109] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584486113] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1795923625.584488384] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584492028] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584494138] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584496103] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584501576] [gz_ros_control]: Loading joint: lr_hip_yaw
+[gazebo-18] [INFO] [1795923625.584503697] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584505747] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584507664] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795923625.584534919] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584537633] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584539884] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584541950] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584547539] [gz_ros_control]: Loading joint: lr_hip_pitch
+[gazebo-18] [INFO] [1795923625.584549900] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584552064] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584554006] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1795923625.584556437] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584558584] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584560585] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584564322] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584569614] [gz_ros_control]: Loading joint: lr_knee
+[gazebo-18] [INFO] [1795923625.584571988] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584574215] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584576260] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1795923625.584578488] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584580435] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584582420] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584584387] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584590134] [gz_ros_control]: Loading joint: rf_hip_yaw
+[gazebo-18] [INFO] [1795923625.584592355] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584594275] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584596164] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795923625.584598383] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584600419] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584602403] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584604403] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584609519] [gz_ros_control]: Loading joint: rf_hip_pitch
+[gazebo-18] [INFO] [1795923625.584611699] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584613685] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584615822] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1795923625.584618206] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584620220] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584624210] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584626197] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584631238] [gz_ros_control]: Loading joint: rf_knee
+[gazebo-18] [INFO] [1795923625.584634490] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584636637] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584638553] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1795923625.584640777] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584642894] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584644852] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584646733] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584651511] [gz_ros_control]: Loading joint: rm_hip_yaw
+[gazebo-18] [INFO] [1795923625.584653823] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584656410] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584660044] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795923625.584662466] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584664491] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584666588] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584670037] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584675764] [gz_ros_control]: Loading joint: rm_hip_pitch
+[gazebo-18] [INFO] [1795923625.584677988] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584680126] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584682113] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1795923625.584684417] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584686363] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584688348] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584690244] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584695305] [gz_ros_control]: Loading joint: rm_knee
+[gazebo-18] [INFO] [1795923625.584697460] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584699467] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584701380] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1795923625.584707327] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584709655] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584711578] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584713541] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584719790] [gz_ros_control]: Loading joint: rr_hip_yaw
+[gazebo-18] [INFO] [1795923625.584721927] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584724010] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584725901] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795923625.584728156] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584730143] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584732191] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584734148] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584738889] [gz_ros_control]: Loading joint: rr_hip_pitch
+[gazebo-18] [INFO] [1795923625.584741033] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584743279] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584745295] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1795923625.584747819] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584749841] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584752002] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584753971] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584760314] [gz_ros_control]: Loading joint: rr_knee
+[gazebo-18] [INFO] [1795923625.584762848] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.584765023] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.584766940] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1795923625.584769269] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.584771370] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584775542] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.584779001] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.584901591] [gz_ros_control]: Loading sensor: imu
+[gazebo-18] [INFO] [1795923625.584918810] [gz_ros_control]: 	State:
+[gazebo-18] [WARN] [1795923625.584923020] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-18] [INFO] [1795923625.585053524] [controller_manager]: Initialize hardware 'GazeboSimSystem' 
+[gazebo-18] [WARN] [1795923625.585077040] [controller_manager.hardware_component.system.GazeboSimSystem]: Executor is not available during hardware component initialization for 'GazeboSimSystem'. Skipping node creation!
+[gazebo-18] [INFO] [1795923625.585169543] [controller_manager]: Successful initialization of hardware 'GazeboSimSystem'
+[gazebo-18] [INFO] [1795923625.585431837] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-18] [INFO] [1795923625.585453511] [gz_ros_control]: Loading joint: arm_yaw
+[gazebo-18] [INFO] [1795923625.585457480] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.585460190] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.585464061] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795923625.585466930] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.585470240] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585473556] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.585477760] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585489694] [gz_ros_control]: Loading joint: arm_shoulder
+[gazebo-18] [INFO] [1795923625.585494178] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.585497451] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.585500779] [gz_ros_control]: 			 found initial value: 2.475000
+[gazebo-18] [INFO] [1795923625.585504334] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.585508258] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585511971] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.585514892] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585524743] [gz_ros_control]: Loading joint: arm_elbow
+[gazebo-18] [INFO] [1795923625.585528627] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.585531982] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.585535599] [gz_ros_control]: 			 found initial value: 0.225000
+[gazebo-18] [INFO] [1795923625.585542165] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.585545611] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585550284] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.585553799] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585562788] [gz_ros_control]: Loading joint: arm_wrist_pitch
+[gazebo-18] [INFO] [1795923625.585578348] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.585592896] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.585595129] [gz_ros_control]: 			 found initial value: 1.725000
+[gazebo-18] [INFO] [1795923625.585597625] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.585602787] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585606396] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.585609803] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585618234] [gz_ros_control]: Loading joint: arm_wrist_roll
+[gazebo-18] [INFO] [1795923625.585621640] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.585625199] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.585628666] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795923625.585632380] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.585634580] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585636621] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.585638599] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585644971] [gz_ros_control]: Loading joint: arm_finger_left_joint
+[gazebo-18] [INFO] [1795923625.585647606] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.585649669] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.585652023] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.585655717] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585658128] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.585660441] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585667477] [gz_ros_control]: Loading joint: arm_finger_right_joint
+[gazebo-18] [INFO] [1795923625.585669943] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795923625.585671994] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795923625.585674883] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795923625.585677051] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585679081] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795923625.585681244] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795923625.585690649] [gz_ros_control]: Loading sensor: imu
+[gazebo-18] [INFO] [1795923625.585693708] [gz_ros_control]: 	State:
+[gazebo-18] [WARN] [1795923625.585696260] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-18] [INFO] [1795923625.585718489] [controller_manager]: Initialize hardware 'GurdyArmSystem' 
+[gazebo-18] [WARN] [1795923625.585725489] [controller_manager.hardware_component.system.GurdyArmSystem]: Executor is not available during hardware component initialization for 'GurdyArmSystem'. Skipping node creation!
+[gazebo-18] [INFO] [1795923625.585777952] [controller_manager]: Successful initialization of hardware 'GurdyArmSystem'
+[gazebo-18] [INFO] [1795923625.585963810] [controller_manager]: Activating component 'GurdyArmSystem'.
+[gazebo-18] [INFO] [1795923625.585990446] [resource_manager]: 'configure' hardware 'GurdyArmSystem' 
+[gazebo-18] [INFO] [1795923625.585996608] [gz_ros_control]: System Successfully configured!
+[gazebo-18] [INFO] [1795923625.586001302] [resource_manager]: Successful 'configure' of hardware 'GurdyArmSystem'
+[gazebo-18] [INFO] [1795923625.586008873] [resource_manager]: 'activate' hardware 'GurdyArmSystem' 
+[gazebo-18] [INFO] [1795923625.586024814] [resource_manager]: Successful 'activate' of hardware 'GurdyArmSystem'
+[gazebo-18] [INFO] [1795923625.586100785] [controller_manager]: Activating component 'GazeboSimSystem'.
+[gazebo-18] [INFO] [1795923625.586106548] [resource_manager]: 'configure' hardware 'GazeboSimSystem' 
+[gazebo-18] [INFO] [1795923625.586109154] [gz_ros_control]: System Successfully configured!
+[gazebo-18] [INFO] [1795923625.586113205] [resource_manager]: Successful 'configure' of hardware 'GazeboSimSystem'
+[gazebo-18] [INFO] [1795923625.586123217] [resource_manager]: 'activate' hardware 'GazeboSimSystem' 
+[gazebo-18] [INFO] [1795923625.586126641] [resource_manager]: Successful 'activate' of hardware 'GazeboSimSystem'
+[gazebo-18] [WARN] [1795923625.586161210] [controller_manager]: Component 'GurdyArmSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-18] [WARN] [1795923625.586168149] [controller_manager]: Component 'GazeboSimSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-18] [INFO] [1795923625.586175297] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[controller_server-6] [INFO] [1795923625.622493940] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1795923626.122250811] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1795923626.622254125] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [WARN] [1795923626.960309519] [gz_ros_control]:  Desired controller update period (0.002 s) is slower than the gazebo simulation period (0.001 s).
+[controller_server-6] [INFO] [1795923627.122418337] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1795923627.622265163] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [INFO] [1795923627.926548431] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-18] [INFO] [1795923627.926653600] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-18] [INFO] [1795923627.934411218] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /tmp/gurdy_controllers_amz_j54e.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[controller_server-6] [INFO] [1795923628.122253163] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1795923628.622326302] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923628.899343894] [detector_node]: frames 0, map updates 0 (0 truncated), depth rejects 0, tf failures 0, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[controller_server-6] [INFO] [1795923629.122253279] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1795923629.622284418] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawner-26] [INFO] [1795923629.945540399] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gazebo-18] [INFO] [1795923629.950304295] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-18] [INFO] [1795923629.950774658] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/l4_cone_a_p0.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/l4_cone_a_p1.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/l4_cone_d_p0.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/l4_cone_d_p1.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/f_orange_cone_p1.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/f_green_cone_p1.obj[0m[1;33m][0m[1;33m[0m
+[controller_server-6] [INFO] [1795923630.122292961] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [INFO] [1795923630.463546870] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[gazebo-18] [INFO] [1795923630.466378592] [controller_manager]: Successfully switched controllers!
+[spawner-26] [INFO] [1795923630.471416323] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[policy_node-23] [INFO] [1795923630.471761901] [policy_node]: status: stand:cmd_vel timeout
+[detector_node-25] [WARN] [1795923630.597568650] [detector_node]: TF map <- camera_optical_frame unavailable: "map" passed to lookupTransform argument target_frame does not exist. 
+[controller_server-6] [INFO] [1795923630.622433044] [local_costmap.local_costmap]: start
+[INFO] [spawner-26]: process has finished cleanly [pid 461]
+[INFO] [spawner-27]: process started with pid [592]
+[controller_server-6] [WARN] [1795923630.824875101] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-6] [INFO] [1795923630.832327175] [controller_server]: Optimizer reset
+[controller_server-6] [INFO] [1795923630.832931343] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-6] [INFO] [1795923630.832982699] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1795923630.955792140] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-16] [INFO] [1795923630.955861039] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-7] [INFO] [1795923630.956441352] [smoother_server]: Activating
+[smoother_server-7] [INFO] [1795923630.956571435] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1795923631.070365361] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-16] [INFO] [1795923631.070504795] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-8] [INFO] [1795923631.071699066] [planner_server]: Activating
+[planner_server-8] [INFO] [1795923631.071952907] [global_costmap.global_costmap]: Activating
+[planner_server-8] [INFO] [1795923631.071977173] [global_costmap.global_costmap]: Checking transform
+[planner_server-8] [INFO] [1795923631.072049501] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[spawner-27] [INFO] [1795923631.207517728] [spawner_joint_pd_controller]: waiting for service /controller_manager/list_controllers to become available...
+[planner_server-8] [INFO] [1795923631.572228006] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923632.072111106] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [INFO] [1795923632.528733281] [controller_manager]: Loading controller : 'joint_pd_controller' of type 'gurdy_control/JointPDController'
+[gazebo-18] [INFO] [1795923632.529041122] [controller_manager]: Loading controller 'joint_pd_controller'
+[gazebo-18] [INFO] [1795923632.538640452] [controller_manager]: Controller 'joint_pd_controller' node arguments: --ros-args --params-file /tmp/gurdy_controllers_amz_j54e.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[planner_server-8] [INFO] [1795923632.572110145] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[spawner-27] [INFO] [1795923632.597728053] [spawner_joint_pd_controller]: Loaded joint_pd_controller
+[gazebo-18] [INFO] [1795923632.604614642] [controller_manager]: Configuring controller: 'joint_pd_controller'
+[gazebo-18] [INFO] [1795923632.609359128] [joint_pd_controller]: configured 18 joints, kp=20.000 kd=0.050 effort_limit=2.500
+[gazebo-18] [INFO] [1795923632.615283299] [controller_manager]: Activating controllers: [ joint_pd_controller ]
+[gazebo-18] [INFO] [1795923632.617541352] [controller_manager]: Successfully switched controllers!
+[spawner-27] [INFO] [1795923632.621632413] [spawner_joint_pd_controller]: Configured and activated joint_pd_controller
+[INFO] [spawner-27]: process has finished cleanly [pid 592]
+[INFO] [spawner-28]: process started with pid [624]
+[planner_server-8] [INFO] [1795923633.072371974] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[spawner-28] [INFO] [1795923633.382482684] [spawner_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[planner_server-8] [INFO] [1795923633.572095079] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923633.938837889] [detector_node]: frames 8, map updates 0 (0 truncated), depth rejects 0, tf failures 8, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923634.072112426] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923634.572156355] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [INFO] [1795923634.644482275] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[gazebo-18] [INFO] [1795923634.644573128] [controller_manager]: Loading controller 'arm_controller'
+[gazebo-18] [INFO] [1795923634.655016098] [controller_manager]: Controller 'arm_controller' node arguments: --ros-args --params-file /tmp/gurdy_controllers_amz_j54e.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-28] [INFO] [1795923634.742188680] [spawner_arm_controller]: Loaded arm_controller
+[gazebo-18] [INFO] [1795923634.745971216] [controller_manager]: Configuring controller: 'arm_controller'
+[gazebo-18] [INFO] [1795923634.746246428] [arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gazebo-18] [INFO] [1795923634.746367983] [arm_controller]: Command interfaces are [effort] and state interfaces are [position velocity].
+[gazebo-18] [INFO] [1795923634.746400888] [arm_controller]: Using 'splines' interpolation method.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] [INFO] [1795923634.753473258] [arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[gazebo-18] [INFO] [1795923634.778543086] [arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[gazebo-18] [INFO] [1795923634.865556917] [controller_manager]: Activating controllers: [ arm_controller ]
+[gazebo-18] [INFO] [1795923634.866599764] [controller_manager]: Successfully switched controllers!
+[spawner-28] [INFO] [1795923634.870682371] [spawner_arm_controller]: Configured and activated arm_controller
+[gazebo-18] [INFO] [1795923634.872317821] [controller_manager]: Loading controller : 'gripper_controller' of type 'gurdy_control/CoupledGripperController'
+[gazebo-18] [INFO] [1795923634.872370848] [controller_manager]: Loading controller 'gripper_controller'
+[gazebo-18] [INFO] [1795923634.873295854] [controller_manager]: Controller 'gripper_controller' node arguments: --ros-args --params-file /tmp/gurdy_controllers_amz_j54e.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-28] [INFO] [1795923634.929380405] [spawner_arm_controller]: Loaded gripper_controller
+[gazebo-18] [INFO] [1795923634.929942770] [controller_manager]: Configuring controller: 'gripper_controller'
+[gazebo-18] [INFO] [1795923634.931916374] [gripper_controller]: coupled gripper arm_finger_left_joint + arm_finger_right_joint, coupling kp=120.0 N/m kd=0.400 N s/m, effort_limit=10.0 N
+[gazebo-18] [INFO] [1795923634.934998654] [controller_manager]: Activating controllers: [ gripper_controller ]
+[gazebo-18] [INFO] [1795923634.936351798] [controller_manager]: Successfully switched controllers!
+[spawner-28] [INFO] [1795923634.940328974] [spawner_arm_controller]: Configured and activated gripper_controller
+[planner_server-8] [INFO] [1795923635.072149196] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [spawner-28]: process has finished cleanly [pid 624]
+[INFO] [ros2-29]: process started with pid [656]
+[planner_server-8] [INFO] [1795923635.572208962] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923636.072158549] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[ros2-29] Waiting for an action server to become available...
+[ros2-29] Sending goal:
+[ros2-29]      trajectory:
+[ros2-29]   header:
+[ros2-29]     stamp:
+[ros2-29]       sec: 0
+[ros2-29]       nanosec: 0
+[ros2-29]     frame_id: ''
+[ros2-29]   joint_names:
+[ros2-29]   - arm_yaw
+[ros2-29]   - arm_shoulder
+[ros2-29]   - arm_elbow
+[ros2-29]   - arm_wrist_pitch
+[ros2-29]   - arm_wrist_roll
+[ros2-29]   points:
+[ros2-29]   - positions:
+[ros2-29]     - 0.0
+[ros2-29]     - 2.475
+[ros2-29]     - 0.225
+[ros2-29]     - 1.725
+[ros2-29]     - 0.0
+[ros2-29]     velocities: []
+[ros2-29]     accelerations: []
+[ros2-29]     effort: []
+[ros2-29]     time_from_start:
+[ros2-29]       sec: 2
+[ros2-29]       nanosec: 0
+[ros2-29] multi_dof_trajectory:
+[ros2-29]   header:
+[ros2-29]     stamp:
+[ros2-29]       sec: 0
+[ros2-29]       nanosec: 0
+[ros2-29]     frame_id: ''
+[ros2-29]   joint_names: []
+[ros2-29]   points: []
+[ros2-29] path_tolerance: []
+[ros2-29] component_path_tolerance: []
+[ros2-29] goal_tolerance: []
+[ros2-29] component_goal_tolerance: []
+[ros2-29] goal_time_tolerance:
+[ros2-29]   sec: 0
+[ros2-29]   nanosec: 0
+[ros2-29] 
+[gazebo-18] [INFO] [1795923636.215998588] [arm_controller]: Received new action goal
+[gazebo-18] [INFO] [1795923636.216063623] [arm_controller]: Accepted new action goal
+[ros2-29] Goal accepted with ID: 7cf0f79b5512414fbf81f27996bb3507
+[ros2-29] 
+[planner_server-8] [INFO] [1795923636.572098834] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923637.075325137] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923637.573626791] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923638.072482251] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923638.572127893] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923638.912280790] [detector_node]: frames 17, map updates 0 (0 truncated), depth rejects 0, tf failures 17, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923639.072487428] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923639.574253381] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923640.075466061] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923640.572144156] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923641.072113771] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [WARN] [1795923641.308359422] [detector_node]: TF map <- camera_optical_frame unavailable: "map" passed to lookupTransform argument target_frame does not exist. 
+[planner_server-8] [INFO] [1795923641.572106170] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923642.072919961] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [INFO] [1795923642.209393632] [arm_controller]: Goal reached, success!
+[ros2-29] Result:
+[ros2-29]     error_code: 0
+[ros2-29] error_string: Goal successfully reached!
+[ros2-29] 
+[ros2-29] Goal finished with status: SUCCEEDED
+[planner_server-8] [INFO] [1795923642.572174241] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [ros2-29]: process has finished cleanly [pid 656]
+[planner_server-8] [INFO] [1795923643.072122604] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923643.572177118] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923643.899838638] [detector_node]: frames 23, map updates 0 (0 truncated), depth rejects 0, tf failures 23, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923644.072150470] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923644.572705710] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923645.077595235] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923645.572153191] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923646.075662396] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923646.572091709] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923647.072410982] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923647.572126085] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923648.072101781] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923648.572097857] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923648.901914417] [detector_node]: frames 29, map updates 0 (0 truncated), depth rejects 0, tf failures 29, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923649.072107820] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923649.572280294] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923650.072087918] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923650.572164530] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923651.072102067] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923651.572119263] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923652.072107558] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923652.572089551] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923653.072091287] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923653.572089480] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923653.903661819] [detector_node]: frames 38, map updates 0 (0 truncated), depth rejects 0, tf failures 38, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923654.072108502] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923654.572096292] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923655.072099288] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923655.572088303] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923656.072118362] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923656.572101995] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923657.072092820] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923657.572101750] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923658.072154659] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923658.572098693] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923659.015408566] [detector_node]: frames 52, map updates 0 (0 truncated), depth rejects 0, tf failures 52, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923659.072086178] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923659.572137254] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923660.072109214] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923660.572095837] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923661.072094450] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923661.572114575] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923662.072104801] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923662.572089754] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923663.072130769] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923663.572152783] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923663.899494270] [detector_node]: frames 65, map updates 0 (0 truncated), depth rejects 0, tf failures 65, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923664.072151158] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923664.572142408] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923665.072091447] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923665.572182783] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923666.072090313] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923666.572093606] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923667.072177328] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923667.572095450] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923668.072242937] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923668.572129251] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923669.036138863] [detector_node]: frames 79, map updates 0 (0 truncated), depth rejects 0, tf failures 79, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923669.072208087] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923669.572125194] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923670.072095980] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923670.572122561] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923671.072239212] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923671.572144462] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923672.072094295] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923672.572090070] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923673.072097354] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923673.572090458] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923673.899079554] [detector_node]: frames 92, map updates 0 (0 truncated), depth rejects 0, tf failures 92, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923674.072142318] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923674.572137407] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923675.072113048] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923675.572090931] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923676.072093427] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923676.572088656] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923677.072116946] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923677.572107526] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923678.072721511] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923678.572114329] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923679.026675288] [detector_node]: frames 106, map updates 0 (0 truncated), depth rejects 0, tf failures 106, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923679.072077173] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923679.572162691] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923680.072136774] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923680.572184885] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923681.072100637] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923681.572107669] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923682.072228959] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923682.572132493] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923683.072345950] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923683.572120819] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923683.899678983] [detector_node]: frames 117, map updates 0 (0 truncated), depth rejects 0, tf failures 117, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923684.072101422] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923684.572095939] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923685.072105355] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923685.572191516] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923686.072520167] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923686.572092979] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923687.072132754] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923687.572148946] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923688.072157235] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923688.572266883] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923689.064303334] [detector_node]: frames 129, map updates 0 (0 truncated), depth rejects 0, tf failures 129, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923689.072119861] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923689.572106637] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923690.072131232] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923690.572211237] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923691.072358533] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923691.572112752] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923692.072124841] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923692.572086006] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923693.072095395] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923693.572160338] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923694.046778004] [detector_node]: frames 140, map updates 0 (0 truncated), depth rejects 0, tf failures 140, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923694.072136901] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923694.572106152] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923695.072124190] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923695.572057926] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923696.072120933] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923696.572116814] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923697.072100374] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923697.572093262] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923698.072130326] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923698.572185846] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923698.902391272] [detector_node]: frames 151, map updates 0 (0 truncated), depth rejects 0, tf failures 151, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923699.072243764] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923699.572152019] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923700.072121105] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923700.572148308] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923701.072100062] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923701.572130047] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923702.072136159] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923702.572137662] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923703.072119989] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923703.572158158] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923703.899490558] [detector_node]: frames 162, map updates 0 (0 truncated), depth rejects 0, tf failures 162, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923704.072104909] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923704.572154193] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923705.072126070] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923705.572199730] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923706.072261584] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923706.572267471] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923707.072139559] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923707.572116791] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] NodeShared::Publish() Error: Interrupted system call
+[planner_server-8] [INFO] [1795923708.072135238] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923708.572075312] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923709.037824347] [detector_node]: frames 174, map updates 0 (0 truncated), depth rejects 0, tf failures 174, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923709.072094663] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923709.572158171] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923710.072135641] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923710.572110226] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923711.072230391] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923711.572128786] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923712.072096246] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923712.572122116] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923713.072129429] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923713.572102751] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923713.965901135] [detector_node]: frames 185, map updates 0 (0 truncated), depth rejects 0, tf failures 185, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923714.072120420] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923714.572132621] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923715.072146926] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923715.572109094] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923716.072122506] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923716.572097227] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923717.072494887] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923717.572096346] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923718.072187552] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923718.572141607] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923718.948284876] [detector_node]: frames 197, map updates 0 (0 truncated), depth rejects 0, tf failures 197, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923719.072134126] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923719.573191645] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923720.072087306] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [WARN] [1795923720.178742407] [detector_node]: TF map <- camera_optical_frame unavailable: "map" passed to lookupTransform argument target_frame does not exist. 
+[planner_server-8] [INFO] [1795923720.572114293] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923721.072155517] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923721.572096171] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923722.072096429] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923722.572099031] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923723.072139558] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923723.572099203] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795923723.899218916] [detector_node]: frames 209, map updates 0 (0 truncated), depth rejects 0, tf failures 209, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[planner_server-8] [INFO] [1795923724.072114885] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-8] [INFO] [1795923724.572106884] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist

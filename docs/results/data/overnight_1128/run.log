@@ -1,0 +1,107 @@
+18:24:57 overnight_1128 start (dry=0, resumed=0, deadline 10 h, out docs/results/data/overnight_1128, detector det_v31_s.onnx)
+18:24:57 estimate a) cone retrain: make ~5 + render ~68 + train 40 epochs ~33 (+10 load / export) + eval ~10 min = ~2 h, worst 253 min
+18:24:57 estimate b) fetch: 15 tries x ~10 min = ~150 min, worst 600 min; total ~4.5 h, hard limit 10 h
+18:24:57 a) make
+18:25:27 saved docs/results/data/overnight_1128/cone/logs/make.log (redact_logs: 0 replacement(s))
+18:25:27 a) make rc=0 after 0 min
+18:25:27 a) render
+19:31:03 saved docs/results/data/overnight_1128/cone/logs/render.log (redact_logs: 0 replacement(s))
+19:31:03 a) render rc=0 after 65 min
+19:31:03 a) train
+19:59:17 overnight_1128 start (dry=0, resumed=1, deadline 10 h, out docs/results/data/overnight_1128, detector det_v31_s.onnx)
+19:59:17 estimate a) cone retrain: make ~5 + render ~68 + train 40 epochs ~33 (+10 load / export) + eval ~10 min = ~2 h, worst 253 min
+19:59:17 estimate b) fetch: 15 tries x ~10 min = ~150 min, worst 600 min; total ~4.5 h, hard limit 10 h
+19:59:17 a) make
+19:59:20 saved docs/results/data/overnight_1128/cone/logs/make.log (redact_logs: 0 replacement(s))
+19:59:20 a) make rc=0 after 0 min
+19:59:20 a) render
+19:59:35 saved docs/results/data/overnight_1128/cone/logs/render.log (redact_logs: 0 replacement(s))
+19:59:35 a) render rc=0 after 0 min
+19:59:35 a) train
+03:28:03 overnight_1128 start (dry=0, resumed=1, deadline 10 h, out docs/results/data/overnight_1128, detector det_v31_s.onnx)
+03:28:03 monitor: pid 11947 -> docs/results/data/overnight_1128/monitor/sysmon_20261129_032803.jsonl (10 s)
+03:28:03 estimate a) cone retrain: make ~5 + render ~68 + train 40 epochs ~33 (+10 load / export) + eval ~10 min = ~2 h, worst 253 min
+03:28:03 estimate b) fetch: 15 tries x ~10 min = ~150 min, worst 600 min; total ~4.5 h, hard limit 10 h
+03:28:03 a) make
+03:28:08 saved docs/results/data/overnight_1128/cone/logs/make_20261129_032803.log (redact_logs: 0 replacement(s))
+03:28:08 a) make rc=0 after 0 min
+03:28:08 a) render
+03:28:15 saved docs/results/data/overnight_1128/cone/logs/render_20261129_032803.log (redact_logs: 0 replacement(s))
+03:28:15 a) render rc=0 after 0 min
+03:28:15 a) train
+03:37:09 saved docs/results/data/overnight_1128/cone/logs/train.log (redact_logs: 0 replacement(s))
+03:37:09 a) train rc=0 after 8 min
+03:37:09 a) eval
+03:40:17 saved docs/results/data/overnight_1128/cone/logs/eval.log (redact_logs: 0 replacement(s))
+03:40:17 a) eval rc=0 after 3 min
+03:40:18 a) report
+03:40:18 saved docs/results/data/overnight_1128/cone/logs/report.log (redact_logs: 0 replacement(s))
+03:40:18 a) report rc=0 after 0 min
+03:40:18 a) decide
+03:40:18 saved docs/results/data/overnight_1128/cone/logs/decide.log (redact_logs: 0 replacement(s))
+03:40:18 a) decide rc=0 after 0 min
+03:40:18 a) runtime detector: det_v31_s.onnx -> det_v32_s.onnx
+03:40:18 b) small_box_1: pick up the red cube at (-0.8, 0.7), 1.06 m
+03:43:18 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+03:43:35   -> 1s: I don't know any red cube, and I won't guess another object.
+03:44:39 saved docs/results/data/overnight_1128/fetch/small_box_1 (redact_logs: 1 replacement(s))
+03:44:39 b) small_box_2: pick up the red cube at (1.4, -1.3), 1.91 m
+03:45:29 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+03:50:47   -> 301s: I picked up the red cube in room A and I'm holding it with the arm folded.
+03:51:51 saved docs/results/data/overnight_1128/fetch/small_box_2 (redact_logs: 1 replacement(s))
+03:51:51 b) small_box_3: pick up the red cube at (-1.8, 1.3), 2.22 m
+03:52:42 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+03:56:23   -> 205s: I picked up the red cube in room A and I'm holding it with the arm folded.
+03:57:26 saved docs/results/data/overnight_1128/fetch/small_box_3 (redact_logs: 1 replacement(s))
+03:57:26 b) mini_toolbox_1: pick up the yellow mini toolbox at (0.5, 0.9), 1.03 m
+03:58:06 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+04:13:09   -> 887s: I don't know any yellow mini toolbox, and I won't guess another object.
+04:14:12 saved docs/results/data/overnight_1128/fetch/mini_toolbox_1 (redact_logs: 1 replacement(s))
+04:14:12 b) mini_toolbox_2: pick up the yellow mini toolbox at (1.8, 0.1), 1.8 m
+04:15:02 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+04:18:04   -> 166s: I found the yellow mini toolbox but I couldn't line my gripper up with it (residual 13 cm after 3 tries). Can you move it into the open?
+04:19:07 saved docs/results/data/overnight_1128/fetch/mini_toolbox_2 (redact_logs: 1 replacement(s))
+04:19:07 b) mini_toolbox_3: pick up the yellow mini toolbox at (0.1, 2.3), 2.3 m
+04:19:47 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+04:43:12   -> 1388s: I picked up the yellow mini toolbox in room C and I'm holding it with the arm folded.
+04:44:16 saved docs/results/data/overnight_1128/fetch/mini_toolbox_3 (redact_logs: 1 replacement(s))
+04:44:16 b) can_1: pick up the blue can at (1.2, -0.1), 1.2 m
+04:45:16 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+04:48:10   -> 155s: I picked up the blue can in room A and I'm holding it with the arm folded.
+04:49:14 saved docs/results/data/overnight_1128/fetch/can_1 (redact_logs: 1 replacement(s))
+04:49:14 b) can_2: pick up the blue can at (-1.7, 0.1), 1.7 m
+04:50:04 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+04:54:17   -> 234s: I picked up the blue can in room A and I'm holding it with the arm folded.
+04:55:21 saved docs/results/data/overnight_1128/fetch/can_2 (redact_logs: 1 replacement(s))
+04:55:21 b) can_3: pick up the blue can at (2.3, 0.7), 2.4 m
+04:56:11 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+05:06:09   -> 578s: I picked up the blue can in room B and I'm holding it with the arm folded.
+05:07:13 saved docs/results/data/overnight_1128/fetch/can_3 (redact_logs: 1 replacement(s))
+05:07:13 b) mini_cone_1: pick up the orange mini cone at (0.6, -1.0), 1.17 m
+05:08:03 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+05:38:34   -> 1811s: TIMEOUT after 1800s (e-stop)
+05:39:38 saved docs/results/data/overnight_1128/fetch/mini_cone_1 (redact_logs: 1 replacement(s))
+05:39:38 b) mini_cone_2: pick up the orange mini cone at (-0.4, -1.6), 1.65 m
+05:40:28 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+05:48:53   -> 488s: I picked up the orange mini cone in room A and I'm holding it with the arm folded.
+05:49:57 saved docs/results/data/overnight_1128/fetch/mini_cone_2 (redact_logs: 1 replacement(s))
+05:49:57 b) mini_cone_3: pick up the orange mini cone at (0.8, 2.2), 2.34 m
+05:52:47 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+05:53:06   -> 0s: I don't know any orange mini cone, and I won't guess another object.
+05:54:09 saved docs/results/data/overnight_1128/fetch/mini_cone_3 (redact_logs: 1 replacement(s))
+05:54:09 b) mini_extinguisher_1: pick up the red mini extinguisher at (1.2, 0.5), 1.3 m
+05:54:59 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+05:57:41   -> 142s: I picked up the red mini extinguisher in room A and I'm holding it with the arm folded.
+05:58:46 saved docs/results/data/overnight_1128/fetch/mini_extinguisher_1 (redact_logs: 1 replacement(s))
+05:58:46 b) mini_extinguisher_2: pick up the red mini extinguisher at (0.4, -1.6), 1.65 m
+05:59:26 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+06:04:06   -> 262s: I picked up the red mini extinguisher in room A and I'm holding it with the arm folded.
+06:05:10 saved docs/results/data/overnight_1128/fetch/mini_extinguisher_2 (redact_logs: 1 replacement(s))
+06:05:10 b) mini_extinguisher_3: pick up the red mini extinguisher at (2.4, 0.1), 2.4 m
+06:06:00 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+06:14:11   -> 472s: I picked up the red mini extinguisher in room B and I'm holding it with the arm folded.
+06:15:14 saved docs/results/data/overnight_1128/fetch/mini_extinguisher_3 (redact_logs: 1 replacement(s))
+06:15:14 all blocks done
+06:15:14 monitor (pid 11947) stopped
+06:15:14 summary: docs/results/overnight_1128.md
+06:15:15 end after 167 min; docker ps: 0 containers

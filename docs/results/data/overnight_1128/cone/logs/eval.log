@@ -1,0 +1,373 @@
+ Container gurdy3-vision-run-eb200868ecc3 Creating 
+ Container gurdy3-vision-run-eb200868ecc3 Created 
+/opt/conda/lib/python3.11/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:121: UserWarning: Duplicate provider 'CPUExecutionProvider' encountered, ignoring.
+  warnings.warn(f"Duplicate provider '{name}' encountered, ignoring.")
+# Phase 4 detector evaluation — det_v32_s.onnx on datasets/synth_v1/test (314 images)
+
+| class | GT | AP50 | precision@0.35 | recall@0.35 |
+|---|---|---|---|---|
+| box | 55 | 0.795 | 0.830 | 0.800 |
+| barrel | 94 | 0.989 | 1.000 | 0.979 |
+| fire_extinguisher | 61 | 1.000 | 0.968 | 1.000 |
+| traffic_cone | 90 | 0.943 | 0.955 | 0.933 |
+| toolbox | 46 | 0.955 | 0.935 | 0.935 |
+| mannequin | 74 | 0.957 | 0.945 | 0.932 |
+| chair | 67 | 0.865 | 0.966 | 0.836 |
+| small_box | 0 | nan | 0.000 | nan |
+| mini_toolbox | 0 | nan | 0.000 | nan |
+| can | 0 | nan | 0.000 | nan |
+| mini_cone | 0 | nan | nan | nan |
+| mini_extinguisher | 0 | nan | nan | nan |
+| **mAP50** | | **0.929** | | |
+
+mAP50 over the 7 old classes with GT: 0.929
+small-class detections (score >= 0.35) in images without that class: 4 in 314 images
+
+3D centre error (camera frame, 323 true positives): median 0.067 m, mean 0.142 m, p90 0.236 m; median range 2.32 m
+
+| provider | active | FPS (inference only) |
+|---|---|---|
+| cuda | CUDAExecutionProvider | 159.0 |
+| cpu | CPUExecutionProvider | 34.9 |
+
+ Container gurdy3-vision-run-dff05feaec58 Creating 
+ Container gurdy3-vision-run-dff05feaec58 Created 
+/opt/conda/lib/python3.11/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:121: UserWarning: Duplicate provider 'CPUExecutionProvider' encountered, ignoring.
+  warnings.warn(f"Duplicate provider '{name}' encountered, ignoring.")
+# Phase 4 detector evaluation — det_v32_s.onnx on datasets/synth_v2/test (342 images)
+
+| class | GT | AP50 | precision@0.35 | recall@0.35 |
+|---|---|---|---|---|
+| box | 31 | 0.494 | 0.552 | 0.516 |
+| barrel | 63 | 0.951 | 0.983 | 0.937 |
+| fire_extinguisher | 48 | 0.998 | 0.960 | 1.000 |
+| traffic_cone | 31 | 0.964 | 0.906 | 0.935 |
+| toolbox | 37 | 0.919 | 1.000 | 0.919 |
+| mannequin | 217 | 0.945 | 0.919 | 0.940 |
+| chair | 52 | 0.864 | 0.880 | 0.846 |
+| small_box | 0 | nan | nan | nan |
+| mini_toolbox | 0 | nan | nan | nan |
+| can | 0 | nan | nan | nan |
+| mini_cone | 0 | nan | nan | nan |
+| mini_extinguisher | 0 | nan | 0.000 | nan |
+| **mAP50** | | **0.876** | | |
+
+mAP50 over the 7 old classes with GT: 0.876
+small-class detections (score >= 0.35) in images without that class: 1 in 342 images
+
+3D centre error (camera frame, 206 true positives): median 0.084 m, mean 0.286 m, p90 0.430 m; median range 2.65 m
+
+| provider | active | FPS (inference only) |
+|---|---|---|
+| cuda | CUDAExecutionProvider | 167.0 |
+| cpu | CPUExecutionProvider | 36.7 |
+
+ Container gurdy3-vision-run-657ada5bc640 Creating 
+ Container gurdy3-vision-run-657ada5bc640 Created 
+/opt/conda/lib/python3.11/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:121: UserWarning: Duplicate provider 'CPUExecutionProvider' encountered, ignoring.
+  warnings.warn(f"Duplicate provider '{name}' encountered, ignoring.")
+# Phase 4 detector evaluation — det_v32_s.onnx on datasets/synth_v3_body/test (565 images)
+
+| class | GT | AP50 | precision@0.35 | recall@0.35 |
+|---|---|---|---|---|
+| box | 61 | 0.634 | 0.821 | 0.525 |
+| barrel | 36 | 0.971 | 1.000 | 0.944 |
+| fire_extinguisher | 53 | 0.979 | 0.962 | 0.962 |
+| traffic_cone | 66 | 0.919 | 0.923 | 0.909 |
+| toolbox | 63 | 0.948 | 0.935 | 0.921 |
+| mannequin | 194 | 0.896 | 0.908 | 0.866 |
+| chair | 72 | 0.898 | 0.873 | 0.861 |
+| small_box | 78 | 0.937 | 0.851 | 0.949 |
+| mini_toolbox | 153 | 0.985 | 0.944 | 0.987 |
+| can | 149 | 0.963 | 0.899 | 0.960 |
+| mini_cone | 135 | 0.973 | 0.936 | 0.970 |
+| mini_extinguisher | 104 | 0.987 | 0.902 | 0.971 |
+| **mAP50** | | **0.924** | | |
+
+mAP50 over the 7 old classes with GT: 0.892
+small-class detections (score >= 0.35) in images without that class: 46 in 565 images
+
+3D centre error (camera frame, 933 true positives): median 0.017 m, mean 0.092 m, p90 0.149 m; median range 1.53 m
+
+| provider | active | FPS (inference only) |
+|---|---|---|
+| cuda | CUDAExecutionProvider | 166.6 |
+| cpu | CPUExecutionProvider | 38.4 |
+
+ Container gurdy3-vision-run-3043caf32a9e Creating 
+ Container gurdy3-vision-run-3043caf32a9e Created 
+/opt/conda/lib/python3.11/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:121: UserWarning: Duplicate provider 'CPUExecutionProvider' encountered, ignoring.
+  warnings.warn(f"Duplicate provider '{name}' encountered, ignoring.")
+# Phase 4 detector evaluation — det_v32_s.onnx on datasets/synth_v3_wrist/test (432 images)
+
+| class | GT | AP50 | precision@0.35 | recall@0.35 |
+|---|---|---|---|---|
+| box | 5 | 0.100 | 0.000 | 0.000 |
+| barrel | 7 | 0.571 | 1.000 | 0.571 |
+| fire_extinguisher | 3 | 1.000 | 1.000 | 1.000 |
+| traffic_cone | 5 | 0.550 | 0.600 | 0.600 |
+| toolbox | 7 | 0.371 | 1.000 | 0.286 |
+| mannequin | 3 | 0.333 | 1.000 | 0.333 |
+| chair | 7 | 0.086 | 0.000 | 0.000 |
+| small_box | 93 | 0.978 | 1.000 | 0.978 |
+| mini_toolbox | 104 | 0.990 | 1.000 | 0.990 |
+| can | 89 | 1.000 | 0.989 | 1.000 |
+| mini_cone | 73 | 0.972 | 0.972 | 0.959 |
+| mini_extinguisher | 103 | 1.000 | 1.000 | 1.000 |
+| **mAP50** | | **0.663** | | |
+
+mAP50 over the 7 old classes with GT: 0.430
+small-class detections (score >= 0.35) in images without that class: 1 in 432 images
+
+3D centre error (camera frame, 453 true positives): median 0.017 m, mean 0.033 m, p90 0.031 m; median range 0.34 m
+
+| provider | active | FPS (inference only) |
+|---|---|---|
+| cuda | CUDAExecutionProvider | 176.7 |
+| cpu | CPUExecutionProvider | 39.3 |
+
+ Container gurdy3-vision-run-8cdf469a4004 Creating 
+ Container gurdy3-vision-run-8cdf469a4004 Created 
+/opt/conda/lib/python3.11/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:121: UserWarning: Duplicate provider 'CPUExecutionProvider' encountered, ignoring.
+  warnings.warn(f"Duplicate provider '{name}' encountered, ignoring.")
+# Phase 4 detector evaluation — det_v32_s.onnx on datasets/synth_v32_body/test (576 images)
+
+| class | GT | AP50 | precision@0.35 | recall@0.35 |
+|---|---|---|---|---|
+| box | 61 | 0.629 | 0.780 | 0.525 |
+| barrel | 36 | 0.971 | 1.000 | 0.944 |
+| fire_extinguisher | 53 | 0.979 | 0.962 | 0.962 |
+| traffic_cone | 66 | 0.920 | 0.952 | 0.909 |
+| toolbox | 63 | 0.948 | 0.935 | 0.921 |
+| mannequin | 194 | 0.897 | 0.908 | 0.866 |
+| chair | 72 | 0.897 | 0.873 | 0.861 |
+| small_box | 117 | 0.818 | 0.978 | 0.778 |
+| mini_toolbox | 180 | 0.910 | 0.988 | 0.878 |
+| can | 183 | 0.901 | 0.988 | 0.863 |
+| mini_cone | 152 | 0.934 | 0.986 | 0.914 |
+| mini_extinguisher | 123 | 0.924 | 0.982 | 0.894 |
+| **mAP50** | | **0.894** | | |
+
+mAP50 over the 7 old classes with GT: 0.892
+small-class detections (score >= 0.35) in images without that class: 6 in 576 images
+
+3D centre error (camera frame, 938 true positives): median 0.017 m, mean 0.091 m, p90 0.149 m; median range 1.54 m
+
+| provider | active | FPS (inference only) |
+|---|---|---|
+| cuda | CUDAExecutionProvider | 175.8 |
+| cpu | CPUExecutionProvider | 39.1 |
+
+ Container gurdy3-vision-run-59e2d1ed1623 Creating 
+ Container gurdy3-vision-run-59e2d1ed1623 Created 
+/opt/conda/lib/python3.11/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:121: UserWarning: Duplicate provider 'CPUExecutionProvider' encountered, ignoring.
+  warnings.warn(f"Duplicate provider '{name}' encountered, ignoring.")
+# Phase 4 detector evaluation — det_v32_s.onnx on datasets/synth_v32_wrist/test (432 images)
+
+| class | GT | AP50 | precision@0.35 | recall@0.35 |
+|---|---|---|---|---|
+| box | 5 | 0.100 | 0.000 | 0.000 |
+| barrel | 7 | 0.571 | 1.000 | 0.571 |
+| fire_extinguisher | 3 | 1.000 | 1.000 | 1.000 |
+| traffic_cone | 5 | 0.550 | 0.600 | 0.600 |
+| toolbox | 7 | 0.371 | 1.000 | 0.286 |
+| mannequin | 3 | 0.333 | 1.000 | 0.333 |
+| chair | 7 | 0.086 | 0.000 | 0.000 |
+| small_box | 93 | 0.978 | 1.000 | 0.978 |
+| mini_toolbox | 104 | 0.990 | 1.000 | 0.990 |
+| can | 90 | 0.989 | 0.989 | 0.989 |
+| mini_cone | 73 | 0.986 | 1.000 | 0.973 |
+| mini_extinguisher | 104 | 0.990 | 1.000 | 0.990 |
+| **mAP50** | | **0.662** | | |
+
+mAP50 over the 7 old classes with GT: 0.430
+small-class detections (score >= 0.35) in images without that class: 1 in 432 images
+
+3D centre error (camera frame, 453 true positives): median 0.017 m, mean 0.032 m, p90 0.031 m; median range 0.34 m
+
+| provider | active | FPS (inference only) |
+|---|---|---|
+| cuda | CUDAExecutionProvider | 180.4 |
+| cpu | CPUExecutionProvider | 40.6 |
+
+ Container gurdy3-vision-run-b0ee97b694ef Creating 
+ Container gurdy3-vision-run-b0ee97b694ef Created 
+/opt/conda/lib/python3.11/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:121: UserWarning: Duplicate provider 'CPUExecutionProvider' encountered, ignoring.
+  warnings.warn(f"Duplicate provider '{name}' encountered, ignoring.")
+# Phase 4 detector evaluation — det_v31_s.onnx on datasets/synth_v32_body/test (576 images)
+
+| class | GT | AP50 | precision@0.35 | recall@0.35 |
+|---|---|---|---|---|
+| box | 61 | 0.625 | 0.778 | 0.574 |
+| barrel | 36 | 0.972 | 1.000 | 0.917 |
+| fire_extinguisher | 53 | 0.978 | 0.944 | 0.962 |
+| traffic_cone | 66 | 0.930 | 0.968 | 0.924 |
+| toolbox | 63 | 0.961 | 0.935 | 0.921 |
+| mannequin | 194 | 0.901 | 0.898 | 0.866 |
+| chair | 72 | 0.868 | 0.899 | 0.861 |
+| small_box | 117 | 0.834 | 0.979 | 0.786 |
+| mini_toolbox | 180 | 0.905 | 0.810 | 0.900 |
+| can | 183 | 0.906 | 0.994 | 0.863 |
+| mini_cone | 152 | 0.191 | 1.000 | 0.112 |
+| mini_extinguisher | 123 | 0.787 | 0.776 | 0.902 |
+| **mAP50** | | **0.821** | | |
+
+mAP50 over the 7 old classes with GT: 0.891
+small-class detections (score >= 0.35) in images without that class: 55 in 576 images
+
+3D centre error (camera frame, 826 true positives): median 0.013 m, mean 0.098 m, p90 0.163 m; median range 1.57 m
+
+| provider | active | FPS (inference only) |
+|---|---|---|
+| cuda | CUDAExecutionProvider | 172.1 |
+| cpu | CPUExecutionProvider | 40.3 |
+
+ Container gurdy3-vision-run-a24f093f6787 Creating 
+ Container gurdy3-vision-run-a24f093f6787 Created 
+/opt/conda/lib/python3.11/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py:121: UserWarning: Duplicate provider 'CPUExecutionProvider' encountered, ignoring.
+  warnings.warn(f"Duplicate provider '{name}' encountered, ignoring.")
+# Phase 4 detector evaluation — det_v31_s.onnx on datasets/synth_v32_wrist/test (432 images)
+
+| class | GT | AP50 | precision@0.35 | recall@0.35 |
+|---|---|---|---|---|
+| box | 5 | 0.200 | 0.500 | 0.200 |
+| barrel | 7 | 0.714 | 1.000 | 0.571 |
+| fire_extinguisher | 3 | 1.000 | 1.000 | 1.000 |
+| traffic_cone | 5 | 0.600 | 0.750 | 0.600 |
+| toolbox | 7 | 0.429 | 0.500 | 0.429 |
+| mannequin | 3 | 0.333 | 1.000 | 0.333 |
+| chair | 7 | 0.176 | 0.143 | 0.143 |
+| small_box | 93 | 0.978 | 1.000 | 0.978 |
+| mini_toolbox | 104 | 0.990 | 0.945 | 0.990 |
+| can | 90 | 0.989 | 1.000 | 0.989 |
+| mini_cone | 73 | 0.518 | 1.000 | 0.356 |
+| mini_extinguisher | 104 | 0.931 | 0.779 | 0.981 |
+| **mAP50** | | **0.655** | | |
+
+mAP50 over the 7 old classes with GT: 0.493
+small-class detections (score >= 0.35) in images without that class: 33 in 432 images
+
+3D centre error (camera frame, 409 true positives): median 0.014 m, mean 0.033 m, p90 0.032 m; median range 0.34 m
+
+| provider | active | FPS (inference only) |
+|---|---|---|
+| cuda | CUDAExecutionProvider | 157.4 |
+| cpu | CPUExecutionProvider | 40.0 |
+
+ Container gurdy3-vision-run-ae6a2368a0a2 Creating 
+ Container gurdy3-vision-run-ae6a2368a0a2 Created 
+Recall by distance, small classes, model `models/detector/det_v32_s.onnx`, split test, conf 0.35 (vision/recall_by_distance.py)
+
+**datasets/synth_v3_body (test)**
+
+| distance | instances | labelled | unlabelled, expected tiny | unlabelled, other (occluded / cut) | recall all | recall labelled | recall on tiny unlabelled |
+|---|---|---|---|---|---|---|---|
+| < 1 m | 256 | 253 | 0 | 3 | 98.4 % | 99.6 % | - |
+| 1-2 m | 317 | 292 | 8 | 17 | 91.5 % | 97.6 % | 50.0 % |
+| 2-3 m | 90 | 53 | 23 | 14 | 64.4 % | 88.7 % | 39.1 % |
+| > 3 m | 188 | 7 | 172 | 9 | 21.3 % | 100.0 % | 18.0 % |
+| all | 851 | 605 | 203 | 43 | 75.2 % | 97.7 % | 21.7 % |
+
+**datasets/synth_v3_wrist (test)**
+
+| distance | instances | labelled | unlabelled, expected tiny | unlabelled, other (occluded / cut) | recall all | recall labelled | recall on tiny unlabelled |
+|---|---|---|---|---|---|---|---|
+| < 1 m | 456 | 454 | 0 | 2 | 98.9 % | 99.3 % | - |
+| 1-2 m | 32 | 6 | 4 | 22 | 12.5 % | 66.7 % | 0.0 % |
+| 2-3 m | 34 | 1 | 21 | 12 | 2.9 % | 100.0 % | 0.0 % |
+| > 3 m | 66 | 1 | 65 | 0 | 1.5 % | 100.0 % | 0.0 % |
+| all | 588 | 462 | 90 | 36 | 77.7 % | 98.9 % | 0.0 % |
+
+**datasets/synth_v32_body (test)**
+
+| distance | instances | labelled | unlabelled, expected tiny | unlabelled, other (occluded / cut) | recall all | recall labelled | recall on tiny unlabelled |
+|---|---|---|---|---|---|---|---|
+| < 1 m | 256 | 253 | 0 | 3 | 98.4 % | 99.6 % | - |
+| 1-2 m | 327 | 305 | 5 | 17 | 90.5 % | 97.0 % | 0.0 % |
+| 2-3 m | 94 | 75 | 8 | 11 | 60.6 % | 76.0 % | 0.0 % |
+| > 3 m | 194 | 104 | 85 | 5 | 21.1 % | 39.4 % | 0.0 % |
+| all | 871 | 737 | 98 | 36 | 74.2 % | 87.7 % | 0.0 % |
+
+**datasets/synth_v32_wrist (test)**
+
+| distance | instances | labelled | unlabelled, expected tiny | unlabelled, other (occluded / cut) | recall all | recall labelled | recall on tiny unlabelled |
+|---|---|---|---|---|---|---|---|
+| < 1 m | 456 | 454 | 0 | 2 | 98.9 % | 99.3 % | - |
+| 1-2 m | 32 | 6 | 4 | 22 | 12.5 % | 66.7 % | 0.0 % |
+| 2-3 m | 34 | 1 | 21 | 12 | 2.9 % | 100.0 % | 0.0 % |
+| > 3 m | 66 | 1 | 65 | 0 | 1.5 % | 100.0 % | 0.0 % |
+| all | 588 | 462 | 90 | 36 | 77.7 % | 98.9 % | 0.0 % |
+
+ Container gurdy3-vision-run-070851525e27 Creating 
+ Container gurdy3-vision-run-070851525e27 Created 
+Recall by distance, mini_cone, model `models/detector/det_v32_s.onnx`, split test, conf 0.35 (vision/recall_by_distance.py)
+
+**datasets/synth_v32_body (test)**
+
+| distance | instances | labelled | unlabelled, expected tiny | unlabelled, other (occluded / cut) | recall all | recall labelled | recall on tiny unlabelled |
+|---|---|---|---|---|---|---|---|
+| < 1 m | 55 | 55 | 0 | 0 | 100.0 % | 100.0 % | - |
+| 1-2 m | 58 | 57 | 0 | 1 | 96.6 % | 98.2 % | - |
+| 2-3 m | 23 | 20 | 0 | 3 | 73.9 % | 85.0 % | - |
+| > 3 m | 28 | 17 | 11 | 0 | 32.1 % | 52.9 % | 0.0 % |
+| all | 164 | 149 | 11 | 4 | 83.5 % | 91.9 % | 0.0 % |
+
+**datasets/synth_v32_wrist (test)**
+
+| distance | instances | labelled | unlabelled, expected tiny | unlabelled, other (occluded / cut) | recall all | recall labelled | recall on tiny unlabelled |
+|---|---|---|---|---|---|---|---|
+| < 1 m | 72 | 72 | 0 | 0 | 98.6 % | 98.6 % | - |
+| 1-2 m | 7 | 1 | 0 | 6 | 0.0 % | 0.0 % | - |
+| 2-3 m | 9 | 0 | 4 | 5 | 0.0 % | - | 0.0 % |
+| > 3 m | 8 | 0 | 8 | 0 | 0.0 % | - | 0.0 % |
+| all | 96 | 73 | 12 | 11 | 74.0 % | 97.3 % | 0.0 % |
+
+ Container gurdy3-vision-run-0138b167bb97 Creating 
+ Container gurdy3-vision-run-0138b167bb97 Created 
+Recall by distance, mini_cone, model `models/detector/det_v31_s.onnx`, split test, conf 0.35 (vision/recall_by_distance.py)
+
+**datasets/synth_v32_body (test)**
+
+| distance | instances | labelled | unlabelled, expected tiny | unlabelled, other (occluded / cut) | recall all | recall labelled | recall on tiny unlabelled |
+|---|---|---|---|---|---|---|---|
+| < 1 m | 55 | 55 | 0 | 0 | 20.0 % | 20.0 % | - |
+| 1-2 m | 58 | 57 | 0 | 1 | 8.6 % | 8.8 % | - |
+| 2-3 m | 23 | 20 | 0 | 3 | 4.3 % | 5.0 % | - |
+| > 3 m | 28 | 17 | 11 | 0 | 0.0 % | 0.0 % | 0.0 % |
+| all | 164 | 149 | 11 | 4 | 10.4 % | 11.4 % | 0.0 % |
+
+**datasets/synth_v32_wrist (test)**
+
+| distance | instances | labelled | unlabelled, expected tiny | unlabelled, other (occluded / cut) | recall all | recall labelled | recall on tiny unlabelled |
+|---|---|---|---|---|---|---|---|
+| < 1 m | 72 | 72 | 0 | 0 | 37.5 % | 37.5 % | - |
+| 1-2 m | 7 | 1 | 0 | 6 | 0.0 % | 0.0 % | - |
+| 2-3 m | 9 | 0 | 4 | 5 | 0.0 % | - | 0.0 % |
+| > 3 m | 8 | 0 | 8 | 0 | 0.0 % | - | 0.0 % |
+| all | 96 | 73 | 12 | 11 | 28.1 % | 37.0 % | 0.0 % |
+
+ Container gurdy3-vision-run-261d20351a82 Creating 
+ Container gurdy3-vision-run-261d20351a82 Created 
+Recall by distance, mini_cone, model `models/detector/det_v31_s.onnx`, split test, conf 0.35 (vision/recall_by_distance.py)
+
+**datasets/synth_v31_body (test)**
+
+| distance | instances | labelled | unlabelled, expected tiny | unlabelled, other (occluded / cut) | recall all | recall labelled | recall on tiny unlabelled |
+|---|---|---|---|---|---|---|---|
+| < 1 m | 55 | 55 | 0 | 0 | 100.0 % | 100.0 % | - |
+| 1-2 m | 58 | 57 | 0 | 1 | 98.3 % | 100.0 % | - |
+| 2-3 m | 23 | 20 | 0 | 3 | 78.3 % | 90.0 % | - |
+| > 3 m | 28 | 17 | 11 | 0 | 39.3 % | 64.7 % | 0.0 % |
+| all | 164 | 149 | 11 | 4 | 86.0 % | 94.6 % | 0.0 % |
+
+**datasets/synth_v31_wrist (test)**
+
+| distance | instances | labelled | unlabelled, expected tiny | unlabelled, other (occluded / cut) | recall all | recall labelled | recall on tiny unlabelled |
+|---|---|---|---|---|---|---|---|
+| < 1 m | 72 | 72 | 0 | 0 | 98.6 % | 98.6 % | - |
+| 1-2 m | 7 | 1 | 0 | 6 | 0.0 % | 0.0 % | - |
+| 2-3 m | 9 | 0 | 4 | 5 | 0.0 % | - | 0.0 % |
+| > 3 m | 8 | 0 | 8 | 0 | 0.0 % | - | 0.0 % |
+| all | 96 | 73 | 12 | 11 | 74.0 % | 97.3 % | 0.0 % |
+
+03:40:17 DONE eval

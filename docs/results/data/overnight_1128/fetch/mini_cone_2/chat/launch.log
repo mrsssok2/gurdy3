@@ -1,0 +1,1183 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-29-05-39-40-450193-0ac02f0327f3-35
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [odom_tf_node-1]: process started with pid [41]
+[INFO] [scan_self_filter_node-2]: process started with pid [42]
+[INFO] [map_server-3]: process started with pid [43]
+[INFO] [amcl-4]: process started with pid [44]
+[INFO] [lifecycle_manager-5]: process started with pid [45]
+[INFO] [controller_server-6]: process started with pid [46]
+[INFO] [smoother_server-7]: process started with pid [47]
+[INFO] [planner_server-8]: process started with pid [48]
+[INFO] [route_server-9]: process started with pid [49]
+[INFO] [behavior_server-10]: process started with pid [50]
+[INFO] [bt_navigator-11]: process started with pid [51]
+[INFO] [waypoint_follower-12]: process started with pid [52]
+[INFO] [velocity_smoother-13]: process started with pid [53]
+[INFO] [collision_monitor-14]: process started with pid [70]
+[INFO] [opennav_docking-15]: process started with pid [71]
+[INFO] [lifecycle_manager-16]: process started with pid [74]
+[INFO] [cmd_vel_min_speed_node-17]: process started with pid [79]
+[INFO] [gazebo-18]: process started with pid [113]
+[INFO] [robot_state_publisher-19]: process started with pid [116]
+[INFO] [parameter_bridge-20]: process started with pid [129]
+[INFO] [create-21]: process started with pid [132]
+[INFO] [parameter_bridge-22]: process started with pid [142]
+[INFO] [policy_node-23]: process started with pid [150]
+[INFO] [estop_gate_node-24]: process started with pid [166]
+[INFO] [detector_node-25]: process started with pid [177]
+[amcl-4] [INFO] [1795930781.433198670] [amcl]: 
+[amcl-4] 	amcl lifecycle node launched. 
+[amcl-4] 	Waiting on external lifecycle transitions to activate
+[amcl-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-4] [INFO] [1795930781.439531822] [amcl]: Creating
+[waypoint_follower-12] [INFO] [1795930781.466527724] [waypoint_follower]: 
+[waypoint_follower-12] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-12] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1795930781.473544379] [waypoint_follower]: Creating
+[velocity_smoother-13] [INFO] [1795930781.549700769] [velocity_smoother]: 
+[velocity_smoother-13] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-13] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1795930781.582126639] [bt_navigator]: 
+[bt_navigator-11] 	bt_navigator lifecycle node launched. 
+[bt_navigator-11] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1795930781.595154866] [bt_navigator]: Creating
+[planner_server-8] [INFO] [1795930781.639614003] [planner_server]: 
+[planner_server-8] 	planner_server lifecycle node launched. 
+[planner_server-8] 	Waiting on external lifecycle transitions to activate
+[planner_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-8] [INFO] [1795930781.642863901] [planner_server]: Creating
+[smoother_server-7] [INFO] [1795930781.641192330] [smoother_server]: 
+[smoother_server-7] 	smoother_server lifecycle node launched. 
+[smoother_server-7] 	Waiting on external lifecycle transitions to activate
+[smoother_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[create-21] [INFO] [1795930781.644955641] [ros_gz_sim]: Requesting list of world names.
+[smoother_server-7] [INFO] [1795930781.650388402] [smoother_server]: Creating smoother server
+[lifecycle_manager-5] [INFO] [1795930781.720029664] [lifecycle_manager_localization]: Creating
+[parameter_bridge-22] [INFO] [1795930781.745935795] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/image (gz.msgs.Image) -> /wrist_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[lifecycle_manager-16] [INFO] [1795930781.752351270] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-5] [INFO] [1795930781.765178231] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[route_server-9] [INFO] [1795930781.775355718] [route_server]: 
+[route_server-9] 	route_server lifecycle node launched. 
+[route_server-9] 	Waiting on external lifecycle transitions to activate
+[route_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[parameter_bridge-22] [INFO] [1795930781.780294640] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/depth_image (gz.msgs.Image) -> /wrist_camera/depth_image (sensor_msgs/msg/Image)] (Lazy 0)
+[map_server-3] [INFO] [1795930781.784412885] [map_server]: 
+[map_server-3] 	map_server lifecycle node launched. 
+[map_server-3] 	Waiting on external lifecycle transitions to activate
+[map_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-3] [INFO] [1795930781.785974727] [map_server]: Creating
+[lifecycle_manager-16] [INFO] [1795930781.792513733] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[parameter_bridge-22] [INFO] [1795930781.793371073] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/camera_info (gz.msgs.CameraInfo) -> /wrist_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-22] [INFO] [1795930781.804441151] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/wrist_camera/trigger (std_msgs/msg/Bool) -> /wrist_camera/trigger (gz.msgs.Boolean)] (Lazy 0)
+[lifecycle_manager-5] [INFO] [1795930781.811457305] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-5] [INFO] [1795930781.811608554] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[controller_server-6] [INFO] [1795930781.813926783] [controller_server]: 
+[controller_server-6] 	controller_server lifecycle node launched. 
+[controller_server-6] 	Waiting on external lifecycle transitions to activate
+[controller_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-3] [INFO] [1795930781.813966865] [map_server]: Configuring
+[map_server-3] [INFO] [1795930781.814290875] [map_io]: Loading yaml file: /home/ubuntu/gurdy2/maps/lab4_map.yaml
+[map_server-3] [INFO] [1795930781.815386312] [map_io]: resolution: 0.05
+[map_server-3] [INFO] [1795930781.815419143] [map_io]: origin[0]: -2.10602
+[map_server-3] [INFO] [1795930781.815422315] [map_io]: origin[1]: -2.06765
+[map_server-3] [INFO] [1795930781.815450075] [map_io]: origin[2]: 0
+[map_server-3] [INFO] [1795930781.815455424] [map_io]: free_thresh: 0.196
+[map_server-3] [INFO] [1795930781.815458399] [map_io]: occupied_thresh: 0.65
+[map_server-3] [INFO] [1795930781.815462940] [map_io]: mode: trinary
+[map_server-3] [INFO] [1795930781.815466398] [map_io]: negate: 0
+[map_server-3] [INFO] [1795930781.816703901] [map_io]: Loading image_file: /home/ubuntu/gurdy2/maps/lab4_map.pgm
+[behavior_server-10] [INFO] [1795930781.818371439] [behavior_server]: 
+[behavior_server-10] 	behavior_server lifecycle node launched. 
+[behavior_server-10] 	Waiting on external lifecycle transitions to activate
+[behavior_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-6] [INFO] [1795930781.829969633] [controller_server]: Creating controller server
+[map_server-3] [INFO] [1795930781.830232174] [map_io]: Read map /home/ubuntu/gurdy2/maps/lab4_map.pgm: 163 X 162 map @ 0.05 m/cell
+[opennav_docking-15] [INFO] [1795930781.860755425] [docking_server]: 
+[opennav_docking-15] 	docking_server lifecycle node launched. 
+[opennav_docking-15] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-15] [INFO] [1795930781.860957725] [docking_server]: Creating docking_server
+[planner_server-8] [INFO] [1795930781.861530903] [global_costmap.global_costmap]: 
+[planner_server-8] 	global_costmap lifecycle node launched. 
+[planner_server-8] 	Waiting on external lifecycle transitions to activate
+[planner_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-8] [INFO] [1795930781.862728999] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-5] [INFO] [1795930781.877327018] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-4] [INFO] [1795930781.879511278] [amcl]: Configuring
+[amcl-4] [INFO] [1795930781.879839630] [amcl]: initTransforms
+[collision_monitor-14] [INFO] [1795930781.891053872] [collision_monitor]: 
+[collision_monitor-14] 	collision_monitor lifecycle node launched. 
+[collision_monitor-14] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-4] [INFO] [1795930781.933859647] [amcl]: initPubSub
+[robot_state_publisher-19] [INFO] [1795930781.969041507] [robot_state_publisher]: Robot initialized
+[lifecycle_manager-16] [INFO] [1795930781.980536681] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-16] [INFO] [1795930781.980646421] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[amcl-4] [INFO] [1795930781.988187636] [amcl]: Subscribed to map topic.
+[controller_server-6] [INFO] [1795930781.988531729] [local_costmap.local_costmap]: 
+[controller_server-6] 	local_costmap lifecycle node launched. 
+[controller_server-6] 	Waiting on external lifecycle transitions to activate
+[controller_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-6] [INFO] [1795930781.990539095] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-5] [INFO] [1795930782.020871794] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-3] [INFO] [1795930782.021336270] [map_server]: Activating
+[map_server-3] [INFO] [1795930782.021768074] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-4] [INFO] [1795930782.022682470] [amcl]: Received a 163 X 162 map @ 0.050 m/pix
+[controller_server-6] [INFO] [1795930782.027040586] [controller_server]: Configuring controller interface
+[controller_server-6] [INFO] [1795930782.027124421] [controller_server]: getting progress checker plugins..
+[controller_server-6] [INFO] [1795930782.029146047] [controller_server]: getting goal checker plugins..
+[controller_server-6] [INFO] [1795930782.030682266] [controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-6] [INFO] [1795930782.030838350] [local_costmap.local_costmap]: Configuring
+[controller_server-6] [INFO] [1795930782.086424640] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-6] [INFO] [1795930782.098501752] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-6] [INFO] [1795930782.108408791] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-6] [INFO] [1795930782.109826475] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-6] [INFO] [1795930782.112889537] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[lifecycle_manager-5] [INFO] [1795930782.143030584] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-5] [INFO] [1795930782.143112876] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-4] [INFO] [1795930782.144402215] [amcl]: Activating
+[amcl-4] [INFO] [1795930782.144514726] [amcl]: initialPoseReceived
+[amcl-4] [INFO] [1795930782.144821226] [amcl]: Setting pose (0.000000): 0.000 0.000 0.000
+[amcl-4] [INFO] [1795930782.145081801] [amcl]: Creating bond (amcl) to lifecycle manager.
+[controller_server-6] [INFO] [1795930782.198222821] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-6] [INFO] [1795930782.201279522] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-6] [INFO] [1795930782.205308921] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-6] [INFO] [1795930782.207604948] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-6] [INFO] [1795930782.211474029] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-6] [INFO] [1795930782.216927403] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-6] [INFO] [1795930782.223334762] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-6] [INFO] [1795930782.224219214] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-6] [INFO] [1795930782.228087117] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-6] [INFO] [1795930782.228998961] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-6] [INFO] [1795930782.231246293] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-6] [INFO] [1795930782.231297496] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-6] [INFO] [1795930782.231695845] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-6] [INFO] [1795930782.231727779] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-6] [INFO] [1795930782.232253890] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-6] [INFO] [1795930782.232286607] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-6] [INFO] [1795930782.235225855] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-6] [INFO] [1795930782.237448659] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-6] [INFO] [1795930782.238443701] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-6] [INFO] [1795930782.249968513] [controller_server]: Optimizer reset
+[lifecycle_manager-5] [INFO] [1795930782.260155892] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-5] [INFO] [1795930782.260236893] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-5] [INFO] [1795930782.260255761] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-6] [INFO] [1795930782.269592546] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-6] [INFO] [1795930782.269718510] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-16] [INFO] [1795930782.303473819] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-7] [INFO] [1795930782.304748165] [smoother_server]: Configuring smoother server
+[smoother_server-7] [INFO] [1795930782.352067432] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-7] [INFO] [1795930782.362032053] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-16] [INFO] [1795930782.395219471] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-8] [INFO] [1795930782.396862341] [planner_server]: Configuring
+[planner_server-8] [INFO] [1795930782.396981594] [global_costmap.global_costmap]: Configuring
+[planner_server-8] [INFO] [1795930782.442460757] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-8] [INFO] [1795930782.467758468] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-8] [INFO] [1795930782.476845373] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-8] [INFO] [1795930782.477623503] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-8] [INFO] [1795930782.490582101] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-8] [INFO] [1795930782.515835581] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-8] [INFO] [1795930782.515910237] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-8] [INFO] [1795930782.532034540] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-8] [INFO] [1795930782.666228925] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 163 X 162 at 0.050000 m/pix
+[planner_server-8] [INFO] [1795930782.667846244] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-8] [INFO] [1795930782.668569401] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-8] [INFO] [1795930782.683787413] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-16] [INFO] [1795930782.771293383] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[route_server-9] [INFO] [1795930782.771812188] [route_server]: Configuring
+[policy_node-23] [INFO] [1795930782.806191258] [policy_node]: policy node: mode=policy model=terrain_dr2_15M.onnx (checkpoint rl/runs/terrain_dr2/checkpoints/ppo_latest.zip) 50 Hz
+[route_server-9] [INFO] [1795930782.832566523] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-9] [INFO] [1795930782.832663538] [route_server]: Configuring geojson graph file loader
+[route_server-9] [INFO] [1795930782.832703388] [route_server]: No graph file provided to load yet.
+[route_server-9] [INFO] [1795930782.837060954] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-9] [INFO] [1795930782.837150368] [route_server]: Configuring distance scorer.
+[route_server-9] [INFO] [1795930782.838502228] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[route_server-9] [INFO] [1795930782.838624396] [route_server]: Configuring costmap scorer.
+[route_server-9] [INFO] [1795930782.842895808] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-9] [INFO] [1795930782.842976347] [route_server]: Configuring Adjust speed limit operation.
+[parameter_bridge-20] [INFO] [1795930782.843132468] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-20] [INFO] [1795930782.848293966] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu (gz.msgs.IMU) -> /imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[route_server-9] [INFO] [1795930782.849582263] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-9] [INFO] [1795930782.849682231] [route_server]: Configuring Rerouting service operation.
+[route_server-9] [INFO] [1795930782.853143537] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[route_server-9] [INFO] [1795930782.854602368] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[lifecycle_manager-16] [INFO] [1795930782.864019299] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-10] [INFO] [1795930782.864674859] [behavior_server]: Configuring
+[parameter_bridge-20] [INFO] [1795930782.867505628] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/gurdy/odometry (gz.msgs.Odometry) -> /odom/ground_truth (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-20] [INFO] [1795930782.876504296] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/image (gz.msgs.Image) -> /camera/image (sensor_msgs/msg/Image)] (Lazy 1)
+[behavior_server-10] [INFO] [1795930782.879309520] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[parameter_bridge-20] [INFO] [1795930782.883511001] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/depth_image (gz.msgs.Image) -> /camera/depth_image (sensor_msgs/msg/Image)] (Lazy 1)
+[behavior_server-10] [INFO] [1795930782.884191054] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[parameter_bridge-20] [INFO] [1795930782.887435098] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 1)
+[parameter_bridge-20] [INFO] [1795930782.889772442] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/points (gz.msgs.PointCloudPacked) -> /camera/points (sensor_msgs/msg/PointCloud2)] (Lazy 1)
+[parameter_bridge-20] [INFO] [1795930782.894252522] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan_raw (sensor_msgs/msg/LaserScan)] (Lazy 1)
+[behavior_server-10] [INFO] [1795930782.896242182] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-10] [INFO] [1795930782.899730722] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[behavior_server-10] [INFO] [1795930782.906303353] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-10] [INFO] [1795930782.919561764] [behavior_server]: Configuring spin
+[behavior_server-10] [INFO] [1795930782.935480628] [behavior_server]: Configuring backup
+[behavior_server-10] [INFO] [1795930782.944369221] [behavior_server]: Configuring drive_on_heading
+[behavior_server-10] [INFO] [1795930782.953704048] [behavior_server]: Configuring assisted_teleop
+[behavior_server-10] [INFO] [1795930782.985524577] [behavior_server]: Configuring wait
+[lifecycle_manager-16] [INFO] [1795930783.006125174] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1795930783.007058217] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-16] [INFO] [1795930783.022305070] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-14] [INFO] [1795930783.022764312] [collision_monitor]: Configuring
+[collision_monitor-14] [INFO] [1795930783.034432324] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-14] [INFO] [1795930783.039627570] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-14] [INFO] [1795930783.040439690] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-14] [INFO] [1795930783.043232366] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[lifecycle_manager-16] [INFO] [1795930783.068178964] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1795930783.068580658] [bt_navigator]: Configuring
+[bt_navigator-11] [INFO] [1795930783.084826012] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-11] [INFO] [1795930783.290238362] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-16] [INFO] [1795930783.352268908] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1795930783.352887624] [waypoint_follower]: Configuring
+[create-21] [INFO] [1795930783.396905113] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-21] [INFO] [1795930783.414089377] [ros_gz_sim]: Entity creation successful.
+[waypoint_follower-12] [INFO] [1795930783.415239892] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-16] [INFO] [1795930783.417154956] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[opennav_docking-15] [INFO] [1795930783.417867205] [docking_server]: Configuring docking_server
+[opennav_docking-15] [INFO] [1795930783.417986493] [docking_server]: Controller frequency set to 50.0000Hz
+[opennav_docking-15] [INFO] [1795930783.483588899] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-15] [WARN] [1795930783.499124313] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-15] [INFO] [1795930783.499224059] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-16] [INFO] [1795930783.504434236] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-6] [INFO] [1795930783.505074764] [controller_server]: Activating
+[controller_server-6] [INFO] [1795930783.505273513] [local_costmap.local_costmap]: Activating
+[controller_server-6] [INFO] [1795930783.505374848] [local_costmap.local_costmap]: Checking transform
+[controller_server-6] [INFO] [1795930783.505422106] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [create-21]: process has finished cleanly [pid 132]
+[INFO] [spawner-26]: process started with pid [458]
+[detector_node-25] [INFO] [1795930783.573314783] [detector_node]: detector det_v32_s.onnx on CPUExecutionProvider, input (256, 320)
+[detector_node-25] [INFO] [1795930783.583010530] [detector_node]: position method object3d (floor prior z -0.11, fit True, shape fit True)
+[controller_server-6] [INFO] [1795930784.005549400] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawner-26] [INFO] [1795930784.095605187] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[gazebo-18] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="gurdy"]/link[@name="base_link"]/sensor[@name="depth_camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-18] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="gurdy"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-18] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="gurdy"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-18] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="gurdy"]/link[@name="arm_palm_link"]/sensor[@name="wrist_camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[controller_server-6] [INFO] [1795930784.505551711] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1795930785.005517002] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [INFO] [1795930785.381851031] [gz_ros_control]: Loading controller_manager
+[gazebo-18] [INFO] [1795930785.435165872] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-18] [WARN] [1795930785.435273660] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[controller_server-6] [INFO] [1795930785.505567347] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [INFO] [1795930785.677843893] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gazebo-18] [WARN] [1795930785.677930015] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-18] [INFO] [1795930785.996670008] [controller_manager]: Received robot description from topic.
+[gazebo-18] [INFO] [1795930785.996771938] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[gazebo-18] [INFO] [1795930786.003126078] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-18] [INFO] [1795930786.003284870] [gz_ros_control]: Loading joint: lf_hip_yaw
+[gazebo-18] [INFO] [1795930786.003304001] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003319003] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003349271] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795930786.003371765] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003411788] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003420933] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003423566] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003455170] [gz_ros_control]: Loading joint: lf_hip_pitch
+[gazebo-18] [INFO] [1795930786.003461108] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003463897] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003466758] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1795930786.003470340] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003473516] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003475781] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003477731] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003484885] [gz_ros_control]: Loading joint: lf_knee
+[gazebo-18] [INFO] [1795930786.003487408] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003489670] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003491654] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1795930786.003494164] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003496254] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003499099] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003501084] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003507689] [gz_ros_control]: Loading joint: lm_hip_yaw
+[gazebo-18] [INFO] [1795930786.003509939] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003512010] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003514016] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795930786.003516418] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003518441] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003520560] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003522485] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003527445] [gz_ros_control]: Loading joint: lm_hip_pitch
+[gazebo-18] [INFO] [1795930786.003529667] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003531697] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003533624] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1795930786.003535884] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003537903] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003539895] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003541864] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003547548] [gz_ros_control]: Loading joint: lm_knee
+[gazebo-18] [INFO] [1795930786.003568319] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003572697] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003575909] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1795930786.003579070] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003583083] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003585251] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003587211] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003594462] [gz_ros_control]: Loading joint: lr_hip_yaw
+[gazebo-18] [INFO] [1795930786.003597225] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003599451] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003601437] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795930786.003645046] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003651938] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003655941] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003659261] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003667709] [gz_ros_control]: Loading joint: lr_hip_pitch
+[gazebo-18] [INFO] [1795930786.003671517] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003674787] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003677047] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1795930786.003680375] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003682428] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003684512] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003686467] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003691558] [gz_ros_control]: Loading joint: lr_knee
+[gazebo-18] [INFO] [1795930786.003694081] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003696564] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003698775] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1795930786.003701149] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003703242] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003705307] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003707316] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003713207] [gz_ros_control]: Loading joint: rf_hip_yaw
+[gazebo-18] [INFO] [1795930786.003715464] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003717536] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003719443] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795930786.003721748] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003723825] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003739111] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003743322] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003750380] [gz_ros_control]: Loading joint: rf_hip_pitch
+[gazebo-18] [INFO] [1795930786.003754005] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003756749] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003758893] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1795930786.003761927] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003764141] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003768782] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003770809] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003776189] [gz_ros_control]: Loading joint: rf_knee
+[gazebo-18] [INFO] [1795930786.003778832] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003780973] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003783035] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1795930786.003785498] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003787609] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003789631] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003791615] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003796746] [gz_ros_control]: Loading joint: rm_hip_yaw
+[gazebo-18] [INFO] [1795930786.003798907] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003801484] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003805153] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795930786.003807430] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003809386] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003811394] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003813340] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003819583] [gz_ros_control]: Loading joint: rm_hip_pitch
+[gazebo-18] [INFO] [1795930786.003821808] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003825054] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003827009] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1795930786.003829306] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003831363] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003833368] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003835431] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003840493] [gz_ros_control]: Loading joint: rm_knee
+[gazebo-18] [INFO] [1795930786.003842655] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003844680] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003846836] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1795930786.003868784] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003874374] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003889240] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003893004] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003901748] [gz_ros_control]: Loading joint: rr_hip_yaw
+[gazebo-18] [INFO] [1795930786.003905103] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003907658] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003909948] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795930786.003912883] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003915174] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003917304] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003919483] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003924312] [gz_ros_control]: Loading joint: rr_hip_pitch
+[gazebo-18] [INFO] [1795930786.003926679] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003928915] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003930889] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1795930786.003933190] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003935137] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003937134] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003939133] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003945827] [gz_ros_control]: Loading joint: rr_knee
+[gazebo-18] [INFO] [1795930786.003947998] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.003950053] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.003952060] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1795930786.003954408] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.003956423] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.003958517] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.003961636] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.004069276] [gz_ros_control]: Loading sensor: imu
+[gazebo-18] [INFO] [1795930786.004078894] [gz_ros_control]: 	State:
+[gazebo-18] [WARN] [1795930786.004082150] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-18] [INFO] [1795930786.004353622] [controller_manager]: Initialize hardware 'GazeboSimSystem' 
+[gazebo-18] [WARN] [1795930786.004409985] [controller_manager.hardware_component.system.GazeboSimSystem]: Executor is not available during hardware component initialization for 'GazeboSimSystem'. Skipping node creation!
+[gazebo-18] [INFO] [1795930786.004544544] [controller_manager]: Successful initialization of hardware 'GazeboSimSystem'
+[gazebo-18] [INFO] [1795930786.004886010] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-18] [INFO] [1795930786.004911459] [gz_ros_control]: Loading joint: arm_yaw
+[gazebo-18] [INFO] [1795930786.004915476] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.004918380] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.004921917] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795930786.004928271] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.004931373] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.004933926] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.004936034] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.004944132] [gz_ros_control]: Loading joint: arm_shoulder
+[gazebo-18] [INFO] [1795930786.004946458] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.004948602] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.004950909] [gz_ros_control]: 			 found initial value: 2.475000
+[gazebo-18] [INFO] [1795930786.004953235] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.004955883] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.004958098] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.004960137] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.004966139] [gz_ros_control]: Loading joint: arm_elbow
+[gazebo-18] [INFO] [1795930786.004968552] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.004970866] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.004973052] [gz_ros_control]: 			 found initial value: 0.225000
+[gazebo-18] [INFO] [1795930786.004977331] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.004979414] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.004982434] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.004984383] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.004990184] [gz_ros_control]: Loading joint: arm_wrist_pitch
+[gazebo-18] [INFO] [1795930786.005002061] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.005004495] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.005006584] [gz_ros_control]: 			 found initial value: 1.725000
+[gazebo-18] [INFO] [1795930786.005008930] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.005011089] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.005013141] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.005015099] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.005020322] [gz_ros_control]: Loading joint: arm_wrist_roll
+[gazebo-18] [INFO] [1795930786.005022648] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.005024635] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.005026655] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1795930786.005028947] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.005031018] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.005033061] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.005035094] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.005041353] [gz_ros_control]: Loading joint: arm_finger_left_joint
+[gazebo-18] [INFO] [1795930786.005043636] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.005045793] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.005047960] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.005051719] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.005053863] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.005055814] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.005062617] [gz_ros_control]: Loading joint: arm_finger_right_joint
+[gazebo-18] [INFO] [1795930786.005065003] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1795930786.005067120] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1795930786.005069621] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1795930786.005071732] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.005073747] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1795930786.005075887] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1795930786.005083891] [gz_ros_control]: Loading sensor: imu
+[gazebo-18] [INFO] [1795930786.005086759] [gz_ros_control]: 	State:
+[gazebo-18] [WARN] [1795930786.005089536] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-18] [INFO] [1795930786.005109525] [controller_manager]: Initialize hardware 'GurdyArmSystem' 
+[gazebo-18] [WARN] [1795930786.005116087] [controller_manager.hardware_component.system.GurdyArmSystem]: Executor is not available during hardware component initialization for 'GurdyArmSystem'. Skipping node creation!
+[gazebo-18] [INFO] [1795930786.005293154] [controller_manager]: Successful initialization of hardware 'GurdyArmSystem'
+[controller_server-6] [INFO] [1795930786.005504173] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [INFO] [1795930786.005666960] [controller_manager]: Activating component 'GurdyArmSystem'.
+[gazebo-18] [INFO] [1795930786.005720480] [resource_manager]: 'configure' hardware 'GurdyArmSystem' 
+[gazebo-18] [INFO] [1795930786.005726704] [gz_ros_control]: System Successfully configured!
+[gazebo-18] [INFO] [1795930786.005733688] [resource_manager]: Successful 'configure' of hardware 'GurdyArmSystem'
+[gazebo-18] [INFO] [1795930786.005740917] [resource_manager]: 'activate' hardware 'GurdyArmSystem' 
+[gazebo-18] [INFO] [1795930786.005753711] [resource_manager]: Successful 'activate' of hardware 'GurdyArmSystem'
+[gazebo-18] [INFO] [1795930786.005865003] [controller_manager]: Activating component 'GazeboSimSystem'.
+[gazebo-18] [INFO] [1795930786.005873553] [resource_manager]: 'configure' hardware 'GazeboSimSystem' 
+[gazebo-18] [INFO] [1795930786.005876310] [gz_ros_control]: System Successfully configured!
+[gazebo-18] [INFO] [1795930786.005880244] [resource_manager]: Successful 'configure' of hardware 'GazeboSimSystem'
+[gazebo-18] [INFO] [1795930786.005888925] [resource_manager]: 'activate' hardware 'GazeboSimSystem' 
+[gazebo-18] [INFO] [1795930786.005891697] [resource_manager]: Successful 'activate' of hardware 'GazeboSimSystem'
+[gazebo-18] [WARN] [1795930786.005917643] [controller_manager]: Component 'GurdyArmSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-18] [WARN] [1795930786.005924166] [controller_manager]: Component 'GazeboSimSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-18] [INFO] [1795930786.005930537] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[gazebo-18] [INFO] [1795930786.353782353] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-18] [INFO] [1795930786.354062532] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-18] [INFO] [1795930786.363184393] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /tmp/gurdy_controllers__y_q5r89.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-26] [INFO] [1795930786.393278900] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gazebo-18] [INFO] [1795930786.396237536] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-18] [INFO] [1795930786.396537337] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gazebo-18] [INFO] [1795930786.413226354] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[controller_server-6] [INFO] [1795930786.505483541] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1795930787.005482677] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1795930787.505495990] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [WARN] [1795930787.717128355] [gz_ros_control]:  Desired controller update period (0.002 s) is slower than the gazebo simulation period (0.001 s).
+[gazebo-18] [INFO] [1795930787.718673918] [controller_manager]: Successfully switched controllers!
+[controller_server-6] [INFO] [1795930788.005542655] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1795930788.505492381] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[detector_node-25] [INFO] [1795930788.602330410] [detector_node]: frames 0, map updates 0 (0 truncated), depth rejects 0, tf failures 0, confirmed objects 0, object3d 0 / pixel fallback 0, floor fits 0 (prior 0, last prior)
+[controller_server-6] [INFO] [1795930789.005481837] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawner-26] [INFO] [1795930789.006682155] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[policy_node-23] [INFO] [1795930789.006807139] [policy_node]: status: stand:cmd_vel timeout
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/l4_cone_a_p0.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/l4_cone_a_p1.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/l4_cone_d_p0.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/l4_cone_d_p1.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/f_orange_cone_p1.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/f_green_cone_p1.obj[0m[1;33m][0m[1;33m[0m
+[INFO] [spawner-26]: process has finished cleanly [pid 458]
+[INFO] [spawner-27]: process started with pid [588]
+[controller_server-6] [INFO] [1795930789.505672873] [local_costmap.local_costmap]: start
+[detector_node-25] [WARN] [1795930789.533652872] [detector_node]: TF map <- camera_optical_frame unavailable: "map" passed to lookupTransform argument target_frame does not exist. 
+[spawner-27] [INFO] [1795930789.668100628] [spawner_joint_pd_controller]: waiting for service /controller_manager/list_controllers to become available...
+[amcl-4] [INFO] [1795930789.669585667] [amcl]: createLaserObject
+[controller_server-6] [WARN] [1795930789.708273600] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-6] [INFO] [1795930789.713953752] [controller_server]: Optimizer reset
+[controller_server-6] [INFO] [1795930789.714632025] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-6] [INFO] [1795930789.714703506] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1795930789.829096255] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-16] [INFO] [1795930789.829151112] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-7] [INFO] [1795930789.829585109] [smoother_server]: Activating
+[smoother_server-7] [INFO] [1795930789.829618694] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1795930789.941063681] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-16] [INFO] [1795930789.941230972] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-8] [INFO] [1795930789.942083327] [planner_server]: Activating
+[planner_server-8] [INFO] [1795930789.942169767] [global_costmap.global_costmap]: Activating
+[planner_server-8] [INFO] [1795930789.942182576] [global_costmap.global_costmap]: Checking transform
+[planner_server-8] [INFO] [1795930789.942271617] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.280000 but the earliest data is at time 1.100000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-8] [INFO] [1795930790.442315683] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.580000 but the earliest data is at time 1.100000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-8] [INFO] [1795930790.942320618] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.880000 but the earliest data is at time 1.100000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-8] [INFO] [1795930791.442372372] [global_costmap.global_costmap]: start
+[gazebo-18] [INFO] [1795930791.924659405] [controller_manager]: Loading controller : 'joint_pd_controller' of type 'gurdy_control/JointPDController'
+[gazebo-18] [INFO] [1795930791.924740048] [controller_manager]: Loading controller 'joint_pd_controller'
+[gazebo-18] [INFO] [1795930791.934983053] [controller_manager]: Controller 'joint_pd_controller' node arguments: --ros-args --params-file /tmp/gurdy_controllers__y_q5r89.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-27] [INFO] [1795930791.985002518] [spawner_joint_pd_controller]: Loaded joint_pd_controller
+[gazebo-18] [INFO] [1795930791.988458613] [controller_manager]: Configuring controller: 'joint_pd_controller'
+[gazebo-18] [INFO] [1795930791.994814924] [joint_pd_controller]: configured 18 joints, kp=20.000 kd=0.050 effort_limit=2.500
+[gazebo-18] [INFO] [1795930792.001617869] [controller_manager]: Activating controllers: [ joint_pd_controller ]
+[gazebo-18] [INFO] [1795930792.004260104] [controller_manager]: Successfully switched controllers!
+[spawner-27] [INFO] [1795930792.008468201] [spawner_joint_pd_controller]: Configured and activated joint_pd_controller
+[INFO] [spawner-27]: process has finished cleanly [pid 588]
+[INFO] [spawner-28]: process started with pid [623]
+[planner_server-8] [INFO] [1795930792.493846519] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-8] [INFO] [1795930792.498035804] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1795930792.615177045] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-16] [INFO] [1795930792.615251252] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[route_server-9] [INFO] [1795930792.615853154] [route_server]: Activating
+[route_server-9] [INFO] [1795930792.616329064] [route_server]: Creating bond (route_server) to lifecycle manager.
+[spawner-28] [INFO] [1795930792.714693973] [spawner_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[lifecycle_manager-16] [INFO] [1795930792.728691392] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-16] [INFO] [1795930792.728752253] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-10] [INFO] [1795930792.731634910] [behavior_server]: Activating
+[behavior_server-10] [INFO] [1795930792.731673512] [behavior_server]: Activating spin
+[behavior_server-10] [INFO] [1795930792.731779799] [behavior_server]: Activating backup
+[behavior_server-10] [INFO] [1795930792.731829814] [behavior_server]: Activating drive_on_heading
+[behavior_server-10] [INFO] [1795930792.731858194] [behavior_server]: Activating assisted_teleop
+[behavior_server-10] [INFO] [1795930792.731897350] [behavior_server]: Activating wait
+[behavior_server-10] [INFO] [1795930792.731917149] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[detector_node-25] [INFO] [1795930793.622655830] [detector_node]: frames 10, map updates 2 (0 truncated), depth rejects 2, tf failures 8, confirmed objects 0, object3d 0 / pixel fallback 2, floor fits 2 (prior 0, last fit)
+[lifecycle_manager-16] [INFO] [1795930793.759122269] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-16] [INFO] [1795930793.759222056] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1795930793.760052169] [velocity_smoother]: Activating
+[velocity_smoother-13] [INFO] [1795930793.760245960] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1795930793.879922131] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-16] [INFO] [1795930793.880029378] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-14] [INFO] [1795930793.881052023] [collision_monitor]: Activating
+[collision_monitor-14] [INFO] [1795930793.881217226] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1795930793.996350274] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-16] [INFO] [1795930793.996436694] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1795930793.997182063] [bt_navigator]: Activating
+[gazebo-18] [INFO] [1795930794.058696542] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[gazebo-18] [INFO] [1795930794.058776132] [controller_manager]: Loading controller 'arm_controller'
+[gazebo-18] [INFO] [1795930794.105669483] [controller_manager]: Controller 'arm_controller' node arguments: --ros-args --params-file /tmp/gurdy_controllers__y_q5r89.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[bt_navigator-11] [INFO] [1795930794.422492961] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[spawner-28] [INFO] [1795930794.433116484] [spawner_arm_controller]: Loaded arm_controller
+[gazebo-18] [INFO] [1795930794.458781346] [controller_manager]: Configuring controller: 'arm_controller'
+[gazebo-18] [INFO] [1795930794.459334543] [arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gazebo-18] [INFO] [1795930794.459822880] [arm_controller]: Command interfaces are [effort] and state interfaces are [position velocity].
+[gazebo-18] [INFO] [1795930794.459957143] [arm_controller]: Using 'splines' interpolation method.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] [INFO] [1795930794.492478647] [arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[lifecycle_manager-16] [INFO] [1795930794.552119407] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-16] [INFO] [1795930794.552198142] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[gazebo-18] [INFO] [1795930794.552575840] [arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[waypoint_follower-12] [INFO] [1795930794.553986580] [waypoint_follower]: Activating
+[waypoint_follower-12] [INFO] [1795930794.554059980] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[gazebo-18] [INFO] [1795930794.563721999] [controller_manager]: Activating controllers: [ arm_controller ]
+[gazebo-18] [INFO] [1795930794.573299304] [controller_manager]: Successfully switched controllers!
+[spawner-28] [INFO] [1795930794.583194525] [spawner_arm_controller]: Configured and activated arm_controller
+[gazebo-18] [INFO] [1795930794.590430141] [controller_manager]: Loading controller : 'gripper_controller' of type 'gurdy_control/CoupledGripperController'
+[gazebo-18] [INFO] [1795930794.590524921] [controller_manager]: Loading controller 'gripper_controller'
+[gazebo-18] [INFO] [1795930794.591241479] [controller_manager]: Controller 'gripper_controller' node arguments: --ros-args --params-file /tmp/gurdy_controllers__y_q5r89.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[lifecycle_manager-16] [INFO] [1795930794.678594396] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-16] [INFO] [1795930794.678710422] [lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[opennav_docking-15] [INFO] [1795930794.679535164] [docking_server]: Activating docking_server
+[opennav_docking-15] [INFO] [1795930794.732401088] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[spawner-28] [INFO] [1795930794.749717005] [spawner_arm_controller]: Loaded gripper_controller
+[gazebo-18] [INFO] [1795930794.757028770] [controller_manager]: Configuring controller: 'gripper_controller'
+[gazebo-18] [INFO] [1795930794.767206748] [gripper_controller]: coupled gripper arm_finger_left_joint + arm_finger_right_joint, coupling kp=120.0 N/m kd=0.400 N s/m, effort_limit=10.0 N
+[gazebo-18] [INFO] [1795930794.770951254] [controller_manager]: Activating controllers: [ gripper_controller ]
+[gazebo-18] [INFO] [1795930794.778548573] [controller_manager]: Successfully switched controllers!
+[spawner-28] [INFO] [1795930794.785946670] [spawner_arm_controller]: Configured and activated gripper_controller
+[lifecycle_manager-16] [INFO] [1795930794.873236787] [lifecycle_manager_navigation]: Server docking_server connected with bond.
+[lifecycle_manager-16] [INFO] [1795930794.873395131] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-16] [INFO] [1795930794.873409800] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[INFO] [spawner-28]: process has finished cleanly [pid 623]
+[INFO] [ros2-29]: process started with pid [662]
+[ros2-29] Waiting for an action server to become available...
+[ros2-29] Sending goal:
+[ros2-29]      trajectory:
+[ros2-29]   header:
+[ros2-29]     stamp:
+[ros2-29]       sec: 0
+[ros2-29]       nanosec: 0
+[ros2-29]     frame_id: ''
+[ros2-29]   joint_names:
+[ros2-29]   - arm_yaw
+[ros2-29]   - arm_shoulder
+[ros2-29]   - arm_elbow
+[ros2-29]   - arm_wrist_pitch
+[ros2-29]   - arm_wrist_roll
+[ros2-29]   points:
+[ros2-29]   - positions:
+[ros2-29]     - 0.0
+[ros2-29]     - 2.475
+[ros2-29]     - 0.225
+[ros2-29]     - 1.725
+[ros2-29]     - 0.0
+[ros2-29]     velocities: []
+[ros2-29]     accelerations: []
+[ros2-29]     effort: []
+[ros2-29]     time_from_start:
+[ros2-29]       sec: 2
+[ros2-29]       nanosec: 0
+[ros2-29] multi_dof_trajectory:
+[ros2-29]   header:
+[ros2-29]     stamp:
+[ros2-29]       sec: 0
+[ros2-29]       nanosec: 0
+[ros2-29]     frame_id: ''
+[ros2-29]   joint_names: []
+[ros2-29]   points: []
+[ros2-29] path_tolerance: []
+[ros2-29] component_path_tolerance: []
+[ros2-29] goal_tolerance: []
+[ros2-29] component_goal_tolerance: []
+[ros2-29] goal_time_tolerance:
+[ros2-29]   sec: 0
+[ros2-29]   nanosec: 0
+[ros2-29] 
+[gazebo-18] [INFO] [1795930797.806168603] [arm_controller]: Received new action goal
+[gazebo-18] [INFO] [1795930797.806295207] [arm_controller]: Accepted new action goal
+[ros2-29] Goal accepted with ID: 44ea24f137514763845b02c856ca9770
+[ros2-29] 
+[detector_node-25] [INFO] [1795930798.602529105] [detector_node]: frames 15, map updates 4 (0 truncated), depth rejects 4, tf failures 11, confirmed objects 0, object3d 0 / pixel fallback 4, floor fits 4 (prior 0, last fit)
+[gazebo-18] [INFO] [1795930801.795953661] [arm_controller]: Goal reached, success!
+[ros2-29] Result:
+[ros2-29]     error_code: 0
+[ros2-29] error_string: Goal successfully reached!
+[ros2-29] 
+[ros2-29] Goal finished with status: SUCCEEDED
+[INFO] [ros2-29]: process has finished cleanly [pid 662]
+[detector_node-25] [INFO] [1795930803.602324725] [detector_node]: frames 23, map updates 10 (0 truncated), depth rejects 10, tf failures 13, confirmed objects 0, object3d 0 / pixel fallback 10, floor fits 10 (prior 0, last fit)
+[detector_node-25] [INFO] [1795930808.660680227] [detector_node]: frames 30, map updates 11 (0 truncated), depth rejects 11, tf failures 19, confirmed objects 0, object3d 0 / pixel fallback 11, floor fits 11 (prior 0, last fit)
+[detector_node-25] [WARN] [1795930810.072889280] [detector_node]: TF map <- camera_optical_frame unavailable: Lookup would require extrapolation into the future.  Requested time 8.383000 but the latest data is at time 8.380000, when looking up transform from frame [camera_optical_frame] to frame [map]
+[detector_node-25] [INFO] [1795930813.760885219] [detector_node]: frames 39, map updates 14 (0 truncated), depth rejects 14, tf failures 25, confirmed objects 0, object3d 0 / pixel fallback 14, floor fits 14 (prior 0, last fit)
+[detector_node-25] [INFO] [1795930818.823883947] [detector_node]: frames 47, map updates 17 (0 truncated), depth rejects 17, tf failures 30, confirmed objects 0, object3d 0 / pixel fallback 17, floor fits 17 (prior 0, last fit)
+[detector_node-25] [INFO] [1795930823.602060639] [detector_node]: frames 55, map updates 22 (0 truncated), depth rejects 22, tf failures 33, confirmed objects 0, object3d 0 / pixel fallback 22, floor fits 22 (prior 0, last fit)
+[detector_node-25] [INFO] [1795930828.866301246] [detector_node]: frames 64, map updates 26 (0 truncated), depth rejects 26, tf failures 38, confirmed objects 0, object3d 0 / pixel fallback 26, floor fits 26 (prior 0, last fit)
+[detector_node-25] [INFO] [1795930833.622328007] [detector_node]: frames 69, map updates 26 (0 truncated), depth rejects 26, tf failures 42, confirmed objects 0, object3d 0 / pixel fallback 26, floor fits 26 (prior 0, last fit)
+[planner_server-8] [WARN] [1795930837.841386746] [planner_server]: No planners specified in action call. Server will use only plugin GridBased  in server. This warning will appear once.
+[bt_navigator-11] [INFO] [1795930837.855534044] [bt_navigator]: Begin navigating from current location (0.00, 0.00) to (0.00, 0.00)
+[controller_server-6] [INFO] [1795930837.877814562] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-6] [WARN] [1795930837.877918472] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-6] [WARN] [1795930837.877934108] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[policy_node-23] [INFO] [1795930837.982815479] [policy_node]: status: policy
+[policy_node-23] [INFO] [1795930838.198170374] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1795930838.242456263] [policy_node]: status: policy
+[detector_node-25] [INFO] [1795930838.602308511] [detector_node]: frames 76, map updates 26 (0 truncated), depth rejects 26, tf failures 46, confirmed objects 0, object3d 0 / pixel fallback 26, floor fits 26 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930838.978629224] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930839.978555328] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930840.978168588] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930841.978087777] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930842.978086965] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930843.625522903] [detector_node]: frames 83, map updates 28 (2 truncated), depth rejects 26, tf failures 49, confirmed objects 0, object3d 2 / pixel fallback 26, floor fits 28 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930844.078721827] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930845.078217122] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930846.078097317] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930847.078070123] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930848.078265407] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930848.602550688] [detector_node]: frames 89, map updates 29 (3 truncated), depth rejects 26, tf failures 54, confirmed objects 0, object3d 3 / pixel fallback 26, floor fits 29 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930849.178126499] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930850.178065954] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930851.179364802] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930852.178182251] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930853.178066435] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930853.602157331] [detector_node]: frames 98, map updates 32 (3 truncated), depth rejects 30, tf failures 59, confirmed objects 0, object3d 6 / pixel fallback 26, floor fits 33 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930854.278084772] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930855.278344936] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930856.278686965] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930857.378097075] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930858.378138017] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930858.621646146] [detector_node]: frames 104, map updates 34 (4 truncated), depth rejects 30, tf failures 64, confirmed objects 0, object3d 8 / pixel fallback 26, floor fits 34 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930859.378164321] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930860.378602093] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930861.478121382] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930862.479369433] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930863.478089051] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930863.602125207] [detector_node]: frames 112, map updates 38 (4 truncated), depth rejects 30, tf failures 68, confirmed objects 0, object3d 12 / pixel fallback 26, floor fits 38 (prior 0, last fit)
+[policy_node-23] [INFO] [1795930863.917743166] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.49 ms, max 3.36 ms over 500 ticks
+[controller_server-6] [INFO] [1795930864.478380586] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930865.574783383] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930866.574856095] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930867.275500707] [controller_server]: Reached the goal!
+[controller_server-6] [INFO] [1795930867.276468520] [controller_server]: Optimizer reset
+[bt_navigator-11] [INFO] [1795930867.298648959] [bt_navigator]: Goal succeeded
+[policy_node-23] [INFO] [1795930867.809567935] [policy_node]: status: stand:stop command
+[detector_node-25] [INFO] [1795930868.604599035] [detector_node]: frames 119, map updates 41 (4 truncated), depth rejects 30, tf failures 72, confirmed objects 1, object3d 15 / pixel fallback 26, floor fits 41 (prior 0, last fit)
+[policy_node-23] [INFO] [1795930871.616339021] [policy_node]: status: stand:cmd_vel timeout
+[policy_node-23] [INFO] [1795930873.257400256] [policy_node]: status: policy
+[detector_node-25] [INFO] [1795930873.602138449] [detector_node]: frames 126, map updates 45 (4 truncated), depth rejects 30, tf failures 75, confirmed objects 1, object3d 19 / pixel fallback 26, floor fits 45 (prior 0, last fit)
+[detector_node-25] [INFO] [1795930878.602449453] [detector_node]: frames 135, map updates 50 (6 truncated), depth rejects 30, tf failures 80, confirmed objects 1, object3d 24 / pixel fallback 26, floor fits 49 (prior 0, last fit)
+[detector_node-25] [INFO] [1795930883.602274308] [detector_node]: frames 142, map updates 58 (6 truncated), depth rejects 30, tf failures 82, confirmed objects 1, object3d 31 / pixel fallback 27, floor fits 54 (prior 0, last fit)
+[policy_node-23] [INFO] [1795930887.329548315] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1795930888.604792628] [policy_node]: status: stand:cmd_vel timeout
+[detector_node-25] [INFO] [1795930888.732165604] [detector_node]: frames 150, map updates 61 (7 truncated), depth rejects 30, tf failures 88, confirmed objects 1, object3d 34 / pixel fallback 27, floor fits 56 (prior 0, last fit)
+[policy_node-23] [INFO] [1795930892.098635963] [policy_node]: status: policy
+[detector_node-25] [INFO] [1795930893.721936331] [detector_node]: frames 158, map updates 64 (7 truncated), depth rejects 30, tf failures 93, confirmed objects 2, object3d 37 / pixel fallback 27, floor fits 59 (prior 0, last fit)
+[detector_node-25] [INFO] [1795930898.664196283] [detector_node]: frames 163, map updates 68 (10 truncated), depth rejects 30, tf failures 96, confirmed objects 2, object3d 41 / pixel fallback 27, floor fits 61 (prior 0, last fit)
+[policy_node-23] [INFO] [1795930901.130280529] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.53 ms, max 5.10 ms over 500 ticks
+[detector_node-25] [INFO] [1795930903.603570394] [detector_node]: frames 169, map updates 70 (10 truncated), depth rejects 30, tf failures 99, confirmed objects 2, object3d 43 / pixel fallback 27, floor fits 63 (prior 0, last fit)
+[detector_node-25] [INFO] [1795930908.602858531] [detector_node]: frames 176, map updates 71 (10 truncated), depth rejects 30, tf failures 103, confirmed objects 2, object3d 44 / pixel fallback 27, floor fits 64 (prior 0, last fit)
+[policy_node-23] [INFO] [1795930909.772857864] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1795930910.662324694] [policy_node]: status: stand:cmd_vel timeout
+[detector_node-25] [INFO] [1795930913.602171835] [detector_node]: frames 183, map updates 71 (10 truncated), depth rejects 30, tf failures 108, confirmed objects 2, object3d 44 / pixel fallback 27, floor fits 64 (prior 0, last fit)
+[policy_node-23] [INFO] [1795930914.644156036] [policy_node]: status: policy
+[detector_node-25] [INFO] [1795930918.602550486] [detector_node]: frames 191, map updates 73 (12 truncated), depth rejects 31, tf failures 112, confirmed objects 2, object3d 46 / pixel fallback 27, floor fits 66 (prior 0, last fit)
+[detector_node-25] [INFO] [1795930923.698192413] [detector_node]: frames 199, map updates 74 (13 truncated), depth rejects 31, tf failures 119, confirmed objects 2, object3d 47 / pixel fallback 27, floor fits 67 (prior 0, last fit)
+[detector_node-25] [INFO] [1795930928.778951040] [detector_node]: frames 207, map updates 75 (14 truncated), depth rejects 32, tf failures 124, confirmed objects 2, object3d 48 / pixel fallback 27, floor fits 69 (prior 0, last fit)
+[policy_node-23] [INFO] [1795930929.506532418] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1795930930.558869278] [policy_node]: status: stand:cmd_vel timeout
+[detector_node-25] [INFO] [1795930933.602760383] [detector_node]: frames 214, map updates 78 (14 truncated), depth rejects 35, tf failures 128, confirmed objects 2, object3d 51 / pixel fallback 27, floor fits 72 (prior 0, last fit)
+[policy_node-23] [INFO] [1795930934.544067773] [policy_node]: status: policy
+[policy_node-23] [INFO] [1795930936.361219682] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.51 ms, max 4.85 ms over 500 ticks
+[detector_node-25] [INFO] [1795930938.602468490] [detector_node]: frames 222, map updates 80 (14 truncated), depth rejects 37, tf failures 134, confirmed objects 3, object3d 53 / pixel fallback 27, floor fits 74 (prior 0, last fit)
+[detector_node-25] [INFO] [1795930943.602200872] [detector_node]: frames 230, map updates 85 (14 truncated), depth rejects 40, tf failures 137, confirmed objects 3, object3d 58 / pixel fallback 27, floor fits 79 (prior 0, last fit)
+[bt_navigator-11] [INFO] [1795930947.895507389] [bt_navigator]: Begin navigating from current location (-0.01, 0.12) to (4.00, 0.00)
+[controller_server-6] [INFO] [1795930947.920360515] [controller_server]: Received a goal, begin computing control effort.
+[detector_node-25] [INFO] [1795930948.603282484] [detector_node]: frames 239, map updates 88 (14 truncated), depth rejects 40, tf failures 143, confirmed objects 3, object3d 61 / pixel fallback 27, floor fits 82 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930949.021418597] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930950.021412374] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930951.021389451] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930952.021455806] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930953.121437848] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930953.602284464] [detector_node]: frames 246, map updates 92 (17 truncated), depth rejects 40, tf failures 147, confirmed objects 4, object3d 65 / pixel fallback 27, floor fits 85 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930954.121410597] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930955.121438880] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930956.116304595] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930957.216274236] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930958.216427556] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930958.675525610] [detector_node]: frames 254, map updates 100 (19 truncated), depth rejects 40, tf failures 151, confirmed objects 4, object3d 73 / pixel fallback 27, floor fits 89 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930959.216310767] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1795930959.871602174] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.47 ms, max 3.55 ms over 500 ticks
+[controller_server-6] [INFO] [1795930960.216296074] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930961.316368240] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930962.316301652] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930963.316381691] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930963.782408796] [detector_node]: frames 262, map updates 103 (19 truncated), depth rejects 40, tf failures 156, confirmed objects 4, object3d 75 / pixel fallback 28, floor fits 92 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930964.316362655] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930965.416345746] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930966.416550659] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930967.416302023] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930968.416305358] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930968.602414273] [detector_node]: frames 268, map updates 106 (19 truncated), depth rejects 40, tf failures 159, confirmed objects 5, object3d 78 / pixel fallback 28, floor fits 95 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930969.516290618] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930970.516309632] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930971.516312689] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930972.516304965] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930973.616373713] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930973.667408923] [detector_node]: frames 276, map updates 109 (19 truncated), depth rejects 40, tf failures 164, confirmed objects 5, object3d 81 / pixel fallback 28, floor fits 98 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930974.616268437] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930975.616302597] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930976.616309011] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930977.716299847] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930978.632148083] [detector_node]: frames 284, map updates 111 (19 truncated), depth rejects 41, tf failures 166, confirmed objects 5, object3d 83 / pixel fallback 28, floor fits 101 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930978.716368956] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930979.716329812] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930980.716404557] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930981.816310170] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930982.817108716] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930983.601964396] [detector_node]: frames 290, map updates 111 (19 truncated), depth rejects 42, tf failures 169, confirmed objects 5, object3d 83 / pixel fallback 28, floor fits 102 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930983.816413731] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930984.817201023] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1795930985.828870598] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.52 ms, max 6.16 ms over 500 ticks
+[controller_server-6] [INFO] [1795930985.914412909] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930986.914375085] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930987.915043774] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930988.602190083] [detector_node]: frames 297, map updates 111 (19 truncated), depth rejects 43, tf failures 173, confirmed objects 5, object3d 83 / pixel fallback 28, floor fits 103 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930988.914051580] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930989.913915549] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930991.014088051] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930992.013955595] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930993.013931216] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930993.602720784] [detector_node]: frames 302, map updates 112 (20 truncated), depth rejects 43, tf failures 177, confirmed objects 6, object3d 84 / pixel fallback 28, floor fits 104 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930994.114305058] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930995.113938947] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930996.113977026] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930997.113925997] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795930998.213965249] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795930998.670897615] [detector_node]: frames 310, map updates 114 (22 truncated), depth rejects 43, tf failures 183, confirmed objects 6, object3d 86 / pixel fallback 28, floor fits 106 (prior 0, last fit)
+[controller_server-6] [INFO] [1795930999.213945369] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931000.213950387] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931001.213936957] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931002.314098734] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931003.313956976] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931003.665723019] [detector_node]: frames 318, map updates 118 (26 truncated), depth rejects 43, tf failures 187, confirmed objects 6, object3d 90 / pixel fallback 28, floor fits 110 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931004.313963674] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931005.313949738] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931006.313928089] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931007.413970426] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931008.414238129] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931008.602381948] [detector_node]: frames 325, map updates 120 (28 truncated), depth rejects 43, tf failures 192, confirmed objects 6, object3d 92 / pixel fallback 28, floor fits 112 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931009.413906230] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931010.417873488] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931011.513928754] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931012.514055867] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1795931013.326087615] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.48 ms, max 7.50 ms over 500 ticks
+[controller_server-6] [INFO] [1795931013.513955266] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931013.602632210] [detector_node]: frames 332, map updates 121 (29 truncated), depth rejects 43, tf failures 195, confirmed objects 6, object3d 93 / pixel fallback 28, floor fits 113 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931014.513963669] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931015.611816594] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931016.611828610] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931017.611818906] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931018.612020272] [controller_server]: Passing new path to controller.
+[detector_node-25] [WARN] [1795931018.680629242] [detector_node]: TF map <- camera_optical_frame unavailable: Lookup would require extrapolation into the future.  Requested time 90.091000 but the latest data is at time 90.080000, when looking up transform from frame [camera_optical_frame] to frame [map]
+[detector_node-25] [INFO] [1795931018.682894516] [detector_node]: frames 340, map updates 128 (30 truncated), depth rejects 43, tf failures 200, confirmed objects 6, object3d 98 / pixel fallback 30, floor fits 116 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931019.711792968] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931020.711861513] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931021.711835668] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931022.712059014] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931023.602432401] [detector_node]: frames 347, map updates 129 (30 truncated), depth rejects 43, tf failures 203, confirmed objects 6, object3d 99 / pixel fallback 30, floor fits 117 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931023.711840993] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931024.714972065] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931025.812358162] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931026.811888495] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931027.811894463] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931028.657315880] [detector_node]: frames 354, map updates 129 (30 truncated), depth rejects 43, tf failures 208, confirmed objects 6, object3d 99 / pixel fallback 30, floor fits 117 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931028.812015253] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931029.911841597] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931030.912754355] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931031.911875274] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931032.911809271] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931033.602359190] [detector_node]: frames 362, map updates 131 (30 truncated), depth rejects 43, tf failures 212, confirmed objects 6, object3d 101 / pixel fallback 30, floor fits 119 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931034.011837281] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931035.011808283] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931036.011828195] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931037.011747674] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931038.111854707] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931038.602270628] [detector_node]: frames 369, map updates 134 (30 truncated), depth rejects 43, tf failures 216, confirmed objects 6, object3d 104 / pixel fallback 30, floor fits 122 (prior 0, last fit)
+[policy_node-23] [INFO] [1795931038.602314740] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.47 ms, max 2.61 ms over 500 ticks
+[controller_server-6] [INFO] [1795931039.112080993] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931040.111861182] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931041.111793049] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931042.211957858] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931043.211844785] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931043.602788406] [detector_node]: frames 376, map updates 140 (31 truncated), depth rejects 43, tf failures 219, confirmed objects 6, object3d 110 / pixel fallback 30, floor fits 126 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931044.211858674] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931045.211878619] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931046.210903874] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931047.311610654] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931048.311044575] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931048.602336314] [detector_node]: frames 383, map updates 144 (32 truncated), depth rejects 43, tf failures 223, confirmed objects 6, object3d 114 / pixel fallback 30, floor fits 129 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931049.309983220] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931050.309924527] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931051.409987962] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931052.409936216] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931053.410915954] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931053.723474973] [detector_node]: frames 391, map updates 146 (33 truncated), depth rejects 43, tf failures 228, confirmed objects 6, object3d 116 / pixel fallback 30, floor fits 131 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931054.510744659] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931055.510248560] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931056.509897837] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931057.509938162] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931058.602560894] [detector_node]: frames 397, map updates 146 (33 truncated), depth rejects 43, tf failures 233, confirmed objects 6, object3d 116 / pixel fallback 30, floor fits 131 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931058.609948158] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931059.609919970] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931060.609977559] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931061.609916638] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931062.709983580] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931063.603048590] [detector_node]: frames 403, map updates 146 (33 truncated), depth rejects 43, tf failures 235, confirmed objects 6, object3d 116 / pixel fallback 30, floor fits 131 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931063.710523764] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931064.709927542] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931065.709926151] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1795931066.094715234] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.53 ms, max 4.15 ms over 500 ticks
+[controller_server-6] [INFO] [1795931066.709930722] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931067.809929013] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931068.604150755] [detector_node]: frames 409, map updates 146 (33 truncated), depth rejects 43, tf failures 239, confirmed objects 6, object3d 116 / pixel fallback 30, floor fits 131 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931068.809945452] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931069.810007030] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931070.809975623] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931071.909926101] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931072.911716995] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931073.607795465] [detector_node]: frames 415, map updates 146 (33 truncated), depth rejects 43, tf failures 243, confirmed objects 6, object3d 116 / pixel fallback 30, floor fits 131 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931073.909918102] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931074.909984152] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931076.005751651] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931077.005946273] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931078.005680428] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931078.636634608] [detector_node]: frames 421, map updates 146 (33 truncated), depth rejects 43, tf failures 248, confirmed objects 6, object3d 116 / pixel fallback 30, floor fits 131 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931079.106188789] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931080.105878369] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931081.106754418] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931082.105663797] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931083.106000845] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931083.603996672] [detector_node]: frames 426, map updates 154 (35 truncated), depth rejects 43, tf failures 249, confirmed objects 7, object3d 122 / pixel fallback 32, floor fits 135 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931084.205898098] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931085.205647737] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931086.206801532] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931087.305730740] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931088.305793235] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931088.602253386] [detector_node]: frames 432, map updates 158 (36 truncated), depth rejects 43, tf failures 253, confirmed objects 7, object3d 125 / pixel fallback 33, floor fits 137 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931089.305637428] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931090.305641624] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931091.305604570] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931092.406673730] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931093.405740506] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931093.602401367] [detector_node]: frames 437, map updates 161 (39 truncated), depth rejects 43, tf failures 256, confirmed objects 8, object3d 128 / pixel fallback 33, floor fits 139 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931094.405643967] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931095.405675363] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931096.405836856] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931097.505670642] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1795931098.235986400] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.58 ms, max 4.22 ms over 500 ticks
+[controller_server-6] [INFO] [1795931098.505702252] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931098.643259470] [detector_node]: frames 444, map updates 163 (41 truncated), depth rejects 43, tf failures 261, confirmed objects 8, object3d 130 / pixel fallback 33, floor fits 141 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931099.505641139] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931100.505715975] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931101.505786923] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931102.608350103] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931103.602554194] [detector_node]: frames 450, map updates 165 (43 truncated), depth rejects 43, tf failures 265, confirmed objects 8, object3d 132 / pixel fallback 33, floor fits 143 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931103.605694715] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931104.605674331] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931105.603622594] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931106.603598999] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931107.703652117] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931108.602523166] [detector_node]: frames 456, map updates 166 (44 truncated), depth rejects 43, tf failures 268, confirmed objects 8, object3d 133 / pixel fallback 33, floor fits 144 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931108.703649233] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931109.703616433] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931110.703606355] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931111.803598203] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931112.803720431] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931113.803640350] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931113.811887484] [detector_node]: frames 464, map updates 170 (46 truncated), depth rejects 43, tf failures 273, confirmed objects 8, object3d 137 / pixel fallback 33, floor fits 147 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931114.803603607] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931115.803799429] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931116.903615806] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931117.903640660] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931118.604105801] [detector_node]: frames 470, map updates 173 (47 truncated), depth rejects 43, tf failures 277, confirmed objects 8, object3d 140 / pixel fallback 33, floor fits 149 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931118.904546207] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931119.903653658] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931120.903764089] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931122.003624052] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931123.003620555] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931123.606700142] [detector_node]: frames 479, map updates 174 (47 truncated), depth rejects 43, tf failures 281, confirmed objects 8, object3d 141 / pixel fallback 33, floor fits 150 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931124.003615821] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1795931124.867613214] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.55 ms, max 5.13 ms over 500 ticks
+[controller_server-6] [INFO] [1795931125.003651504] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931126.103633367] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931127.103645343] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931128.103611201] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931128.602989313] [detector_node]: frames 487, map updates 175 (48 truncated), depth rejects 43, tf failures 284, confirmed objects 8, object3d 142 / pixel fallback 33, floor fits 151 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931129.204049140] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931130.203599962] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931131.206246505] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931132.203648162] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931133.303611229] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931133.602405515] [detector_node]: frames 493, map updates 176 (48 truncated), depth rejects 43, tf failures 289, confirmed objects 8, object3d 143 / pixel fallback 33, floor fits 152 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931134.303641402] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931135.303608517] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931136.300730352] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931137.400695428] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931138.400763127] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931138.602375658] [detector_node]: frames 501, map updates 180 (48 truncated), depth rejects 43, tf failures 293, confirmed objects 8, object3d 147 / pixel fallback 33, floor fits 156 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931139.400697843] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931140.400669796] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931141.500726701] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931142.500732945] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931143.500731376] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931143.603509919] [detector_node]: frames 507, map updates 181 (48 truncated), depth rejects 43, tf failures 298, confirmed objects 8, object3d 148 / pixel fallback 33, floor fits 157 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931144.500723755] [controller_server]: Passing new path to controller.
+[bt_navigator-11] [ERROR] [1795931144.961900594] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-11] [INFO] [1795931144.962379058] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1795931144.962668421] [bt_navigator]: Goal canceled
+[controller_server-6] [INFO] [1795931145.000697222] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-6] [INFO] [1795931145.001047868] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-6] [INFO] [1795931145.002054640] [controller_server]: Optimizer reset
+[bt_navigator-11] [INFO] [1795931145.655623250] [bt_navigator]: Begin navigating from current location (1.48, -0.57) to (0.02, -1.13)
+[controller_server-6] [INFO] [1795931145.662912980] [controller_server]: Received a goal, begin computing control effort.
+[policy_node-23] [INFO] [1795931145.666632780] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1795931145.867709632] [policy_node]: status: policy
+[controller_server-6] [INFO] [1795931146.763250317] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931147.763238632] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931148.602915160] [detector_node]: frames 512, map updates 183 (48 truncated), depth rejects 43, tf failures 302, confirmed objects 8, object3d 150 / pixel fallback 33, floor fits 158 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931148.763798444] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931149.863262619] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931150.863333519] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931151.863268670] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931152.863523011] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1795931153.296098774] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.59 ms, max 11.21 ms over 500 ticks
+[detector_node-25] [INFO] [1795931153.696437146] [detector_node]: frames 519, map updates 187 (49 truncated), depth rejects 43, tf failures 306, confirmed objects 8, object3d 153 / pixel fallback 34, floor fits 161 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931153.863284802] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931154.963215909] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931155.963272585] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931156.963259753] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931157.963237471] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931158.603401448] [detector_node]: frames 525, map updates 190 (51 truncated), depth rejects 43, tf failures 310, confirmed objects 8, object3d 156 / pixel fallback 34, floor fits 163 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931158.963987155] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931160.063222134] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931161.063218512] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931162.063243136] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931163.063242971] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931163.607148876] [detector_node]: frames 532, map updates 194 (52 truncated), depth rejects 43, tf failures 313, confirmed objects 8, object3d 160 / pixel fallback 34, floor fits 167 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931164.063255945] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931165.163338573] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931166.160482415] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931167.161470217] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931168.260757537] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931168.861694605] [detector_node]: frames 539, map updates 195 (52 truncated), depth rejects 43, tf failures 319, confirmed objects 8, object3d 161 / pixel fallback 34, floor fits 168 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931169.260469291] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931170.260509239] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931171.260493314] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931172.260463954] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931173.263588219] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931173.603380797] [detector_node]: frames 545, map updates 198 (52 truncated), depth rejects 43, tf failures 322, confirmed objects 8, object3d 164 / pixel fallback 34, floor fits 171 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931174.360914131] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931175.360490464] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931176.360674129] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931177.360444450] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931178.460466238] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931178.666697362] [detector_node]: frames 553, map updates 200 (53 truncated), depth rejects 43, tf failures 326, confirmed objects 8, object3d 165 / pixel fallback 35, floor fits 173 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931179.460685681] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931180.460471466] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1795931181.387036517] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.53 ms, max 3.63 ms over 500 ticks
+[controller_server-6] [INFO] [1795931181.560484238] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931182.560509911] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931183.560704927] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931183.605259407] [detector_node]: frames 558, map updates 200 (53 truncated), depth rejects 43, tf failures 329, confirmed objects 8, object3d 165 / pixel fallback 35, floor fits 173 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931184.560497247] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931185.562576572] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931186.560520815] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931187.660486619] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931188.603795746] [detector_node]: frames 564, map updates 201 (53 truncated), depth rejects 43, tf failures 332, confirmed objects 8, object3d 166 / pixel fallback 35, floor fits 174 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931188.661417553] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931189.660465447] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931190.660461000] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931191.760633476] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931192.761422083] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931193.608608630] [detector_node]: frames 570, map updates 203 (54 truncated), depth rejects 44, tf failures 336, confirmed objects 8, object3d 168 / pixel fallback 35, floor fits 176 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931193.760458535] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931194.760481017] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931195.757367397] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931196.857753223] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931197.857335841] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931198.695567932] [detector_node]: frames 576, map updates 205 (54 truncated), depth rejects 44, tf failures 340, confirmed objects 8, object3d 170 / pixel fallback 35, floor fits 178 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931198.857368967] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931199.857615222] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931200.957386460] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931201.957394035] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931202.957379141] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931203.602415751] [detector_node]: frames 583, map updates 205 (54 truncated), depth rejects 44, tf failures 343, confirmed objects 8, object3d 170 / pixel fallback 35, floor fits 178 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931203.957362447] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931204.957381566] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931206.060424666] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931207.057448488] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931208.057401405] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931208.645143703] [detector_node]: frames 591, map updates 206 (55 truncated), depth rejects 44, tf failures 349, confirmed objects 8, object3d 171 / pixel fallback 35, floor fits 179 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931209.057405866] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931210.157387080] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1795931210.265306713] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.56 ms, max 7.48 ms over 500 ticks
+[controller_server-6] [INFO] [1795931211.157758051] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931212.158109867] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931213.157405348] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931213.602481098] [detector_node]: frames 599, map updates 210 (57 truncated), depth rejects 44, tf failures 354, confirmed objects 8, object3d 175 / pixel fallback 35, floor fits 182 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931214.157443531] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931215.157363532] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931216.257414205] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931217.257392787] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931218.257465224] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931218.602295701] [detector_node]: frames 607, map updates 216 (63 truncated), depth rejects 44, tf failures 357, confirmed objects 8, object3d 181 / pixel fallback 35, floor fits 187 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931219.257790945] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931220.257367021] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931221.257998398] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931222.357399883] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931223.357380853] [controller_server]: Passing new path to controller.
+[detector_node-25] [INFO] [1795931223.606990004] [detector_node]: frames 615, map updates 220 (66 truncated), depth rejects 44, tf failures 362, confirmed objects 8, object3d 185 / pixel fallback 35, floor fits 190 (prior 0, last fit)
+[controller_server-6] [INFO] [1795931224.357413239] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931225.357771598] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931226.453892240] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1795931226.454531335] [controller_server]: Reached the goal!
+[controller_server-6] [INFO] [1795931226.455020150] [controller_server]: Optimizer reset
+[bt_navigator-11] [INFO] [1795931226.489521223] [bt_navigator]: Goal succeeded
+[policy_node-23] [INFO] [1795931226.795918876] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1795931227.009252651] [policy_node]: status: policy
+[policy_node-23] [INFO] [1795931227.255503276] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1795931227.430774730] [policy_node]: status: policy
+[policy_node-23] [INFO] [1795931227.697943112] [policy_node]: status: stand:stop command
+[detector_node-25] [INFO] [1795931228.603116156] [detector_node]: frames 622, map updates 226 (69 truncated), depth rejects 44, tf failures 366, confirmed objects 8, object3d 191 / pixel fallback 35, floor fits 193 (prior 0, last fit)
+[policy_node-23] [INFO] [1795931228.892306330] [policy_node]: status: policy
+[detector_node-25] [INFO] [1795931233.608991099] [detector_node]: frames 631, map updates 233 (74 truncated), depth rejects 44, tf failures 372, confirmed objects 8, object3d 198 / pixel fallback 35, floor fits 196 (prior 0, last fit)
+[policy_node-23] [INFO] [1795931234.864298222] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.47 ms, max 6.09 ms over 500 ticks
+[detector_node-25] [INFO] [1795931238.602986144] [detector_node]: frames 639, map updates 239 (78 truncated), depth rejects 44, tf failures 376, confirmed objects 8, object3d 204 / pixel fallback 35, floor fits 200 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931243.602384492] [detector_node]: frames 647, map updates 245 (78 truncated), depth rejects 44, tf failures 381, confirmed objects 8, object3d 210 / pixel fallback 35, floor fits 203 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931248.602820885] [detector_node]: frames 656, map updates 249 (80 truncated), depth rejects 44, tf failures 387, confirmed objects 8, object3d 214 / pixel fallback 35, floor fits 206 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931253.602400137] [detector_node]: frames 665, map updates 254 (82 truncated), depth rejects 44, tf failures 391, confirmed objects 8, object3d 219 / pixel fallback 35, floor fits 211 (prior 0, last fit)
+[policy_node-23] [INFO] [1795931257.343245890] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.43 ms, max 2.65 ms over 500 ticks
+[detector_node-25] [INFO] [1795931258.602545508] [detector_node]: frames 672, map updates 259 (83 truncated), depth rejects 44, tf failures 393, confirmed objects 8, object3d 224 / pixel fallback 35, floor fits 216 (prior 0, last fit)
+[gazebo-18] [INFO] [1795931262.864999827] [arm_controller]: Received new action goal
+[gazebo-18] [INFO] [1795931262.865403753] [arm_controller]: Accepted new action goal
+[policy_node-23] [INFO] [1795931263.098563938] [policy_node]: status: stand:stop command
+[detector_node-25] [INFO] [1795931263.820396234] [detector_node]: frames 679, map updates 261 (83 truncated), depth rejects 44, tf failures 398, confirmed objects 8, object3d 226 / pixel fallback 35, floor fits 218 (prior 0, last fit)
+[policy_node-23] [INFO] [1795931264.252703523] [policy_node]: status: stand:cmd_vel timeout
+[detector_node-25] [INFO] [1795931268.638339062] [detector_node]: frames 685, map updates 264 (83 truncated), depth rejects 44, tf failures 401, confirmed objects 8, object3d 229 / pixel fallback 35, floor fits 221 (prior 0, last fit)
+[gazebo-18] [INFO] [1795931270.412077564] [arm_controller]: Goal reached, success!
+[detector_node-25] [INFO] [1795931273.602484983] [detector_node]: frames 692, map updates 269 (83 truncated), depth rejects 44, tf failures 403, confirmed objects 8, object3d 234 / pixel fallback 35, floor fits 226 (prior 0, last fit)
+[parameter_bridge-22] [INFO] [1795931275.945798075] [ros_gz_bridge]: Passing message from ROS std_msgs/msg/Bool to Gazebo gz.msgs.Boolean (showing msg only once per type)
+[detector_node-25] [INFO] [1795931278.603626954] [detector_node]: frames 701, map updates 273 (83 truncated), depth rejects 44, tf failures 408, confirmed objects 8, object3d 238 / pixel fallback 35, floor fits 230 (prior 0, last fit)
+[gazebo-18] [INFO] [1795931280.185177017] [arm_controller]: Received new action goal
+[gazebo-18] [INFO] [1795931280.185257590] [arm_controller]: Accepted new action goal
+[detector_node-25] [INFO] [1795931283.603677463] [detector_node]: frames 707, map updates 275 (83 truncated), depth rejects 44, tf failures 412, confirmed objects 8, object3d 240 / pixel fallback 35, floor fits 232 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931288.603073404] [detector_node]: frames 715, map updates 278 (83 truncated), depth rejects 44, tf failures 417, confirmed objects 8, object3d 243 / pixel fallback 35, floor fits 235 (prior 0, last fit)
+[gazebo-18] NodeShared::Publish() Error: Interrupted system call
+[gazebo-18] [INFO] [1795931291.776325135] [arm_controller]: Goal reached, success!
+[detector_node-25] [INFO] [1795931293.621033123] [detector_node]: frames 723, map updates 281 (83 truncated), depth rejects 44, tf failures 422, confirmed objects 8, object3d 246 / pixel fallback 35, floor fits 238 (prior 0, last fit)
+[gazebo-18] [INFO] [1795931297.665606995] [arm_controller]: Received new action goal
+[gazebo-18] [INFO] [1795931297.665666123] [arm_controller]: Accepted new action goal
+[detector_node-25] [INFO] [1795931298.602589703] [detector_node]: frames 732, map updates 285 (83 truncated), depth rejects 44, tf failures 427, confirmed objects 8, object3d 250 / pixel fallback 35, floor fits 242 (prior 0, last fit)
+[gazebo-18] [INFO] [1795931301.457009397] [arm_controller]: Goal reached, success!
+[detector_node-25] [INFO] [1795931303.602397209] [detector_node]: frames 742, map updates 290 (83 truncated), depth rejects 44, tf failures 432, confirmed objects 8, object3d 255 / pixel fallback 35, floor fits 247 (prior 0, last fit)
+[gazebo-18] [INFO] [1795931306.721310918] [arm_controller]: Received new action goal
+[gazebo-18] [INFO] [1795931306.721368205] [arm_controller]: Accepted new action goal
+[detector_node-25] [INFO] [1795931308.602331345] [detector_node]: frames 751, map updates 295 (83 truncated), depth rejects 44, tf failures 436, confirmed objects 8, object3d 260 / pixel fallback 35, floor fits 252 (prior 0, last fit)
+[gazebo-18] [INFO] [1795931311.750302750] [arm_controller]: Goal reached, success!
+[detector_node-25] [INFO] [1795931313.653984914] [detector_node]: frames 761, map updates 300 (83 truncated), depth rejects 44, tf failures 441, confirmed objects 8, object3d 265 / pixel fallback 35, floor fits 257 (prior 0, last fit)
+[gazebo-18] [INFO] [1795931314.818231417] [arm_controller]: Received new action goal
+[gazebo-18] [INFO] [1795931314.818324950] [arm_controller]: Accepted new action goal
+[detector_node-25] [INFO] [1795931318.602475180] [detector_node]: frames 770, map updates 305 (83 truncated), depth rejects 44, tf failures 445, confirmed objects 8, object3d 270 / pixel fallback 35, floor fits 262 (prior 0, last fit)
+[gazebo-18] [INFO] [1795931318.890038649] [arm_controller]: Goal reached, success!
+[gazebo-18] [INFO] [1795931320.711923283] [arm_controller]: Received new action goal
+[gazebo-18] [INFO] [1795931320.711990255] [arm_controller]: Accepted new action goal
+[detector_node-25] [INFO] [1795931323.601993784] [detector_node]: frames 779, map updates 309 (83 truncated), depth rejects 44, tf failures 450, confirmed objects 8, object3d 274 / pixel fallback 35, floor fits 266 (prior 0, last fit)
+[gazebo-18] [INFO] [1795931325.695993995] [arm_controller]: Goal reached, success!
+[detector_node-25] [INFO] [1795931328.602886765] [detector_node]: frames 788, map updates 312 (83 truncated), depth rejects 44, tf failures 456, confirmed objects 8, object3d 277 / pixel fallback 35, floor fits 269 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931333.602396376] [detector_node]: frames 797, map updates 316 (83 truncated), depth rejects 44, tf failures 461, confirmed objects 8, object3d 281 / pixel fallback 35, floor fits 273 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931338.602087803] [detector_node]: frames 806, map updates 319 (83 truncated), depth rejects 44, tf failures 467, confirmed objects 8, object3d 284 / pixel fallback 35, floor fits 276 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931343.602294590] [detector_node]: frames 816, map updates 323 (83 truncated), depth rejects 44, tf failures 473, confirmed objects 8, object3d 288 / pixel fallback 35, floor fits 280 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931348.618649395] [detector_node]: frames 825, map updates 326 (83 truncated), depth rejects 44, tf failures 479, confirmed objects 8, object3d 291 / pixel fallback 35, floor fits 283 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931353.746511463] [detector_node]: frames 834, map updates 330 (83 truncated), depth rejects 44, tf failures 484, confirmed objects 8, object3d 295 / pixel fallback 35, floor fits 287 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931358.804039260] [detector_node]: frames 843, map updates 334 (83 truncated), depth rejects 44, tf failures 489, confirmed objects 8, object3d 299 / pixel fallback 35, floor fits 291 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931363.602164602] [detector_node]: frames 851, map updates 337 (83 truncated), depth rejects 44, tf failures 494, confirmed objects 8, object3d 302 / pixel fallback 35, floor fits 294 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931368.602515116] [detector_node]: frames 860, map updates 342 (83 truncated), depth rejects 44, tf failures 498, confirmed objects 8, object3d 307 / pixel fallback 35, floor fits 299 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931373.840188334] [detector_node]: frames 869, map updates 345 (83 truncated), depth rejects 44, tf failures 504, confirmed objects 8, object3d 310 / pixel fallback 35, floor fits 302 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931378.602298233] [detector_node]: frames 877, map updates 349 (83 truncated), depth rejects 44, tf failures 508, confirmed objects 8, object3d 314 / pixel fallback 35, floor fits 306 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931383.602650894] [detector_node]: frames 886, map updates 355 (83 truncated), depth rejects 44, tf failures 511, confirmed objects 8, object3d 320 / pixel fallback 35, floor fits 312 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931388.603317945] [detector_node]: frames 892, map updates 357 (83 truncated), depth rejects 44, tf failures 515, confirmed objects 8, object3d 322 / pixel fallback 35, floor fits 314 (prior 0, last fit)
+[detector_node-25] [INFO] [1795931393.853743354] [detector_node]: frames 897, map updates 359 (83 truncated), depth rejects 44, tf failures 518, confirmed objects 8, object3d 324 / pixel fallback 35, floor fits 316 (prior 0, last fit)
