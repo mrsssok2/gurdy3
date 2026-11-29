@@ -34,7 +34,9 @@ def no_token(out):
 
 
 def test_full_flow_cone_then_fetch_x15(tmp_path):
-    out, ev, md, log = run(tmp_path)
+    node = ROOT / "ros2_ws/src/gurdy_perception/gurdy_perception/detector_node.py"
+    before = node.read_text()                       # the dry run must never edit the runtime detector (was: hard-coded det_v31_s,
+    out, ev, md, log = run(tmp_path)                # which broke when the real overnight_1128 run switched it to det_v32_s)
     assert [e["block"] for e in ev if e["type"] == "block_start"] == ["cone", "fetch"]
     st = [json.loads(x)["stage"] for x in (out / "cone/stages.jsonl").read_text().splitlines()]
     assert st == ["make", "render", "train", "eval", "report", "decide"]
@@ -42,7 +44,7 @@ def test_full_flow_cone_then_fetch_x15(tmp_path):
     assert "**all** | **15/15**" in md and "Decision: runtime detector = `det_v31_s`" in md and "kept det_v31_s" in md
     assert "det_v32_s on COLOURED cones (v3.2 test sets) | 83.0 %" in md
     no_token(out)
-    assert 'DEFAULT_MODEL = "det_v31_s.onnx"' in (ROOT / "ros2_ws/src/gurdy_perception/gurdy_perception/detector_node.py").read_text()
+    assert node.read_text() == before
 
 
 def test_switch_decision_is_reported(tmp_path):
