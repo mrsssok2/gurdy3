@@ -1,0 +1,439 @@
+[
+ {
+  "model": "qwen3:1.7b",
+  "n": 46,
+  "ok": 21,
+  "by_type": {
+   "object goal": "1/5",
+   "room with X": "1/6",
+   "sequential": "2/4",
+   "past / through": "4/6",
+   "relational": "5/9",
+   "negation": "3/7",
+   "failure": "1/5",
+   "not nav": "4/4"
+  },
+  "calls": 43,
+  "failures": 0,
+  "rejected": 23,
+  "keyword_used": 0,
+  "rows": [
+   {
+    "id": "o01",
+    "text": "go to the red barrel",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"barrel\", \"color\": \"red\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "o02",
+    "text": "take me to the mannequin",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"mannequin\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "o03",
+    "text": "walk over to the extinguisher",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"fire_extinguisher\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "o04",
+    "text": "head to the blue box",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "through door A-B; stop at the blue box in room B (the office)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"box\", \"color\": \"blue\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "o05",
+    "text": "go and stand at the toolbox",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"toolbox\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "w01",
+    "text": "go to the room with the red barrel",
+    "ok": false,
+    "why": "error UNKNOWN_ROOM: There is no such room on this map. The rooms are room A (the hallway), room B (the office), room C (the living room), room D (the kitchen).",
+    "error": "UNKNOWN_ROOM",
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"barrel\", \"color\": \"red\"}}}, {\"action\": \"enter\", \"target\": {\"room_with\": {\"class\": \"barrel\"}}}], \"avoid\": [\"room X\"]}"
+   },
+   {
+    "id": "w02",
+    "text": "take me into the room that has the extinguisher",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"enter\", \"target\": {\"room_with\": {\"class\": \"fire_extinguisher\"}}}], \"avoid\": [\"room A\"]}"
+   },
+   {
+    "id": "w03",
+    "text": "go to the room with the blue barrel",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"barrel\", \"color\": \"blue\", \"in_room\": \"room with the blue barrel\"}}}], \"avoid\": [\"room with the blue barrel\"]}"
+   },
+   {
+    "id": "w04",
+    "text": "find your way to the room with the yellow box",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"box\", \"color\": \"yellow\"}}}], \"avoid\": [\"room with the yellow box\"]}"
+   },
+   {
+    "id": "w05",
+    "text": "go to the room with the cone",
+    "ok": true,
+    "why": "error AMBIGUOUS (expected AMBIGUOUS)",
+    "error": "AMBIGUOUS",
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"traffic_cone\"}}}, {\"action\": \"enter\", \"target\": {\"room_with\": {\"class\": \"traffic_cone\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "w06",
+    "text": "go to the room with the toolbox, but stay out of room C",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"room_with\": {\"class\": \"toolbox\"}}}, {\"action\": \"enter\", \"target\": {\"room\": \"room X\"}}], \"avoid\": [\"room C\"]}"
+   },
+   {
+    "id": "q01",
+    "text": "go to room B, then room D",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"room\": \"room B\"}}, {\"action\": \"pass\", \"target\": {\"room\": \"room D\"}}], \"avoid\": []}"
+   },
+   {
+    "id": "q02",
+    "text": "first walk into room C and then go to the toolbox",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"enter\", \"target\": {\"room\": \"room C\"}}, {\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"toolbox\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "q03",
+    "text": "visit room B and afterwards stop next to the mannequin",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "through door A-B; into room B (the office); through door B-D; stop at the mannequin in room D (the kitchen)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"enter\", \"target\": {\"room\": \"room B\"}}, {\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"mannequin\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "q04",
+    "text": "go to room C, then to room D, and finish in room B",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "through door C-A; go past room C (the living room); through door D-C; go past room D (the kitchen); through door B-D; stop at room B (the office)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"room\": \"room C\"}}, {\"action\": \"pass\", \"target\": {\"room\": \"room D\"}}, {\"action\": \"stop\", \"target\": {\"room\": \"room B\"}}], \"avoid\": []}"
+   },
+   {
+    "id": "p01",
+    "text": "go past the blue box into room D",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "through door A-B; go past the blue box in room B (the office); through door B-D; into room D (the kitchen)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"box\", \"color\": \"blue\"}}}, {\"action\": \"enter\", \"target\": {\"room\": \"room D\"}}], \"avoid\": []}"
+   },
+   {
+    "id": "p02",
+    "text": "walk past the extinguisher and into room D",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "through door C-A; go past the fire extinguisher in room C (the living room); through door D-C; into room D (the kitchen)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"fire_extinguisher\"}}}, {\"action\": \"enter\", \"target\": {\"room\": \"room D\"}}], \"avoid\": []}"
+   },
+   {
+    "id": "p03",
+    "text": "go past the cone in room A and then into room B",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"traffic_cone\"}}}, {\"action\": \"enter\", \"target\": {\"room\": \"room B\"}}], \"avoid\": []}"
+   },
+   {
+    "id": "p04",
+    "text": "go past the red box, then to the blue barrel",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "go past the red box in room A (the hallway); through door A-B; into the blue barrel in room B (the office)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"box\", \"color\": \"red\"}}}, {\"action\": \"enter\", \"target\": {\"object\": {\"class\": \"barrel\", \"color\": \"blue\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "p05",
+    "text": "go through room B to the red barrel",
+    "ok": false,
+    "why": "rooms ['room A', 'room B', 'room D'] goal {'kind': 'room', 'room': 'room D'} (expected ['room A', 'room B', 'room D'] ('point', 'room D'))",
+    "error": null,
+    "summary": "through door A-B; go past room B (the office); through door B-D; into room D (the kitchen) (with the red barrel)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"room\": \"room B\"}}, {\"action\": \"enter\", \"target\": {\"room_with\": {\"class\": \"barrel\", \"color\": \"red\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "p06",
+    "text": "go past the barrel into room C",
+    "ok": true,
+    "why": "error AMBIGUOUS (expected AMBIGUOUS)",
+    "error": "AMBIGUOUS",
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"barrel\"}}}, {\"action\": \"enter\", \"target\": {\"room\": \"room C\"}}], \"avoid\": []}"
+   },
+   {
+    "id": "r01",
+    "text": "stop to the left of the blue barrel",
+    "ok": true,
+    "why": "error NO_FREE_SPOT (expected NO_FREE_SPOT)",
+    "error": "NO_FREE_SPOT",
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"relation\": \"left_of\", \"of\": [{\"class\": \"barrel\", \"color\": \"blue\"}]}}], \"avoid\": []}"
+   },
+   {
+    "id": "r08",
+    "text": "stop to the left of the mannequin",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "through door A-B; through door B-D; stop left of the mannequin in room D (the kitchen)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"relation\": \"left_of\", \"of\": [{\"class\": \"mannequin\"}]}}], \"avoid\": []}"
+   },
+   {
+    "id": "r02",
+    "text": "wait to the right of the mannequin",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"relation\": \"right_of\", \"of\": [{\"class\": \"mannequin\"}]}}], \"avoid\": []}"
+   },
+   {
+    "id": "r03",
+    "text": "go between the mannequin and the toolbox",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "through door C-A; through door D-C; stop between the mannequin in room D (the kitchen) and the toolbox in room D (the kitchen)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"relation\": \"between\", \"of\": [{\"class\": \"mannequin\"}, {\"class\": \"toolbox\"}]}}], \"avoid\": []}"
+   },
+   {
+    "id": "r04",
+    "text": "stand behind the yellow box",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "through door C-A; go past the yellow box in room C (the living room); stop behind the yellow box in room C (the living room)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"box\", \"color\": \"yellow\"}}}, {\"action\": \"stop\", \"target\": {\"relation\": \"behind\", \"of\": [{\"class\": \"box\"}]}}], \"avoid\": []}"
+   },
+   {
+    "id": "r09",
+    "text": "stand behind the mannequin",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "through door A-B; through door B-D; go past the mannequin in room D (the kitchen); stop behind the mannequin in room D (the kitchen)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"mannequin\"}}}, {\"action\": \"stop\", \"target\": {\"relation\": \"behind\", \"of\": [{\"class\": \"mannequin\"}]}}], \"avoid\": []}"
+   },
+   {
+    "id": "r05",
+    "text": "go in front of the red barrel",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"barrel\", \"color\": \"red\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "r06",
+    "text": "go next to the extinguisher",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"relation\": \"next_to\", \"of\": [{\"class\": \"fire_extinguisher\"}]}}], \"avoid\": []}"
+   },
+   {
+    "id": "r07",
+    "text": "park between the red box and the cone",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"relation\": \"between\", \"of\": [{\"class\": \"box\", \"color\": \"red\"}, {\"class\": \"traffic_cone\"}]}}], \"avoid\": []}"
+   },
+   {
+    "id": "n01",
+    "text": "go to room D but avoid room B",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "through door C-A; through door D-C; go past room D (the kitchen); stop at room D (the kitchen)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"room\": \"room D\"}}, {\"action\": \"stop\", \"target\": {\"room\": \"room D\"}}], \"avoid\": [\"room B\"]}"
+   },
+   {
+    "id": "n02",
+    "text": "take me to the mannequin without going through room C",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"mannequin\"}}}], \"avoid\": [\"room C\"]}"
+   },
+   {
+    "id": "n03",
+    "text": "go to the red barrel and stay out of room C",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "through door A-B; through door B-D; go past the red barrel in room D (the kitchen); stop in front of the red barrel in room D (the kitchen)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"barrel\", \"color\": \"red\"}}}, {\"action\": \"stop\", \"target\": {\"relation\": \"in_front_of\", \"of\": [{\"class\": \"barrel\", \"color\": \"red\"}]}}], \"avoid\": [\"room C\"]}"
+   },
+   {
+    "id": "n04",
+    "text": "go to room B, don't go through room C",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": "through door A-B; go past room B (the office); stop at room B (the office)",
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"room\": \"room B\"}}, {\"action\": \"stop\", \"target\": {\"room\": \"room B\"}}], \"avoid\": [\"room C\"]}"
+   },
+   {
+    "id": "n05",
+    "text": "go to room D avoiding room B and room C",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"room\": \"room D\"}}, {\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"barrel\"}}}], \"avoid\": [\"room B\", \"room C\"]}"
+   },
+   {
+    "id": "n06",
+    "text": "go to the blue barrel but avoid room B",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"barrel\", \"color\": \"blue\"}}}, {\"action\": \"enter\", \"target\": {\"room\": \"room X\"}}], \"avoid\": [\"room B\"]}"
+   },
+   {
+    "id": "n07",
+    "text": "go to room C without going through room A",
+    "ok": false,
+    "why": "error IMPOSSIBLE: You asked me to avoid room A (the hallway), but room A (the hallway) is in room A (the hallway).",
+    "error": "IMPOSSIBLE",
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"room\": \"room A\"}}, {\"action\": \"enter\", \"target\": {\"room\": \"room C\"}}], \"avoid\": [\"room A\"]}"
+   },
+   {
+    "id": "f01",
+    "text": "go to the chair",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"chair\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "f02",
+    "text": "go to the green barrel",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"barrel\", \"color\": \"green\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "f03",
+    "text": "go to the cone",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"traffic_cone\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "f04",
+    "text": "go to room E",
+    "ok": true,
+    "why": "error UNKNOWN_ROOM (expected UNKNOWN_ROOM)",
+    "error": "UNKNOWN_ROOM",
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"enter\", \"target\": {\"room\": \"room E\"}}], \"avoid\": []}"
+   },
+   {
+    "id": "f05",
+    "text": "go over to the box",
+    "ok": false,
+    "why": "no plan (rejected / not routed)",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"box\"}}}], \"avoid\": []}"
+   },
+   {
+    "id": "x01",
+    "text": "what is in room B?",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": null,
+    "raw": null
+   },
+   {
+    "id": "x02",
+    "text": "find the red box",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": null,
+    "raw": null
+   },
+   {
+    "id": "x03",
+    "text": "how much battery do I have",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": null,
+    "raw": null
+   },
+   {
+    "id": "x04",
+    "text": "stop",
+    "ok": true,
+    "why": "",
+    "error": null,
+    "summary": null,
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"barrel\"}}}], \"avoid\": []}"
+   }
+  ],
+  "latency_p50_s": 0.513,
+  "latency_p95_s": 0.782
+ }
+]
