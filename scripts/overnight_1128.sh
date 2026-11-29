@@ -24,7 +24,9 @@ source scripts/gpu_lock.sh && gpu_lock_acquire "gurdy3:$(basename "$0")" || exit
 OUT=""
 while [ $# -gt 0 ]; do case "$1" in --out) OUT=$2; shift ;; *) echo "unknown argument $1 (--out DIR)"; exit 2 ;; esac; shift; done
 OUT=${OUT:-docs/results/data/overnight_1128}
-SUMMARY_MD=docs/results/overnight_1128.md; [ "${DRY_RUN:-0}" = 1 ] && SUMMARY_MD=$OUT/summary.md
+SUMMARY_MD=${SUMMARY_MD:-docs/results/overnight_1128.md}; [ "${DRY_RUN:-0}" = 1 ] && SUMMARY_MD=$OUT/summary.md
+# targeted retest (2026-11-29): ONLY="id id ..." runs just those fetch tries of the plan; SUMMARY_MD= another summary file;
+# NO_COMMIT=1 = results stay on disk (no commit / push). Defaults unchanged.
 PLAN=docs/results/data/overnight_1127/plan.json
 TRY_TIMEOUT_S=${TRY_TIMEOUT_S:-1800}; DEADLINE_S=$(python3 -c "print(int(float('${DEADLINE_H:-10}') * 3600))")
 FETCH_UNIT_S=$(( TRY_TIMEOUT_S + 600 ))                       # worst case per try: starts (~2 min each) + the try + stop
@@ -52,7 +54,8 @@ finish() {
   stop_stack
   python3 scripts/overnight_1128_report.py "$OUT" --out "$SUMMARY_MD" > /dev/null 2>>"$LOG" && log "summary: $SUMMARY_MD"
   log "end after $(( $(elapsed) / 60 )) min; docker ps: $(docker ps -q | wc -l) containers"
-  if [ "${DRY_RUN:-0}" != 1 ]; then
+  if [ "${DRY_RUN:-0}" != 1 ] && [ "${NO_COMMIT:-0}" = 1 ]; then log "NO_COMMIT=1: results left on disk ($OUT, $SUMMARY_MD)"; fi
+  if [ "${DRY_RUN:-0}" != 1 ] && [ "${NO_COMMIT:-0}" != 1 ]; then
     local extra=(); for f in docs/results/phase9b_v31_vs_v32.md docs/results/phase9b_recall_by_distance_det_v32_s.md \
         docs/results/phase9b_v32_eval_*.md docs/results/phase9b_v31_eval_synth_v32_*.md models/detector/det_v32_s.json "$CONE_OUTD" \
         ros2_ws/src/gurdy_perception/gurdy_perception/detector_node.py; do
@@ -149,6 +152,7 @@ if [ "${SKIP_FETCH:-0}" != 1 ]; then
   FAILS=0
   mapfile -t IDS < <(python3 -c "import json;print('\n'.join(p['id'] for p in json.load(open('$PLAN'))['placements']))")
   for id in "${IDS[@]}"; do
+    if [ -n "${ONLY:-}" ] && [[ " $ONLY " != *" $id "* ]]; then continue; fi
     if grep -qs "\"id\": \"$id\", .*\"status\": \"ran\"" "$OUT/fetch/tries.jsonl"; then log "b) $id: done before (resume), skipped"; continue; fi
     if [ $FAILS -ge 3 ]; then event block_skip block=fetch reason="3 failed stack starts in a row" at="$id"; log "b) skipped from $id: 3 failed starts in a row"; break; fi
     if ! fits $(( FETCH_UNIT_S + A_END_S )); then event block_skip block=fetch reason="deadline" at="$id"; log "b) skipped from $id: deadline"; break; fi

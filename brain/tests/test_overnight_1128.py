@@ -111,3 +111,11 @@ def test_apply_switches_and_keeps_the_rollback(tmp_path, monkeypatch):
     assert D.apply("det_v32_s") is True
     txt = node.read_text()
     assert 'DEFAULT_MODEL = "det_v32_s.onnx"' in txt and "rollback: model:=det_v31_s.onnx" in txt and txt.endswith("y = 2\n")
+
+
+def test_only_runs_the_named_tries_and_skip_cone(tmp_path):
+    ids = "small_box_1 mini_cone_1 mini_cone_3 mini_toolbox_1 mini_toolbox_2 mini_toolbox_3"     # the 2026-11-29 targeted retest
+    out, ev, md, log = run(tmp_path, ONLY=ids, SKIP_CONE=1)
+    assert sorted(t["id"] for t in tries(out)) == sorted(ids.split())          # in plan order
+    assert [e["block"] for e in ev if e["type"] == "block_start"] == ["fetch"]
+    assert "**all** | **6/6**" in md
