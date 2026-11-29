@@ -63,7 +63,7 @@ docker compose --profile moveit run --rm -T --name gurdy3_agent "${PORTS[@]}" "$
   FETCH_LAUNCH=""; FETCH_ARGS=""; [ "$FETCH" = true ] && FETCH_LAUNCH="arm:=true object3d:=true" && FETCH_ARGS="--fetch ${FETCH_EXTRA:-}"
   [ "$FETCH" = true ] && [ "${DETECTOR_LOG:-true}" = true ] && FETCH_LAUNCH="$FETCH_LAUNCH detector_log:=/tmp/chat/sightings.jsonl"
   [ -n "${DETECTOR_TTL:-}" ] && FETCH_LAUNCH="$FETCH_LAUNCH detector_ttl:=$DETECTOR_TTL"
-  [ "${DETECTOR_FRAMES:-false}" = true ] && FETCH_LAUNCH="$FETCH_LAUNCH detector_frames:=/tmp/chat/frames"   # body RGB frames for VLM replay (default off)     # A/B of the track memory (default: node 30 s)
+  [ "${DETECTOR_FRAMES:-false}" = true ] && FETCH_LAUNCH="$FETCH_LAUNCH detector_frames:=/tmp/chat/frames"   # body RGB frames for VLM replay (default off)     # A/B of the track memory (default: node 60 s)
   [ "$VLN" = true ] && FETCH_ARGS="$FETCH_ARGS --vln"
   start_nav_stack /tmp/chat gui:=$GUI world:=$WORLD $FETCH_LAUNCH perception:=true estop_gate:=true target_frame:=map nav:=localization map:=$MAP_NAME navigation:=true controller:=policy odom_source:=ground_truth > /tmp/chat/start.log 2>&1 < /dev/null \
     || { echo "Nav2 never became ready (see /tmp/chat/launch.log)"; exit 1; }

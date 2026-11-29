@@ -4,7 +4,8 @@ settings and grade every confirmed track against lab4_fetch ground truth (+ the 
 Same sightings for every setting, so they compare like for like (2026-11-28: the red cube was detected 11x but never
 confirmed). CPU only.
 
-    python3 vision/replay_fetch_sightings.py RUN_DIR [RUN_DIR ...]      RUN_DIR = .../<run>/ with fetch/tries.jsonl
+    python3 vision/replay_fetch_sightings.py RUN_DIR [RUN_DIR ...]      RUN_DIR = .../<run>/ with fetch/tries.jsonl, or a demo-bring
+                                                                        run dir (result.json + raw/chat/sightings.jsonl)
 """
 import json
 import math
@@ -27,9 +28,25 @@ SETTINGS = [
 TRUNC_W = 0.25                       # detector_node truncated_weight
 
 
+def demo_try(p):
+    """A demo-bring run dir (result.json + raw/chat/sightings.jsonl, objects at their lab4_fetch places): a pseudo try whose target is
+    the GT object named by the command's colour + class word (e.g. 'bring me the blue can' -> blue_can)."""
+    r = json.loads((p / "result.json").read_text())
+    words = r["command"].lower().split()
+    word_cls = {"can": "can", "cube": "small_box", "toolbox": "mini_toolbox", "cone": "mini_cone", "extinguisher": "mini_extinguisher"}
+    cls = next((word_cls[w] for w in words if w in word_cls), None)
+    o = next(o for o in GT if o["class"] == cls and o["color"] in words)
+    x, y = r["object_before"][:2]
+    return {"id": p.name, "model": o["model"], "can_before": f"{x} {y}", "command": r["command"]}
+
+
 def runs(paths):
     for p in paths:
         p = Path(p)
+        if (p / "result.json").exists() and (p / "raw/chat/sightings.jsonl").exists():
+            log = p / "raw/chat/sightings.jsonl"
+            yield p.parent.name, demo_try(p), [json.loads(x) for x in log.read_text().splitlines() if x.strip()]
+            continue
         for tr in (p / "fetch").glob("tries.jsonl"):
             for line in tr.read_text().splitlines():
                 t = json.loads(line)
