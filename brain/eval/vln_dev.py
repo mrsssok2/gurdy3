@@ -157,14 +157,16 @@ def run(planner: VLNPlanner, verbose=True) -> dict:
         by[g][0] += ok
         by[g][1] += 1
         rows.append({"id": cid, "text": text, "ok": ok, "why": why, "error": p.error if p else None,
-                     "summary": p.summary if p and p.ok else None, "raw": planner.last_raw})
+                     "summary": p.summary if p and p.ok else None, "raw": planner.last_raw,
+                     "raw_model": getattr(planner, "last_raw_model", None), "repaired": bool(p and getattr(p, "repaired", False))})
         if verbose and not ok:
             print(f"  WRONG {cid} {text!r}: {why}\n        raw {planner.last_raw!r}")
     names = {"o": "object goal", "w": "room with X", "q": "sequential", "p": "past / through", "r": "relational",
              "n": "negation", "f": "failure", "x": "not nav"}
     out = {"n": len(DEV), "ok": n_ok, "by_type": {names[k]: f"{v[0]}/{v[1]}" for k, v in by.items()},
            "calls": planner.calls, "failures": planner.failures, "rejected": planner.rejected,
-           "keyword_used": getattr(planner, "keyword_used", 0), "rows": rows}
+           "keyword_used": getattr(planner, "keyword_used", 0), "repaired": getattr(planner, "repaired", 0),
+           "repair_final_pass": bool(getattr(planner, "repair_final_pass", False)), "rows": rows}
     lat = sorted(getattr(planner, "latencies", []) or [])
     if lat:                                      # model calls only (the keyword parser takes no measurable time)
         out["latency_p50_s"] = round(lat[len(lat) // 2], 3)
@@ -241,6 +243,7 @@ def main(argv=None) -> int:
     ap.add_argument("--keyword", action="store_true", help="the keyword parser alone (no model; brain/vln/keyword.py)")
     ap.add_argument("--no-fallback", action="store_true", help="model runs: no keyword fallback (the model alone)")
     ap.add_argument("--mock", action="store_true", help="end to end through the agent on the lab4 mock backend")
+    ap.add_argument("--repair-final-pass", action="store_true", help="validator repair: a final 'pass' on an object -> 'stop' (default off)")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     res = []
@@ -257,6 +260,7 @@ def main(argv=None) -> int:
         for m in a.model or ["gurdy-sft-400"]:
             print(f"== {m}")
             pl = VLNPlanner(model=m, fallback=not a.no_fallback)
+            pl.repair_final_pass = a.repair_final_pass
             r = run(pl)
             if pl.calls and pl.failures == pl.calls:
                 print(f"!! every call failed: is Ollama running at {pl.llm.host} with {m!r}?", file=sys.stderr)

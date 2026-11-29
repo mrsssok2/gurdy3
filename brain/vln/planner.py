@@ -77,6 +77,9 @@ class VLNPlanner:
         self.llm = llm or None                              # False -> keyword only
         self.fallback = fallback
         self.pass_through = False                           # executor flag (brain/vln/executor.py), default off
+        self.repair_final_pass = False                      # validator repair of a final 'pass' (brain/vln/plan.py), default off
+        self.repaired = 0
+        self.last_raw_model = None                          # the model's own JSON when a repair changed it (last_raw = the repaired one)
         self.calls = self.failures = self.rejected = self.keyword_used = 0
         self.latencies: list[float] = []
         self.last_raw = None
@@ -121,10 +124,15 @@ class VLNPlanner:
         finally:
             self.latencies.append(time.perf_counter() - t0)
         self.last_raw = raw
+        self.last_raw_model = None
         try:
-            p = validate(raw, text, world)
+            p = validate(raw, text, world, repair_final_pass=self.repair_final_pass)
         except Exception:                                   # noqa: BLE001
             p = None
+        if p is not None and p.repaired:                    # the executor's re-plan validates last_raw again: give it the repaired JSON
+            from .plan import repair_final_pass_of
+            self.repaired += 1
+            self.last_raw_model, self.last_raw = raw, json.dumps(repair_final_pass_of(raw))
         if p is None or (not p.ok and not p.answered):
             self.rejected += 1
             self.last_plan = p

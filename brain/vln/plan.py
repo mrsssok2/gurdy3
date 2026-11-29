@@ -132,6 +132,7 @@ class Plan:
     notes: list = field(default_factory=list)
     source: str = ""                       # "llm" | "keyword": which parser produced the JSON (set by VLNPlanner)
     goal_landmark: dict | None = None      # "the room with the red barrel": the object that defines the goal room (re-observed)
+    repaired: bool = False                 # validate(repair_final_pass=True) turned a final "pass" into "stop" (see repair_final_pass)
 
     @property
     def answered(self) -> bool:
@@ -291,7 +292,43 @@ def landmark_clearance(o, world) -> float:
     return 0.4 + world.margin + world.sigma_k * o.get("sigma", 0.0)
 
 
-def validate(raw, text: str, world: VLNWorld) -> Plan:
+def repair_final_pass(d):
+    """The deterministic repair (2026-11-29, VLN step 1): both DEV models end "go to the red barrel" with a `pass` step, which the
+    schema rejects (a walk must end somewhere: 28 of 30 BAD_SCHEMA rejections, docs/results/vln_planner_dev.md). Only a FINAL
+    `pass` whose target is exactly one object becomes `stop` near that object; anything else -> None (no repair)."""
+    if not isinstance(d, dict) or not isinstance(d.get("steps"), list) or not d["steps"]:
+        return None
+    last = d["steps"][-1]
+    if not isinstance(last, dict) or last.get("action") != "pass" or not isinstance(last.get("target"), dict) \
+            or set(last["target"]) != {"object"}:
+        return None
+    fixed = json.loads(json.dumps(d))
+    fixed["steps"][-1]["action"] = "stop"
+    return fixed
+
+
+def validate(raw, text: str, world: VLNWorld, repair_final_pass: bool = False) -> Plan:
+    """repair_final_pass (default off): if the plan ends with a `pass` on an object, validate it with that step as `stop`; the
+    repair is KEPT ONLY when the repaired plan is fully valid (ok). Any other verdict on the repaired plan (an answered IMPOSSIBLE
+    because the object is in an avoided room, NOT_FOUND, AMBIGUOUS, a rejection) -> the ORIGINAL plan's verdict is returned, so a
+    repair can never turn a rejected plan into a walk the user did not ask for, nor into an answer instead of the fallback."""
+    if repair_final_pass:
+        fixed = repair_final_pass_of(raw)
+        if fixed is not None:
+            p = _validate(fixed, text, world)
+            if p.ok:
+                p.repaired = True
+                p.notes.append("repaired: the plan's final 'pass' became 'stop' near the same landmark")
+                return p
+    return _validate(raw, text, world)
+
+
+def repair_final_pass_of(raw):
+    d = _json(raw)
+    return None if d is None else repair_final_pass(d)
+
+
+def _validate(raw, text: str, world: VLNWorld) -> Plan:
     d = _json(raw)
     if d is None:
         return _reject("BAD_JSON")

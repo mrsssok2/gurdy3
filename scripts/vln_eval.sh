@@ -7,6 +7,7 @@
 #                                                          # confirmation by the live detector)
 #   SAVE_FRAMES=1 ...                                      # also save body RGB frames per episode (logs/<id>.attemptN.stack/frames; VLM replay)
 #   PASS_THROUGH=1 ...                                     # do not stop at intermediate waypoints (executor flag, default off)
+#   REPAIR_FINAL_PASS=1 ...                                # validator repair: a final 'pass' on an object -> 'stop' (default off)
 #   ONLY=id1,id2  ATTEMPTS=3  WALL_MIN=600  WALL_FACTOR=4  GUI=false  RUN_DIR=brain/runs/vln_eval/<ts> (resume: valid episodes skipped)
 # Holds the shared GPU lock (scripts/gpu_lock.sh) for the WHOLE batch. Refuses to start when `docker ps` is not empty.
 # Builds the colcon workspace in the container first if the world is not installed (a fresh worktree has no ros2_ws/install;
@@ -72,13 +73,14 @@ if [ "${SKIP_BUILD:-0}" != 1 ] && ! world_installed "$INSTALL_DIR"; then
 fi
 OLLAMA_ARG=""
 [ "${PASS_THROUGH:-0}" = 1 ] && OLLAMA_ARG="--pass-through"          # (extra runner args travel in the same variable)
+[ "${REPAIR_FINAL_PASS:-0}" = 1 ] && OLLAMA_ARG="$OLLAMA_ARG --repair-final-pass"
 if [ "$MODEL" != keyword ]; then
   . scripts/lib_ollama.sh
   ollama_prepare "$MODEL" > "$RUN/ollama_prepare.log" 2>&1 || { cat "$RUN/ollama_prepare.log"; log "no usable Ollama for $MODEL"; exit 1; }
   OLLAMA_ARG="$OLLAMA_ARG --ollama $MODEL"
 fi
 cat > "$RUN/meta.json" <<JSON
-{"started": "$(date -u +%FT%TZ)", "commit": "$(git rev-parse --short HEAD 2>/dev/null)", "dirty": $(git status --porcelain 2>/dev/null | grep -q . && echo true || echo false), "suite": "$SUITE_FILE", "world": "$WORLD", "model": "$MODEL", "landmarks": "$LANDMARKS", "pass_through": ${PASS_THROUGH:-0}, "episodes": $N, "attempts_max": $ATTEMPTS}
+{"started": "$(date -u +%FT%TZ)", "commit": "$(git rev-parse --short HEAD 2>/dev/null)", "dirty": $(git status --porcelain 2>/dev/null | grep -q . && echo true || echo false), "suite": "$SUITE_FILE", "world": "$WORLD", "model": "$MODEL", "landmarks": "$LANDMARKS", "pass_through": ${PASS_THROUGH:-0}, "repair_final_pass": ${REPAIR_FINAL_PASS:-0}, "episodes": $N, "attempts_max": $ATTEMPTS}
 JSON
 trap 'docker rm -f gurdy3_vln_eval >/dev/null 2>&1; log "exiting"' EXIT
 log "VLN eval: $N episodes of $SUITE_FILE, world $WORLD, model $MODEL, landmarks $LANDMARKS, run dir $RUN"

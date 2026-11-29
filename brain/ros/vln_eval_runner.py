@@ -138,6 +138,7 @@ def main() -> None:
     ap.add_argument("--ollama", default=None, help="VLN plan model (+ keyword fallback); default: the keyword parser alone")
     ap.add_argument("--landmarks", choices=("gt", "map"), default="gt")
     ap.add_argument("--pass-through", action="store_true", help="do not stop at intermediate waypoints (brain/vln/executor.py, default off)")
+    ap.add_argument("--repair-final-pass", action="store_true", help="validator repair of a final 'pass' -> 'stop' (brain/vln/plan.py, default off)")
     ap.add_argument("--ready-s", type=float, default=90.0); ap.add_argument("--hang-s", type=float, default=90.0)
     a = ap.parse_args()
     suite = G.load_suite(a.suite)
@@ -163,6 +164,7 @@ def main() -> None:
             from ..vln.planner import VLNPlanner
             planner = VLNPlanner(model=a.ollama) if a.ollama else VLNPlanner(False)
             planner.pass_through = a.pass_through
+            planner.repair_final_pass = a.repair_final_pass
             rec = EpisodeRunner(port, be, port.gt_pose, G.gt_objects(suite), a.landmarks, planner, hang_s=a.hang_s).run(ep)
             rec["ready"] = ready
             code = {"sim_hang": 3, "error": 4}.get(rec["status"], 0)
