@@ -6,7 +6,7 @@
 # after a power cut, unlike a time budget), evaluated, and the runtime is switched only if acceptance passes AND the coloured
 # cone recall recovers (scripts/p9b_v32_decide.py). Every stage is resumable / idempotent.
 #   scripts/p9b_v32_night.sh make|render|train|eval|report|decide|all
-#   env: EPOCHS (40), APPLY=1 (decide: edit detector_node.py when the decision is to switch; default: decision only)
+#   env: EPOCHS (40), TRAIN_WORKERS (2; was Ultralytics' 4 until 2026-11-29, INC-20261129-01), APPLY=1 (decide: edit detector_node.py when the decision is to switch; default: decision only)
 # Exit: render 2 = aborted (too many failed scenes); train 1 = no det_v32_s.onnx; eval / report 1 = missing model / inputs.
 # Measured rates (2026-11-27/28): render 11.7 s / scene (350 scenes ~68 min), det_v31_s training 49.5 s / epoch (40 epochs
 # ~33 min), eval ~10 min.
@@ -20,7 +20,7 @@ run_sim() { docker compose run --rm -T sim "$@"; }
 run_vis() { docker compose --profile vision run --rm -T vision "$@"; }
 log() { echo "$(date -u +%T) $*"; }
 want() { [ "$STAGE" = all ] || [ "$STAGE" = "$1" ]; }
-EPOCHS=${EPOCHS:-40}
+EPOCHS=${EPOCHS:-40}; TRAIN_WORKERS=${TRAIN_WORKERS:-2}
 NAME=det_v32_s; BASE=vision/runs/det_v31_s/weights/best.pt; RUN=vision/runs/$NAME
 OUTD=docs/results/data/p9b_v32; mkdir -p "$OUTD"
 SETS_V32="datasets/synth_v32_body datasets/synth_v32_wrist"
@@ -52,11 +52,11 @@ if want train; then
   if [ ! -f models/detector/$NAME.onnx ]; then
     [ -f datasets/synth_v1232.yaml ] || { log "train: no datasets/synth_v1232.yaml (render first)"; exit 1; }
     if [ -f "$RUN/weights/last.pt" ] && [ "$(epochs_done)" -lt "$EPOCHS" ]; then
-      log "train: RESUME $NAME from $(epochs_done) / $EPOCHS epochs"
-      run_vis python3 -c "from ultralytics import YOLO; YOLO('$RUN/weights/last.pt').train(resume=True)"
+      log "train: RESUME $NAME from $(epochs_done) / $EPOCHS epochs (workers $TRAIN_WORKERS)"
+      run_vis python3 vision/resume_train.py --last "$RUN/weights/last.pt" --workers "$TRAIN_WORKERS"
     elif [ ! -f "$RUN/weights/last.pt" ]; then
       log "train $NAME: $EPOCHS epochs from $BASE"
-      run_vis python3 vision/train.py --data-yaml datasets/synth_v1232.yaml --name $NAME --model "$BASE" --epochs "$EPOCHS" --patience 40
+      run_vis python3 vision/train.py --data-yaml datasets/synth_v1232.yaml --name $NAME --model "$BASE" --epochs "$EPOCHS" --patience 40 --workers "$TRAIN_WORKERS"
     fi
     [ -f models/detector/$NAME.onnx ] || run_vis python3 vision/train.py --data-yaml datasets/synth_v1232.yaml --name $NAME \
       --model "$BASE" --epochs "$EPOCHS" --patience 40 --export-only

@@ -45,8 +45,10 @@ declare -F elapsed >/dev/null || elapsed() { echo $(( $(date +%s) - START_S )); 
 fits() { [ $(( $(elapsed) + $1 )) -le "$DEADLINE_S" ]; }
 detector_default() { grep -oE '^DEFAULT_MODEL = "[^"]+"' ros2_ws/src/gurdy_perception/gurdy_perception/detector_node.py | cut -d'"' -f2; }
 REPORTED=0
+MON_PID=""
 finish() {
   [ $REPORTED = 1 ] && return; REPORTED=1
+  [ -n "$MON_PID" ] && kill -TERM "$MON_PID" 2>/dev/null && log "monitor (pid $MON_PID) stopped"
   stop_stack
   python3 scripts/overnight_1128_report.py "$OUT" --out "$SUMMARY_MD" > /dev/null 2>>"$LOG" && log "summary: $SUMMARY_MD"
   log "end after $(( $(elapsed) / 60 )) min; docker ps: $(docker ps -q | wc -l) containers"
@@ -99,6 +101,11 @@ if docker_busy; then echo "docker ps not empty: not starting (one heavy workload
 RESUMED=0; [ -s "$EVENTS" ] && RESUMED=1
 log "overnight_1128 start (dry=${DRY_RUN:-0}, resumed=$RESUMED, deadline $(( DEADLINE_S / 3600 )) h, out $OUT, detector $(detector_default))"
 event run_start resumed="$RESUMED"
+# 10 s system monitor, fsync'd per line (INC-20261129-01: two freezes during training left no memory / GPU / power record)
+if [ "${DRY_RUN:-0}" != 1 ] && [ "${SYSMON:-1}" = 1 ]; then
+  python3 scripts/sys_monitor.py "$OUT/monitor/sysmon_$STAMP.jsonl" --interval 10 >/dev/null 2>&1 &
+  MON_PID=$!; log "monitor: pid $MON_PID -> $OUT/monitor/sysmon_$STAMP.jsonl (10 s)"
+fi
 log "estimate a) cone retrain: make ~5 + render ~68 + train 40 epochs ~33 (+10 load / export) + eval ~10 min = ~2 h, worst $(( (A_MAKE_S + A_RENDER_S + A_TRAIN_S + A_EVAL_S) / 60 )) min"
 log "estimate b) fetch: 15 tries x ~10 min = ~150 min, worst $(( 15 * FETCH_UNIT_S / 60 )) min; total ~4.5 h, hard limit ${DEADLINE_H:-10} h"
 
@@ -109,7 +116,8 @@ cone_stage() {   # cone_stage STAGE -> 0 ok; timing in $OUT/cone/stages.jsonl, l
   local t0 rc; t0=$(date +%s); mkdir -p "$RAW/cone"; log "a) $1"
   run_cone_stage "$1"; rc=$?
   record "$OUT/cone/stages.jsonl" stage="$1" rc="$rc" wall_s="$(( $(date +%s) - t0 ))"
-  [ -f "$RAW/cone/$1.log" ] && save_logs "$RAW/cone/$1.log" "$OUT/cone/logs/$1.log"
+  local dst="$OUT/cone/logs/$1.log"; [ -e "$dst" ] && dst="$OUT/cone/logs/$1_$STAMP.log"   # a resume never overwrites (INC-20261128-19)
+  [ -f "$RAW/cone/$1.log" ] && save_logs "$RAW/cone/$1.log" "$dst"
   log "a) $1 rc=$rc after $(( ($(date +%s) - t0) / 60 )) min"; return $rc; }
 if [ "${SKIP_CONE:-0}" != 1 ]; then
   event block_start block=cone
