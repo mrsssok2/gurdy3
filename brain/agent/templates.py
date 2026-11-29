@@ -273,8 +273,17 @@ def _finished(d: dict, failed: bool = False) -> str | None:
         if d.get("found") and o:
             return f"Found the {obj_where(o)}."
         if d.get("in_place"):
-            return f"I did not find it in {rooms_canon(d['in_place'])} after {d.get('searched_s', 0):.0f} seconds."
-        return f"I did not find it after {d.get('searched_s', 0):.0f} seconds."
+            text = f"I did not find it in {rooms_canon(d['in_place'])} after {d.get('searched_s', 0):.0f} seconds."
+        else:
+            rooms = [rooms_canon(r) for r in d.get("rooms_scanned") or []]
+            text = f"I did not find it after {d.get('searched_s', 0):.0f} seconds."
+            if rooms:
+                text += f" I looked all around in {rooms[0] if len(rooms) == 1 else ', '.join(rooms[:-1]) + ' and ' + rooms[-1]}."
+        n = len(d.get("followed_up") or [])
+        if n:                                   # an unconfirmed sighting we went back to: said, never stated as a find (INC-20261129-10)
+            text += (" I also took a closer look at a possible match, but I couldn't confirm it." if n == 1 else
+                     f" I also took a closer look at {n} possible matches, but I couldn't confirm any.")
+        return text
     if failed:
         return failure_text(tool, reason, d=d)
     return "Done."

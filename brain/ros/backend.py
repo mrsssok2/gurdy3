@@ -12,7 +12,9 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
-from gurdy_core.vision.color_match import best_color_matches
+import heapq
+
+from gurdy_core.vision.color_match import best_color_matches, color_match
 
 from ..agent import templates
 from ..mock.backend import STALE_AFTER_S, _norm, _wrap
@@ -40,6 +42,9 @@ class _Task:
         self.travelled = 0.0
         self.last_xy: tuple[float, float] | None = None
         self.done_steps: list[dict] = []    # per-step outcomes (patrol)
+        self.cover_max_s: float | None = None   # find: keep going past max_time_s while sweep rooms are unscanned, up to this (INC-20261129-10)
+        self.follow: dict | None = None     # find: unconfirmed tracks of the asked object seen during the search + the closer looks taken
+        self.rooms: list[str] = []          # rooms whose full scan this task completed, in order
 
 
 class RosBackend:
@@ -51,6 +56,8 @@ class RosBackend:
         self.zones_version = 0           # bumped when a zone is added / removed: running navigation steps re-check their path
         self.doors: dict[str, tuple] = {}            # doorway centres from the places file (optional; VLN detects them on /map otherwise)
         self._scanned: dict[str, float] = {}       # room -> time its full-circle scan ended without the search ending (sweep order)
+        self._sweep_prefer: set[str] = set()       # rooms that win a sweep-order tie (an unconfirmed sighting of the searched object there)
+        self._grid_cache: tuple | None = None      # (time, grid) of the coarse path grid (path distances for the sweep order / estimate)
         self.task: _Task | None = None
         self.next_task = 1
         self.events: list[dict] = []
@@ -433,8 +440,15 @@ class RosBackend:
             t.last_xy = pose[:2]
         if t.paused:
             return
+        if t.follow is not None:
+            self._collect_candidates(t)
         if t.max_time_s is not None and self.now() - t.t0 > t.max_time_s:
-            return self._finish(t, "timeout")
+            if t.cover_max_s is not None and self.now() - t.t0 <= t.cover_max_s and self._rooms_pending(t):
+                pass                                   # the estimate ran out, the sweep did not: finish the rooms (INC-20261129-10)
+            elif t.until is not None and self._follow_up(t):
+                return
+            else:
+                return self._finish(t, "timeout")
         if t.until is not None and t.until():
             self._cancel_step(t)
             t.steps = [s for s in t.steps if s.get("after_until")]
@@ -442,6 +456,8 @@ class RosBackend:
             t.cur = None
         if t.cur is None:
             if not t.steps:
+                if t.until is not None and self._follow_up(t):
+                    return
                 return self._finish(t, ("reached" if t.tool in ("go_to", "return_home") else "done") if t.until is None else "timeout")
             t.cur = {**t.steps.pop(0), "started": False, "t0": self.now(), "best": None, "progress_t": self.now()}
         s = t.cur
@@ -589,6 +605,7 @@ class RosBackend:
         if self.now() >= s["t_end"]:
             if s.get("mark_room"):
                 self._scanned[s["mark_room"]] = self.now()
+                t.rooms.append(s["mark_room"])
             self._next(t)
 
     # ---- looking around: a sweep visits rooms and turns a full circle in each (the camera sees only a cone ahead)
@@ -606,20 +623,23 @@ class RosBackend:
 
     # search budget sized from the map (2026-11-27 dry run: a fixed 300 s is too short for a whole-house sweep; with
     # search_view_radius_m 1.5 the fake sweep needs > 900 s)
-    SEARCH_SPEED_MPS = 0.10       # nominal walking speed of the search legs (mock / Nav2 cruise)
+    # MEASURED (INC-20261129-10): all 14 room legs of the GT-tracked fetch tries of 2026-11-29 (overnight_1129, retest_1129b r0-r2):
+    # sim time from Nav2 'Begin navigating' to 'Goal succeeded' (GT track) vs _path_len on the lab4 walls: median 0.0336 m/s, range
+    # 0.0195-0.0683 (Nav2 + policy cruise is ~0.09 m/s; slow-downs, recoveries and detours make the rest). Was 0.10 (nominal) x 1.3.
+    SEARCH_SPEED_MPS = 0.034      # effective speed along the map path of a search leg
     SEARCH_TURN_RADPS = 0.3       # scan turn rate (relmotion)
-    SEARCH_PATH_FACTOR = 1.3      # planned paths are longer than straight lines (doors)
+    SEARCH_PATH_FACTOR = 1.3      # no map: straight line x this (doors)
 
     def search_budget_s(self, factor: float = 1.5, extra_s: float = 60.0) -> float:
-        """Time the room sweep of `find` needs from the current pose: legs between the sweep viewpoints (straight line x
-        SEARCH_PATH_FACTOR at SEARCH_SPEED_MPS) + every scan (dwell + quarter turns), x `factor`, + `extra_s`. Uses the same step
+        """Time the room sweep of `find` needs from the current pose: legs between the sweep viewpoints (map path length, else the
+        straight line x SEARCH_PATH_FACTOR, at the measured SEARCH_SPEED_MPS) + every scan (dwell + quarter turns), x `factor`, + `extra_s`. Uses the same step
         list as `find` (rooms, viewpoints with search_view_radius_m, no-go rooms skipped), so it grows with the map."""
         pose = self._pose()
         cur = (pose[0], pose[1]) if pose else (0.0, 0.0)
         travel = scan = 0.0
         for s in self._sweep_steps():
             if s["kind"] == "nav":
-                travel += math.hypot(s["x"] - cur[0], s["y"] - cur[1]) * self.SEARCH_PATH_FACTOR / self.SEARCH_SPEED_MPS
+                travel += self._path_len(cur, (s["x"], s["y"])) / self.SEARCH_SPEED_MPS
                 cur = (s["x"], s["y"])
             elif s["kind"] == "wait":
                 scan += s.get("secs", 0.0)
@@ -644,10 +664,13 @@ class RosBackend:
                     known += c != "unknown"
         return total > 0 and known / total >= self.ROOMS_MAPPED_MIN
 
+    PATH_TIE_M = 0.3            # two rooms whose path distances differ by less than this are a tie (broken explicitly, below)
+
     def _sweep_order(self, items: list, pose) -> list:
         """Rooms in the order they are visited: rooms not yet looked at in this session first, then the ones already scanned (an object that had been
-        seen there would be in memory, so they are the least likely); inside each group a nearest-neighbour chain from the robot (rooms are a ring:
-        A, B, D, C, not A, C, B, D)."""
+        seen there would be in memory, so they are the least likely); inside each group a nearest-neighbour chain from the robot by PATH distance on
+        the map (doors; was the straight line, INC-20261129-10). Ties (within PATH_TIE_M; lab4 is a ring: from room A, B and C are both 4.24 m away)
+        are broken explicitly: a room in `_sweep_prefer` (an unconfirmed sighting of the searched object there) first, then by name."""
         todo = [kv for kv in items if kv[0] not in self._scanned] + [kv for kv in items if kv[0] in self._scanned]
         if pose is None:
             return todo
@@ -655,11 +678,172 @@ class RosBackend:
         for group in ([kv for kv in todo if kv[0] not in self._scanned], [kv for kv in todo if kv[0] in self._scanned]):
             group = list(group)
             while group:
-                nxt = min(group, key=lambda kv: math.hypot(kv[1]["x"] - cur[0], kv[1]["y"] - cur[1]))
+                d = {kv[0]: self._path_len(cur, (kv[1]["x"], kv[1]["y"])) for kv in group}
+                best = min(d.values())
+                nxt = min((kv for kv in group if d[kv[0]] <= best + self.PATH_TIE_M),
+                          key=lambda kv: (kv[0] not in self._sweep_prefer, kv[0]))
                 group.remove(nxt)
                 out.append(nxt)
                 cur = (nxt[1]["x"], nxt[1]["y"])
         return out
+
+    # ---- path distances on a coarse grid of /map (sweep order, search estimate): cheap, no Nav2 call; unknown cells are passable
+    GRID_M = 0.2
+    GRID_TTL_S = 60.0
+    _GRID_SAMPLES = [(dx, dy) for dx in (-0.075, -0.025, 0.025, 0.075) for dy in (-0.075, -0.025, 0.025, 0.075)]
+
+    def _grid(self):
+        """(x0, y0, nx, ny, blocked) over the room rectangles + 0.6 m, a cell blocked when any of a 4 x 4 lattice of samples 0.05 m apart
+        is occupied (walls are 0.10 m thick: at 0.05 m spacing samples land inside it, not only on its edge, where float rounding
+        decides); None without a map / rooms."""
+        now = self.now()
+        if self._grid_cache is not None and now - self._grid_cache[0] < self.GRID_TTL_S:
+            return self._grid_cache[1]
+        rects = [v["rect"] for v in self.places.values() if "rect" in v]
+        g = None
+        if rects:
+            G = self.GRID_M
+            x0, y0 = min(r[0] for r in rects) - 0.6, min(r[1] for r in rects) - 0.6
+            nx = int(math.ceil((max(r[2] for r in rects) + 0.6 - x0) / G))
+            ny = int(math.ceil((max(r[3] for r in rects) + 0.6 - y0) / G))
+            blocked = bytearray(nx * ny)
+            for i in range(nx):
+                for j in range(ny):
+                    cx, cy = x0 + (i + 0.5) * G, y0 + (j + 0.5) * G
+                    for dx, dy in self._GRID_SAMPLES:
+                        c = self.p.map_cell(cx + dx, cy + dy)
+                        if c is None:
+                            self._grid_cache = (now, None)
+                            return None
+                        if c == "occupied":
+                            blocked[i * ny + j] = 1
+                            break
+            g = (x0, y0, nx, ny, blocked)
+        self._grid_cache = (now, g)
+        return g
+
+    def _grid_cell(self, g, x, y):
+        x0, y0, nx, ny, blocked = g
+        i, j = int((x - x0) / self.GRID_M), int((y - y0) / self.GRID_M)
+        if not (0 <= i < nx and 0 <= j < ny):
+            return None
+        if not blocked[i * ny + j]:
+            return (i, j)
+        best = None                                   # a point on / next to a wall: the nearest free cell within 2 cells
+        for di in range(-2, 3):
+            for dj in range(-2, 3):
+                a, b = i + di, j + dj
+                if 0 <= a < nx and 0 <= b < ny and not blocked[a * ny + b] and (best is None or di * di + dj * dj < best[0]):
+                    best = (di * di + dj * dj, (a, b))
+        return best[1] if best else None
+
+    def _path_len(self, a, b) -> float:
+        """Path length (m) from a to b around walls on the map grid (8-connected Dijkstra); no map / unreachable -> straight line x
+        SEARCH_PATH_FACTOR."""
+        straight = math.hypot(b[0] - a[0], b[1] - a[1])
+        g = self._grid()
+        if g is None:
+            return straight * self.SEARCH_PATH_FACTOR
+        s, t = self._grid_cell(g, *a), self._grid_cell(g, *b)
+        if s is None or t is None:
+            return straight * self.SEARCH_PATH_FACTOR
+        if s == t or self._grid_los(g, a, b):
+            return straight                           # nothing in the way: the straight line (8-connected steps overestimate it)
+        x0, y0, nx, ny, blocked = g
+        G, diag = self.GRID_M, self.GRID_M * math.sqrt(2)
+        centre = lambda c: (x0 + (c[0] + 0.5) * G, y0 + (c[1] + 0.5) * G)      # noqa: E731
+        ends = math.hypot(a[0] - centre(s)[0], a[1] - centre(s)[1]) + math.hypot(b[0] - centre(t)[0], b[1] - centre(t)[1])
+        dist = {s: 0.0}
+        q = [(0.0, s)]
+        while q:
+            d, (i, j) = heapq.heappop(q)
+            if (i, j) == t:
+                return max(d + ends, straight)
+            if d > dist.get((i, j), math.inf):
+                continue
+            for di, dj, w in ((1, 0, G), (-1, 0, G), (0, 1, G), (0, -1, G), (1, 1, diag), (1, -1, diag), (-1, 1, diag), (-1, -1, diag)):
+                a2, b2 = i + di, j + dj
+                if not (0 <= a2 < nx and 0 <= b2 < ny) or blocked[a2 * ny + b2]:
+                    continue
+                if di and dj and (blocked[(i + di) * ny + j] or blocked[i * ny + j + dj]):
+                    continue                          # no diagonal squeeze past a wall corner
+                nd = d + w
+                if nd < dist.get((a2, b2), math.inf):
+                    dist[(a2, b2)] = nd
+                    heapq.heappush(q, (nd, (a2, b2)))
+        return straight * self.SEARCH_PATH_FACTOR
+
+    def _grid_los(self, g, a, b) -> bool:
+        x0, y0, nx, ny, blocked = g
+        n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / (self.GRID_M / 4)))
+        for k in range(n + 1):
+            x, y = a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n
+            i, j = int((x - x0) / self.GRID_M), int((y - y0) / self.GRID_M)
+            if not (0 <= i < nx and 0 <= j < ny) or blocked[i * ny + j]:
+                return False
+        return True
+
+    def _rooms_pending(self, t: _Task) -> bool:
+        return any(s.get("mark_room") for s in ([t.cur] if t.cur else []) + t.steps)
+
+    # ---- unconfirmed tracks of the searched object (INC-20261129-10): the detector publishes them as "candidates" (never facts)
+    CAND_MIN_HITS = 2
+    CAND_MIN_SCORE = 0.5
+    FOLLOW_UP_S = 180.0         # sim time for one closer look (walk there + look)
+    FOLLOW_UP_MAX = 2
+    LOOK_DIST_M = 1.2           # stand this far from a candidate to look at it (small classes confirm well inside ~1.5 m)
+
+    def _candidates_for(self, ref: dict) -> list[dict]:
+        f = getattr(self.p, "semantic_candidates", None)
+        cs = (f() if callable(f) else None) or []
+        out = [c for c in cs if c.get("class") == ref.get("class") and c.get("hits", 0) >= self.CAND_MIN_HITS
+               and c.get("score", 1.0) >= self.CAND_MIN_SCORE]
+        if ref.get("color"):
+            out = [c for c in out if color_match(ref["color"], c.get("color") or "", c.get("colors"), c.get("class")) > 0]
+        return out
+
+    def _collect_candidates(self, t: _Task) -> None:
+        for c in self._candidates_for(t.follow["ref"]):
+            t.follow["seen"][c.get("id", (round(c["x"], 1), round(c["y"], 1)))] = dict(c)    # latest; kept after the detector forgets it
+
+    def _follow_up(self, t: _Task) -> bool:
+        """The search would end without the object: if an unconfirmed track of it was seen, walk to LOOK_DIST_M from it, face it and
+        look (a little left / right too: its position is uncertain) before giving up. At most FOLLOW_UP_MAX, each FOLLOW_UP_S."""
+        f = t.follow
+        if not f or len(f["tried"]) >= self.FOLLOW_UP_MAX:
+            return False
+        todo = [c for c in f["seen"].values() if not any(math.hypot(c["x"] - d["x"], c["y"] - d["y"]) < 0.5 for d in f["tried"])]
+        if not todo:
+            return False
+        c = max(todo, key=lambda c: (c.get("hits", 0), c.get("score", 0.0)))
+        f["tried"].append({"class": c["class"], "color": c.get("color") or "", "x": round(c["x"], 2), "y": round(c["y"], 2),
+                           "hits": c.get("hits"), "room": self._place_at(c["x"], c["y"])})
+        steps = self._look_steps(c)
+        if not steps:
+            return self._follow_up(t)
+        self._cancel_step(t)
+        t.cur, t.steps = None, steps
+        t.cover_max_s = None
+        t.max_time_s = (self.now() - t.t0) + self.FOLLOW_UP_S
+        return True
+
+    def _look_steps(self, c: dict) -> list[dict]:
+        pose = self._pose()
+        if pose is None:
+            return []
+        a0 = math.atan2(pose[1] - c["y"], pose[0] - c["x"])         # from the candidate towards the robot first
+        cl = self.VIEWPOINT_CLEARANCE_M
+        for k in (0, 1, -1, 2, -2, 3, -3, 4):
+            a = a0 + k * math.pi / 4
+            gx, gy = c["x"] + self.LOOK_DIST_M * math.cos(a), c["y"] + self.LOOK_DIST_M * math.sin(a)
+            ring = [(gx + cl * math.cos(b), gy + cl * math.sin(b)) for b in [m * math.pi / 4 for m in range(8)]] + [(gx, gy)]
+            if self._in_zone(gx, gy) or any(self.p.map_cell(px, py) == "occupied" for px, py in ring):
+                continue
+            return [{"kind": "nav", "x": round(gx, 3), "y": round(gy, 3), "yaw": None, "name": "closer look", "optional": True},
+                    {"kind": "rotate", "fx": c["x"], "fy": c["y"]}, {"kind": "wait", "secs": 3.0},
+                    {"kind": "rel", "motion": "turn", "direction": "left", "amount": 25.0}, {"kind": "wait", "secs": 2.0},
+                    {"kind": "rel", "motion": "turn", "direction": "right", "amount": 50.0}, {"kind": "wait", "secs": 2.0}]
+        return []
 
     def _sweep_steps(self, only: str | None = None) -> list[dict]:
         """Go to every room (or the one named place) that is not inside a no-go zone and look all around there. Used by `find` (object not in
@@ -864,9 +1048,12 @@ class RosBackend:
                            final, max_time_s,
                            estimate={"distance_m": 0.0, "duration_s": float(max_time_s)})
 
-    def find(self, object: dict, approach: bool = False, max_time_s: float = 300, in_place: str | None = None) -> Result:
+    def find(self, object: dict, approach: bool = False, max_time_s: float = 300, in_place: str | None = None,
+             cover_max_s: float | None = None) -> Result:
         """`in_place` (set by the agent's routing, never by the planner): only an object INSIDE that place counts; if none is known there the
-        robot goes to that place and looks (it does not explore the rest of the map)."""
+        robot goes to that place and looks (it does not explore the rest of the map).
+        `cover_max_s` (the fetch search, never the planner): max_time_s is the ESTIMATE; the search keeps going while rooms of the sweep are
+        unscanned, up to cover_max_s (INC-20261129-10). A live search also takes a closer look at unconfirmed tracks of the object."""
         if in_place is not None:
             real = next((n for n in self.places if _norm(n) == _norm(in_place)), None)
             if real is None:
@@ -880,6 +1067,9 @@ class RosBackend:
             d = {"found": bool(m) and reason != "timeout", "object": self._obj(m[0]) if m else None, "source": source,
                  "searched_s": round(self.now() - t_search, 1),
                  "areas_searched": sorted({self._place_at(*(self._pose() or (0, 0, 0))[:2])})}
+            if source == "live":
+                d["rooms_scanned"] = list(t.rooms)
+                d["followed_up"] = list(t.follow["tried"]) if t.follow else []
             if in_place is not None:
                 d["in_place"] = in_place
             return d
@@ -899,12 +1089,17 @@ class RosBackend:
                 return fail("IN_NO_GO_ZONE" if self._in_zone(self.places[in_place]["x"], self.places[in_place]["y"]) else "NO_PATH",
                             f"I cannot go and look in {in_place}.")
             until = lambda: bool(self._match(object, in_place))
-            return self._start("find", args, steps, final, max_time_s, until, estimate={"distance_m": 0.0, "duration_s": float(max_time_s)})
+            return self._live(self._start("find", args, steps, final, max_time_s, until,
+                                          estimate={"distance_m": 0.0, "duration_s": float(max_time_s)}), object, cover_max_s)
         if not self.p.explore_available():
             return fail("UNAVAILABLE", "The object is not in the map and the exploration action server (/explore) is not running.")
         # Rooms already in the map: look through them FIRST (nearest-neighbour chain, rooms not yet looked at first) and explore what is left
         # afterwards; unknown space: explore first, then sweep. `until` stops the plan when the object appears.
-        sweep = self._sweep_steps()
+        self._sweep_prefer = {self._place_at(c["x"], c["y"]) for c in self._candidates_for(object)}
+        try:
+            sweep = self._sweep_steps()
+        finally:
+            self._sweep_prefer = set()
         explore = [{"kind": "explore", "max_time_s": max_time_s, "area": None}]
         steps: list[dict] = sweep + explore if self._rooms_mapped() else explore + sweep
         until = lambda: bool(self._match(object))
@@ -921,7 +1116,18 @@ class RosBackend:
                 for s in t.steps:
                     s["after_until"] = True
                 return True
-        return self._start("find", args, steps, final, max_time_s, until, estimate={"distance_m": 0.0, "duration_s": float(max_time_s)})
+        return self._live(self._start("find", args, steps, final, max_time_s, until,
+                                      estimate={"distance_m": 0.0, "duration_s": float(max_time_s)}), object, cover_max_s)
+
+    def _live(self, r: Result, ref: dict, cover_max_s: float | None) -> Result:
+        """A live search started: coverage limit + candidate follow-up on its task (the first goal is already sent; a task that
+        finished at once has nothing to set)."""
+        t = self.task
+        if getattr(r, "ok", False) and t is not None and t.tool == "find":
+            t.cover_max_s = cover_max_s
+            t.follow = {"ref": dict(ref), "seen": {}, "tried": []}
+            self._collect_candidates(t)
+        return r
 
     def patrol(self, places: list[str], loops: int = 1) -> Result:
         self._ensure_home()

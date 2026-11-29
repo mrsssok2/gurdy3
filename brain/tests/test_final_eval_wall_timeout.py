@@ -34,7 +34,8 @@ class WallTimeout(unittest.TestCase):
   compose) {compose_body} ;;
 esac''')
         stub(bindir, "curl", 'echo \'{"models":[{"name":"gurdy-sft-400"}]}\'')
-        env = {**os.environ, "PATH": f"{bindir}:{os.environ['PATH']}", "ONLY": "nogo_refuse", "ATTEMPTS": str(attempts), "WALL_MIN": "3",
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GPU_LOCK")}     # never the real shared lock (INC-20261129-11)
+        env = {**env, "GPU_LOCK": str(tmp / "lock"), "PATH": f"{bindir}:{os.environ['PATH']}", "ONLY": "nogo_refuse", "ATTEMPTS": str(attempts), "WALL_MIN": "3",
                "WALL_FACTOR": "0", "RUN_DIR": str(run), "DOC": str(tmp / "report.md")}
         r = subprocess.run(["bash", str(ROOT / "scripts" / "p5_final_eval.sh")], cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
         return r, run, tmp

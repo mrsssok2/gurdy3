@@ -222,5 +222,13 @@ class SemanticMap:
             return sorted(c, key=lambda t: float(np.linalg.norm(t.xyz[:2] - np.asarray(near)[:2])))
         return sorted(c, key=lambda t: -t.mean_score)
 
+    def candidates(self, min_hits: int = 2) -> list:
+        """UNCONFIRMED tracks with >= min_hits sightings that no confirmed / stronger track dominates: seen, but not (yet) enough for a
+        confirmation. Not facts: the agent may only go and look again at them (INC-20261129-10, overnight_1129 mini_cone_3: the cone was
+        seen 6 times, below min_hits 8, and the agent never knew)."""
+        return [t for t in self.tracks if not self._confirmed(t) and t.hits >= min_hits and not self._dominated(t)]
+
     def to_json(self) -> str:
-        return json.dumps({"objects": [t.to_dict() for t in self.confirmed()]}, indent=1)
+        """"objects" = confirmed tracks (unchanged); "candidates" = unconfirmed ones (each with "confirmed": false)."""
+        return json.dumps({"objects": [t.to_dict() for t in self.confirmed()],
+                           "candidates": [{**t.to_dict(), "confirmed": False} for t in self.candidates()]}, indent=1)

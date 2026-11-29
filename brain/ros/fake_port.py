@@ -45,6 +45,10 @@ class FakePort:
         self.cancelled_goals: list[int] = []
         self.hidden: list[dict] = []                            # objects the camera has NOT seen yet: revealed when inside the camera cone (see set_camera)
         self.cam_range, self.cam_half_fov = 3.5, math.radians(35)
+        self.walls: list[tuple[float, float, float, float]] = []   # wall segments (x0, y0, x1, y1), WALL_T thick, "occupied" in map_cell
+        self.candidates: list[dict] = []                        # UNCONFIRMED detector tracks (semantic_map/objects "candidates")
+        self.hidden_candidates: list[dict] = []                 # revealed as candidates inside the camera cone of range cand_range
+        self.cand_range = 3.5
 
     # ---- scenario
     def set_objects(self, objs: list[dict]) -> None:
@@ -55,6 +59,12 @@ class FakePort:
         turn never sees what is behind it."""
         self.hidden = [dict(o) for o in objs]
         self.cam_range, self.cam_half_fov = cam_range, math.radians(cam_half_fov_deg)
+
+    def hide_candidates(self, cands: list[dict], cam_range: float = 3.5) -> None:
+        """Unconfirmed tracks the detector would report once the camera cone (range `cam_range`) covers them: seen, but too few / too
+        far sightings for a confirmation (overnight_1129 mini_cone_3: 6 sightings at 2.3-2.6 m)."""
+        self.hidden_candidates = [dict(c) for c in cands]
+        self.cand_range = cam_range
 
     def alert(self, typ: str, severity: str, text: str, **data) -> None:
         self._alerts.append({"stamp": self.t, "type": typ, "severity": severity, "text": text, "data": data})
@@ -99,6 +109,12 @@ class FakePort:
             if d <= self.cam_range and abs(diff) <= self.cam_half_fov:
                 self.objects.append(dict(o, last_seen=self.t, first_seen=self.t))
                 self.hidden.remove(o)
+        for c in list(self.hidden_candidates):
+            d = math.hypot(c["x"] - self.x, c["y"] - self.y)
+            diff = (math.atan2(c["y"] - self.y, c["x"] - self.x) - self.yaw + math.pi) % (2 * math.pi) - math.pi
+            if d <= self.cand_range and abs(diff) <= self.cam_half_fov:
+                self.candidates.append(dict(c, last_seen=self.t, first_seen=self.t, confirmed=False))
+                self.hidden_candidates.remove(c)
         for e in self.explores.values():
             if e["state"] != NAV_RUNNING:
                 continue
@@ -133,11 +149,25 @@ class FakePort:
     def semantic_objects(self):
         return json.loads(json.dumps(self.objects))      # like the JSON topic: a fresh parse each time
 
+    def semantic_candidates(self):
+        return json.loads(json.dumps(self.candidates))
+
     def map_id(self) -> str:
         return "fake_lab"
 
+    WALL_T = 0.10
+
+    def _on_wall(self, x, y) -> bool:
+        for x0, y0, x1, y1 in self.walls:
+            dx, dy = x1 - x0, y1 - y0
+            L2 = dx * dx + dy * dy
+            u = 0.0 if L2 == 0 else max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / L2))
+            if math.hypot(x - (x0 + u * dx), y - (y0 + u * dy)) <= self.WALL_T / 2:
+                return True
+        return False
+
     def map_cell(self, x, y):
-        if self._near(self.occupied, x, y):
+        if self._near(self.occupied, x, y) or (self.walls and self._on_wall(x, y)):
             return "occupied"
         return "unknown" if self._near(self.unknown_cells, x, y) else "free"
 

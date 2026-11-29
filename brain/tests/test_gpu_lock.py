@@ -122,3 +122,11 @@ def test_every_docker_script_takes_the_lock():
             if "gpu_lock_acquire" not in s and "gpu_lock.sh run" not in s:
                 missing.append(f.name)
     assert missing == []
+
+
+def test_the_test_session_never_points_at_the_real_shared_lock():
+    """INC-20261129-11: brain/tests/conftest.py gives every test process a private GPU_LOCK."""
+    import os
+    real = os.path.realpath(os.path.expanduser("~/projects/.gpu_lock"))
+    assert os.environ.get("GPU_LOCK") and os.path.realpath(os.environ["GPU_LOCK"]) != real
+    assert "GPU_LOCK_OWNER_PID" not in os.environ

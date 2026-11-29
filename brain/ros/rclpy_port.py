@@ -52,6 +52,7 @@ class RclpyPort:
         self._tilt = None
         self._policy = None
         self._objects = None
+        self._candidates = None
         self._map = None
         self._gcm = None
         self._lc: dict = {}
@@ -116,7 +117,9 @@ class RclpyPort:
 
     def _on_objects(self, m):
         try:
-            self._objects = json.loads(m.data).get("objects", [])
+            d = json.loads(m.data)
+            self._objects = d.get("objects", [])
+            self._candidates = d.get("candidates", [])          # unconfirmed tracks (INC-20261129-10); [] from an older detector
         except (ValueError, AttributeError):
             pass
 
@@ -164,6 +167,9 @@ class RclpyPort:
 
     def semantic_objects(self):
         return self._objects
+
+    def semantic_candidates(self):
+        return self._candidates
 
     def map_id(self) -> str:
         return self._map_id

@@ -61,6 +61,9 @@ class FetchConfig:
     search_timeout_s: float | None = None
     search_min_s: float = 300.0
     search_max_s: float = 2400.0
+    # coverage (INC-20261129-10): the limit above is the ESTIMATE; the search keeps going while sweep rooms are unscanned, up to
+    # search_max_s (overnight_1129 mini_cone_3 was cut on the leg to the last room). False = the old hard cut at the estimate.
+    search_cover: bool = True
     search_view_radius_m: float | None = None       # multi-viewpoint room sweep for unseen objects (None = one viewpoint per room)
     handover_timeout_s: float = 20.0
     poll_s: float = 0.2
@@ -292,11 +295,13 @@ class RosFetchRobot:
             limit = self.search_limit_s()
             if hasattr(self, "log"):                     # (tests build a bare robot with __new__)
                 self.log.append({"t": round(self.now(), 1), "search_limit_s": limit})
-            r = self.b.find(object=dict(ref), approach=False, max_time_s=limit)
+            cover = self.cfg.search_max_s if self.cfg.search_cover else None
+            r = self.b.find(object=dict(ref), approach=False, max_time_s=limit, **({"cover_max_s": cover} if cover else {}))
             if not getattr(r, "ok", False):
                 return False
             t0 = self.now()
-            while self.engine.task is not None and self.now() - t0 < limit + 30:
+            wait_s = max(limit, cover or 0.0) + getattr(self.engine, "FOLLOW_UP_MAX", 0) * getattr(self.engine, "FOLLOW_UP_S", 0.0) + 30
+            while self.engine.task is not None and self.now() - t0 < wait_s:
                 self._wait(self.cfg.poll_s)
         finally:
             eng.search_view_radius_m = prev            # also on an e-stop (FetchAborted)

@@ -30,9 +30,14 @@ def test_budget_shrinks_when_a_room_is_a_no_go_zone(tmp_path, monkeypatch):
     assert rob.engine.search_budget_s() < full
 
 
-def test_fixed_300_s_cuts_the_whole_house_sweep_short():
-    found, rob = search(300.0, 1.5)
+def test_fixed_300_s_cuts_the_whole_house_sweep_short_without_coverage():
+    found, rob = search(300.0, 1.5, search_cover=False)            # the old rule: the time limit is a hard cut
     assert not found and sorted(rob.engine._scanned) == ["room A"]
+
+
+def test_fixed_300_s_with_coverage_still_scans_every_room():
+    found, rob = search(300.0, 1.5)                                  # default (INC-20261129-10): 300 s is the estimate, rooms finish
+    assert not found and sorted(rob.engine._scanned) == ["room A", "room B", "room C", "room D"]
 
 
 def test_map_sized_limit_finishes_the_whole_house_sweep():
@@ -42,7 +47,8 @@ def test_map_sized_limit_finishes_the_whole_house_sweep():
     assert rob.engine.missions[-1]["args"]["max_time_s"] == lim
 
 
-@pytest.mark.parametrize("lo,hi,expect", [(300.0, 2400.0, None), (2000.0, 2400.0, 2000.0), (300.0, 600.0, 600.0)])
+# (with the measured search speed, INC-20261129-10, the 1.5 m viewpoint sweep is ~2800 s: above the default 2400 cap)
+@pytest.mark.parametrize("lo,hi,expect", [(300.0, 4000.0, None), (3000.0, 4000.0, 3000.0), (300.0, 600.0, 600.0)])
 def test_limit_is_clamped(lo, hi, expect):
     s, rob, arm, fp = rig()
     rob.engine.search_view_radius_m = 1.5

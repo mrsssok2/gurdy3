@@ -270,3 +270,20 @@ def test_color_rule_not_worse_on_the_labelled_test_images():
     for cls in n:
         assert new[cls] >= old[cls], cls
     assert sum(new.values()) / sum(n.values()) >= 0.75
+
+
+def test_semantic_map_json_lists_unconfirmed_candidates_separately():
+    """INC-20261129-10: an UNCONFIRMED track with >= 2 sightings is published as a candidate ("confirmed": false); "objects" unchanged."""
+    import json
+    m = SemanticMap(min_hits=8, ttl=60.0)
+    for k in range(6):                                                   # overnight_1129 mini_cone_3: 6 sightings < min_hits 8
+        m.update("mini_cone", [0.8, 2.2, 0.0], 0.8, 446.0 + k, range_m=2.4, color="orange")
+    m.update("box", [3.0, 0.0, 0.0], 0.8, 452.0, range_m=2.0)            # a single sighting: not a candidate
+    d = json.loads(m.to_json())
+    assert d["objects"] == []
+    (c,) = d["candidates"]
+    assert c["class"] == "mini_cone" and c["hits"] == 6 and c["confirmed"] is False and c["colors"] == {"orange": 6}
+    for k in range(4):
+        m.update("mini_cone", [0.8, 2.2, 0.0], 0.8, 452.0 + k, range_m=1.2, color="orange")
+    d = json.loads(m.to_json())
+    assert [o["class"] for o in d["objects"]] == ["mini_cone"] and d["candidates"] == []
