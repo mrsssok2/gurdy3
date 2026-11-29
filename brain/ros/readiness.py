@@ -58,6 +58,37 @@ def wait_ready(port, backend=None, timeout_s: float = 90.0, poll_s: float = 1.0,
         sleep(poll_s)
 
 
+def wait_servers(checks: dict[str, Callable[[], bool]], timeout_s: float = 60.0, poll_s: float = 1.0,
+                 clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep,
+                 log: Callable[[str], None] = print) -> dict:
+    """Wait until THIS process sees every named server (check -> True), bounded in wall time.
+
+    Why (INC-20261129-02, overnight_1128): after the stack had been restarted by the readiness gate, the agent node did not see
+    /explore (2/2 restarted tries; 0/10 without a restart), find() answered UNAVAILABLE in 0-1 s and the fetch replied 'I don't know
+    any ...'. Both servers were up on the sim side; the start-up only checked them from outside / once. A check that raises counts as
+    not seen. -> {"ready", "wall_s", "polls", "missing"}."""
+    t0, polls, seen, shown = clock(), 0, set(), None
+    while True:
+        polls += 1
+        for name, f in checks.items():
+            if name in seen:
+                continue
+            try:
+                if f():
+                    seen.add(name)
+            except Exception as e:                                       # noqa: BLE001
+                log(f"[servers] {name} check raised {type(e).__name__}: {e}")
+        missing = [n for n in checks if n not in seen]
+        if not missing:
+            return {"ready": True, "wall_s": round(clock() - t0, 1), "polls": polls, "missing": []}
+        if missing != shown:
+            log(f"[servers] {clock() - t0:5.1f}s this agent does not see yet: {', '.join(missing)}")
+            shown = missing
+        if clock() - t0 >= timeout_s:
+            return {"ready": False, "wall_s": round(clock() - t0, 1), "polls": polls, "missing": missing}
+        sleep(poll_s)
+
+
 def first_reply_setup_failure(messages: list[dict], window_s: float = 2.0) -> str | None:
     """Text of the agent's first reply when it arrived within `window_s` WALL seconds of the first user message and says Nav2 / the map was not ready."""
     user = next((m for m in messages if m.get("who") == "user"), None)

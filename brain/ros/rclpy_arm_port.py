@@ -60,6 +60,7 @@ class RclpyArmPort:
         self._ex.add_node(self.n)
         threading.Thread(target=self._ex.spin, daemon=True).start()
         self._mg_ok = bool(self.mg and self.mg.wait_for_server(timeout_sec=moveit_wait_s))
+        self._mg_checked = time.monotonic()
 
     # ---- callbacks
     def _js(self, m):
@@ -99,6 +100,11 @@ class RclpyArmPort:
         return self.arm_ac.wait_for_server(timeout_sec=2.0)
 
     def moveit_available(self):
+        """/move_action seen by this node. Not latched at start any more (INC-20261129-02: a late discovery meant 'MoveIt no' for the
+        whole session): while unseen, re-checked at most every 5 s (1 s wait)."""
+        if not self._mg_ok and self.mg is not None and time.monotonic() - self._mg_checked >= 5.0:
+            self._mg_checked = time.monotonic()
+            self._mg_ok = bool(self.mg.server_is_ready() or self.mg.wait_for_server(timeout_sec=1.0))
         return self._mg_ok
 
     def arm_q(self):

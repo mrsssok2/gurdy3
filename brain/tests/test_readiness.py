@@ -194,3 +194,54 @@ class Report(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---- INC-20261129-02: the agent must see /explore + /move_action itself before the stack counts as ready
+class _Clock:
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+    def sleep(self, dt):
+        self.t += dt
+
+
+def test_wait_servers_waits_for_late_discovery():
+    from brain.ros.readiness import wait_servers
+    clk, calls = _Clock(), {"n": 0}
+
+    def explore():                       # discovered only on the 4th poll (the restarted-stack case)
+        calls["n"] += 1
+        return calls["n"] >= 4
+    r = wait_servers({"/explore": explore, "/move_action": lambda: True}, timeout_s=60, clock=clk, sleep=clk.sleep, log=lambda m: None)
+    assert r["ready"] and r["missing"] == [] and r["polls"] == 4
+
+
+def test_wait_servers_times_out_naming_what_is_missing():
+    from brain.ros.readiness import wait_servers
+    clk, msgs = _Clock(), []
+    r = wait_servers({"/explore": lambda: False, "/move_action": lambda: True}, timeout_s=10, clock=clk, sleep=clk.sleep, log=msgs.append)
+    assert not r["ready"] and r["missing"] == ["/explore"] and r["wall_s"] >= 10
+    assert len(msgs) == 1 and "/explore" in msgs[0]          # logged once, not every poll
+
+
+def test_wait_servers_check_that_raises_is_not_seen():
+    from brain.ros.readiness import wait_servers
+    clk = _Clock()
+
+    def boom():
+        raise RuntimeError("rcl context")
+    r = wait_servers({"/explore": boom}, timeout_s=3, clock=clk, sleep=clk.sleep, log=lambda m: None)
+    assert not r["ready"] and r["missing"] == ["/explore"]
+
+
+def test_fetch_start_is_gated_on_the_servers():
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[2] / "brain/ros/run_text.py").read_text()
+    gate = src.index('wait_servers({"/explore": port.explore_available, "/move_action": arm.moveit_available}')
+    assert gate < src.index('print(f"fetch: ON (MoveIt')                # before the agent starts (the access token is printed later)
+    assert "sys.exit(3)" in src[gate:gate + 600]
+    port = (Path(__file__).resolve().parents[2] / "brain/ros/rclpy_port.py").read_text()
+    assert "wait_for_server(timeout_sec=wait_s)" in port                 # explore_available waits, no one-shot check

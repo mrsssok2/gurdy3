@@ -23,9 +23,19 @@ SIZE_WORDS = re.compile(r"\b(big|large|huge|tall|traffic|fire|full[- ]size)\b", 
 
 
 class FetchSession:
-    def __init__(self, robot, picker=None):
+    MIN_BATTERY_PCT = 25.0             # multi-step plans: no new step below this battery level
+    MAX_TASK_S = 1800.0                # multi-step plans: no new step after this much (robot clock) since the request
+    QUESTION_TIMEOUT_S = 60.0          # a "which one?" asked mid-plan expires after this (wall clock); then the plan stops
+
+    def __init__(self, robot, picker=None, tasks=None):
         self.r = robot
         self.picker = picker           # Phase 9f: brain.fetch.picker.FetchPicker for free phrasings (None = router only)
+        self.tasks = tasks             # brain.fetch.tasks.TaskPlanner for multi-step requests (None = off: the router as before)
+        self.plan_log: list = []       # last multi-step run: [{step, status, reply}]
+        self.plan_pending: dict | None = None   # a plan waiting for the answer to "which one?": {steps, i, t0, asked}
+        self._note: str | None = None          # a reply to announce through poll() (a cancel from the e-stop button / host)
+        import time as _time
+        self.clock = _time.monotonic   # wall clock of the question timeout (tests inject a fake one)
         self.m = FetchMachine(robot)
         self.pending = None            # (intent, candidates) waiting for 'the red one' / 'the one in room C'
         self.queue: list = []          # remaining items of a multi-object request ("the red can and the blue cube"), in order
@@ -81,6 +91,8 @@ class FetchSession:
         self.calls = []
         self._requester_noted = False
         chosen = None
+        if self.plan_pending is not None:
+            return self._resume_plan(text)
         if self.pending:
             res = self._resolve_pending(text)
             if res and res[0] == "ask":
@@ -93,6 +105,8 @@ class FetchSession:
                 intent = parse(text)
         else:
             self.queue = []
+            if self.tasks is not None and refuse_reason(text) is None and (plan := self.tasks.plan(text)) is not None:
+                return self.run_plan(plan)                 # safety refusals (throw, people) are never planned: the router refuses
             intent = parse(text)
         if intent is None and self.picker is not None:
             ref = refuse_reason(text)                  # text-level safety BEFORE any model sees the request
@@ -115,6 +129,142 @@ class FetchSession:
             what = f"I'm still holding {describe(self.r.objects[held])}." if held and held in self.r.objects else \
                 "I'm not holding anything."
             return f"I stopped ({e}). {what}"
+
+    # ---- multi-step plans (brain/fetch/tasks.py): every step checked before it starts, stop wins, one honest line per step
+    def _precheck(self, step, t0):
+        est = getattr(self.r, "estop_active", None)
+        if callable(est) and est():
+            return "stop", "I stopped (emergency stop)."
+        bat = getattr(self.r, "battery_pct", None)
+        b = bat() if callable(bat) else None
+        if b is not None and b < self.MIN_BATTERY_PCT:
+            return "stop", f"My battery is at {b:.0f} %, too low to start another step, so I stopped."
+        if self.r.now() - t0 > self.MAX_TASK_S:
+            return "stop", f"This request has taken {(self.r.now() - t0) / 60:.0f} minutes, so I stopped before the next step."
+        held = self.r.carrying
+        if step["skill"] in ("bring", "pick_up") and held:
+            return "skip", f"I'm still holding {describe(self.r.objects[held])}, so I didn't start this one."
+        if step["skill"] in ("put", "hand_over") and not held:
+            return "skip", "I'm not holding anything, so there was nothing to take there."
+        return None, None
+
+    def _intent_of(self, step):
+        sk, to = step["skill"], step.get("to")
+        if sk == "pick_up":
+            return {"intent": "pick", "object": step["object"]}
+        if sk == "hand_over":
+            return {"intent": "hand_over"}
+        mode = to if to in ("user", "home", "here") else "room"
+        if sk == "put":
+            return {"intent": "deliver", "mode": mode, **({"room": to} if mode == "room" else {})}
+        return {"intent": "fetch", "object": step["object"], "mode": "user" if mode == "here" else mode, **({"room": to} if mode == "room" else {})}
+
+    def run_plan(self, plan: dict) -> str:
+        self.plan_log, self.plan_pending = [], None
+        return self._plan_from(plan["steps"], 0, self.r.now(), None)
+
+    def _rest(self, steps, i):
+        from .tasks import step_text
+        names_rev = {v: k for k, v in getattr(self.tasks, "names", {}).items()}
+        return "; ".join(step_text(s, names_rev) for s in steps[i:])
+
+    def _plan_timed_out(self) -> bool:
+        return self.plan_pending is not None and self.clock() - self.plan_pending["asked"] > self.QUESTION_TIMEOUT_S
+
+    def _drop_plan(self, why: str) -> str:
+        pp, self.plan_pending, self.pending = self.plan_pending, None, None
+        self.plan_log.append({"step": self._rest(pp["steps"], pp["i"]).split("; ")[0], "status": "stopped", "reply": why})
+        return f"{why} Not done: {self._rest(pp['steps'], pp['i'])}."
+
+    CANCEL_RE = re.compile(r"^\W*(?:please\s+)?(?:stop|cancel|abort|never\s*mind|forget (?:it|that|about it))"
+                           r"(?:\s+(?:it|that|this|the plan|everything|all|please|now))*\W*$", re.I)
+
+    def cancel_plan(self, why: str = "you cancelled it", announce: bool = False) -> str | None:
+        """Drop a plan that waits for a "which one?" answer, at once: says what is held and which steps are not done.
+        None when no plan is waiting. announce=True (no reply channel, e.g. the e-stop button): poll() returns the text once."""
+        if self.plan_pending is None:
+            return None
+        pp, self.plan_pending, self.pending = self.plan_pending, None, None
+        held = self.r.carrying
+        h = f"I'm still holding {describe(self.r.objects[held])}." if held and held in self.r.objects else "I'm not holding anything."
+        self.plan_log.append({"step": self._rest(pp["steps"], pp["i"]).split("; ")[0], "status": "cancelled", "reply": why})
+        msg = f"I dropped the plan ({why}). {h} Not done: {self._rest(pp['steps'], pp['i'])}."
+        if announce:
+            self._note = msg
+        return msg
+
+    def poll(self) -> str | None:
+        """Called by the agent's pump: a cancel queued by the e-stop button, or an unanswered mid-plan question that expired after
+        QUESTION_TIMEOUT_S (the plan stops); each said once."""
+        if self._note:
+            m, self._note = self._note, None
+            return m
+        if self._plan_timed_out():
+            return self._drop_plan(f"Nobody answered my question for {self.QUESTION_TIMEOUT_S:.0f} seconds, so I stopped the plan.")
+        return None
+
+    def _resume_plan(self, text: str) -> str | None:
+        """The answer to a mid-plan "which one?": run that step with the chosen object, then the REMAINING steps (nothing repeated).
+        A timed-out question stops the plan (then the text is handled as a new request); a reply that does not answer drops the
+        rest of the plan and is handled as a new request. Stop still wins: the step is pre-checked again before it starts."""
+        if self._plan_timed_out():
+            note = self.poll()
+            new = self.handle(text)
+            return " ".join(x for x in (note, new) if x)
+        pp = self.plan_pending
+        if self.CANCEL_RE.match(text):                            # "cancel" / "never mind" / "stop" instead of an answer
+            return self.cancel_plan("you cancelled it")
+        res = self._resolve_pending(text)
+        if res and res[0] == "ask":                              # still more than one: ask again (new timer)
+            pp["asked"] = self.clock()
+            return self._clarify(self.pending[0], res[1])
+        if not res:
+            note = self._drop_plan("I dropped the rest of that plan.")
+            new = self.handle(text)
+            return " ".join(x for x in (note, new) if x)
+        intent, chosen = res
+        self.plan_pending = None
+        return self._plan_from(pp["steps"], pp["i"], pp["t0"], chosen)
+
+    def _plan_from(self, steps, i0, t0, chosen_first):
+        from .tasks import step_text
+        parts = []
+        names_rev = {v: k for k, v in getattr(self.tasks, "names", {}).items()}
+        for i in range(i0, len(steps)):
+            step = steps[i]
+            what = step_text(step, names_rev)
+            st, why = self._precheck(step, t0)
+            if st == "stop":
+                rest = "; ".join(step_text(s, names_rev) for s in steps[i:])
+                parts.append(f"{why} Not done: {rest}.")
+                self.plan_log.append({"step": what, "status": "stopped", "reply": why})
+                break
+            if st == "skip":
+                parts.append(f"{_cap(self._name(step['object']) if step.get('object') else what)}: {why}")
+                self.plan_log.append({"step": what, "status": "skipped", "reply": why})
+                continue
+            self.last = None
+            try:
+                reply = self._run(self._intent_of(step), chosen_first if i == i0 else None)
+            except FetchAborted as e:                          # stop wins: nothing after it runs
+                held = self.r.carrying
+                h = f"I'm still holding {describe(self.r.objects[held])}." if held and held in self.r.objects else "I'm not holding anything."
+                rest = "; ".join(step_text(s, names_rev) for s in steps[i:])
+                parts.append(f"I stopped ({e}) during: {what}. {h} Not done: {rest}.")
+                self.plan_log.append({"step": what, "status": "stopped", "reply": str(e)})
+                self.pending = None
+                break
+            ok = self.last is not None and self.last.status in ("placed", "handed_over", "holding")
+            if self.pending is not None:                       # a question (which one?): the plan waits for the answer
+                rest = "; ".join(step_text(s, names_rev) for s in steps[i + 1:])
+                parts.append(reply + (f" (After that: {rest}.)" if rest else ""))
+                self.plan_log.append({"step": what, "status": "asked", "reply": reply})
+                self.plan_pending = {"steps": steps, "i": i, "t0": t0, "asked": self.clock()}
+                break
+            head = self._name(step["object"]) if step.get("object") else what
+            parts.append(reply if ok else f"{_cap(head)}: {reply}")
+            self.plan_log.append({"step": what, "status": "done" if ok else "failed", "reply": reply})
+        return " ".join(p for p in parts if p)
 
     # ---- multi-object requests: one after another; stop at the first item that does not end as asked
     def _run_queue(self, reply: str | None) -> str | None:
@@ -226,3 +376,7 @@ class FetchSession:
         confirmed = out.confirmed | ({"picked"} if held else set())
         text = getattr(self.r, "handover_text", "Here you are: {what}.")
         return safe(outcome_reply(out, self.r.objects, text), confirmed, held)
+
+
+def _cap(s: str) -> str:
+    return s[:1].upper() + s[1:]

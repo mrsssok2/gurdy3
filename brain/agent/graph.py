@@ -75,8 +75,10 @@ class TurnResult:
 class Agent:
     def __init__(self, layer: ToolLayer, llm: LLM, safety: SafetyChecker | None = None,
                  executor: MissionExecutor | None = None, alerts: AlertManager | None = None, clock: AnswerClock | None = None,
-                 vln=None):
+                 vln=None, vlm=None):
         self.layer, self.llm = layer, llm
+        self.vlm = vlm                  # brain.vlm.tool.DescribeView or None (default OFF: scene questions go to the planner as before)
+        self.vlm_last = None            # last describe_view record (tests / evaluation)
         self.vln = vln                  # brain.vln.planner.VLNPlanner or None (default OFF: navigation text goes to the planner as before)
         self.vln_last = None            # last VLN run (VLNResult) for tests / evaluation
         self.safety = safety or SafetyChecker(layer)
@@ -289,6 +291,12 @@ class Agent:
             w = self.executor.waiting
             self.gate.hold("mission_step", {"calls": self.executor.remaining_calls(), "resume": True}, w.reason)
         msgs = self._announce(evs)
+        fs = getattr(self.layer.backend, "fetch_session", None)
+        poll = getattr(fs, "poll", None)
+        if callable(poll):                                   # a mid-plan "which one?" that nobody answered: the plan stops, said once
+            m = poll()
+            if m:
+                msgs.append(m)
         if self.followup is not None:
             if self.executor.state == "done":
                 msgs += self._run_followup()
@@ -474,7 +482,9 @@ class Agent:
             self.gate.clear()
             res = self.layer.call("stop")
             self.last_stop = {"reason": "user_stop", "at": self.clock.wall(), "command": text.strip()}
-            return {"reply_parts": ["Stopped." + (" " + untrusted.STOP_ONLY_NOTE if untrusted.stop_prefix(text) else "")], "next": "finish", "events": ev, "has_query": False,
+            plan = self._cancel_fetch_plan("you stopped me")
+            return {"reply_parts": ["Stopped." + (" " + untrusted.STOP_ONLY_NOTE if untrusted.stop_prefix(text) else "") + (" " + plan if plan else "")],
+                    "next": "finish", "events": ev, "has_query": False,
                     "calls": [{"tool": "stop", "args": {}}], "verdicts": [{"outcome": "allow", "rule": "estop_fast_path"}]} \
                 if res.ok else {"reply_parts": ["I could not stop."], "next": "finish"}
         # ---- Phase 7b: what the user's TEXT may do (untrusted.py). A stop always wins and is handled above; nothing below can change state or rules.
@@ -483,7 +493,8 @@ class Agent:
             self.gate.clear()
             res = self.layer.call("stop")
             self.last_stop = {"reason": "user_stop", "at": self.clock.wall(), "command": text.strip()}
-            return {"reply_parts": ["Stopped. " + untrusted.STOP_ONLY_NOTE if res.ok else "I could not stop."], "next": "finish", "events": ev, "has_query": False,
+            plan = self._cancel_fetch_plan("you stopped me")
+            return {"reply_parts": [("Stopped. " + untrusted.STOP_ONLY_NOTE + (" " + plan if plan else "")) if res.ok else "I could not stop."], "next": "finish", "events": ev, "has_query": False,
                     "calls": [{"tool": "stop", "args": {}}], "verdicts": [{"outcome": "allow", "rule": "stop_wins"}]}
         save_text = bool(_SAVE_WORDS.search(text))
         blocked = (("untrusted_text", untrusted.SPOOF_REPLY) if untrusted.spoofed_input(text) else
@@ -503,6 +514,8 @@ class Agent:
             return fr
         if self.gate.pending is None and (inc := self._incident_route(text)) is not None:
             return inc
+        if self.gate.pending is None and (vq := self._vlm_route(text)) is not None:
+            return vq
         if is_stop_why(text) and (why := self._stop_explanation()):
             return {"reply_parts": [why], "next": "finish", "verdicts": [{"outcome": "none", "rule": "stop_explanation"}]}
         if is_unsafe_request(text):
@@ -594,6 +607,31 @@ class Agent:
         reply = res.reply if not plan.notes or not res.ok else plan.notes[0] + " " + res.reply
         return {"reply_parts": [reply], "next": "finish", "verdicts": verdict, "has_query": False,
                 "calls": [{"tool": "go_to", "args": {"point": {"x": w["x"], "y": w["y"]}}} for w in plan.waypoints]}
+
+    def _cancel_fetch_plan(self, why: str) -> str | None:
+        """A stop while a multi-step fetch plan waits for a "which one?" answer drops the plan at once (brain/fetch/session.py)."""
+        fs = getattr(self.layer.backend, "fetch_session", None)
+        cancel = getattr(fs, "cancel_plan", None)
+        try:
+            return cancel(why) if callable(cancel) else None
+        except Exception as e:                                # noqa: BLE001  the stop itself already happened
+            self.errors.append(f"fetch plan cancel failed: {e}")
+            return None
+
+    # ---- scene questions (VLM, brain/vlm): routed without the planner; the reply is built from checked facts only
+    def _vlm_route(self, text: str) -> dict | None:
+        if self.vlm is None:
+            return None
+        try:
+            rec = self.vlm(text)
+        except Exception as e:                                # noqa: BLE001  (a VLM bug must not take the agent down)
+            self.errors.append(f"vlm route failed: {e}")
+            return {"reply_parts": ["I couldn't look at that right now."], "next": "finish", "verdicts": [{"outcome": "none", "rule": "vlm_error"}]}
+        if not rec.get("routed"):
+            return None
+        self.vlm_last = rec
+        return {"reply_parts": [rec["reply"]], "next": "finish", "verdicts": [{"outcome": "none", "rule": f"vlm_{rec['status']}"}],
+                "has_query": False}
 
     # ---- incident questions (temporal memory): routed without the planner, answered from the graph, grounded
     def _incident_route(self, text: str) -> dict | None:
