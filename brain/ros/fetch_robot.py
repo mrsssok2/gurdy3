@@ -350,19 +350,24 @@ class RosFetchRobot:
             self.log.append({"t": round(self.now(), 1), "teleport": [round(bx, 3), round(by, 3), round(yaw, 3)], "ok": ok})
             return (True, o.room) if ok else (False, "teleport failed")
         for _, yaw, grasp_xy, stand in cands[:3]:
+            t_nav0 = self.now()
             ok, why = self._nav(stand[0], stand[1], yaw + math.pi, self.cfg.nav_timeout_s)   # facing the object
             if not ok:
                 continue
-            p_nav = self.p.pose()
+            p_nav, t_nav1 = self.p.pose(), self.now()
             if not self._turn_to(yaw):
                 return False, "could not turn round"
-            p_turn = self.p.pose()
+            p_turn, t_turn = self.p.pose(), self.now()
             t_b = self.now()
             ok_b = self._move_body(-BACKUP_M, 0.0, speed=0.05, tol=0.015)   # back up towards it (wrist camera looks behind)
-            p_back = self.p.pose()
+            p_back, t_back = self.p.pose(), self.now()
             reapp = self._re_approach(o)
+            # phase stamps (sim s, the robot's clock = the GT pose stamps of scripts/gt_track.py): which motion disturbed the object
+            # (INC-20261129-04: the toolbox was knocked over before the alignment in 2 of 4 approaches)
+            stamps = {"t_nav_start": round(t_nav0, 2), "t_nav_done": round(t_nav1, 2), "t_turn_done": round(t_turn, 2),
+                      "t_backup_done": round(t_back, 2), "t_reapproach_done": round(self.now(), 2)}
             rec = {"t": round(self.now(), 1), "approach": "done", "object": name, "stand_goal": [round(stand[0], 3), round(stand[1], 3)],
-                   "re_approach": reapp,
+                   **stamps, "re_approach": reapp,
                    "after_nav": [round(v, 3) for v in p_nav], "after_turn": [round(v, 3) for v in p_turn],
                    "after_backup": [round(v, 3) for v in p_back], "backup_cmd_m": BACKUP_M, "backup_ok": bool(ok_b),
                    "backup_done_m": round(math.hypot(p_back[0] - p_turn[0], p_back[1] - p_turn[1]), 3),

@@ -99,3 +99,12 @@ def test_no_re_approach_when_the_object_is_in_the_zone():
     s.handle("pick up the blue can")
     rec = next(x for x in rob.log if x.get("approach") == "done")
     assert rec["re_approach"] == [] and rec["backup_done_m"] > 0.2
+
+
+def test_approach_record_has_ordered_phase_stamps_on_the_sim_clock():
+    """INC-20261129-04: the approach record stamps each phase (sim s) so scripts/gt_track.py can say which motion disturbed it."""
+    s, rob, arm, fp = rig()
+    s.handle("pick up the blue can")
+    rec = next(x for x in rob.log if x.get("approach") == "done")
+    ts = [rec[k] for k in ("t_nav_start", "t_nav_done", "t_turn_done", "t_backup_done", "t_reapproach_done")]
+    assert ts == sorted(ts) and ts[0] < ts[-1] <= rec["t"] + 0.1

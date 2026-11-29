@@ -27,6 +27,7 @@ OUT=${OUT:-docs/results/data/overnight_1128}
 SUMMARY_MD=${SUMMARY_MD:-docs/results/overnight_1128.md}; [ "${DRY_RUN:-0}" = 1 ] && SUMMARY_MD=$OUT/summary.md
 # targeted retest (2026-11-29): ONLY="id id ..." runs just those fetch tries of the plan; SUMMARY_MD= another summary file;
 # NO_COMMIT=1 = results stay on disk (no commit / push). Defaults unchanged.
+# GT_TRACK=1 (default; GT_TRACK_S=1.0): scripts/gt_track.py samples GT poses during each fetch try -> fetch/<id>/gt_track.jsonl.
 PLAN=docs/results/data/overnight_1127/plan.json
 TRY_TIMEOUT_S=${TRY_TIMEOUT_S:-1800}; DEADLINE_S=$(python3 -c "print(int(float('${DEADLINE_H:-10}') * 3600))")
 FETCH_UNIT_S=$(( TRY_TIMEOUT_S + 600 ))                       # worst case per try: starts (~2 min each) + the try + stop
@@ -87,12 +88,17 @@ EOF
 fetch_try() { # fetch_try RAWDIR REPODIR MODEL X Y YAW COMMAND -> sets TRY_FIELDS (array)   [stack must be up]
   local raw=$1 repo=$2 model=$3 x=$4 y=$5 yaw=$6 cmd=$7 before robot0 t0 reply at robot1 at5 robot5 a0 a1
   set_pose "$model" "$x" "$y" 0.0005 "$yaw" || log "WARNING: set_pose $model failed"; sleep 5
+  local gtp=""        # GT poses over time (1 s), sim only, grader side (INC-20261129-04); GT_TRACK=0 = off
+  if [ "${DRY_RUN:-0}" != 1 ] && [ "${GT_TRACK:-1}" = 1 ]; then
+    python3 scripts/gt_track.py "$raw/gt_track.jsonl" --period "${GT_TRACK_S:-1.0}" --names gurdy "$model" >/dev/null 2>&1 & gtp=$!
+  fi
   before=$(gt_pose "$model"); robot0=$(gt_pose gurdy); t0=$(date +%s)
   a0=$(cat "$raw/chat/attempts.jsonl" 2>/dev/null | wc -l)
   reply=$(say "$cmd" "$TRY_TIMEOUT_S")
   if [ -z "$reply" ]; then api /api/estop '{}' >/dev/null; sleep 10; reply="TIMEOUT after ${TRY_TIMEOUT_S}s (e-stop)"; api /api/estop/release '{}' >/dev/null; fi
   local wall=$(( $(date +%s) - t0 ))
   at=$(gt_pose "$model"); robot1=$(gt_pose gurdy); sleep 5; at5=$(gt_pose "$model"); robot5=$(gt_pose gurdy)
+  [ -n "$gtp" ] && { kill -TERM "$gtp" 2>/dev/null; wait "$gtp" 2>/dev/null; }
   a1=$(cat "$raw/chat/attempts.jsonl" 2>/dev/null | wc -l)
   TRY_FIELDS=("wall_s=$wall" "reply=$reply" "can_before=$before" "robot_before=$robot0" "can_after=$at" "robot_after=$robot1"
               "can_5s=$at5" "robot_5s=$robot5" "attempts=[$a0, $a1]")

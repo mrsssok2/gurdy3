@@ -16,6 +16,9 @@ _s = importlib.util.spec_from_file_location("overnight_1127_report", HERE / "ove
 R27 = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(R27)
 FR, rows, attempts_of, last_line, CLASSES = R27.FR, R27.rows, R27.attempts_of, R27.last_line, R27.CLASSES
+_g = importlib.util.spec_from_file_location("gt_track", HERE / "gt_track.py")
+GT = importlib.util.module_from_spec(_g)
+_g.loader.exec_module(GT)
 
 
 def jload(p: Path) -> dict:
@@ -130,6 +133,25 @@ def main():
         if view_fail_whys:
             L += ["Wrist views that gave no frame (RclpyArmPort diagnostics, per attempt):", ""]
             L += [f"* {w}" for w in view_fail_whys] + [""]
+        dist = []                           # GT poses over time (scripts/gt_track.py, 2026-11-29): when was the target first disturbed?
+        for t in tries:
+            gp = D / "fetch" / t["id"] / "gt_track.jsonl"
+            if t.get("status") != "ran" or not gp.exists():
+                continue
+            samples = [json.loads(x) for x in gp.read_text().splitlines() if x.strip()]
+            samples = [x for x in samples if x.get("sim") is not None and x.get("poses")]
+            d = GT.first_disturbance(samples, t["model"])
+            ap = D / "fetch" / t["id"] / "chat" / "attempts_align.jsonl"
+            recs = [json.loads(x) for x in ap.read_text().splitlines() if x.strip()] if ap.exists() else []
+            if d is None:
+                dist.append(f"| {t['id']} | {len(samples)} | not disturbed before the pick | - | - |")
+            else:
+                ph = GT.phase_of(d["sim"], recs) if recs else "unknown (no attempts_align)"
+                dist.append(f"| {t['id']} | {len(samples)} | sim {d['sim_before']}-{d['sim']} s: moved {d['moved_m']} m, tilt {d['tilt_deg']} deg | "
+                            f"{d['robot']} | {ph} |")
+        if dist:
+            L += ["GT target pose over time (1 s samples): first disturbance (> 2 cm or > 10 deg tilt; a pick also counts):", "",
+                  "| try | samples | first disturbance | robot pose then (x y z yaw tilt) | phase |", "|---|---|---|---|---|"] + dist + [""]
 
     # ---------------- events, failures
     L += ["## Blocks, skips and failures", "", "| event | details |", "|---|---|"]
