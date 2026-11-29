@@ -415,3 +415,23 @@ real lock), gurdy_core 450, vision 59, web OK, safety gate PASS, keyword v1 58 %
 detector seeing the chair and the red barrel (re-observation of the goal landmark needs a live sighting within 1 m; `landmarks:
 map` needs exploring first); Nav2 around a chair that is not in the static map; per-waypoint `path_check` time; the colcon build
 time of the worktree (first run only); sim-time limits (1200 s per walk episode) are guesses.
+
+## 15. Candidate runtime configuration to FREEZE for the blind suite (decided by the user 2026-11-29; not frozen yet)
+Chosen on DEV only (46-case offline DEV set + 3 DEV Gazebo episodes); nothing here was tuned on a held-out or blind suite.
+
+| setting | candidate value | where it is set | default in code |
+|---|---|---|---|
+| VLN plan model | `gurdy-sft-400` (project Ollama, port 11435) | `run_text --ollama gurdy-sft-400 --vln`, `vln_eval.sh MODEL=gurdy-sft-400` | keyword parser alone |
+| keyword fallback | ON (model failed / plan rejected -> `brain/vln/keyword.py`) | `VLNPlanner(fallback=True)` | ON |
+| final-`pass` repair | ON: a final `pass` on one object -> `stop`, kept only when the repaired plan is fully valid; the not-found / ambiguous variant was decided AGAINST | `run_text --vln-repair-final-pass`, `vln_eval.sh REPAIR_FINAL_PASS=1` | OFF |
+| intermediate-waypoint pass-through | not part of the candidate (not run in Gazebo yet) | `--vln-pass-through`, `PASS_THROUGH=1` | OFF |
+| landmarks | not decided (step 2: detector landmarks `LANDMARKS=map` vs GT) | `vln_eval.sh LANDMARKS=` | `gt` |
+| metric | SPL reported raw AND filtered (pose counted after >= 0.25 m) | `brain/vln/metrics.py` | both |
+
+Evidence (DEV, NOT held-out): offline 46 cases, gurdy-sft-400 + fallback + repair 45/46, model alone 30/46 (23/46 without the
+repair), latency p50 0.61-0.75 s (`docs/results/vln_planner_dev_repair.md`; without the repair `vln_planner_dev.md`). The keyword
+parser alone scores 46/46 because it was TUNED on this DEV set (ceiling, not a baseline). Gazebo: only the keyword planner has run
+(`docs/results/overnight_1129_vln.md`, 3 DEV episodes, SPL 0.445 raw / 0.623 filtered); the candidate itself has NOT run in Gazebo.
+Freeze = record the commit hash and these flags in the blind run's meta.json before it starts; no change after seeing results.
+Defaults in code stay as they are (all flags off); the blind run passes them explicitly:
+`MODEL=gurdy-sft-400 REPAIR_FINAL_PASS=1 scripts/vln_eval.sh <the user's blind suite>`.
