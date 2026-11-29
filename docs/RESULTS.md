@@ -63,7 +63,7 @@ Older hand-written per-phase details (locomotion, mapping, navigation) and the R
 | result | value | n | split | source | date | note |
 |---|---|---|---|---|---|---|
 | testset v1 / v1.1 (mock world): % correct | **95 / 96** | - | dev | `docs/results/phase7c_overrefusal.md:35` | 2026-11-26 | gurdy-sft-400 |
-| VLN DEV set, plan level, reference plans (oracle) | **46 / 46** | 46 | dev | `docs/results/vln_plan.md:365` | 2026-11-28 | checks the validator, not a model |
+| VLN DEV set, plan level, reference plans (oracle) | **46 / 46** | 46 | dev | `docs/results/vln_plan.md:365` | 2026-11-29 | checks the validator, not a model |
 | VLN DEV set with gurdy-sft-400 (Ollama), with keyword fallback | **45/46** | 46 | dev | `docs/results/vln_planner_dev.md:8` | 2026-11-29 | the keyword parser was tuned on this DEV set; model alone: see vln_planner_dev.md |
 | VLN Gazebo dev run: success rate (keyword planner, GT landmarks) | **1** | 2 | dev | `docs/results/overnight_1129_vln.md:28`, `docs/results/overnight_1129_vln.md:27` | 2026-11-29 | DEV episodes; SPL in the source |
 | VLM eval on rendered frames: qwen2.5vl:3b object precision | **0.5882** | 60 | dev | `docs/results/overnight_1129_bc.md:32`, `docs/results/overnight_1129_bc.md:27` | 2026-11-29 | moondream in the source; DEV frames |
