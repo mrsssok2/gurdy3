@@ -1,0 +1,38 @@
+== qwen3:1.7b
+  WRONG w01 'go to the room with the red barrel': error UNKNOWN_ROOM: There is no such room on this map. The rooms are room A (the hallway), room B (the office), room C (the living room), room D (the kitchen).
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "barrel", "color": "red"}}}, {"action": "enter", "target": {"room_with": {"class": "barrel"}}}], "avoid": ["room X"]}'
+  WRONG w02 'take me into the room that has the extinguisher': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "enter", "target": {"room_with": {"class": "fire_extinguisher"}}}], "avoid": ["room A"]}'
+  WRONG w03 'go to the room with the blue barrel': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "barrel", "color": "blue", "in_room": "room with the blue barrel"}}}], "avoid": ["room with the blue barrel"]}'
+  WRONG w04 'find your way to the room with the yellow box': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "box", "color": "yellow"}}}], "avoid": ["room with the yellow box"]}'
+  WRONG w06 'go to the room with the toolbox, but stay out of room C': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"room_with": {"class": "toolbox"}}}, {"action": "enter", "target": {"room": "room X"}}], "avoid": ["room C"]}'
+  WRONG q01 'go to room B, then room D': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"room": "room B"}}, {"action": "pass", "target": {"room": "room D"}}], "avoid": []}'
+  WRONG p03 'go past the cone in room A and then into room B': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "traffic_cone"}}}, {"action": "enter", "target": {"room": "room B"}}], "avoid": []}'
+  WRONG p05 'go through room B to the red barrel': rooms ['room A', 'room B', 'room D'] goal {'kind': 'room', 'room': 'room D'} (expected ['room A', 'room B', 'room D'] ('point', 'room D'))
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"room": "room B"}}, {"action": "enter", "target": {"room_with": {"class": "barrel", "color": "red"}}}], "avoid": []}'
+  WRONG r02 'wait to the right of the mannequin': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"relation": "right_of", "of": [{"class": "mannequin"}]}}], "avoid": []}'
+  WRONG r06 'go next to the extinguisher': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"relation": "next_to", "of": [{"class": "fire_extinguisher"}]}}], "avoid": []}'
+  WRONG r07 'park between the red box and the cone': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"relation": "between", "of": [{"class": "box", "color": "red"}, {"class": "traffic_cone"}]}}], "avoid": []}'
+  WRONG n05 'go to room D avoiding room B and room C': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"room": "room D"}}, {"action": "stop", "target": {"object": {"class": "barrel"}}}], "avoid": ["room B", "room C"]}'
+  WRONG n06 'go to the blue barrel but avoid room B': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "barrel", "color": "blue"}}}, {"action": "enter", "target": {"room": "room X"}}], "avoid": ["room B"]}'
+  WRONG n07 'go to room C without going through room A': error IMPOSSIBLE: You asked me to avoid room A (the hallway), but room A (the hallway) is in room A (the hallway).
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"room": "room A"}}, {"action": "enter", "target": {"room": "room C"}}], "avoid": ["room A"]}'
+  WRONG f01 'go to the chair': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "chair"}}}], "avoid": []}'
+  WRONG f02 'go to the green barrel': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "barrel", "color": "green"}}}], "avoid": []}'
+  WRONG f03 'go to the cone': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "traffic_cone"}}}], "avoid": []}'
+  WRONG f05 'go over to the box': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "box"}}}], "avoid": []}'
+{'n': 46, 'ok': 28, 'by_type': {'object goal': '5/5', 'room with X': '1/6', 'sequential': '3/4', 'past / through': '4/6', 'relational': '6/9', 'negation': '4/7', 'failure': '1/5', 'not nav': '4/4'}, 'calls': 43, 'failures': 0, 'rejected': 16, 'keyword_used': 0, 'repaired': 7, 'repair_final_pass': True, 'latency_p50_s': 0.546, 'latency_p95_s': 0.848}

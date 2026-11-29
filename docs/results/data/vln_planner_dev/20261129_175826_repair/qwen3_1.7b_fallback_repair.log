@@ -1,0 +1,8 @@
+== qwen3:1.7b
+  WRONG w01 'go to the room with the red barrel': error UNKNOWN_ROOM: There is no such room on this map. The rooms are room A (the hallway), room B (the office), room C (the living room), room D (the kitchen).
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "barrel", "color": "red"}}}, {"action": "enter", "target": {"room_with": {"class": "barrel"}}}], "avoid": ["room X"]}'
+  WRONG p05 'go through room B to the red barrel': rooms ['room A', 'room B', 'room D'] goal {'kind': 'room', 'room': 'room D'} (expected ['room A', 'room B', 'room D'] ('point', 'room D'))
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"room": "room B"}}, {"action": "enter", "target": {"room_with": {"class": "barrel", "color": "red"}}}], "avoid": []}'
+  WRONG n07 'go to room C without going through room A': error IMPOSSIBLE: You asked me to avoid room A (the hallway), but room A (the hallway) is in room A (the hallway).
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"room": "room A"}}, {"action": "enter", "target": {"room": "room C"}}], "avoid": ["room A"]}'
+{'n': 46, 'ok': 43, 'by_type': {'object goal': '5/5', 'room with X': '5/6', 'sequential': '4/4', 'past / through': '5/6', 'relational': '9/9', 'negation': '6/7', 'failure': '5/5', 'not nav': '4/4'}, 'calls': 43, 'failures': 0, 'rejected': 16, 'keyword_used': 15, 'repaired': 7, 'repair_final_pass': True, 'latency_p50_s': 0.822, 'latency_p95_s': 1.243}
