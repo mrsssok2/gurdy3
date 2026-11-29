@@ -118,3 +118,23 @@ def test_rejections_are_recorded_with_map_cell_and_state():
     assert "no free spot" in r
     assert len(rec["rejected"]) == 16 and rec["summary"] == {"map": 16, "no path": 0}
     assert all(x["why"] == "map" and x["state"] == "occupied" and len(x["cell"]) == 2 for x in rec["rejected"])
+
+
+def test_large_sideways_re_approach_is_split_on_the_robot():
+    """INC-20261129-04: with the object 0.19 m to the side after the back-up the robot no longer walks diagonally at it."""
+    s, rob, arm, fp = rig()
+    real = rob._move_body
+    calls = []
+
+    def move_body(dx, dy, **kw):
+        calls.append((round(dx, 3), round(dy, 3)))
+        if len(calls) == 1 and dx == -0.25:                         # the back-up lands 0.19 m sideways of the zone
+            return real(dx, 0.19, **kw)
+        return real(dx, dy, **kw)
+    rob._move_body = move_body
+    s.handle("pick up the blue can")
+    rec = next(x for x in rob.log if x.get("approach") == "done")
+    assert rec["re_approach"], rec
+    steps = rec["re_approach"][0]["steps"]
+    assert len(steps) >= 2 and all(dx == 0 or dy == 0 for dx, dy in steps)   # sideways and x separately
+    assert max(abs(dy) for _, dy in steps) > 0.10

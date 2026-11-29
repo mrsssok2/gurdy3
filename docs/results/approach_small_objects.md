@@ -1,4 +1,4 @@
-# Approach for small objects: does the robot walk sideways into them? (2026-11-29, PROPOSAL, not applied)
+# Approach for small objects: does the robot walk sideways into them? (2026-11-29; fix APPLIED the same day, see the end)
 
 Context: the mini toolbox was knocked over before the wrist alignment in 2 of 5 toolbox approaches (INC-20261129-04: overnight_1128
 mini_toolbox_2, retest_1129 mini_toolbox_3; GT z after = 0.025 m = lying on its side).
@@ -63,3 +63,45 @@ The GT pose track added today (scripts/gt_track.py + the approach phase stamps) 
    the open" (INC-20261129-04).
 
 Recommended first: 2 (removes the sideways move behind the robot for every class, no new parameters), then check with the GT track.
+
+## Applied (2026-11-29, user decision): cap the sideways re-approach at 0.10 m
+
+`gurdy_core/re_approach.py` (used by `RosFetchRobot._re_approach`): a sideways part <= 0.10 m is one move as before; a larger one is
+split: step FORWARD (away) if the object is closer than the rear-foot line + 0.15 m, move purely sideways, come straight back
+(x only) into the zone. Each move's steps are logged in the approach record (`re_approach[].steps`).
+
+Why the x gap (and not a fixed-foot distance): overnight mini_toolbox_2 started 5.6 cm from a rear foot and both plans move the
+object AWAY from the nominal foot point; what differs is how far behind the rear-foot line the object is while the body walks
+sideways (the feet swing along y then). Replay of every committed approach (`python3 scripts/approach_replay.py`):
+
+21 approaches; gap = smallest x distance object - rear-foot line during a sideways move (none = '-')
+
+| try | class | re-approach moves | old gap (m) | new gap (m) | moves split | fell over (GT) |
+|---|---|---|---|---|---|---|
+| demo_bring_1128_gui4 | can | 1 | 0.121 | 0.289 | 1 | no |
+| demo_bring_1128_t1 | can | 1 | 0.121 | 0.121 | 0 | no |
+| overnight_1128/fetch/can_2 | can | 1 | 0.121 | 0.250 | 1 | no |
+| overnight_1128/fetch/can_3 | can | 1 | 0.121 | 0.273 | 1 | no |
+| overnight_1128/fetch/can_1 | can | 0 | - | - | 0 | no |
+| overnight_1128/fetch/mini_cone_2 | mini_cone | 1 | 0.121 | 0.121 | 0 | no |
+| retest_1129/fetch/mini_cone_1 | mini_cone | 1 | 0.121 | 0.121 | 0 | no |
+| retest_1129b_r2/fetch/mini_cone_3 | mini_cone | 1 | 0.121 | 0.330 | 1 | no |
+| overnight_1128/fetch/mini_extinguisher_2 | mini_extinguisher | 1 | 0.121 | 0.236 | 1 | no |
+| overnight_1128/fetch/mini_extinguisher_3 | mini_extinguisher | 1 | 0.121 | 0.201 | 1 | no |
+| overnight_1128/fetch/mini_extinguisher_1 | mini_extinguisher | 0 | - | - | 0 | no |
+| overnight_1128/fetch/mini_toolbox_2 | mini_toolbox | 1 | 0.051 | 0.150 | 1 | YES |
+| retest_1129/fetch/mini_toolbox_1 | mini_toolbox | 1 | 0.051 | 0.154 | 1 | no |
+| retest_1129/fetch/mini_toolbox_2 | mini_toolbox | 1 | 0.051 | 0.051 | 0 | no |
+| retest_1129/fetch/mini_toolbox_3 | mini_toolbox | 1 | 0.051 | 0.177 | 1 | YES |
+| retest_1129b_r2/fetch/mini_toolbox_3 | mini_toolbox | 1 | 0.051 | 0.243 | 1 | no |
+| overnight_1128/fetch/mini_toolbox_3 | mini_toolbox | 0 | - | - | 0 | no |
+| overnight_1128/fetch/small_box_2 | small_box | 1 | 0.041 | 0.150 | 1 | no |
+| overnight_1128/fetch/small_box_3 | small_box | 1 | 0.041 | 0.041 | 0 | no |
+| retest_1129/fetch/small_box_1 | small_box | 1 | 0.041 | 0.185 | 1 | no |
+| smoke_1128f/cube/fetch/small_box_1 | small_box | 0 | - | - | 0 | no |
+
+fell: 2; old gap of the fallen: ['0.051', '0.051']; smallest NEW gap anywhere: 0.041; approaches whose plan changes: 12
+
+Reading: the old one-move plan made EVERY toolbox approach go sideways at a 0.051 m gap (falls and survivals alike), so the gap is the
+risk condition, not a predictor; the new plan moves sideways > 0.10 m only at >= 0.15 m. Whether that prevents the falls is NOT shown
+by the replay: it needs a Gazebo retest with the GT pose track (none queued yet).

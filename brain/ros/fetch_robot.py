@@ -401,6 +401,7 @@ class RosFetchRobot:
         RE_APPROACH_SLACK, or more than that sideways), walk straight toward the zone before any alignment. 2026-11-28 GUI take:
         Nav2 'Goal succeeded' (12 cm tolerance) but the 0.25 m back-up did not happen -> can 0.59 m behind, the servo's 3 steps
         of <= 6 cm could not close it. -> list of the moves made ({from, to, ok})."""
+        from gurdy_core import re_approach as RA
         from gurdy_core.visual_servo import CLASS_INFO
         zone = np.array(CLASS_INFO[o.cls][3] if o.cls in CLASS_INFO else (-0.35, 0.0), float)
         moves = []
@@ -409,9 +410,14 @@ class RosFetchRobot:
             err = rel - zone
             if float(np.hypot(*err)) <= RE_APPROACH_SLACK:
                 break
-            ok = self._move_body(float(err[0]), float(err[1]), speed=0.05, tol=0.015, timeout=30.0)
+            # 2026-11-29 (INC-20261129-04): sideways part > 0.10 m is split (step away if the object is near the rear feet,
+            # sideways, straight back) so no foot sweeps through the object (gurdy_core/re_approach.py)
+            steps = RA.plan((float(rel[0]), float(rel[1])), (float(zone[0]), float(zone[1])))
+            ok = True
+            for dx, dy in steps:
+                ok = self._move_body(dx, dy, speed=0.05, tol=0.015, timeout=30.0) and ok
             moves.append({"from": [round(float(v), 3) for v in rel], "to": [round(float(v), 3) for v in self._base((o.x, o.y))],
-                          "ok": bool(ok)})
+                          "ok": bool(ok), "steps": [[round(dx, 3), round(dy, 3)] for dx, dy in steps]})
         return moves
 
     def _servo_robot(self, view_q=None, frames_dir=None):
