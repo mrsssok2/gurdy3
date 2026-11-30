@@ -65,7 +65,7 @@ def test_full_flow_with_frozen_flags_and_a_brief_without_suite_content(tmp_path)
     assert fr["commit"] == head and len(fr["suite_sha256"]) == 64 and fr["landmarks"] == "gt" and fr["pass_through"] == 0
     assert (tmp_path / "env.txt").read_text().split() == ["LANDMARKS=gt", "MODEL=gurdy-sft-400", "PASS_THROUGH=0", "REPAIR_FINAL_PASS=1"]
     log = (run / "launcher.log").read_text()
-    assert log.index("frozen config recorded before start") < log.index("quiet for 0 s") < log.index("start")
+    assert log.index("frozen config recorded before start") < log.index("quiet for 0 s") < log.index(" start\n")
     brief = (run / "brief.txt").read_text()
     assert "landmark positions from ground truth" in brief and "REFUSED:AVOID_DROPPED x1" in brief
     assert "WRONG_ANSWER:got=OK,expected=UNKNOWN_LANDMARK x1" in brief and "rejected:AVOID_DROPPED x1" in brief
