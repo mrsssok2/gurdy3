@@ -51,6 +51,10 @@ def main() -> None:
                     "from the map's room sweep, 300-2400 s)")
     ap.add_argument("--fetch-search-radius", type=float, default=None, metavar="M", help="multi-viewpoint room sweep radius "
                     "for fetch searches (default: one viewpoint per room)")
+    ap.add_argument("--search-scan", choices=("full", "needed"), default="full",
+                    help="room scans of find / fetch searches: full = 4 quarter turns (default); needed = turn only as far as unseen "
+                    "room cells need (brain/ros/scan_coverage.py, docs/results/speed_behaviour_1130.md)")
+    ap.add_argument("--search-scan-wz", type=float, default=0.3, metavar="RADPS", help="turn rate of the 'needed' scans (default 0.3)")
     ap.add_argument("--fetch-approach", choices=("nav", "teleport"), default="nav",
                     help="teleport = gz set_pose to the grasp-zone pose instead of the Nav2 approach (variant A; sim only)")
     a = ap.parse_args()
@@ -64,6 +68,9 @@ def main() -> None:
         print("waiting for TF map->base_link ...")
         time.sleep(1.0)
     be = RosBackend(port, a.places)
+    be.scan_mode, be.scan_turn_wz = a.search_scan, a.search_scan_wz
+    if a.search_scan != "full":
+        print(f"search scans: {a.search_scan} (turn {a.search_scan_wz} rad/s)")
     if a.memory_db:
         from ..memory import MemoryBackend, MemoryStore
         be = MemoryBackend(be, MemoryStore(a.memory_db, a.map_id))

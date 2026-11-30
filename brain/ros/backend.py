@@ -45,6 +45,9 @@ class _Task:
         self.cover_max_s: float | None = None   # find: keep going past max_time_s while sweep rooms are unscanned, up to this (INC-20261129-10)
         self.follow: dict | None = None     # find: unconfirmed tracks of the asked object seen during the search + the closer looks taken
         self.rooms: list[str] = []          # rooms whose full scan this task completed, in order
+        self.cov = None                     # scan_mode 'needed': ScanCoverage of this search (brain/ros/scan_coverage.py)
+        self.cov_t: float | None = None
+        self.scans: list[dict] = []         # scan_mode 'needed': per viewpoint {room, headings, coverage}
 
 
 class RosBackend:
@@ -60,6 +63,10 @@ class RosBackend:
         self._grid_cache: tuple | None = None      # (time, grid) of the coarse path grid (path distances for the sweep order / estimate)
         self._passed_h = None                      # Nav2 goal of a go_to ended by pass_through(): preempted by the next goal, else cancelled
         self._passed_t = 0.0
+        # search scans (2026-11-30, docs/results/speed_behaviour_1130.md): 'full' = 4 quarter turns at every viewpoint (unchanged default);
+        # 'needed' = turn only to headings that would newly look at unseen room cells (brain/ros/scan_coverage.py)
+        self.scan_mode = "full"
+        self.scan_turn_wz = 0.3                    # rad/s of the 'needed' scan turns (the 'full' scan turns with relmotion as before)
         self.task: _Task | None = None
         self.next_task = 1
         self.events: list[dict] = []
@@ -446,6 +453,8 @@ class RosBackend:
             return
         if t.follow is not None:
             self._collect_candidates(t)
+        if self.scan_mode == "needed" and t.tool in ("find", "explore"):
+            self._observe_coverage(t, pose)
         if t.max_time_s is not None and self.now() - t.t0 > t.max_time_s:
             if t.cover_max_s is not None and self.now() - t.t0 <= t.cover_max_s and self._rooms_pending(t):
                 pass                                   # the estimate ran out, the sweep did not: finish the rooms (INC-20261129-10)
@@ -466,7 +475,7 @@ class RosBackend:
             t.cur = {**t.steps.pop(0), "started": False, "t0": self.now(), "best": None, "progress_t": self.now()}
         s = t.cur
         {"nav": self._step_nav, "rel": self._step_rel, "explore": self._step_explore, "rotate": self._step_rotate,
-         "wait": self._step_wait}[s["kind"]](t, s, pose)
+         "wait": self._step_wait, "scan": self._step_scan}[s["kind"]](t, s, pose)
 
     def _next(self, t: _Task, outcome: dict | None = None) -> None:
         if outcome is not None:
@@ -600,7 +609,47 @@ class RosBackend:
             self.p.send_cmd(0.0, 0.0, 0.0)
             return self._next(t)
         s["started"] = True
-        self.p.send_cmd(0.0, 0.0, math.copysign(0.3 if abs(err) > 0.3 else 0.23, err))
+        wz = s.get("wz", 0.3)
+        self.p.send_cmd(0.0, 0.0, math.copysign(wz if abs(err) > 0.3 else 0.23, err))
+
+    # ---- 'needed' scans (scan_mode = "needed", default off)
+    COVERAGE_DT_S = 0.5                         # observe the camera cone at most this often (sim s)
+
+    def _observe_coverage(self, t: _Task, pose) -> None:
+        from .scan_coverage import ScanCoverage
+        if t.cov is None:
+            rooms = {n: tuple(v["rect"]) for n, v in self.places.items() if v.get("kind") == "room" and "rect" in v}
+            t.cov, t.cov_t = ScanCoverage(rooms, self.p.map_cell), self.now()
+            return
+        dt = self.now() - t.cov_t
+        if dt >= self.COVERAGE_DT_S:
+            t.cov.observe(pose[0], pose[1], pose[2], min(dt, 2 * self.COVERAGE_DT_S))
+            t.cov_t = self.now()
+
+    def _step_scan(self, t: _Task, s: dict, pose) -> None:
+        """At a viewpoint: dwell if unseen cells are already in view, turn ONE way only as far as unseen cells of this room need
+        (in steps of <= 90 deg at scan_turn_wz; the camera looks while turning), dwell at the end; no map -> the full scan."""
+        need = t.cov.needed_arc(pose[0], pose[1], pose[2], s["room"]) if t.cov is not None else None
+        new: list[dict] = []
+        if need is None:
+            for _ in range(self.SCAN_QUARTERS):
+                new += [{"kind": "wait", "secs": self.SCAN_DWELL_S},
+                        {"kind": "rel", "motion": "turn", "direction": "left", "amount": 360.0 / self.SCAN_QUARTERS}]
+        else:
+            dwell, arc = need
+            if dwell:
+                new.append({"kind": "wait", "secs": self.SCAN_DWELL_S})
+            n = math.ceil(abs(arc) / (math.pi / 2) - 1e-9)
+            for k in range(1, n + 1):
+                h = pose[2] + arc * k / n
+                new.append({"kind": "rotate", "fx": pose[0] + math.cos(h), "fy": pose[1] + math.sin(h), "wz": self.scan_turn_wz})
+            if n:
+                new.append({"kind": "wait", "secs": self.SCAN_DWELL_S})
+        t.scans.append({"room": s["room"], "full": need is None, "dwell_first": None if need is None else need[0],
+                        "arc_deg": None if need is None else round(math.degrees(need[1]), 1),
+                        "coverage": None if t.cov is None else round(t.cov.coverage(s["room"]), 3), "t": round(self.now(), 1)})
+        t.steps[:0] = new
+        self._next(t)
 
     def _step_wait(self, t: _Task, s: dict, pose) -> None:
         """Stand still for s["secs"] sim seconds (the camera / detector needs a moment on each heading of a scan)."""
@@ -619,7 +668,9 @@ class RosBackend:
     ROOMS_MAPPED_MIN = 0.85     # share of known map cells inside the rooms from which `find` sweeps the rooms before it explores
     EXPLORE_TRIVIAL_S = 30.0    # an explore step that ended within this time and moved less than 1 m found nothing left to explore
 
-    def _scan_steps(self) -> list[dict]:
+    def _scan_steps(self, room: str | None = None) -> list[dict]:
+        if self.scan_mode == "needed" and room is not None:
+            return [{"kind": "scan", "room": room}]           # headings decided at the viewpoint (_step_scan)
         steps: list[dict] = []
         for _ in range(self.SCAN_QUARTERS):
             steps += [{"kind": "wait", "secs": self.SCAN_DWELL_S},
@@ -650,6 +701,8 @@ class RosBackend:
                 scan += s.get("secs", 0.0)
             elif s["kind"] == "rel" and s.get("motion") == "turn":
                 scan += math.radians(s["amount"]) / self.SEARCH_TURN_RADPS
+            elif s["kind"] == "scan":                       # 'needed' scans: budgeted as a full scan (conservative)
+                scan += self.SCAN_QUARTERS * self.SCAN_DWELL_S + 2 * math.pi / self.SEARCH_TURN_RADPS
         return round((travel + scan) * factor + extra_s, 1)
 
     def _rooms_mapped(self) -> bool:
@@ -869,7 +922,7 @@ class RosBackend:
             for k, (vx, vy) in enumerate(self._room_viewpoints(v)):
                 steps.append({"kind": "nav", "x": vx, "y": vy, "yaw": None, "name": n if k == 0 else f"{n} view {k + 1}",
                               "optional": True})
-                steps += self._scan_steps()
+                steps += self._scan_steps(n)
             steps.append({"kind": "wait", "secs": 0.0, "mark_room": n})      # the whole circle was done without the search ending: room looked at
         return steps
 
@@ -1103,6 +1156,7 @@ class RosBackend:
             if source == "live":
                 d["rooms_scanned"] = list(t.rooms)
                 d["followed_up"] = list(t.follow["tried"]) if t.follow else []
+                d["scans"] = list(t.scans)
             if in_place is not None:
                 d["in_place"] = in_place
             return d
