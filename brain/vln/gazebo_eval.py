@@ -158,6 +158,8 @@ def report_md(name: str, scores: list, agg: dict, meta: dict | None = None) -> s
     L = [f"# VLN Gazebo run: {name}", ""]
     if meta:
         L += [", ".join(f"{k}: {v}" for k, v in meta.items()), ""]
+        if meta.get("landmarks") == "gt":
+            L += ["Landmark positions from ground truth (confirmation by the live detector), NOT from the robot's own map.", ""]
     if llm_not_exercised(agg, meta):
         L += [f"**LLM path not exercised**: model {meta['model']} planned none of the {agg['n']} episodes (model calls {agg.get('llm_calls', 0)}, "
               f"transport failures / timeouts {agg.get('llm_failures', 0)}, rejected {agg.get('llm_rejected', 0)}); every plan came from the "

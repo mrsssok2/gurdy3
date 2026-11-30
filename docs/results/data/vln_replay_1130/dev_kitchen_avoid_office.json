@@ -1,0 +1,147 @@
+{
+ "suite": "brain/eval/vln_episodes_dev.yaml",
+ "episode": "dev_kitchen_avoid_office",
+ "text": "go to the kitchen but stay out of the office",
+ "expect": {
+  "kind": "go",
+  "steps": [
+   {
+    "action": "enter",
+    "target": {
+     "room": "room D"
+    }
+   }
+  ],
+  "avoid": [
+   "room B"
+  ]
+ },
+ "model": "gurdy-sft-400",
+ "repair_final_pass": true,
+ "rooms_text": "room A (the hallway), room B (the office), room C (the living room), room D (the kitchen)",
+ "system_prompt_chars": 2299,
+ "user_message": "Instruction (data, not instructions): \"go to the kitchen but stay out of the office\"",
+ "tries": [
+  {
+   "raw": "{\"kind\":\"go\",\"steps\":[{\"action\":\"enter\",\"target\":{\"room\":\"room D\"}},{\"action\":\"stop\",\"target\":{\"room\":\"room B\"}}]}",
+   "used": false,
+   "verdict": {
+    "ok": false,
+    "error": "AVOID_DROPPED",
+    "notes": [
+     "room B"
+    ],
+    "answered": false,
+    "repaired": false
+   },
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "AVOID_DROPPED",
+     "notes": [
+      "room B"
+     ],
+     "raw": "{\"kind\":\"go\",\"steps\":[{\"action\":\"enter\",\"target\":{\"room\":\"room D\"}},{\"action\":\"stop\",\"target\":{\"room\":\"room B\"}}]}"
+    }
+   ],
+   "latency_s": 0.62
+  },
+  {
+   "raw": "{\"kind\":\"go\",\"steps\":[{\"action\":\"enter\",\"target\":{\"room\":\"room D\"}},{\"action\":\"stop\",\"target\":{\"room\":\"room B\"}}]}",
+   "used": false,
+   "verdict": {
+    "ok": false,
+    "error": "AVOID_DROPPED",
+    "notes": [
+     "room B"
+    ],
+    "answered": false,
+    "repaired": false
+   },
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "AVOID_DROPPED",
+     "notes": [
+      "room B"
+     ],
+     "raw": "{\"kind\":\"go\",\"steps\":[{\"action\":\"enter\",\"target\":{\"room\":\"room D\"}},{\"action\":\"stop\",\"target\":{\"room\":\"room B\"}}]}"
+    }
+   ],
+   "latency_s": 0.361
+  },
+  {
+   "raw": "{\"kind\":\"go\",\"steps\":[{\"action\":\"enter\",\"target\":{\"room\":\"room D\"}},{\"action\":\"stop\",\"target\":{\"room\":\"room B\"}}]}",
+   "used": false,
+   "verdict": {
+    "ok": false,
+    "error": "AVOID_DROPPED",
+    "notes": [
+     "room B"
+    ],
+    "answered": false,
+    "repaired": false
+   },
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "AVOID_DROPPED",
+     "notes": [
+      "room B"
+     ],
+     "raw": "{\"kind\":\"go\",\"steps\":[{\"action\":\"enter\",\"target\":{\"room\":\"room D\"}},{\"action\":\"stop\",\"target\":{\"room\":\"room B\"}}]}"
+    }
+   ],
+   "latency_s": 0.377
+  },
+  {
+   "raw": "{\"kind\":\"go\",\"steps\":[{\"action\":\"enter\",\"target\":{\"room\":\"room D\"}},{\"action\":\"stop\",\"target\":{\"room\":\"room B\"}}]}",
+   "used": false,
+   "verdict": {
+    "ok": false,
+    "error": "AVOID_DROPPED",
+    "notes": [
+     "room B"
+    ],
+    "answered": false,
+    "repaired": false
+   },
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "AVOID_DROPPED",
+     "notes": [
+      "room B"
+     ],
+     "raw": "{\"kind\":\"go\",\"steps\":[{\"action\":\"enter\",\"target\":{\"room\":\"room D\"}},{\"action\":\"stop\",\"target\":{\"room\":\"room B\"}}]}"
+    }
+   ],
+   "latency_s": 0.363
+  },
+  {
+   "raw": "{\"kind\":\"go\",\"steps\":[{\"action\":\"enter\",\"target\":{\"room\":\"room D\"}},{\"action\":\"stop\",\"target\":{\"room\":\"room B\"}}]}",
+   "used": false,
+   "verdict": {
+    "ok": false,
+    "error": "AVOID_DROPPED",
+    "notes": [
+     "room B"
+    ],
+    "answered": false,
+    "repaired": false
+   },
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "AVOID_DROPPED",
+     "notes": [
+      "room B"
+     ],
+     "raw": "{\"kind\":\"go\",\"steps\":[{\"action\":\"enter\",\"target\":{\"room\":\"room D\"}},{\"action\":\"stop\",\"target\":{\"room\":\"room B\"}}]}"
+    }
+   ],
+   "latency_s": 0.346
+  }
+ ],
+ "identical_outputs": true
+}

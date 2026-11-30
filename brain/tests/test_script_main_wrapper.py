@@ -16,7 +16,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 WRAPPED = ["scripts/queue_1129_bc.sh", "scripts/queue_1129_retest.sh", "scripts/overnight_1129.sh", "scripts/overnight_1128.sh",
-           "scripts/vln_eval.sh", "scripts/vlm_eval.sh", "scripts/vln_planner_dev.sh", "scripts/queue_1130.sh"]
+           "scripts/vln_eval.sh", "scripts/vlm_eval.sh", "scripts/vln_planner_dev.sh", "scripts/queue_1130.sh", "scripts/vln_blind_run.sh"]
 
 
 @pytest.mark.parametrize("f", WRAPPED)

@@ -35,3 +35,17 @@ The "LLM path not exercised" banner is absent (1 plan by the LLM).
 * Tests: `brain/tests/test_vln_llm_path.py`.
 
 n = 1 run of 3 DEV episodes: one LLM-planned Gazebo episode shows that the path works on the robot. It does not measure the model.
+
+## Offline replay of the rejected plan (2026-11-30, LLM only, under the GPU lock; explanation only, nothing fixed)
+
+`brain/eval/vln_replay.py` (DEV suites only) sent the same input as in Gazebo: the same room list (the run's sofa reply lists
+the same four rooms and names), the same instruction, the planner's own client (temperature 0, num_ctx 2048, JSON schema),
+`--repair-final-pass`. Five calls gave the same output each time, 0.35-0.62 s (`data/vln_replay_1130/dev_kitchen_avoid_office.json`):
+
+    {"kind":"go","steps":[{"action":"enter","target":{"room":"room D"}},{"action":"stop","target":{"room":"room B"}}]}
+
+Validator: **AVOID_DROPPED** (room B): the user said "stay out of the office" and the plan has no `avoid`. Instead the model
+turned "the office" into a final `stop` IN room B, so this plan would have ended the walk in the room the user excluded.
+The rejection was correct and the keyword fallback planned A-C-D. The final-pass repair does not apply: the last step is a
+`stop` on a room, not a `pass` on an object. Validated on the ground-truth world, not the live one; this verdict does not
+depend on door or object positions. n = 1 instruction; it does not tell how often the model drops an avoid.
