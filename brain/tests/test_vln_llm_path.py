@@ -148,3 +148,62 @@ def test_host_script_warms_up_with_the_client_ctx_then_runs_after_a_passing_pref
     assert calls.index("gurdy3_vln_preflight") < calls.index("gurdy3_vln_eval")                # before episode 1
     warm = [c for c in (tmp_path / "curl_calls.txt").read_text().splitlines() if "api/generate" in c]
     assert warm and all('"num_ctx":2048' in c for c in warm)
+
+
+# ---------------------------------------------------------------- 2026-11-30 VLN rerun: an unused model answer is recorded
+# (dev_kitchen_avoid_office: 1 model call, rejected -> keyword plan, but the run kept neither the model output nor the reason)
+
+def test_a_rejected_model_answer_is_recorded_with_its_error_and_output():
+    bad = '{"kind": "go", "steps": []}'
+    pl = VLNPlanner(lambda s, u: bad)
+    p = pl.plan("go to room D", D.world())
+    assert p.source == "keyword" and pl.rejected == 1
+    (e,) = planner_counts(pl)["model_errors"]
+    assert e["kind"] == "rejected" and e["error"] and e["raw"] == bad
+
+
+def test_a_failed_model_call_is_recorded():
+    def timeout(system, user):
+        raise TimeoutError("timed out")
+    pl = VLNPlanner(timeout)
+    pl.plan("go to room D", D.world())
+    (e,) = planner_counts(pl)["model_errors"]
+    assert e["kind"] == "failure" and "TimeoutError" in e["error"] and e["raw"] is None
+
+
+def test_an_unknown_landmark_refusal_is_labelled_prefilter_not_keyword():
+    pl = VLNPlanner(lambda s, u: GOOD)
+    p = pl.plan("go past the sofa to room D", D.world())
+    assert p is not None and p.error == "UNKNOWN_LANDMARK" and p.source == "prefilter" and pl.calls == 0 and pl.keyword_used == 0
+
+
+def test_report_lists_unused_model_answers_and_prefilter_refusals():
+    s = _suite()
+    w = G.gt_world(s)
+    ep = _ep(0)
+    rec = _rec(ep, _to_goal(ep))
+    rec["plan"]["source"] = "keyword"
+    rec["planner"] = {"model": True, "calls": 1, "failures": 0, "rejected": 1, "keyword_used": 1, "repaired": 0, "latencies_s": [1.6],
+                      "model_errors": [{"kind": "rejected", "error": "BAD_SCHEMA", "notes": ["steps: empty"], "raw": '{"kind": "go", "steps": []}'}]}
+    sc = [G.score_episode(ep, rec, w)]
+    agg = G.aggregate(sc)
+    md = G.report_md("t", sc, agg, {"model": "gurdy-sft-400"})
+    assert "Model answers that were not used" in md and "| rejected | BAD_SCHEMA | steps: empty |" in md and '"steps": []' in md
+    assert agg["plans_prefilter"] == 0 and "| refused by the unknown-landmark pre-filter (no model call) | 0 |" in md
+
+
+# ---------------------------------------------------------------- fetch summary heading names the run
+
+def test_fetch_summary_heading_names_the_run():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("r1128", ROOT / "scripts/overnight_1128_report.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    from pathlib import Path
+    assert m.run_title(Path("docs/results/data/overnight_1128")) == "Overnight 2026-11-28"
+    assert m.run_title(Path("docs/results/data/retest_1130b")) == "Fetch run retest_1130b"
+    spec2 = importlib.util.spec_from_file_location("r1129", ROOT / "scripts/overnight_1129_report.py")
+    m2 = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(m2)
+    md = "# t\n\n## b) Full fetch x1 (search ...), fresh stack per try\n\nbody\n\n## next\n"
+    assert m2.section_after(md, "## b) Full fetch") == "body"

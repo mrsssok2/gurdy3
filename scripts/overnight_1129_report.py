@@ -26,8 +26,10 @@ def section_after(md: str, head: str) -> str:
     i = md.find(head)
     if i < 0:
         return ""
-    j = md.find("\n## ", i + len(head))
-    return md[i + len(head):j if j > 0 else None].strip()
+    k = md.find("\n", i)                          # the rest of the heading line is part of the heading
+    k = len(md) if k < 0 else k
+    j = md.find("\n## ", k)
+    return md[k:j if j > 0 else None].strip()
 
 
 def main():
@@ -62,7 +64,7 @@ def main():
         try:
             r = subprocess.run([sys.executable, str(HERE / "overnight_1128_report.py"), str(F), "--out", "/dev/null"],
                                capture_output=True, text=True, timeout=120)
-            body = section_after(r.stdout, "## b) Full fetch x15 (search + Nav2 + detector + wrist servo), fresh stack per try")
+            body = section_after(r.stdout, "## b) Full fetch")
             L += [body or f"(fetch report failed: {r.stderr.strip()[-300:]})", ""]
         except Exception as e:  # noqa: BLE001
             L += [f"(fetch report failed: {e})", ""]

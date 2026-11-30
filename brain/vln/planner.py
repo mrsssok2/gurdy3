@@ -2,7 +2,7 @@
 incident picker: a cheap pre-filter, one model call, strict validation. If the model is unreachable, returns bad JSON, or
 its plan is rejected by the validator, the KEYWORD parser (brain/vln/keyword.py) produces the same JSON and the same
 validator runs on it; if that is rejected too -> None (the normal planner handles the text). Answered errors (not found /
-ambiguous / impossible) come back as a Plan with `reply`. `Plan.source` = "llm" | "keyword".
+ambiguous / impossible) come back as a Plan with `reply`. `Plan.source` = "llm" | "keyword" | "prefilter" (the unknown-landmark refusal: no parser planned it).
 Default model: the project's Ollama (OllamaVLNLLM: the OllamaFetchLLM transport + the VLN JSON schema as Ollama's `format`,
 i.e. grammar-constrained decoding; GURDY_VLN_MODEL / gurdy-sft-400). NOT run against Ollama yet; tests use a fake LLM.
 `VLNPlanner(llm=False)` = keyword only (no model)."""
@@ -84,6 +84,7 @@ class VLNPlanner:
         self.latencies: list[float] = []
         self.last_raw = None
         self.last_plan: Plan | None = None
+        self.model_errors: list[dict] = []                  # every failed / rejected model answer: {"kind", "error", "raw"} (2026-11-30)
 
     def plan(self, text: str, world: VLNWorld) -> Plan | None:
         self.last_raw = self.last_plan = None
@@ -92,7 +93,7 @@ class VLNPlanner:
         if (noun := keyword.unknown_landmark(text, world, world.places)) is not None:   # no model call: nothing to plan with
             p = Plan(False, "UNKNOWN_LANDMARK", f"I don't know a place or landmark called the {noun}, so I can't plan that walk. "
                                                 f"The rooms are {world.rooms_text()}.")
-            p.source = "keyword"
+            p.source = "prefilter"
             self.last_plan = p
             return p
         if self.llm is not None:
@@ -118,8 +119,9 @@ class VLNPlanner:
         t0 = time.perf_counter()
         try:
             raw = self.llm(system_prompt(world), user_message(text))
-        except Exception:                                   # noqa: BLE001  server down / timeout -> keyword fallback
+        except Exception as e:                              # noqa: BLE001  server down / timeout -> keyword fallback
             self.failures += 1
+            self.model_errors.append({"kind": "failure", "error": f"{type(e).__name__}: {e}"[:300], "raw": None})
             return None
         finally:
             self.latencies.append(time.perf_counter() - t0)
@@ -135,6 +137,8 @@ class VLNPlanner:
             self.last_raw_model, self.last_raw = raw, json.dumps(repair_final_pass_of(raw))
         if p is None or (not p.ok and not p.answered):
             self.rejected += 1
+            self.model_errors.append({"kind": "rejected", "error": "INVALID" if p is None else p.error,
+                                      "notes": [] if p is None else list(p.notes)[:5], "raw": (raw or "")[:2000]})
             self.last_plan = p
             return None
         p.source = "llm"

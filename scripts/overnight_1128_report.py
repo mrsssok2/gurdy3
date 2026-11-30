@@ -29,6 +29,12 @@ def pct(x):
     return "-" if x is None else f"{100 * x:.1f} %"
 
 
+def run_title(d: Path) -> str:
+    """The summary heading names the run: the overnight of 2026-11-28 keeps its title, a targeted retest
+    (scripts/queue_1129_retest.sh -> docs/results/data/RETEST_NAME) is titled by its own name."""
+    return "Overnight 2026-11-28" if d.name == "overnight_1128" else f"Fetch run {d.name}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out_dir")
@@ -38,7 +44,7 @@ def main():
     ev = rows(D / "events.jsonl")
     log = (D / "run.log").read_text().splitlines() if (D / "run.log").exists() else []
     starts = [e for e in ev if e["type"] == "run_start"]
-    L = [f"# Overnight 2026-11-28 ({D})", ""]
+    L = [f"# {run_title(D)} ({D})", ""]
     if log:
         L += [f"Run: {log[0][:8]} - {log[-1][:8]} UTC (run.log); started {len(starts)} time(s)"
               + (" (RESUMED after an interruption: finished units were skipped)" if len(starts) > 1 else "")
@@ -87,7 +93,8 @@ def main():
 
     # ---------------- b) fetch x15
     tries = [t for t in rows(D / "fetch" / "tries.jsonl")]
-    L += ["## b) Full fetch x15 (search + Nav2 + detector + wrist servo), fresh stack per try", ""]
+    n_planned = len({t["id"] for t in tries})
+    L += [f"## b) Full fetch{f' x{n_planned}' if n_planned else ''} (search + Nav2 + detector + wrist servo), fresh stack per try", ""]
     if not tries:
         L += ["Not run.", ""]
     else:

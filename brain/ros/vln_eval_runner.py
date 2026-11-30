@@ -136,7 +136,7 @@ def planner_counts(planner) -> dict:
     timeouts, validator rejections, keyword-fallback plans, final-pass repairs, model latencies."""
     return {"model": bool(getattr(planner, "llm", None)), "calls": planner.calls, "failures": planner.failures,
             "rejected": planner.rejected, "keyword_used": planner.keyword_used, "repaired": planner.repaired,
-            "latencies_s": [round(x, 3) for x in planner.latencies]}
+            "latencies_s": [round(x, 3) for x in planner.latencies], "model_errors": list(getattr(planner, "model_errors", []))}
 
 
 def main() -> None:

@@ -144,6 +144,7 @@ def aggregate(scores: list) -> dict:
     pl = [s.get("planner") or {} for s in scores]
     agg.update({"plans_llm": sum(s.get("plan_source") == "llm" for s in scores),
                 "plans_keyword": sum(s.get("plan_source") == "keyword" for s in scores),
+                "plans_prefilter": sum(s.get("plan_source") == "prefilter" for s in scores),
                 **{"llm_" + k: sum(p.get(k, 0) for p in pl) for k in ("calls", "failures", "rejected", "repaired")}})
     return agg
 
@@ -171,6 +172,7 @@ def report_md(name: str, scores: list, agg: dict, meta: dict | None = None) -> s
             ("refusal episodes", agg.get("n_answer")), ("refusal accuracy", agg.get("answer_accuracy")),
             ("infrastructure failures (not in the rates)", agg.get("infra_failures")),
             ("plans by the LLM / by the keyword parser", f"{agg.get('plans_llm', 0)} / {agg.get('plans_keyword', 0)}"),
+            ("refused by the unknown-landmark pre-filter (no model call)", agg.get("plans_prefilter", 0)),
             ("LLM calls / failures (timeout, transport) / rejected / repaired",
              f"{agg.get('llm_calls', 0)} / {agg.get('llm_failures', 0)} / {agg.get('llm_rejected', 0)} / {agg.get('llm_repaired', 0)}")]
     L += [f"| {k} | {'-' if v is None else v} |" for k, v in rows]
@@ -189,6 +191,12 @@ def report_md(name: str, scores: list, agg: dict, meta: dict | None = None) -> s
             res = "SUCCESS" if s["success"] else ("REFUSED " + s["refused"] if s.get("refused") else ("TIMEOUT" if s.get("timeout") else "FAIL"))
             L.append(f"| {s['id']} | nav | {res} | {by} | {s['path_len']} / {s.get('path_len_f', '-')} / {s['ref_len']} | {s['spl']} / {s.get('spl_f', '-')} "
                      f"| {s['wrong_room']} | {s['avoid_viol']} | {s['false_claims']} | {rep} |")
+    errs = [(s["id"], e) for s in scores for e in (s.get("planner") or {}).get("model_errors") or []]
+    if errs:
+        L += ["", "Model answers that were not used (rejected by the validator / failed call; the keyword fallback ran instead):", "",
+              "| episode | kind | error | notes | model output |", "|---|---|---|---|---|"]
+        L += [f"| {i} | {e.get('kind')} | {e.get('error')} | {'; '.join(map(str, e.get('notes') or []))[:200].replace('|', '/')} "
+              f"| `{(e.get('raw') or '').replace('|', '/').replace(chr(10), ' ')[:400]}` |" for i, e in errs]
     return "\n".join(L) + "\n"
 
 
