@@ -1,0 +1,41 @@
+# HELD-OUT speed suite v1 for a faster walking policy (written 2026-11-30, committed BEFORE any faster-gait training).
+# Rules: never tuned on; criteria below are fixed in this commit; eval code may change only for bugs (recorded with the reason);
+# training must never use seeds >= 10000 or these exact cells as a validation set. Baseline = terrain_dr2 15M, scored by the
+# same runner on the same seeds (its numbers fill the 'baseline' references; they are measured, never typed).
+name: speed_v1
+baseline:
+  policy: terrain_dr2:latest            # = models/terrain_dr2_15M.onnx (onnx_sha256 37b9314cbcdc812365e3bab60131849c0be6c9b5b65221056e4dbae400fd04da)
+seeds: {first: 10000, n: 20}            # per cell
+protocol:                               # as rl/tools/speed_sweep.py (2026-11-30)
+  from_rest: true
+  episode_s: 16.0
+  average_last_s: 8.0
+  frame: heading                        # world displacement rotated by yaw
+  dr: off                               # nominal physics except in the 'scenarios' block
+loads:                                  # the arm as WELDED BODIES in the MJCF (prerequisite: generator option; not a point mass)
+  none: {}
+  arm_folded: {arm: folded, payload_kg: 0.0}
+  arm_80g: {arm: folded, payload_kg: 0.08}
+commands:                               # (vx, vy, wz); m/s, m/s, rad/s
+  forward: [[0.05, 0, 0], [0.10, 0, 0], [0.15, 0, 0], [0.18, 0, 0], [0.20, 0, 0], [0.22, 0, 0], [0.25, 0, 0], [-0.15, 0, 0], [-0.20, 0, 0]]
+  lateral: [[0, 0.06, 0], [0, 0.10, 0], [0, 0.13, 0], [0, -0.10, 0], [0, -0.13, 0]]
+  turn: [[0, 0, 0.3], [0, 0, 0.6], [0, 0, 0.8], [0, 0, -0.6], [0, 0, -0.8]]
+  mixed: [[0.15, 0, 0.3], [0.22, 0, 0.3], [0.22, 0, 0.6], [0.15, 0.08, 0.3]]
+scenarios:                              # rl/eval.py SCENARIOS names, at the 'target' commands below, load none + arm_80g
+  names: [latency_18ms, soft_contact, weak_motors, heavy, target_offset, friction_low, all_extremes]
+  commands: [[0.22, 0, 0], [0, 0.13, 0], [0, 0, 0.8], [0.22, 0, 0.6]]
+terrain:                                # rl/eval.py TERRAIN_GRID cells, protocol 2, load none + arm_folded
+  cells: {slopes: [8.0, 12.0], rough: [0.02], steps: [0.03]}
+start_gate: rl/eval.py 144-start gate (large / small from rest / small while walking), at the NEW command limits
+criteria:                               # ALL must pass; ratio = measured / commanded on the main axis, mean over seeds
+  C1_forward_target: {command: [0.22, 0, 0], loads: all, ratio: [0.90, 1.10], falls: 0}
+  C2_lateral_target: {command: [0, 0.13, 0], loads: all, ratio: [0.85, 1.15], falls: 0}
+  C3_turn_target: {command: [0, 0, 0.8], loads: all, ratio: [0.85, 1.15], falls: 0}
+  C4_no_regression: "every command with |vx| <= 0.15, |vy| <= 0.10, |wz| <= 0.6 (incl. mixed): |ratio - 1| <= baseline's |ratio - 1| + 0.02, 0 falls, all loads"
+  C5_robust: "each scenario x command: falls <= 1 of 20 seeds; ratio >= 0.85"
+  C6_terrain: "each terrain cell: success (no fall and window error < 50 %) >= baseline - 3 points on the same seeds"
+  C7_start_gate: 0 failed starts
+  C8_energy: "CoT at [0.15, 0, 0] <= 1.10 x baseline (CoT at 0.22 reported, no limit)"
+  C9_actuators: "at [0.22, 0, 0]: fraction of steps with any actuator at >= 98 % of its effort limit <= 0.10"
+  C10_gazebo: "only after C1-C9: Gazebo lab4 flat, arm folded, 3 x 30 s at vx 0.22: ratio >= 0.85, 0 falls; Nav2 5 goals with the new limits: 5/5"
+decision: "pass -> propose new robot.yaml command_limits (vx 0.22, vy 0.13, wz 0.8) to the user; nothing is switched automatically"
