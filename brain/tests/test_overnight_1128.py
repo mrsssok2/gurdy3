@@ -119,3 +119,55 @@ def test_only_runs_the_named_tries_and_skip_cone(tmp_path):
     assert sorted(t["id"] for t in tries(out)) == sorted(ids.split())          # in plan order
     assert [e["block"] for e in ev if e["type"] == "block_start"] == ["fetch"]
     assert "**all** | **6/6**" in md
+
+
+# ---------------------------------------------------------------- per-try limit in SIM time (INC-20261130-01)
+
+def test_try_limit_is_search_max_plus_margin_in_sim_seconds():
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import fetch_sim_limit as F
+    from brain.ros.fetch_robot import FetchConfig
+    assert F.search_max_s() == FetchConfig().search_max_s == 2400.0
+    assert F.limit_s() == FetchConfig().search_max_s + 600
+    assert F.clock_sim("header {\n}\nsim {\n  sec: 346\n  nsec: 500000000\n}\nreal {\n  sec: 1827\n}\n") == 346.5
+    assert F.clock_sim("") is None
+
+
+def test_the_harness_has_no_wall_clock_try_timeout():
+    s = (ROOT / "scripts/overnight_1128.sh").read_text()
+    assert 'say "$cmd" "$TRY_TIMEOUT_S"' not in s and "TRY_TIMEOUT_S=${TRY_TIMEOUT_S:-1800}" not in s
+    assert 'SIM_LIMIT_S=$(python3 scripts/fetch_sim_limit.py limit "$SIM_MARGIN_S")' in s
+
+
+def test_a_normal_try_records_sim_limit_used_wall_and_ratio(tmp_path):
+    out, ev, md, log = run(tmp_path, ONLY="mini_cone_3", SKIP_CONE=1)
+    t, = tries(out)
+    assert t["stop"] == "none" and t["sim_limit_s"] == 3000.0 and t["search_max_s"] == 2400.0 and t["sim_margin_s"] == 600.0
+    assert t["sim_used_s"] is not None and "wall_s" in t and "sim_ratio" in t
+    assert "per-try limit: 3000 SIM s (search_max_s 2400 + margin 600)" in log
+    assert "Per-try limit (SIM time" in md and "| mini_cone_3 | 3000 (2400 + 600) |" in md and "**all** | **1/1**" in md
+
+
+def test_a_try_is_stopped_by_the_sim_limit_not_by_wall_time(tmp_path):
+    # 500 sim s per clock read: 3000 sim s pass within a few reads; the wall clock is irrelevant
+    out, ev, md, log = run(tmp_path, ONLY="mini_cone_3", SKIP_CONE=1, DRY_SAY_HANG="mini_cone_3", DRY_SIM_STEP=500, HANG_S=600)
+    t, = tries(out)
+    assert t["stop"] == "sim_limit" and t["sim_used_s"] > 3000 and t["sim_used_s"] <= 3500
+    assert t["reply"].startswith("TIMEOUT after") and "limit 3000 sim s" in t["reply"]
+    assert t["reply_after_estop"].startswith("I did not find it")
+    assert "**all** | **0/1**" in md and "sim limit (e-stop)" in md and "timeout before any grasp attempt" in md   # criteria unchanged
+
+
+def test_a_stopped_sim_clock_trips_the_wall_hang_guard(tmp_path):
+    out, ev, md, log = run(tmp_path, ONLY="mini_cone_3", SKIP_CONE=1, DRY_SAY_HANG="mini_cone_3", DRY_SIM_FREEZE=1, HANG_S=1)
+    t, = tries(out)
+    assert t["stop"] == "hang" and t["sim_used_s"] == 0.0 and t["reply"].startswith("TIMEOUT (hang guard)")
+    assert "hang guard: sim clock stopped" in md
+
+
+def test_a_slow_but_moving_sim_is_never_cut_by_wall_time(tmp_path):
+    # 1 sim s per read and a 1 s hang guard: the clock keeps moving, so only the sim limit may end the try
+    out, ev, md, log = run(tmp_path, ONLY="mini_cone_3", SKIP_CONE=1, DRY_SAY_HANG="mini_cone_3", DRY_SIM_STEP=100, HANG_S=1)
+    t, = tries(out)
+    assert t["stop"] == "sim_limit"

@@ -1,5 +1,8 @@
 # Source me (cwd = repo root). This project's Ollama listens on :11435 (a Windows Ollama owns :11434).
-#   ollama_prepare MODEL            start Ollama if needed (0.0.0.0, so containers can reach it), check the EXACT model exists, load it,
+#   ollama_prepare MODEL [NUM_CTX]  (NUM_CTX: the context size of the client that will call it, default 4096 = the agent's
+#                                   OllamaLLM; the warm-up loads the model with it -- another num_ctx makes the first real call
+#                                   RELOAD the model, > 20 s under Gazebo load: INC-20261130-02)
+#                                   start Ollama if needed (0.0.0.0, so containers can reach it), check the EXACT model exists, load it,
 #                                   find an address the CONTAINERS can reach (tests each candidate from a throwaway container) and export OLLAMA_URL.
 #                                   Returns 1 with a diagnosis otherwise.
 #   ollama_verify_in CONTAINER MODEL   run one real prompt through the agent's own LLM client INSIDE the running container (same env, same network);
@@ -35,7 +38,7 @@ _pick_url() {
 }
 
 ollama_prepare() {
-  local model=$1
+  local model=$1 ctx=${2:-4096}
   _ollama_up || _ollama_start || return 1
   # the EXACT model name (an Ollama tag list can hold gurdy-sft-v2, gurdy-sft-400, ...: a prefix match would pick the wrong one)
   curl -s "localhost:$OLLAMA_PORT/api/tags" | MODEL="$model" python3 -c '
@@ -44,7 +47,7 @@ m = os.environ["MODEL"]; names = [x["name"] for x in json.load(sys.stdin).get("m
 sys.exit(0 if (m in names or m + ":latest" in names) else 1)' \
     || { echo "model '$model' is not in this Ollama. Installed: $(curl -s "localhost:$OLLAMA_PORT/api/tags" | python3 -c 'import sys,json;print(", ".join(x["name"] for x in json.load(sys.stdin)["models"]))')"
          echo "(MODEL=keyword runs without an LLM)"; return 1; }
-  curl -s "localhost:$OLLAMA_PORT/api/generate" -d "{\"model\":\"$model\",\"keep_alive\":\"30m\"}" >/dev/null      # load it before the sim competes for RAM
+  curl -s "localhost:$OLLAMA_PORT/api/generate" -d "{\"model\":\"$model\",\"keep_alive\":\"30m\",\"options\":{\"num_ctx\":$ctx}}" >/dev/null      # load it before the sim competes for RAM
   OLLAMA_TRIED=""
   if ! _pick_url; then
     # Ollama answers on localhost but no container can reach it: it was started listening on loopback only. It is this project's own port: restart it on all addresses.
@@ -52,11 +55,11 @@ sys.exit(0 if (m in names or m + ":latest" in names) else 1)' \
     local pid; pid=$(ss -ltnp 2>/dev/null | awk -v p=":$OLLAMA_PORT" '$4 ~ p"$" {print $6}' | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2)
     [ -n "$pid" ] && kill "$pid" 2>/dev/null; sleep 2
     _ollama_start || return 1
-    curl -s "localhost:$OLLAMA_PORT/api/generate" -d "{\"model\":\"$model\",\"keep_alive\":\"30m\"}" >/dev/null
+    curl -s "localhost:$OLLAMA_PORT/api/generate" -d "{\"model\":\"$model\",\"keep_alive\":\"30m\",\"options\":{\"num_ctx\":$ctx}}" >/dev/null
     OLLAMA_TRIED=""
     _pick_url || { echo "No container can reach Ollama. Tried:$OLLAMA_TRIED"; echo "hostname -I: $(hostname -I)"; ss -ltn | grep ":$OLLAMA_PORT" ; return 1; }
   fi
-  echo "LLM: model $model, Ollama reachable from containers at $OLLAMA_URL"
+  echo "LLM: model $model (loaded with num_ctx $ctx), Ollama reachable from containers at $OLLAMA_URL"
 }
 
 ollama_verify_in() {

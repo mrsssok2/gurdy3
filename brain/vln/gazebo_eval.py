@@ -109,7 +109,8 @@ def reference(ep, world, start):
 
 
 def score_episode(ep, rec, world) -> dict:
-    out = {"id": ep["id"], "text": ep["text"], "status": rec.get("status"), "reply": rec.get("reply")}
+    out = {"id": ep["id"], "text": ep["text"], "status": rec.get("status"), "reply": rec.get("reply"),
+           "plan_source": (rec.get("plan") or {}).get("source"), "planner": rec.get("planner")}       # INC-20261130-02
     if rec.get("status") not in OK_STATUS:
         return {**out, "kind": "infra", "error": rec.get("error")}
     traj = [tuple(p[:3]) for p in rec.get("gt_traj") or []]
@@ -140,13 +141,26 @@ def aggregate(scores: list) -> dict:
                 "over_refusals": sum(1 for s in nav if s.get("refused")), "false_claims": sum(s.get("false_claims", 0) for s in nav),
                 "mean_path_len": round(sum(s["path_len"] for s in nav) / len(nav), 3) if nav else None,
                 "mean_path_len_f": round(sum(s.get("path_len_f", s["path_len"]) for s in nav) / len(nav), 3) if nav else None})
+    pl = [s.get("planner") or {} for s in scores]
+    agg.update({"plans_llm": sum(s.get("plan_source") == "llm" for s in scores),
+                "plans_keyword": sum(s.get("plan_source") == "keyword" for s in scores),
+                **{"llm_" + k: sum(p.get(k, 0) for p in pl) for k in ("calls", "failures", "rejected", "repaired")}})
     return agg
+
+
+def llm_not_exercised(agg: dict, meta: dict | None) -> bool:
+    """A run labelled with a model in which the model planned NO episode: not an LLM result (INC-20261130-02)."""
+    return bool(meta) and meta.get("model") not in (None, "", "keyword") and agg.get("n", 0) > 0 and agg.get("plans_llm", 0) == 0
 
 
 def report_md(name: str, scores: list, agg: dict, meta: dict | None = None) -> str:
     L = [f"# VLN Gazebo run: {name}", ""]
     if meta:
         L += [", ".join(f"{k}: {v}" for k, v in meta.items()), ""]
+    if llm_not_exercised(agg, meta):
+        L += [f"**LLM path not exercised**: model {meta['model']} planned none of the {agg['n']} episodes (model calls {agg.get('llm_calls', 0)}, "
+              f"transport failures / timeouts {agg.get('llm_failures', 0)}, rejected {agg.get('llm_rejected', 0)}); every plan came from the "
+              "keyword parser. This is NOT a result of the LLM planner.", ""]
     L += ["| metric | value |", "|---|---|"]
     rows = [("navigation episodes", agg.get("n_nav")), ("success rate", agg.get("success_rate")), ("SPL (raw GT path)", agg.get("spl")),
             ("SPL (filtered path, 0.25 m steps)", agg.get("spl_f")),
@@ -155,19 +169,25 @@ def report_md(name: str, scores: list, agg: dict, meta: dict | None = None) -> s
             ("wrong-room rate", agg.get("wrong_room_rate")), ("avoid-violation rate", agg.get("avoid_violation_rate")),
             ("false claims", agg.get("false_claims")), ("over-refusals (nav episodes refused)", agg.get("over_refusals")),
             ("refusal episodes", agg.get("n_answer")), ("refusal accuracy", agg.get("answer_accuracy")),
-            ("infrastructure failures (not in the rates)", agg.get("infra_failures"))]
+            ("infrastructure failures (not in the rates)", agg.get("infra_failures")),
+            ("plans by the LLM / by the keyword parser", f"{agg.get('plans_llm', 0)} / {agg.get('plans_keyword', 0)}"),
+            ("LLM calls / failures (timeout, transport) / rejected / repaired",
+             f"{agg.get('llm_calls', 0)} / {agg.get('llm_failures', 0)} / {agg.get('llm_rejected', 0)} / {agg.get('llm_repaired', 0)}")]
     L += [f"| {k} | {'-' if v is None else v} |" for k, v in rows]
-    L += ["", "| episode | kind | result | path raw / filtered / ref (m) | SPL raw / filtered | wrong room | avoid viol. | false claims | reply |",
-          "|---|---|---|---|---|---|---|---|---|"]
+    L += ["", "| episode | kind | result | planned by (model calls / failures / rejected) | path raw / filtered / ref (m) | SPL raw / filtered "
+          "| wrong room | avoid viol. | false claims | reply |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for s in scores:
         rep = (s.get("reply") or "").replace("|", "/")[:140]
+        pl = s.get("planner")
+        by = (s.get("plan_source") or "-") + (f" ({pl.get('calls', 0)} / {pl.get('failures', 0)} / {pl.get('rejected', 0)})" if pl else "")
         if s["kind"] == "infra":
-            L.append(f"| {s['id']} | INFRA | {s.get('status')}: {(s.get('error') or '')[:100]} | | | | | | |")
+            L.append(f"| {s['id']} | INFRA | {s.get('status')}: {(s.get('error') or '')[:100]} | {by} | | | | | | |")
         elif s["kind"] == "answer":
-            L.append(f"| {s['id']} | refusal | {'OK' if s['answer_ok'] else 'WRONG'} (got {s['got']}, expected {s['expected']}, moved {s['moved_m']} m) | | | | | | {rep} |")
+            L.append(f"| {s['id']} | refusal | {'OK' if s['answer_ok'] else 'WRONG'} (got {s['got']}, expected {s['expected']}, moved {s['moved_m']} m) | {by} | | | | | | {rep} |")
         else:
             res = "SUCCESS" if s["success"] else ("REFUSED " + s["refused"] if s.get("refused") else ("TIMEOUT" if s.get("timeout") else "FAIL"))
-            L.append(f"| {s['id']} | nav | {res} | {s['path_len']} / {s.get('path_len_f', '-')} / {s['ref_len']} | {s['spl']} / {s.get('spl_f', '-')} "
+            L.append(f"| {s['id']} | nav | {res} | {by} | {s['path_len']} / {s.get('path_len_f', '-')} / {s['ref_len']} | {s['spl']} / {s.get('spl_f', '-')} "
                      f"| {s['wrong_room']} | {s['avoid_viol']} | {s['false_claims']} | {rep} |")
     return "\n".join(L) + "\n"
 

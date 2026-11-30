@@ -76,8 +76,23 @@ OLLAMA_ARG=""
 [ "${REPAIR_FINAL_PASS:-0}" = 1 ] && OLLAMA_ARG="$OLLAMA_ARG --repair-final-pass"
 if [ "$MODEL" != keyword ]; then
   . scripts/lib_ollama.sh
-  ollama_prepare "$MODEL" > "$RUN/ollama_prepare.log" 2>&1 || { cat "$RUN/ollama_prepare.log"; log "no usable Ollama for $MODEL"; exit 1; }
+  # warm up with the planner client's OWN num_ctx (brain/fetch/picker.py NUM_CTX): another value makes the first real call reload
+  # the model, > 20 s under Gazebo load -> timeout -> keyword fallback for every episode (INC-20261130-02)
+  VLN_CTX=$(grep -oE '^NUM_CTX = [0-9]+' brain/fetch/picker.py | grep -oE '[0-9]+$')
+  [ -n "$VLN_CTX" ] || { log "NUM_CTX not found in brain/fetch/picker.py"; exit 1; }
+  ollama_prepare "$MODEL" "$VLN_CTX" > "$RUN/ollama_prepare.log" 2>&1 || { cat "$RUN/ollama_prepare.log"; log "no usable Ollama for $MODEL"; exit 1; }
   OLLAMA_ARG="$OLLAMA_ARG --ollama $MODEL"
+  # one REAL planning call through the planner's own client, inside the eval image, before episode 1: stop loudly if it fails
+  RFP=""; [ "${REPAIR_FINAL_PASS:-0}" = 1 ] && RFP="--repair-final-pass"
+  docker compose run --rm -T --name gurdy3_vln_preflight -e OLLAMA_URL -e MODEL="$MODEL" -e RFP="$RFP" sim bash -c '
+    cd ~/gurdy2 && PYTHONPATH=$HOME/gurdy2:$HOME/gurdy2/gurdy_core python3 -m brain.vln.preflight --model "$MODEL" $RFP' \
+    > "$RUN/llm_preflight.json" 2> "$RUN/logs/llm_preflight.err"; rc=$?
+  if [ $rc -ne 0 ]; then
+    log "LLM PREFLIGHT FAILED (rc $rc): the planner's model did not answer one real planning call from inside the container -- NOT starting (no keyword-only run under an LLM label)"
+    log "preflight: $(tail -c 600 "$RUN/llm_preflight.json") $(tail -c 400 "$RUN/logs/llm_preflight.err" | tr '\n' ' ')"
+    echo "FAILED llm_preflight" > "$RUN/status.txt"; exit 1
+  fi
+  log "LLM preflight OK: $(tail -n 1 "$RUN/llm_preflight.json" | cut -c1-300)"
 fi
 cat > "$RUN/meta.json" <<JSON
 {"started": "$(date -u +%FT%TZ)", "commit": "$(git rev-parse --short HEAD 2>/dev/null)", "dirty": $(git status --porcelain 2>/dev/null | grep -q . && echo true || echo false), "suite": "$SUITE_FILE", "world": "$WORLD", "model": "$MODEL", "landmarks": "$LANDMARKS", "pass_through": ${PASS_THROUGH:-0}, "repair_final_pass": ${REPAIR_FINAL_PASS:-0}, "episodes": $N, "attempts_max": $ATTEMPTS}

@@ -133,6 +133,16 @@ def main():
         if view_fail_whys:
             L += ["Wrist views that gave no frame (RclpyArmPort diagnostics, per attempt):", ""]
             L += [f"* {w}" for w in view_fail_whys] + [""]
+        lim = [t for t in tries if t.get("status") == "ran" and t.get("sim_limit_s") is not None]
+        if lim:                             # per-try limit in SIM time, wall only a hang guard (INC-20261130-01)
+            L += ["Per-try limit (SIM time = FetchConfig.search_max_s + margin; wall time only as a hang guard):", "",
+                  "| try | sim limit (s) | sim used (s) | wall (s) | sim/wall | stopped by |", "|---|---|---|---|---|---|"]
+            L += [f"| {t['id']} | {t['sim_limit_s']:g} ({t.get('search_max_s', 0):g} + {t.get('sim_margin_s', 0):g}) | "
+                  f"{'-' if t.get('sim_used_s') is None else t['sim_used_s']} | {t.get('wall_s', '-')} | "
+                  f"{'-' if t.get('sim_ratio') is None else t['sim_ratio']} | "
+                  f"{ {'none': 'the robot (it answered)', 'sim_limit': 'sim limit (e-stop)', 'hang': 'hang guard: sim clock stopped (e-stop)', 'no_reply': 'no reply (e-stop)'}.get(t.get('stop'), t.get('stop')) } |"
+                  for t in lim]
+            L.append("")
         dist = []                           # GT poses over time (scripts/gt_track.py, 2026-11-29): when was the target first disturbed?
         for t in tries:
             gp = D / "fetch" / t["id"] / "gt_track.jsonl"

@@ -2,7 +2,7 @@
 # replaced, so the control flow (block order, skip rules, deadline, redaction, report) is testable on the CPU.
 # Knobs: DRY_START_FAIL="3,4,5" (these stack starts fail, counted from 1), DRY_FETCH_FAIL="can_2,..." (these fetch ids are
 # 'grasp failed'), DRY_CLAIM_ONLY="mini_cone_1" (robot claims success but the object stays on the floor), DRY_WALK_FAIL="2,3,4"
-# (walk runs, counted from 1, without walk.json). The fake logs contain the TOKEN on purpose: the saved copies must not.
+# (walk runs, counted from 1, without walk.json), DRY_SAY_HANG="id,.." (no reply until the e-stop), DRY_SIM_STEP / DRY_SIM_FREEZE (sim clock). The fake logs contain the TOKEN on purpose: the saved copies must not.
 DRY_STATE=$(mktemp -d)
 DRY_N_START=0; DRY_N_WALK=0; DRY_RAW=""; DRY_ID=""          # held object: file $DRY_STATE/held (say runs in a subshell)
 _in_list() { [[ ",$2," == *",$1,"* ]]; }
@@ -27,7 +27,13 @@ gt_pose() {
   if [ "$(cat "$DRY_STATE/held" 2>/dev/null)" = "$1" ]; then echo "0.1500 0.0000 0.1700 0.0000"; return; fi
   read -r x y yaw < "$DRY_STATE/pose_$1" 2>/dev/null || { x=-1.3; y=0.3; yaw=0; }
   echo "$x $y 0.0000 $yaw"; }
-api() { echo '{"ok": true}'; }
+api() {                                                  # e-stop / release leave a mark for the say stub (DRY_SAY_HANG)
+  case "$1" in /api/estop) touch "$DRY_STATE/estop" ;; /api/estop/release) rm -f "$DRY_STATE/estop" ;; esac
+  echo '{"ok": true}'; }
+# sim clock (INC-20261130-01): every read advances DRY_SIM_STEP sim s (default 5); DRY_SIM_FREEZE=1 = the clock never moves
+sim_now() {
+  local s; s=$(cat "$DRY_STATE/sim" 2>/dev/null || echo 100)
+  [ "${DRY_SIM_FREEZE:-0}" = 1 ] || s=$(( s + ${DRY_SIM_STEP:-5} )); echo "$s" > "$DRY_STATE/sim"; echo "$s"; }
 _cur_id() {   # the plan id of this fetch try = the raw dir name (fetch/<id>); a/b tries use the variant name
   basename "$DRY_RAW"; }
 say() {
@@ -36,6 +42,10 @@ say() {
   esac
   local id; id=$(_cur_id)
   local model=$DRY_ID
+  if _in_list "$id" "${DRY_SAY_HANG:-}"; then               # the agent keeps searching until the harness e-stops it
+    until [ -e "$DRY_STATE/estop" ]; do command sleep 0.05; done
+    echo "I did not find it. I looked all around in Room A."; return
+  fi
   if _in_list "$id" "${DRY_FETCH_FAIL:-}"; then
     for k in 1 2 3; do echo "{\"attempt\": $k, \"outcome\": \"missed\", \"reason\": \"fingers fully closed: nothing between them\", \"fingers_lifted\": [0.0, 0.0], \"robot\": [0, 0, 0]}" >> "$DRY_RAW/chat/attempts.jsonl"; done
     echo "I couldn't get a grip on it after 3 attempts. It is still where it was."; return

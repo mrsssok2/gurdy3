@@ -17,7 +17,10 @@
 #   c) summary docs/results/overnight_1128.md (scripts/overnight_1128_report.py) + commit + push.
 # Rules: a block is skipped after 3 failed stack starts IN A ROW; a unit is not started when it could overrun the deadline
 # (DEADLINE_H, default 10 h from THIS start); every saved log passes scripts/redact_logs.py; the token is random, memory only.
-# Env: TRY_TIMEOUT_S (1800: the map-sized search limit is ~470 s), DEADLINE_H (10), EPOCHS (40), SKIP_CONE=1, SKIP_FETCH=1.
+# Env: SIM_MARGIN_S (600), HANG_S (600), POLL_S (15), FETCH_UNIT_S (2400), DEADLINE_H (10), EPOCHS (40), SKIP_CONE=1, SKIP_FETCH=1.
+# Per-try limit (INC-20261130-01): in SIM seconds = FetchConfig.search_max_s + SIM_MARGIN_S (scripts/fetch_sim_limit.py), read on
+# the sim clock (gt_track samples, else the gz world clock); WALL time is only a hang guard: e-stop when the sim clock has not
+# advanced for HANG_S wall s. Every try records sim_limit_s / sim_used_s / wall_s / sim_ratio / stop. TRY_TIMEOUT_S is gone.
 # Body in main() (INC-20261129-12): bash reads a script by byte offset while it runs, so an edit to this file during a run made
 # the running copy execute garbage; a function body is parsed completely before it starts. Do not edit while it runs anyway.
 main() {
@@ -32,8 +35,12 @@ SUMMARY_MD=${SUMMARY_MD:-docs/results/overnight_1128.md}; [ "${DRY_RUN:-0}" = 1 
 # NO_COMMIT=1 = results stay on disk (no commit / push). Defaults unchanged.
 # GT_TRACK=1 (default; GT_TRACK_S=1.0): scripts/gt_track.py samples GT poses during each fetch try -> fetch/<id>/gt_track.jsonl.
 PLAN=docs/results/data/overnight_1127/plan.json
-TRY_TIMEOUT_S=${TRY_TIMEOUT_S:-1800}; DEADLINE_S=$(python3 -c "print(int(float('${DEADLINE_H:-10}') * 3600))")
-FETCH_UNIT_S=$(( TRY_TIMEOUT_S + 600 ))                       # worst case per try: starts (~2 min each) + the try + stop
+DEADLINE_S=$(python3 -c "print(int(float('${DEADLINE_H:-10}') * 3600))")
+[ -n "${TRY_TIMEOUT_S:-}" ] && echo "TRY_TIMEOUT_S is ignored: the per-try limit is in SIM time (SIM_MARGIN_S, HANG_S)"
+SIM_MARGIN_S=${SIM_MARGIN_S:-600}; HANG_S=${HANG_S:-600}; POLL_S=${POLL_S:-15}; SAY_MAX_S=${SAY_MAX_S:-36000}
+SEARCH_MAX_S=$(python3 scripts/fetch_sim_limit.py search-max) || exit 1
+SIM_LIMIT_S=$(python3 scripts/fetch_sim_limit.py limit "$SIM_MARGIN_S") || exit 1
+FETCH_UNIT_S=${FETCH_UNIT_S:-2400}       # deadline rule only (typical wall per try incl. starts; the try itself is limited in SIM time)
 # a) worst cases (2x the measured rates): render 2 x 68 min, 40 epochs 2 x 33 min + 10 min load / export, eval 2 x 10 min
 A_MAKE_S=600; A_RENDER_S=8200; A_TRAIN_S=4600; A_EVAL_S=1800; A_END_S=600
 START_S=$(date +%s); STAMP=$(date -u +%Y%m%d_%H%M%S)
@@ -82,6 +89,9 @@ f, kv = sys.argv[1], sys.argv[2:]
 d = {}
 for x in kv:
     k, v = x.split("=", 1)
+    if k in ("sim_limit_s", "search_max_s", "sim_margin_s", "sim_used_s", "sim_ratio", "hang_s"):
+        d[k] = float(v) if v.strip() else None                     # per-try sim-time limit fields (INC-20261130-01)
+        continue
     d[k] = int(v) if k in ("try", "wall_s") and v.lstrip("-").isdigit() else (json.loads(v) if k == "attempts" else redact_text(v)[0])
 os.makedirs(os.path.dirname(f) or ".", exist_ok=True)
 open(f, "a").write(json.dumps(d) + "\n")
@@ -97,15 +107,42 @@ fetch_try() { # fetch_try RAWDIR REPODIR MODEL X Y YAW COMMAND -> sets TRY_FIELD
   fi
   before=$(gt_pose "$model"); robot0=$(gt_pose gurdy); t0=$(date +%s)
   a0=$(cat "$raw/chat/attempts.jsonl" 2>/dev/null | wc -l)
-  reply=$(say "$cmd" "$TRY_TIMEOUT_S")
-  if [ -z "$reply" ]; then api /api/estop '{}' >/dev/null; sleep 10; reply="TIMEOUT after ${TRY_TIMEOUT_S}s (e-stop)"; api /api/estop/release '{}' >/dev/null; fi
+  # limit in SIM time, wall time only as a hang guard (INC-20261130-01)
+  local rf="$raw/reply.txt" sim0 simn last t_adv stop=none after="" sp
+  sim0=$(sim_now "$raw"); last=$sim0; t_adv=$(date +%s)
+  rm -f "$rf"; say "$cmd" "$SAY_MAX_S" > "$rf" & sp=$!
+  while kill -0 "$sp" 2>/dev/null; do
+    sleep "$POLL_S"
+    simn=$(sim_now "$raw")
+    if [ -n "$simn" ]; then
+      [ -n "$sim0" ] || sim0=$simn
+      [ "$simn" != "$last" ] && { last=$simn; t_adv=$(date +%s); }
+      if awk -v a="$simn" -v b="$sim0" -v l="$SIM_LIMIT_S" 'BEGIN { exit !(a - b > l) }'; then stop=sim_limit; break; fi
+    fi
+    [ $(( $(date +%s) - t_adv )) -gt "$HANG_S" ] && { stop=hang; break; }
+  done
+  if [ "$stop" != none ]; then
+    api /api/estop '{}' >/dev/null
+    local te; te=$(date +%s)                                   # the agent answers after the e-stop: wait <= 60 wall s
+    while kill -0 "$sp" 2>/dev/null && [ $(( $(date +%s) - te )) -lt 60 ]; do command sleep 1; done
+    kill "$sp" 2>/dev/null
+  fi
+  wait "$sp" 2>/dev/null
+  reply=$(cat "$rf" 2>/dev/null); rm -f "$rf"
+  local sim_used; sim_used=$(awk -v a="${last:-}" -v b="${sim0:-}" 'BEGIN { if (a == "" || b == "") print ""; else printf "%.1f", a - b }')
+  if [ "$stop" = sim_limit ]; then after=$reply; reply="TIMEOUT after ${sim_used} sim s (limit ${SIM_LIMIT_S} sim s = search ${SEARCH_MAX_S} + margin ${SIM_MARGIN_S}; e-stop)"
+  elif [ "$stop" = hang ]; then after=$reply; reply="TIMEOUT (hang guard): the sim clock did not advance for ${HANG_S} wall s (e-stop)"
+  elif [ -z "$reply" ]; then stop=no_reply; api /api/estop '{}' >/dev/null; sleep 10; reply="TIMEOUT: no reply from the agent (e-stop)"; fi
+  [ "$stop" != none ] && { sleep 10; api /api/estop/release '{}' >/dev/null; }
   local wall=$(( $(date +%s) - t0 ))
+  local ratio; ratio=$(awk -v s="$sim_used" -v w="$wall" 'BEGIN { if (s == "" || w <= 0) print ""; else printf "%.3f", s / w }')
   at=$(gt_pose "$model"); robot1=$(gt_pose gurdy); sleep 5; at5=$(gt_pose "$model"); robot5=$(gt_pose gurdy)
   [ -n "$gtp" ] && { kill -TERM "$gtp" 2>/dev/null; wait "$gtp" 2>/dev/null; }
   a1=$(cat "$raw/chat/attempts.jsonl" 2>/dev/null | wc -l)
   TRY_FIELDS=("wall_s=$wall" "reply=$reply" "can_before=$before" "robot_before=$robot0" "can_after=$at" "robot_after=$robot1"
-              "can_5s=$at5" "robot_5s=$robot5" "attempts=[$a0, $a1]")
-  log "  -> ${wall}s: $reply"; }
+              "can_5s=$at5" "robot_5s=$robot5" "attempts=[$a0, $a1]" "sim_limit_s=$SIM_LIMIT_S" "search_max_s=$SEARCH_MAX_S"
+              "sim_margin_s=$SIM_MARGIN_S" "sim_used_s=$sim_used" "sim_ratio=$ratio" "stop=$stop" "hang_s=$HANG_S" "reply_after_estop=$after")
+  log "  -> ${wall} wall s, ${sim_used:-?} sim s of ${SIM_LIMIT_S} (sim/wall ${ratio:-?}, stop $stop): $reply"; }
 
 # ---------------------------------------------------------------- preflight
 if docker_busy; then echo "docker ps not empty: not starting (one heavy workload at a time)"; docker ps --format '  {{.Names}}'; trap - EXIT; exit 1; fi
@@ -120,6 +157,7 @@ if [ "${DRY_RUN:-0}" != 1 ] && [ "${SYSMON:-1}" = 1 ]; then
 fi
 log "estimate a) cone retrain: make ~5 + render ~68 + train 40 epochs ~33 (+10 load / export) + eval ~10 min = ~2 h, worst $(( (A_MAKE_S + A_RENDER_S + A_TRAIN_S + A_EVAL_S) / 60 )) min"
 log "estimate b) fetch: 15 tries x ~10 min = ~150 min, worst $(( 15 * FETCH_UNIT_S / 60 )) min; total ~4.5 h, hard limit ${DEADLINE_H:-10} h"
+log "per-try limit: ${SIM_LIMIT_S} SIM s (search_max_s ${SEARCH_MAX_S} + margin ${SIM_MARGIN_S}); hang guard ${HANG_S} wall s without sim progress"
 
 # ---------------------------------------------------------------- a) cone retrain (v3.2)
 declare -F run_cone_stage >/dev/null || run_cone_stage() {   # run_cone_stage STAGE -> exit code of scripts/p9b_v32_night.sh STAGE

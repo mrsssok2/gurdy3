@@ -117,6 +117,7 @@ class EpisodeRunner:
                                                     "rooms_visited": v.rooms_visited, "legs": v.legs, "replans": v.replans,
                                                     "alerts": v.alerts, "backend_traj": v.trajectory[::4]}
             rec["routed"] = "vln" if (p is not None) else "planner"
+            rec["planner"] = planner_counts(planner)                 # which parser planned + the model's call record (INC-20261130-02)
             rec["calls"] = [(c.get("tool"), c.get("args")) for c in (r.calls or [])]
             rec["errors"] = list(agent.errors)
             rec["status"] = "sim_hang" if self.hung else ("timeout" if self.timed_out else "ok")
@@ -128,6 +129,14 @@ class EpisodeRunner:
             rec["sim_s"], rec["wall_s"] = round(self.p.now() - self.t0, 1), round(time.time() - w0, 1)
             rec["zones_left"] = [z.get("name") for z in getattr(self.b, "zones", []) if z.get("temporary")]
         return rec
+
+
+def planner_counts(planner) -> dict:
+    """The VLN planner's counters for this episode (one planner per episode process): model calls, transport failures /
+    timeouts, validator rejections, keyword-fallback plans, final-pass repairs, model latencies."""
+    return {"model": bool(getattr(planner, "llm", None)), "calls": planner.calls, "failures": planner.failures,
+            "rejected": planner.rejected, "keyword_used": planner.keyword_used, "repaired": planner.repaired,
+            "latencies_s": [round(x, 3) for x in planner.latencies]}
 
 
 def main() -> None:

@@ -138,6 +138,11 @@ def json_schema() -> dict:
                            "dest_room": {"type": ["string", "null"]}}}
 
 
+# Context size of this client (also the VLN planner: brain/vln/planner.py subclasses it). A warm-up with another num_ctx makes
+# Ollama RELOAD the model on the first real call (INC-20261130-02): scripts/vln_eval.sh warms up with exactly this value.
+NUM_CTX = 2048
+
+
 class OllamaFetchLLM:
     """(system, user) -> raw model text, through the project's Ollama /api/chat. Raises on any transport problem (the
     picker turns that into None)."""
@@ -151,7 +156,7 @@ class OllamaFetchLLM:
     def body(self, system: str, user: str) -> dict:
         return {"model": self.model, "stream": False, "think": False, "keep_alive": self.keep_alive,
                 "format": json_schema() if self.schema else "json",
-                "options": {"temperature": 0, "num_ctx": 2048, "num_predict": self.num_predict},
+                "options": {"temperature": 0, "num_ctx": NUM_CTX, "num_predict": self.num_predict},
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
 
     def __call__(self, system: str, user: str) -> str:

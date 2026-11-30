@@ -35,6 +35,12 @@ for blk in re.split(r"\npose \{", sys.stdin.read()):
     yaw = math.atan2(2 * (qw * qz + qx * qy), 1 - 2 * (qy * qy + qz * qz))
     print("%.4f %.4f %.4f %.4f" % (x, y, z, yaw))
     break' "$1"; }
+sim_now() {   # sim_now RAW_DIR -> sim seconds now ("" if unknown): the latest gt_track.jsonl sample when it is fresh (< 30 s
+              # wall old: no extra gz subscriber, INC-20261129-06), else one read of the world clock (INC-20261130-01)
+  local f="$1/gt_track.jsonl" s=""
+  if [ -s "$f" ] && [ $(( $(date +%s) - $(stat -c %Y "$f") )) -lt 30 ]; then s=$(python3 scripts/fetch_sim_limit.py last-sim "$f"); fi
+  [ -n "$s" ] || s=$(gzx timeout 8 gz topic -e -n 1 -t /world/lab4_fetch/clock 2>/dev/null | python3 scripts/fetch_sim_limit.py clock)
+  echo "$s"; }
 set_pose() {  # model x y z yaw
   gzx timeout 10 gz service -s /world/lab4_fetch/set_pose --reqtype gz.msgs.Pose --reptype gz.msgs.Boolean --timeout 3000 \
     --req "name: \"$1\" position {x: $2 y: $3 z: $4} orientation {x: 0 y: 0 z: $(python3 -c "import math;print(math.sin($5/2))") w: $(python3 -c "import math;print(math.cos($5/2))")}" | grep -q "data: true"; }
