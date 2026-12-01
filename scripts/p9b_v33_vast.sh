@@ -4,11 +4,16 @@
 # docs/results/phase9b_v33_plan.md; the decision (scripts/p9b_v33_decide.py) and the report run on the laptop afterwards.
 #
 #   laptop:  scripts/p9b_v33_vast.sh pack [OUT_DIR]          tar the datasets (images / labels / meta, depth for test splits only),
-#                                                            base weights (det_v32_s) and the code at HEAD + a sha256 manifest
+#                                                            base weights (det_v32_s) and the code at HEAD + a sha256 manifest,
+#                                                            all in ONE upload file p9b_v33_upload.tar (+ .sha256)
+#            TRAIN_ONLY=1 ... pack                           smallest pack: train + val splits of the 5 training sets only (no test
+#                                                            splits, no meta / depth); the box then skips the eval and the laptop
+#                                                            runs it after unpack (p9b_v33_night.sh eval: inference only, lock)
 #   box:     scripts/p9b_v33_vast.sh box  WORK_DIR           preflight -> 1-epoch speed probe -> STOP (y/N, projected cost from
 #                                                            PRICE_PER_H) -> 40 epochs from det_v32_s (resumable) -> ONNX ->
 #                                                            eval -> p9b_v33_results.tar + sha256
-#   laptop:  scripts/p9b_v33_vast.sh unpack RESULTS.tar SHA  verify + extract into the repo, then p9b_v33_night.sh report + decide
+#   laptop:  scripts/p9b_v33_vast.sh unpack RESULTS.tar SHA  verify + extract into the repo, [p9b_v33_night.sh eval if the box did
+#                                                            not eval], then p9b_v33_night.sh report + decide
 #                                                            (CPU only; the runtime detector is NOT switched without APPLY=1)
 # Env: EPOCHS (40), BATCH (32), WORKERS (4 on the box), PRICE_PER_H (box, $/h, for the STOP line), YES=1 (box: skip the STOP).
 # Body in main() (INC-20261129-12). Never run `box` on the laptop: vision/train.py refuses a Laptop GPU anyway.
@@ -24,25 +29,33 @@ pack)
   cd "$(dirname "$0")/.."
   OUT=${2:-$HOME/vast_upload/p9b_v33}; mkdir -p "$OUT"
   [ -z "$(git status --porcelain --untracked-files=no)" ] || [ "${ALLOW_DIRTY:-0}" = 1 ] || { echo "refusing: tracked files are modified (the code tar = HEAD)"; return 2; }
+  local TO=${TRAIN_ONLY:-0}
   for s in $SETS_TRAIN $SETS_EVAL_ONLY; do [ -f "${DATASETS_ROOT:-datasets}/$s/dataset.yaml" ] || { echo "missing ${DATASETS_ROOT:-datasets}/$s"; return 1; }; done
   [ -f "${BASE_PT:-vision/runs/$OLDM/weights/best.pt}" ] || { echo "missing base weights"; return 1; }
-  log "pack -> $OUT (commit $(git rev-parse --short HEAD))"
+  log "pack -> $OUT (commit $(git rev-parse --short HEAD), TRAIN_ONLY=$TO)"
   git archive --format=tar -o "$OUT/p9b_v33_code.tar" HEAD vision gurdy_core scripts/p9b_v33_vast.sh scripts/p9b_v33_decide.py \
     scripts/p9b_report.py docs/results/phase9b_v32_eval_synth_v1.md docs/results/phase9b_v32_eval_synth_v2.md \
     docs/results/phase9b_v32_eval_synth_v3_body.md docs/results/phase9b_v32_eval_synth_v3_wrist.md || { echo "git archive FAILED"; return 1; }
-  local list=() s
+  local list=() s DR=${DATASETS_ROOT:-datasets}
   for s in $SETS_TRAIN; do
-    list+=("$s/dataset.yaml" "$s/classes.json" "$s/images" "$s/labels" "$s/meta/test" "$s/depth/test")
+    list+=("$s/dataset.yaml")
+    [ -f "$DR/$s/classes.json" ] && list+=("$s/classes.json")             # synth_v1 / synth_v2 have none
+    if [ "$TO" = 1 ]; then list+=("$s/images/train" "$s/images/val" "$s/labels/train" "$s/labels/val")
+    else list+=("$s/images" "$s/labels" "$s/meta/test" "$s/depth/test"); fi
   done
-  for s in $SETS_EVAL_ONLY; do
-    list+=("$s/dataset.yaml" "$s/classes.json" "$s/images/test" "$s/labels/test" "$s/meta/test" "$s/depth/test")
+  [ "$TO" = 1 ] || for s in $SETS_EVAL_ONLY; do
+    list+=("$s/dataset.yaml" "$s/images/test" "$s/labels/test" "$s/meta/test" "$s/depth/test")
+    [ -f "$DR/$s/classes.json" ] && list+=("$s/classes.json")
   done
   nice -n 19 tar -cf "$OUT/p9b_v33_data.tar" -C "${DATASETS_ROOT:-datasets}" "${list[@]}" || return 1
   tar -cf "$OUT/p9b_v33_base.tar" --transform "s|^.*best.pt$|base/${OLDM}_best.pt|" "${BASE_PT:-vision/runs/$OLDM/weights/best.pt}" || return 1
   (cd "$OUT" && sha256sum p9b_v33_code.tar p9b_v33_data.tar p9b_v33_base.tar > p9b_v33_MANIFEST.sha256)
-  log "done: $(du -sh "$OUT" | cut -f1)"; cat "$OUT/p9b_v33_MANIFEST.sha256"
-  echo "upload:  scp -P <PORT> $OUT/p9b_v33_* root@<HOST>:/workspace/"
-  echo "box 1:   cd /workspace && sha256sum -c p9b_v33_MANIFEST.sha256 && mkdir -p p9b_v33 && tar -xf p9b_v33_code.tar -C p9b_v33"
+  (cd "$OUT" && tar -cf p9b_v33_upload.tar p9b_v33_MANIFEST.sha256 p9b_v33_code.tar p9b_v33_data.tar p9b_v33_base.tar \
+    && rm -f p9b_v33_code.tar p9b_v33_data.tar p9b_v33_base.tar && sha256sum p9b_v33_upload.tar > p9b_v33_upload.tar.sha256) || return 1
+  log "done: $OUT/p9b_v33_upload.tar $(du -h "$OUT/p9b_v33_upload.tar" | cut -f1) ($(stat -c %s "$OUT/p9b_v33_upload.tar") bytes)"
+  cat "$OUT/p9b_v33_MANIFEST.sha256" "$OUT/p9b_v33_upload.tar.sha256"
+  echo "upload:  $OUT/p9b_v33_upload.tar (one file)"
+  echo "box 1:   cd /workspace && tar -xf p9b_v33_upload.tar && sha256sum -c p9b_v33_MANIFEST.sha256 && mkdir -p p9b_v33 && tar -xf p9b_v33_code.tar -C p9b_v33"
   echo "box 2:   cd /workspace/p9b_v33 && PRICE_PER_H=<PRICE_PER_H> bash scripts/p9b_v33_vast.sh box /workspace"
   echo "laptop:  scp -P <PORT> root@<HOST>:/workspace/p9b_v33/p9b_v33_results.tar* ~/vast_upload/p9b_v33/ && scripts/p9b_v33_vast.sh unpack ~/vast_upload/p9b_v33/p9b_v33_results.tar <SHA256>"
   ;;
@@ -101,8 +114,17 @@ PY
     [ -f models/detector/$NAME.onnx ] || python3 vision/train.py --data-yaml datasets/synth_v12323.yaml --name $NAME \
       --model base/${OLDM}_best.pt --epochs "$EPOCHS" --export-only || return 1
   fi
-  log "4) eval (same commands as p9b_v33_night.sh eval)"
   mkdir -p docs/results/data/p9b_v33 models/detector
+  tr -d '\0' < vision/runs/$NAME/results.csv > docs/results/data/p9b_v33/${NAME}_results.csv
+  if [ ! -d datasets/synth_v33_far/images/test ]; then              # TRAIN_ONLY pack: no test splits here -> laptop evals after unpack
+    log "4) eval SKIPPED (train-only pack); 5) results tar"
+    tar -cf p9b_v33_results.tar vision/runs/$NAME/results.csv vision/runs/$NAME/args.yaml vision/runs/$NAME/weights/best.pt \
+      models/detector/$NAME.onnx models/detector/$NAME.json docs/results/data/p9b_v33 probe.log || return 1
+    sha256sum p9b_v33_results.tar | tee p9b_v33_results.tar.sha256
+    log "DONE on the box. Copy p9b_v33_results.tar back, then: scripts/p9b_v33_vast.sh unpack p9b_v33_results.tar <sha256>"
+    return 0
+  fi
+  log "4) eval (same commands as p9b_v33_night.sh eval)"
   [ -f models/detector/$OLDM.onnx ] || python3 -c "
 from ultralytics import YOLO; import shutil
 shutil.copy(YOLO('base/${OLDM}_best.pt').export(format='onnx', imgsz=[256, 320], opset=12, simplify=True, dynamic=False, half=False), 'models/detector/$OLDM.onnx')" || return 1
@@ -123,7 +145,6 @@ shutil.copy(YOLO('base/${OLDM}_best.pt').export(format='onnx', imgsz=[256, 320],
       --data datasets/synth_v32_body datasets/synth_v32_wrist --json docs/results/data/p9b_v33/coloured_$m.json \
       --out docs/results/data/p9b_v33/cone_coloured_$m.md || return 1
   done
-  tr -d '\0' < vision/runs/$NAME/results.csv > docs/results/data/p9b_v33/${NAME}_results.csv
   log "5) results tar"
   tar -cf p9b_v33_results.tar vision/runs/$NAME/results.csv vision/runs/$NAME/args.yaml vision/runs/$NAME/weights/best.pt \
     models/detector/$NAME.onnx models/detector/$NAME.json docs/results/phase9b_v33_eval_*.md docs/results/phase9b_v32_eval_synth_v33_far.md \
@@ -137,7 +158,11 @@ unpack)
   [ "$(sha256sum "$T" | cut -d' ' -f1)" = "$SHA" ] || { echo "sha256 MISMATCH: not extracting"; return 1; }
   tar -tf "$T" | grep -v -E '^(vision/runs/det_v33_s/|models/detector/det_v33_s\.|docs/results/|probe\.log$)' && { echo "unexpected paths in the tar: not extracting"; return 1; }
   tar -xf "$T" --exclude=probe.log || return 1
-  log "extracted; report + decide (CPU, decision only unless APPLY=1)"
+  if [ ! -f docs/results/phase9b_v33_eval_synth_v1.md ]; then       # train-only pack: eval here (inference only; lock + quiet gate)
+    log "extracted; no eval from the box -> p9b_v33_night.sh eval on this laptop"
+    scripts/p9b_v33_night.sh eval || return 1
+  fi
+  log "report + decide (CPU, decision only unless APPLY=1)"
   scripts/p9b_v33_night.sh report && scripts/p9b_v33_night.sh decide
   ;;
 *) echo "usage: $0 pack [OUT] | box WORK_DIR | unpack RESULTS.tar SHA256"; return 2 ;;

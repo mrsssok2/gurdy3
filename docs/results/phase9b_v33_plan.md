@@ -72,6 +72,12 @@ The local run rendered synth_v33_far (240/240 scenes). The laptop then shut down
    40 epochs, ONNX export, the same eval as below, and the results tar.
 4. laptop `unpack RESULTS.tar SHA`: verify, then `p9b_v33_night.sh report` + `decide` on the CPU.
 
+Upload via Google Drive (user's upload ~10 MB/min, so no upload on a billed box): `TRAIN_ONLY=1 scripts/p9b_v33_vast.sh pack` makes
+ONE file `~/vast_upload/p9b_v33/p9b_v33_upload.tar` (+ `.sha256`) with the train + val splits of the 5 training sets only, the det_v32_s
+weights and the code at HEAD. The box downloads it from the Drive share (gdown), skips the eval (no test splits there) and returns only the
+training outputs; `unpack` then runs `p9b_v33_night.sh eval` on the laptop (ONNX inference, under the lock + quiet gate; rule 10 bans
+training, not inference), then report + decide.
+
 The decision rule and the acceptance are unchanged. The laptop's partial epochs are not used (`data/p9b_v33/det_v33_s_results_cut_at_epoch7.csv`
 is kept for the record). The section below is the original local plan, superseded for training.
 

@@ -32,10 +32,39 @@ def _fake_datasets(tmp):
             (d / s / sub).mkdir(parents=True)
             (d / s / sub / "x.txt").write_text(s + sub)
         (d / s / "dataset.yaml").write_text("path: /home/ubuntu/gurdy2/datasets/" + s + "\n")
-        (d / s / "classes.json").write_text("[]")
+        if s not in ("synth_v1", "synth_v2"):                                         # the real v1 / v2 have no classes.json
+            (d / s / "classes.json").write_text("[]")
     base = tmp / "best.pt"
     base.write_bytes(b"weights")
     return d, base
+
+
+def _unbundle(out):
+    """One upload file + its sha256; inside: manifest + 3 tars (what `box` expects in WORK)."""
+    assert sorted(x.name for x in out.iterdir()) == ["p9b_v33_MANIFEST.sha256", "p9b_v33_upload.tar", "p9b_v33_upload.tar.sha256"]
+    assert subprocess.run(["sha256sum", "-c", "p9b_v33_upload.tar.sha256"], cwd=out, capture_output=True).returncode == 0
+    tarfile.open(out / "p9b_v33_upload.tar").extractall(out, filter="data")
+    assert subprocess.run(["sha256sum", "-c", "p9b_v33_MANIFEST.sha256"], cwd=out, capture_output=True).returncode == 0
+
+
+def test_pack_train_only(tmp_path):
+    d, base = _fake_datasets(tmp_path)
+    out = tmp_path / "out"
+    r = run("pack", str(out), env={"DATASETS_ROOT": str(d), "BASE_PT": str(base), "ALLOW_DIRTY": "1", "TRAIN_ONLY": "1"})
+    assert r.returncode == 0, r.stdout + r.stderr
+    _unbundle(out)
+    names = set(tarfile.open(out / "p9b_v33_data.tar").getnames())
+    for s in SETS[:5]:
+        assert {f"{s}/images/train/x.txt", f"{s}/images/val/x.txt", f"{s}/labels/train/x.txt", f"{s}/labels/val/x.txt",
+                f"{s}/dataset.yaml"} <= names
+    assert not any("/test" in n or "/meta" in n or "/depth" in n or n.startswith(("synth_v3_body", "synth_v3_wrist")) for n in names)
+    assert "synth_v33_far/classes.json" in names and "synth_v1/classes.json" not in names
+
+
+def test_box_skips_eval_and_unpack_evals_for_a_train_only_pack():
+    t = S.read_text()
+    assert "[ ! -d datasets/synth_v33_far/images/test ]" in t and "eval SKIPPED (train-only pack)" in t
+    assert "scripts/p9b_v33_night.sh eval || return 1" in t
 
 
 def test_pack_on_a_fake_tree(tmp_path):
@@ -43,7 +72,7 @@ def test_pack_on_a_fake_tree(tmp_path):
     out = tmp_path / "out"
     r = run("pack", str(out), env={"DATASETS_ROOT": str(d), "BASE_PT": str(base), "ALLOW_DIRTY": "1"})
     assert r.returncode == 0, r.stdout + r.stderr
-    assert subprocess.run(["sha256sum", "-c", "p9b_v33_MANIFEST.sha256"], cwd=out, capture_output=True).returncode == 0
+    _unbundle(out)
     names = tarfile.open(out / "p9b_v33_data.tar").getnames()
     assert "synth_v33_far/images/train/x.txt" in names and "synth_v33_far/depth/test/x.txt" in names
     assert not any("/worlds" in n or "depth/train" in n for n in names)               # only what training + eval read
