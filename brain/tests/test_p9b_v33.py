@@ -1,6 +1,9 @@
 """Phase 9b v3.3 (far mini cones): decision rule + night-script dry structure. CPU only, no Docker."""
 import importlib.util
+import os
 import subprocess
+
+import pytest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -40,3 +43,24 @@ def test_night_script_syntax_lock_gate_and_main():
     assert "wait_quiet" in s and "gpu_lock_acquire" in s and s.rstrip().endswith('main "$@"; exit $?')
     assert "--profile v3-body-far" in s and "det_v32_s/weights/best.pt" in s
     assert "blind" not in s and "heldout" not in s
+
+
+@pytest.mark.parametrize("ver", ["v33"])
+@pytest.mark.parametrize("apply_env,expect", [(None, False), ("0", False), ("", False), ("no", False), ("1", True)])
+def test_decide_applies_only_with_apply_1(tmp_path, ver, apply_env, expect):
+    """INC-20261201-12: `${APPLY:+--apply}` passed --apply for ANY non-empty APPLY, so APPLY=0 would have switched the runtime detector."""
+    (tmp_path / "scripts").mkdir()
+    s = tmp_path / "scripts" / f"p9b_{ver}_night.sh"
+    s.write_text((ROOT / "scripts" / f"p9b_{ver}_night.sh").read_text())
+    (tmp_path / "scripts" / f"p9b_{ver}_decide.py").write_text("import sys; print('ARGV', sys.argv[1:])\n")
+    env = {k: v for k, v in os.environ.items() if k != "APPLY"}
+    if apply_env is not None:
+        env["APPLY"] = apply_env
+    r = subprocess.run(["bash", str(s), "decide"], capture_output=True, text=True, cwd=tmp_path, env=env)
+    assert "ARGV" in r.stdout, r.stdout + r.stderr
+    assert ("'--apply'" in r.stdout) is expect
+
+
+def test_no_apply_if_set_expansion_left():
+    for s in ("p9b_v32_night.sh", "p9b_v33_night.sh"):
+        assert "${APPLY:+" not in (ROOT / "scripts" / s).read_text()

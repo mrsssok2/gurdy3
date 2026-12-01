@@ -105,3 +105,15 @@ def test_unpack_refuses_wrong_sha_and_foreign_paths(tmp_path):
 def test_box_needs_a_manifest(tmp_path, stage):
     r = run(stage, str(tmp_path))
     assert r.returncode == 1 and "manifest check FAILED" in r.stdout
+
+
+def test_box_installs_pinned_torch_when_missing():
+    """2026-12-01 Vast run: the template had no torch; the user installed torch 2.5.1+cu124 by hand. `box` now does it itself, pinned
+    to the same torch as the laptop's vision image (pytorch/pytorch:2.5.1-cuda12.1), before the CUDA check."""
+    t = S.read_text()
+    box = t[t.index("\nbox)"):t.index("\nunpack)")]
+    i_inst = box.index("torch==${TORCH_VERSION:-2.5.1}")
+    assert "torchvision==${TORCHVISION_VERSION:-0.20.1}" in box
+    assert "--index-url https://download.pytorch.org/whl/${TORCH_CUDA:-cu124}" in box
+    assert box.index('python3 -c "import torch" 2>/dev/null ||') < i_inst < box.index("assert torch.cuda.is_available()")
+    assert "torch.__version__" in box and "torch.version.cuda" in box                   # recorded in the probe / box log

@@ -93,7 +93,7 @@ fi
 # 6. switch only if acceptance + far gain + no coloured regression (APPLY=1 edits detector_node.py)
 if want decide; then
   python3 scripts/p9b_v33_decide.py --verdict $OUTD/verdict.json --far-new $OUTD/far_$NAME.json --far-old $OUTD/far_$OLDM.json \
-    --col-new $OUTD/coloured_$NAME.json --col-old $OUTD/coloured_$OLDM.json --out $OUTD/decision.json ${APPLY:+--apply}
+    --col-new $OUTD/coloured_$NAME.json --col-old $OUTD/coloured_$OLDM.json --out $OUTD/decision.json $([ "${APPLY:-0}" = 1 ] && echo --apply)
 fi
 log "DONE $STAGE"
 }

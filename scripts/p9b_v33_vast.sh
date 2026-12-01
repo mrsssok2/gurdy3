@@ -69,7 +69,12 @@ box)
   df -h "$R" | tail -1
   [ -d datasets/synth_v33_far ] || { mkdir -p datasets && tar -xf "$WORK/p9b_v33_data.tar" -C datasets || return 1; }
   [ -f base/${OLDM}_best.pt ] || tar -xf "$WORK/p9b_v33_base.tar" -C . || return 1
-  python3 -c "import torch; assert torch.cuda.is_available(); print('torch', torch.__version__, torch.cuda.get_device_name(0))" || return 1
+  # Templates without torch (2026-12-01 run: installed by hand): same torch as the laptop's vision image (pytorch 2.5.1-cuda12.1); the
+  # wheel's CUDA build follows the box driver (cu124 on the 2026-12-01 RTX 4090). Override: TORCH_VERSION / TORCHVISION_VERSION / TORCH_CUDA.
+  python3 -c "import torch" 2>/dev/null || pip install -q "torch==${TORCH_VERSION:-2.5.1}" "torchvision==${TORCHVISION_VERSION:-0.20.1}" \
+    --index-url https://download.pytorch.org/whl/${TORCH_CUDA:-cu124} || { echo "torch install FAILED"; return 1; }
+  python3 -c "import torch; assert torch.cuda.is_available(); print('torch', torch.__version__, 'cuda', torch.version.cuda, torch.cuda.get_device_name(0))" \
+    | tee torch_version.txt || return 1
   python3 -c "import ultralytics, sys; sys.exit(ultralytics.__version__ != '8.3.40')" 2>/dev/null || \
     pip install -q ultralytics==8.3.40 onnx==1.17.0 onnxslim==0.1.42 onnxruntime-gpu==1.20.2 opencv-python-headless==4.10.0.84 \
       pyyaml scipy pillow "numpy<2" || return 1

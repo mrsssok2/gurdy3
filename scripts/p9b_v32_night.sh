@@ -94,6 +94,6 @@ fi
 # 6. switch only if acceptance passes AND the coloured-cone recall recovers (APPLY=1 edits detector_node.py)
 if want decide; then
   python3 scripts/p9b_v32_decide.py --verdict $OUTD/verdict.json --cone-new $OUTD/cone_new.json --cone-ref $OUTD/cone_ref.json \
-    --out $OUTD/decision.json ${APPLY:+--apply}
+    --out $OUTD/decision.json $([ "${APPLY:-0}" = 1 ] && echo --apply)
 fi
 log "DONE $STAGE"

@@ -78,6 +78,10 @@ weights and the code at HEAD. The box downloads it from the Drive share (gdown),
 training outputs; `unpack` then runs `p9b_v33_night.sh eval` on the laptop (ONNX inference, under the lock + quiet gate; rule 10 bans
 training, not inference), then report + decide.
 
+Trained on Vast 2026-12-01 (RTX 4090, torch 2.5.1+cu124 installed by hand, 40 epochs ~25 min; environment vs the laptop image:
+`data/p9b_v33/box_env.md`). Results tar sha256 8e8868c2dc837c41dc88ed09d476a66293aaaa9b9473e1a1e37f4c184e39291b; eval + decision on the
+laptop via `scripts/queue_p9b_v33_unpack.sh` (decision only, APPLY never set).
+
 The decision rule and the acceptance are unchanged. The laptop's partial epochs are not used (`data/p9b_v33/det_v33_s_results_cut_at_epoch7.csv`
 is kept for the record). The section below is the original local plan, superseded for training.
 
