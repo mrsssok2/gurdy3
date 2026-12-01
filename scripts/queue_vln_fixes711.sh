@@ -16,6 +16,7 @@ cd "$(dirname "$0")/.."
 OUT=${OUT:-docs/results/data/vln_fixes711_queue}; mkdir -p "$OUT"; LOG=$OUT/queue.log
 log() { echo "$(date -u +%T) $*" | tee -a "$LOG"; }
 source scripts/lib_wait_quiet.sh
+source scripts/lib_yield.sh          # INC-20261201-13: let another project's waiting job go first (YIELD_PID / YIELD_LOG / YIELD_LINE)
 FIX15="stop_goal vocab_phrases via_first strict_handoff avoid_by_code"
 FIX711="goal_role room_hysteresis nav_lexicon passing_after_goal quiet_repair record_accepted"
 TS=$(date -u +%Y%m%d_%H%M%S); R=brain/runs/vln_fixes711/$TS
@@ -27,6 +28,7 @@ if [ -n "${AFTER_PID:-}" ]; then
   tail --pid="$AFTER_PID" -f /dev/null; log "pid $AFTER_PID exited"
 fi
 log "commit $(git rev-parse --short HEAD); gate: lock free + load1 < ${LOAD_MAX:-8} for ${QUIET_S:-300} s"
+yield_wait log
 wait_quiet log
 log "reg_v2 fixes 1-5 + 7-11: start"; t0=$(date +%s)
 "${CMD[@]}" >> "$OUT/reg_v2.out" 2>&1; rc=$?
