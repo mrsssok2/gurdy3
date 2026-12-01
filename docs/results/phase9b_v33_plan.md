@@ -1,4 +1,6 @@
-# Phase 9b v3.3: retrain for mini cones seen from far (PLAN, not run)
+# Phase 9b v3.3: retrain for mini cones seen from far (PLAN; RUN 2026-12-01)
+
+**Result: det_v33_s NOT adopted, det_v32_s stays** (far recall +0.017, needed +0.10): `phase9b_v33_result.md`.
 
 Prepared 2026-12-01 on the CPU (no render, no training). Planned to run overnight on 2026-12-02 on this laptop, under the GPU lock.
 

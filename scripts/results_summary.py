@@ -82,6 +82,9 @@ ENTRIES = [
  ("Detector (YOLO) evaluations", "det_v31_s, coloured mini cones (cone_check test scenes): recall", "test split",
   MD("docs/results/data/cone_check/recall_det_v31_s.md", r"^\| all \| (?P<n>\d+) \| \d+ \| \d+ \| \d+ \| (?P<v>[\d.]+ %) \|",
      after=r"^\*\*datasets/cone_check_normals \(test\)\*\*"), "coloured mesh section of the source; retrain planned (overnight_1128)"),
+ ("Detector (YOLO) evaluations", "det_v33_s (Vast retrain, NOT adopted), mini cones, synth_v33_far test: recall", "test split",
+  MD("docs/results/data/p9b_v33/cone_far_det_v33_s.md", r"^\| all \| (?P<n>\d+) \| \d+ \| \d+ \| \d+ \| (?P<v>[\d.]+ %) \|"),
+  "det_v32_s on the same set and the decision rule: phase9b_v33_result.md"),
  # ------------------------------------------------------------------ grasp tests (Gazebo)
  ("Grasp tests", "grasp_test final5x5 (--yaw wrist): success", "dev", JS("grasp", "docs/results/data/grasp_test/final5x5/summary.json"), "teleported objects, GT-scored"),
  ("Grasp tests", "grasp_test coupled_1128 (coupled gripper): success", "dev", JS("grasp", "docs/results/data/grasp_test/coupled_1128/summary.json"), ""),
