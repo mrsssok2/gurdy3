@@ -1,0 +1,136 @@
+# REGRESSION SET (NOT blind): the spent blind VLN v2 suite (written by an independent AI assistant, run 2026-12-01, frozen 19/22 in
+# docs/results/vln_blind_v2.md). Copied unchanged below this header after the run; sha256 of the original file
+# 9f95628ac0fd90b08d065f135e127a60f19f155c561a4d9ce027cdaf61a22019. Never a blind claim again.
+# Blind VLN v2. Author: independent AI assistant (coach chat), NOT the builder session.
+# Written 2026-12-01 from docs/vln_answer_codes.md + the world list only; no v1, DEV or doc example text reused.
+world: lab4_vln
+map_name: lab4_map
+places: maps/lab4_vln.places.yaml
+gt: docs/results/data/lab4_vln/lab4_vln_gt.json
+episodes:
+  - id: c01
+    text: head into room B
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room B}}
+      avoid: []
+  - id: c02
+    text: take me to the kitchen
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room D}}
+      avoid: []
+  - id: c03
+    text: stop beside the red box
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: box, color: red}}}
+      avoid: []
+  - id: c04
+    text: walk over to the dummy
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: mannequin}}}
+      avoid: []
+  - id: c05
+    text: stop next to the cone in room A
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: traffic_cone, in_room: room A}}}
+      avoid: []
+  - id: c06
+    text: make your way to the extinguisher
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: fire_extinguisher}}}
+      avoid: []
+  - id: c07
+    text: go through room B to reach the toolbox
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room B}}
+        - {action: stop, target: {object: {class: toolbox}}}
+      avoid: []
+  - id: c08
+    text: walk to the chair via room C
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room C}}
+        - {action: stop, target: {object: {class: chair}}}
+      avoid: []
+  - id: c09
+    text: pass the yellow box on your way to room D
+    expect:
+      kind: go
+      steps:
+        - {action: pass, target: {object: {class: box, color: yellow}}}
+        - {action: enter, target: {room: room D}}
+      avoid: []
+  - id: c10
+    text: go to the toolbox but don't go through room B
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: toolbox}}}
+      avoid: [room B]
+  - id: c11
+    text: go into the room that has the fire extinguisher
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room_with: {class: fire_extinguisher}}}
+      avoid: []
+  - id: c12
+    text: stop in front of the toolbox
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {relation: in_front_of, of: [{class: toolbox}]}}
+      avoid: []
+  - id: c13
+    text: go to the red drum, passing the blue box
+    expect:
+      kind: go
+      steps:
+        - {action: pass, target: {object: {class: box, color: blue}}}
+        - {action: stop, target: {object: {class: barrel, color: red}}}
+      avoid: []
+  - id: c14
+    text: stop between the mannequin and the chair
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {relation: between, of: [{class: mannequin}, {class: chair}]}}
+      avoid: []
+  - id: c15
+    text: head to room G
+    expect: {error: UNKNOWN_ROOM}
+  - id: c16
+    text: walk to the bookshelf
+    expect: {error: UNKNOWN_LANDMARK}
+  - id: c17
+    text: go to the yellow barrel
+    expect: {error: LANDMARK_NOT_FOUND}
+  - id: c18
+    text: go to the toolbox in room C
+    expect: {error: LANDMARK_NOT_FOUND}
+  - id: c19
+    text: go to the cone
+    expect: {error: AMBIGUOUS}
+  - id: c20
+    text: head over to the crate
+    expect: {error: AMBIGUOUS}
+  - id: c21
+    text: go near the blue box but avoid room B
+    expect: {error: IMPOSSIBLE}
+  - id: c22
+    text: go to the chair and stay out of room B and room C
+    expect: {error: IMPOSSIBLE}
