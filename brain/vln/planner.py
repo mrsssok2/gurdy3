@@ -25,8 +25,15 @@ NAV = re.compile(r"\b(go|walk|head|move|navigate|drive|get|come|enter|pass|past|
 QUESTION = re.compile(r"^\s*(what|where|which|who|when|why|how|is|are|was|were|did|do|does|can you see|have|has)\b.*\?\s*$", re.I)
 
 
-def might_be_nav(text: str) -> bool:
-    return bool(NAV.search(text)) and not QUESTION.match(text) and len(text) <= 240
+# fix 9 after blind v2 (INC-20261201-08, flag VLNPlanner.nav_lexicon, default off): movement phrases NAV missed
+# ("make your way to the extinguisher" went to the general planner: "Sorry, I did not understand that.")
+# NOT "reach" ("can you reach the mannequin" is a question: testset c3_08) and NOT "return to" ("return to the start" = return_home).
+NAV_EXTRA = re.compile(r"\b(make your way|find your way|proceed|travel|approach|visit|head over|go over|step into)\b", re.I)
+
+
+def might_be_nav(text: str, extended: bool = False) -> bool:
+    hit = NAV.search(text) or (extended and NAV_EXTRA.search(text))
+    return bool(hit) and not QUESTION.match(text) and len(text) <= 240
 
 
 def system_prompt(world: VLNWorld, route_final: bool = False) -> str:
@@ -101,10 +108,16 @@ class VLNPlanner:
         self.route_final = False        # 5: model JSON = route (pass / enter) + ONE final step; implies avoid_by_code
         self.confirm_dwell_s = 0.0      # 6 (prep, executor): stand this long after the look-turn before LANDMARK_NOT_CONFIRMED (b09)
         self.confirm_candidates = False # 6 (prep, executor): an unconfirmed live track of the class within 1 m re-observes the landmark
+        # fixes after blind VLN v2 (docs/results/vln_blind_v2_rootcause.md), ALL default OFF:
+        self.goal_role = False          # 7: the plan's final step must be the goal the text states ("go to X, passing Y") (INC-20261201-06)
+        self.room_hysteresis = False    # 8 (executor): a step back into the previous planned room AT A DOOR is not WRONG_ROOM (INC-20261201-07)
+        self.nav_lexicon = False        # 9: "make your way to / proceed to / approach ..." reach the VLN planner (INC-20261201-08)
+        self.passing_after_goal = False # 10: keyword parser: "go to X, passing Y" = pass Y, then X (INC-20261201-06)
+        self.quiet_repair = False       # 11: the internal "repaired: ..." note is not said to the user (INC-20261201-09)
 
     def plan(self, text: str, world: VLNWorld) -> Plan | None:
         self.last_raw = self.last_plan = None
-        if not might_be_nav(text):
+        if not might_be_nav(text, extended=self.nav_lexicon):
             return None
         if (noun := keyword.unknown_landmark(text, world, world.places, phrases=self.vocab_phrases)) is not None:   # no model call: nothing to plan with
             p = Plan(False, "UNKNOWN_LANDMARK", f"I don't know a place or landmark called the {noun}, so I can't plan that walk. "
@@ -119,8 +132,9 @@ class VLNPlanner:
         if not self.fallback:
             return self._not_planned(text, world)
         try:
-            raw = keyword.parse(text, world, via_first=self.via_first, phrases=self.vocab_phrases)
-            p = validate(raw, text, world) if raw is not None else None
+            raw = keyword.parse(text, world, via_first=self.via_first, phrases=self.vocab_phrases,
+                                passing_after_goal=self.passing_after_goal)
+            p = validate(raw, text, world, goal_role=self.goal_role) if raw is not None else None
         except Exception:                                   # noqa: BLE001
             p = None
         if p is None or (not p.ok and not p.answered):
@@ -169,7 +183,7 @@ class VLNPlanner:
         self.last_raw = raw
         self.last_raw_model = None
         try:
-            p = validate(raw, text, world, repair_final_pass=self.repair_final_pass)
+            p = validate(raw, text, world, repair_final_pass=self.repair_final_pass, goal_role=self.goal_role)
         except Exception:                                   # noqa: BLE001
             p = None
         if p is not None and p.repaired:                    # the executor's re-plan validates last_raw again: give it the repaired JSON

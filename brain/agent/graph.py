@@ -619,7 +619,8 @@ class Agent:
             res = VLNExecutor(be, lambda: VLNWorld.from_backend(be),
                               pass_through=getattr(self.vln, "pass_through", False),
                               confirm_dwell_s=getattr(self.vln, "confirm_dwell_s", 0.0),
-                              confirm_candidates=getattr(self.vln, "confirm_candidates", False)).run(plan, self.vln.last_raw, text)
+                              confirm_candidates=getattr(self.vln, "confirm_candidates", False),
+                              room_hysteresis=getattr(self.vln, "room_hysteresis", False)).run(plan, self.vln.last_raw, text)
         except Exception as e:                                # noqa: BLE001  (a VLN bug must not take the agent down)
             self.errors.append(f"vln route failed: {e}")
             try:
@@ -629,7 +630,8 @@ class Agent:
             return {"reply_parts": ["Something went wrong with that walk, so I stopped."], "next": "finish",
                     "verdicts": [{"outcome": "none", "rule": "vln_error"}]}
         self.vln_last = res
-        reply = res.reply if not plan.notes or not res.ok else plan.notes[0] + " " + res.reply
+        notes = [n for n in plan.notes if not (getattr(self.vln, "quiet_repair", False) and n.startswith("repaired:"))]   # fix 11
+        reply = res.reply if not notes or not res.ok else notes[0] + " " + res.reply
         return {"reply_parts": [reply], "next": "finish", "verdicts": verdict, "has_query": False,
                 "calls": [{"tool": "go_to", "args": {"point": {"x": w["x"], "y": w["y"]}}} for w in plan.waypoints]}
 

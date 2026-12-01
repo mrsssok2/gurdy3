@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import os
 
-FIXES = ("stop_goal", "vocab_phrases", "via_first", "strict_handoff", "avoid_by_code", "route_final")
+FIXES = ("stop_goal", "vocab_phrases", "via_first", "strict_handoff", "avoid_by_code", "route_final",
+         "goal_role", "room_hysteresis", "nav_lexicon", "passing_after_goal", "quiet_repair")     # 7-11: after blind VLN v2
 
 
 def fixes_from_env() -> list[str]:

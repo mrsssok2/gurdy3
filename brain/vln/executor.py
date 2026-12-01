@@ -26,6 +26,20 @@ from .metrics import in_goal
 from .plan import PASS_CHECK, validate
 
 REOBSERVE_M = 0.5
+DOOR_BAND_M = 0.6           # fix 8: within this distance of a door waypoint, a step back into the previous planned room is no wrong room
+
+
+def order_step(rooms, pointer, room, pose, doors, hysteresis=False):
+    """Room-order check for one room change (room != rooms[pointer]). -> (new pointer, None) or (pointer, "WRONG").
+    Forward into the next planned room: ok. hysteresis (fix 8, INC-20261201-07, default off): back into the PREVIOUS planned room
+    while within DOOR_BAND_M of a door waypoint is ok too (pointer moves back; the robot settles ON the door waypoint, which lies on
+    the room boundary, and its pose flips sides: blind v2 c09 failed WRONG_ROOM twice in two doorways). Anything else: WRONG."""
+    if pointer + 1 < len(rooms) and room == rooms[pointer + 1]:
+        return pointer + 1, None
+    if hysteresis and pointer > 0 and room == rooms[pointer - 1] and \
+            any(math.hypot(pose[0] - dx, pose[1] - dy) <= DOOR_BAND_M for dx, dy in doors):
+        return pointer - 1, None
+    return pointer, "WRONG"
 PASS_THROUGH_M = 0.5        # pass_through: an intermediate waypoint is done once the robot is this close (Nav2 goal tolerance 0.12 m)
 _ids = itertools.count(1)
 
@@ -45,7 +59,8 @@ class VLNResult:
 
 class VLNExecutor:
     def __init__(self, backend, world_fn, dt: float = 0.5, leg_timeout_s: float = 400.0, max_replans: int = 1,
-                 pass_through: bool = False, confirm_dwell_s: float = 0.0, confirm_candidates: bool = False):
+                 pass_through: bool = False, confirm_dwell_s: float = 0.0, confirm_candidates: bool = False,
+                 room_hysteresis: bool = False):
         """pass_through (default off, 2026-11-29): intermediate waypoints (doors, room entries, 'pass' landmarks) are not stopped at:
         within PASS_THROUGH_M (and, for a 'pass' landmark, after the PASS_CHECK distance was met) the leg ends via the backend's
         pass_through() and the next leg starts at once. overnight_1129_vln: stopping at every waypoint cost 50-57 s and 2.4-3.0 m on
@@ -55,6 +70,7 @@ class VLNExecutor:
         # fix 6 prep after blind VLN v1 (b09 LANDMARK_NOT_CONFIRMED, cause open), both default off:
         self.confirm_dwell_s = float(confirm_dwell_s)   # after the look-turn, stand this long before checking (a track needs 8 hits / 2 s)
         self.confirm_candidates = bool(confirm_candidates)   # an UNCONFIRMED live track of the class within CAND_M also re-observes it
+        self.room_hysteresis = bool(room_hysteresis)         # fix 8 after blind v2 (INC-20261201-07): see order_step
 
     # ---- backend access (mock today; the same names exist on RosBackend except pose / time)
     def _pose(self):
@@ -190,9 +206,9 @@ class VLNExecutor:
                         mine_cancel = True
                         self.b.stop()
                         return VLNResult(False, "NEVER_IN", f"I stopped: I was in {world.room_label(room)}, which you asked me to avoid.")
-                    if pointer + 1 < len(plan.rooms) and room == plan.rooms[pointer + 1]:
-                        pointer += 1
-                    else:
+                    doors = [(w["x"], w["y"]) for w in plan.waypoints if w.get("kind") == "door"]
+                    pointer, bad = order_step(plan.rooms, pointer, room, (x, y), doors, self.room_hysteresis)
+                    if bad:
                         mine_cancel = True
                         self.b.stop()
                         want = plan.rooms[pointer + 1] if pointer + 1 < len(plan.rooms) else plan.rooms[pointer]

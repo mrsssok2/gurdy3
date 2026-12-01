@@ -93,7 +93,7 @@ def _ref(clause: str, world, idx: int = 0):
     return r
 
 
-def parse(text: str, world, via_first: bool = False, phrases: bool = False) -> dict | None:
+def parse(text: str, world, via_first: bool = False, phrases: bool = False, passing_after_goal: bool = False) -> dict | None:
     """-> {"kind": "go", "steps": [...], "avoid": [...]} or None (not sure: the normal planner handles the text)."""
     t = " " + re.sub(r"[^a-z0-9,;' ]+", " ", text.lower()) + " "
     if phrases:
@@ -120,7 +120,10 @@ def parse(text: str, world, via_first: bool = False, phrases: bool = False) -> d
         clauses += [x.strip() for x in re.split(r"(?=\b(?:go(?:ing)? past|past|passing|via|through|thru)\b)|(?<!next )(?<!close )(?<!near )(?<!up )(?=\b(?:into|to|towards?|toward|onto)\b)", c)
                     if x.strip()]
     steps, bi = [], iter(pieces)
+    flags, prev_g = [], False                                     # per step: its clause is a participle "passing X" (fix 10)
     for c in clauses:
+        flags += [prev_g] * (len(steps) - len(flags))
+        prev_g = bool(re.match(r"(?:while\s+|by\s+)?(?:passing|going past)\b", c))
         if c == "@between@":
             seg = next(bi)[1]
             a, b = _ref(seg, world, 0), _ref(seg, world, 1)
@@ -154,6 +157,7 @@ def parse(text: str, world, via_first: bool = False, phrases: bool = False) -> d
         elif objs:
             steps.append({"action": "stop", "target": {"object": _ref(c, world)}})
         # a clause with no place ("go", "please", "now") adds nothing
+    flags += [prev_g] * (len(steps) - len(flags))
     if not steps:
         return None
     # never drop what the user named: every object word and every room word (outside the avoid phrases) is in the plan
@@ -163,6 +167,13 @@ def parse(text: str, world, via_first: bool = False, phrases: bool = False) -> d
     rooms_used = [s_["target"]["room"] for s_ in steps if "room" in s_["target"]] + [r["in_room"] for r in refs if r.get("in_room")]
     if len(rooms_used) != len(rooms_said(t, world)):
         return None
+    if passing_after_goal:                                        # fix 10 (INC-20261201-06, default off): "go to X, passing Y" =
+        if len(flags) == len(steps):                              # Y on the way to X: participle passes said AFTER the goal go before it
+            trailing = []
+            while len(steps) > 1 and steps[-1]["action"] == "pass" and flags[len(steps) - 1]:
+                trailing.insert(0, steps.pop())
+            if trailing:
+                steps = steps[:-1] + trailing + steps[-1:]
     for s in steps[:-1]:                                          # "go to the red box, then room D": visit = pass on the way
         if s["action"] == "stop":
             if "relation" in s["target"]:

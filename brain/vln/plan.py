@@ -307,7 +307,32 @@ def repair_final_pass(d):
     return fixed
 
 
-def validate(raw, text: str, world: VLNWorld, repair_final_pass: bool = False) -> Plan:
+def validate(raw, text: str, world: VLNWorld, repair_final_pass: bool = False, goal_role: bool = False) -> Plan:
+    """goal_role (fix 7 after blind v2, INC-20261201-06, default off): an ok plan whose final step does not target the goal the
+    text states with a goal verb (brain/vln/goalrole.py) is REJECTED (GOAL_ROLE): the keyword fallback runs instead. Applied to
+    the repaired plan too, so a repair can never make the via landmark the goal."""
+    if not goal_role:
+        return _validate_rp(raw, text, world, repair_final_pass)
+    from .goalrole import goal_ok, stated_goal
+    goal = stated_goal(text, world)
+
+    def role_ok(r):
+        d = _json(r)
+        return goal_ok(d.get("steps") or [], goal, lambda n: _canon_room(n, world)) if isinstance(d, dict) else True
+    if repair_final_pass:
+        fixed = repair_final_pass_of(raw)
+        if fixed is not None:
+            p = _validate_rp(raw, text, world, True)
+            if p.ok and p.repaired:
+                return p if role_ok(json.dumps(fixed)) else \
+                    _reject("GOAL_ROLE", "the repaired plan's final step is not the goal the text names")
+    p = _validate(raw, text, world)
+    if p.ok and not role_ok(raw):
+        return _reject("GOAL_ROLE", "the plan's final step is not the goal the text names")
+    return p
+
+
+def _validate_rp(raw, text: str, world: VLNWorld, repair_final_pass: bool = False) -> Plan:
     """repair_final_pass (default off): if the plan ends with a `pass` on an object, validate it with that step as `stop`; the
     repair is KEPT ONLY when the repaired plan is fully valid (ok). Any other verdict on the repaired plan (an answered IMPOSSIBLE
     because the object is in an avoided room, NOT_FOUND, AMBIGUOUS, a rejection) -> the ORIGINAL plan's verdict is returned, so a

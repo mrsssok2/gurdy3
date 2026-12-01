@@ -37,7 +37,7 @@ Also:
 * The raw model output of ACCEPTED plans is not recorded; only rejected ones are. The c13 model output above is reconstructed from the
   validated plan, the summary and the repair note. Recording it is a runner change, proposed, not made.
 
-## Fixes (all behind default-OFF flags, tests first: `brain/tests/test_vln_fixes_1201b.py`, 35 tests)
+## Fixes (all behind default-OFF flags, tests first: `brain/tests/test_vln_fixes_1201b.py`, 34 tests)
 
 | # | flag | change |
 |---|---|---|
