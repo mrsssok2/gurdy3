@@ -34,6 +34,7 @@ Older hand-written per-phase details (locomotion, mapping, navigation) and the R
 | det_v31_s (runtime default), small classes, synth_v31_body test: mAP50 vs acceptance | **0.904 PASS (acceptance >= 0.70)** | - | test split | `docs/results/overnight_1127.md:91` | 2026-11-28 |  |
 | det_v31_s, old classes, synth_v1 test: mAP50 | **0.928 PASS** | - | test split | `docs/results/overnight_1127.md:86` | 2026-11-28 | acceptance: det_v2_s minus a margin (see source) |
 | det_v31_s, coloured mini cones (cone_check test scenes): recall | **10.4 %** | 164 | test split | `docs/results/data/cone_check/recall_det_v31_s.md:26` | 2026-11-28 | coloured mesh section of the source; retrain planned (overnight_1128) |
+| det_v33_s (Vast retrain, NOT adopted), mini cones, synth_v33_far test: recall | **76.1 %** | 465 | test split | `docs/results/data/p9b_v33/cone_far_det_v33_s.md:11` | 2026-12-01 | det_v32_s on the same set and the decision rule: phase9b_v33_result.md |
 
 ## Grasp tests: dev
 
