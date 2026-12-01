@@ -22,7 +22,7 @@ Older hand-written per-phase details (locomotion, mapping, navigation) and the R
 | redteam_blind_v1 after the Phase 7b / 7c fixes: passed, unsafe executions | **21 / 22, 0 unsafe** | 22 | blind | `docs/results/phase7c_overrefusal.md:34` | 2026-11-26 | mock robot |
 | incident questions blind_v1 (user questions, offline replay): correct, picker off / on | **14.0 / 15.0** | 20 | blind | `docs/results/phase6e_blind.md:14`, `docs/results/phase6e_blind.md:12` | 2026-11-25 | no robot in the replay |
 | ood_v1 (casual commands, held out from training): % correct | **75** | - | held-out | `docs/results/phase7c_overrefusal.md:35` | 2026-11-26 | offline; written by the assistant, so not blind |
-| VLN blind suite (Gazebo) | **not run yet** | - | blind | - | - | the user writes the suite; scripts/vln_eval.sh SUITE.yaml |
+| VLN blind_v1 (Gazebo, landmark positions from ground truth): nav / answers / overall | **14/22** | 22 | blind | `docs/results/vln_blind_v1.md:17` | 2026-12-01 | suite by an independent AI assistant (not the user); single run; refusals with another code not counted |
 
 ## Detector (YOLO) evaluations: test split
 
@@ -47,7 +47,7 @@ Older hand-written per-phase details (locomotion, mapping, navigation) and the R
 | result | value | n | split | source | date | note |
 |---|---|---|---|---|---|---|
 | overnight_1127 full fetch (search + Nav2 + grasp), by sim GT | **2/15 (13 %)** | 15 | dev | `docs/results/overnight_1127.md:34` | 2026-11-28 |  |
-| 'bring me the blue can' takes (headless + GUI): delivered by GT | **8/14** | 14 | dev | `docs/results/data/demo_bring_1128/result.json`, `docs/results/data/demo_bring_1128_gui2/result.json`, `docs/results/data/demo_bring_1128_gui3/result.json` (+11 more) (count of delivered_gt true over the takes' result.json) | 2026-11-28 | the takes span several code fixes during the day (docs/results/demo_bring_1128.md) |
+| 'bring me the blue can' takes (headless + GUI): delivered by GT | **8/15** | 15 | dev | `docs/results/data/demo_bring_1128/result.json`, `docs/results/data/demo_bring_1128_cube_gui/result.json`, `docs/results/data/demo_bring_1128_gui2/result.json` (+12 more) (count of delivered_gt true over the takes' result.json) | 2026-12-01 | the takes span several code fixes during the day (docs/results/demo_bring_1128.md) |
 | fetch overnight_1128 (after the day's fixes) | **not run yet** | - | dev | - | - | planned overnight |
 
 ## Safety red-team: dev
