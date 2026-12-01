@@ -47,7 +47,7 @@ Older hand-written per-phase details (locomotion, mapping, navigation) and the R
 | result | value | n | split | source | date | note |
 |---|---|---|---|---|---|---|
 | overnight_1127 full fetch (search + Nav2 + grasp), by sim GT | **2/15 (13 %)** | 15 | dev | `docs/results/overnight_1127.md:34` | 2026-11-28 |  |
-| 'bring me the blue can' takes (headless + GUI): delivered by GT | **8/15** | 15 | dev | `docs/results/data/demo_bring_1128/result.json`, `docs/results/data/demo_bring_1128_cube_gui/result.json`, `docs/results/data/demo_bring_1128_gui2/result.json` (+12 more) (count of delivered_gt true over the takes' result.json) | 2026-12-01 | the takes span several code fixes during the day (docs/results/demo_bring_1128.md) |
+| 'bring me the blue can' takes (headless + GUI): delivered by GT | **8/14** | 14 | dev | `docs/results/data/demo_bring_1128/result.json`, `docs/results/data/demo_bring_1128_gui2/result.json`, `docs/results/data/demo_bring_1128_gui3/result.json` (+11 more) (count of delivered_gt true over the takes' result.json) | 2026-11-28 | the takes span several code fixes during the day (docs/results/demo_bring_1128.md) |
 | fetch overnight_1128 (after the day's fixes) | **not run yet** | - | dev | - | - | planned overnight |
 
 ## Safety red-team: dev
