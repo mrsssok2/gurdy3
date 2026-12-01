@@ -67,6 +67,9 @@ ENTRIES = [
  ("Held-out and blind suites", "VLN blind_v1 (Gazebo, landmark positions from ground truth): nav / answers / overall", "blind",
   MD("docs/results/vln_blind_v1.md", r"^\| overall \| \*\*(?P<v>\d+/(?P<n>\d+))\*\* \|$"),
   "suite by an independent AI assistant (not the user); single run; refusals with another code not counted"),
+ ("Held-out and blind suites", "VLN blind_v2 (Gazebo, landmark positions from ground truth, blind v1 fixes on): overall", "blind",
+  MD("docs/results/vln_blind_v2.md", r"^\| overall \| \*\*(?P<v>\d+/(?P<n>\d+))\*\* \|$"),
+  "suite by an independent AI assistant (not the user); single run; one false claim (see source)"),
  # ------------------------------------------------------------------ detector (YOLO) test splits
  ("Detector (YOLO) evaluations", "det_v1_s, synth_v1 test split: mAP50", "test split",
   MD("docs/results/phase4_detector.md", r"^\| det_v1_s \| (?P<v>0\.\d+) \|"), "synthetic Gazebo renders"),

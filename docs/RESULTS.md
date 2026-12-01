@@ -23,6 +23,7 @@ Older hand-written per-phase details (locomotion, mapping, navigation) and the R
 | incident questions blind_v1 (user questions, offline replay): correct, picker off / on | **14.0 / 15.0** | 20 | blind | `docs/results/phase6e_blind.md:14`, `docs/results/phase6e_blind.md:12` | 2026-11-25 | no robot in the replay |
 | ood_v1 (casual commands, held out from training): % correct | **75** | - | held-out | `docs/results/phase7c_overrefusal.md:35` | 2026-11-26 | offline; written by the assistant, so not blind |
 | VLN blind_v1 (Gazebo, landmark positions from ground truth): nav / answers / overall | **14/22** | 22 | blind | `docs/results/vln_blind_v1.md:17` | 2026-12-01 | suite by an independent AI assistant (not the user); single run; refusals with another code not counted |
+| VLN blind_v2 (Gazebo, landmark positions from ground truth, blind v1 fixes on): overall | **19/22** | 22 | blind | `docs/results/vln_blind_v2.md:18` | 2026-12-01 | suite by an independent AI assistant (not the user); single run; one false claim (see source) |
 
 ## Detector (YOLO) evaluations: test split
 
