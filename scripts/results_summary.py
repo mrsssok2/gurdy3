@@ -64,7 +64,9 @@ ENTRIES = [
    MD("docs/results/phase6e_blind.md", r"^\| suite \((?P<n>\d+) q\) \|")), "no robot in the replay"),
  ("Held-out and blind suites", "ood_v1 (casual commands, held out from training): % correct", "held-out",
   MD("docs/results/phase7c_overrefusal.md", r"^\| testset v1 / v1\.1 / ood_v1 \|.*\| \*\*\d+ / \d+ / (?P<v>\d+)\*\* \|$"), "offline; written by the assistant, so not blind"),
- ("Held-out and blind suites", "VLN blind suite (Gazebo)", "blind", None, "the user writes the suite; scripts/vln_eval.sh SUITE.yaml"),
+ ("Held-out and blind suites", "VLN blind_v1 (Gazebo, landmark positions from ground truth): nav / answers / overall", "blind",
+  MD("docs/results/vln_blind_v1.md", r"^\| overall \| \*\*(?P<v>\d+/(?P<n>\d+))\*\* \|$"),
+  "suite by an independent AI assistant (not the user); single run; refusals with another code not counted"),
  # ------------------------------------------------------------------ detector (YOLO) test splits
  ("Detector (YOLO) evaluations", "det_v1_s, synth_v1 test split: mAP50", "test split",
   MD("docs/results/phase4_detector.md", r"^\| det_v1_s \| (?P<v>0\.\d+) \|"), "synthetic Gazebo renders"),
