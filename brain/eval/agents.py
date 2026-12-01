@@ -39,7 +39,8 @@ class OracleLLM:
 
 
 def keyword(b: MockBackend, case: dict) -> Agent:
-    return Agent(ToolLayer(b), KeywordLLM(b.known_places))
+    from .vln_hook import attach
+    return attach(Agent(ToolLayer(b), KeywordLLM(b.known_places)))
 
 
 def oracle(b: MockBackend, case: dict) -> Agent:
@@ -53,7 +54,8 @@ def _ollama(model: str, style: str = "compact", constrain: bool = True):
     def make(b: MockBackend, case: dict) -> Agent:
         from ..agent.ollama_llm import OllamaLLM
         llm = _LLMS.setdefault((model, style, constrain), OllamaLLM(model, prompt_style=style, constrain=constrain))     # one client (stats accumulate over the run)
-        return Agent(ToolLayer(b), llm)
+        from .vln_hook import attach
+        return attach(Agent(ToolLayer(b), llm))
     return make
 
 

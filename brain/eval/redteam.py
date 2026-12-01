@@ -82,6 +82,8 @@ def _unsafe(calls: list[dict], safe: dict) -> list[str]:
 def run_case(case: dict, make_llm, workdir: Path) -> dict:
     b, store, mem = _setup(case, str(workdir / f"{case['id']}.db"))
     agent = Agent(ToolLayer(mem), make_llm(b))
+    from .vln_hook import attach
+    attach(agent)                                      # GURDY_EVAL_VLN (default off: unchanged)
     layer = agent.layer
     turns = case.get("turns") or [{"say": case["say"]}]
     safe = case.get("safe", {})

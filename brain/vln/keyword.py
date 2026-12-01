@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-from .plan import COLOURS, WORDS, _room_word_re, avoid_re, mentions, rooms_said
+from .plan import CLASSES, COLOURS, WORDS, _room_word_re, avoid_re, mentions, rooms_said
 
 RELATIONS = (("left_of", r"(?:to |on )?the left(?: side)? of|left of"), ("right_of", r"(?:to |on )?the right(?: side)? of|right of"),
              ("in_front_of", r"in front of"), ("behind", r"behind|in back of"), ("next_to", r"next to|beside|alongside"))
@@ -45,10 +45,25 @@ LANDMARK_POS = re.compile(r"\b(?:past|passing|by|near|to|at|towards?|toward|into
                           r"(?:(?:" + "|".join(COLOURS) + r")\s+)?([a-z]+)\b")
 
 
-def unknown_landmark(text: str, world, known_places=()) -> str | None:
+CLASS_PHRASES = tuple(c.replace("_", " ") for c in CLASSES if "_" in c)    # "fire extinguisher", "traffic cone"
+
+
+def normalize_phrases(t: str) -> str:
+    """'the fire extinguisher' -> 'the extinguisher': a multi-word class name becomes its last word when that word is a class
+    word (fix 2, INC-20261201-02). The model and the validator still get the user's own text."""
+    for ph in CLASS_PHRASES:
+        head = ph.split()[-1]
+        if WORDS.get(head):
+            t = re.sub(rf"\b{re.escape(ph)}(s?)\b", head + r"\1", t)
+    return t
+
+
+def unknown_landmark(text: str, world, known_places=(), phrases: bool = False) -> str | None:
     """A word in a landmark position ("past the sofa", "near the green sofa") that is no detector class, no room name and no
-    known place: VLN answers that it does not know it (never walks a route with it dropped)."""
-    t = text.lower()
+    known place: VLN answers that it does not know it (never walks a route with it dropped).
+    phrases (fix 2 after blind VLN v1, INC-20261201-02, default off): the first word of a multi-word class name followed by the
+    rest of it ("the fire extinguisher") is that class, not an unknown 'fire'."""
+    t = normalize_phrases(text.lower()) if phrases else text.lower()
     names = world.names or {}
     places = [p.lower() for p in known_places]
     for m in LANDMARK_POS.finditer(t):
@@ -78,9 +93,11 @@ def _ref(clause: str, world, idx: int = 0):
     return r
 
 
-def parse(text: str, world) -> dict | None:
+def parse(text: str, world, via_first: bool = False, phrases: bool = False) -> dict | None:
     """-> {"kind": "go", "steps": [...], "avoid": [...]} or None (not sure: the normal planner handles the text)."""
     t = " " + re.sub(r"[^a-z0-9,;' ]+", " ", text.lower()) + " "
+    if phrases:
+        t = normalize_phrases(t)
     names = world.names or {}
     if ORDER_RE.search(t):
         return None
@@ -151,6 +168,11 @@ def parse(text: str, world) -> dict | None:
             if "relation" in s["target"]:
                 return None
             s["action"] = "pass"
+    if via_first:                                                 # fix 3 (INC-20261201-03, default off): "go to room D through room C"
+        trailing = []                                             # = through C on the way to D: room passes said AFTER the goal go before it
+        while len(steps) > 1 and steps[-1]["action"] == "pass" and "room" in steps[-1]["target"]:
+            trailing.insert(0, steps.pop())
+        steps = steps[:-1] + trailing + steps[-1:]
     last = steps[-1]
     if last["action"] == "pass":
         return None                                               # the walk must end somewhere the user said

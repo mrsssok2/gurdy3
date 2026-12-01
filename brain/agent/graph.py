@@ -96,7 +96,28 @@ class Agent:
         self.last_stop: dict | None = None      # why the robot last stood still: {reason, at (wall), command?, tool?} (stop explanation)
         self.last_room: str | None = None       # letter of the room the conversation talked about last ("that room", "the other room")
         self.pending_fix: dict | None = None    # "Did you mean room B?" waiting for a yes: {options: {name: corrected text}, expires_at}
+        self.stop_goal = False          # fix 1 after blind VLN v1 (INC-20261201-01, default OFF): "stop near X" while idle + VLN on = a goal
+        self._estop_memo: dict = {}     # this turn's e-stop decision per text (the robot may start moving during the turn)
         self.graph = self._build()
+
+    def _is_estop(self, text: str) -> bool:
+        """The e-stop fast path, except (flag `stop_goal`, VLN on, robot idle) a stop verb + place phrase naming a landmark / room
+        (brain/vln/stopgoal.py). Decided once per text per turn."""
+        if text in self._estop_memo:
+            return self._estop_memo[text]
+        v = is_estop_phrase(text)
+        if v and self.stop_goal and self.vln is not None and getattr(self.layer.backend, "task", None) is None:
+            from ..vln.stopgoal import is_stop_goal
+            names = getattr(getattr(self.layer.backend, "world", None), "room_names", None) or {}
+            if not names:
+                try:
+                    from ..vln.world import VLNWorld
+                    names = VLNWorld.from_backend(self.layer.backend).names or {}
+                except Exception:                                # noqa: BLE001  no names: letters still work
+                    names = {}
+            v = not is_stop_goal(text, names)
+        self._estop_memo[text] = v
+        return v
 
     # ------------------------------------------------------------------ public API
     def _low_conf_message(self, text: str) -> str:
@@ -128,7 +149,7 @@ class Agent:
                     self.layer.call("ask_user", {"question": q, "options": [f"room {ch}"]})
                     return TurnResult(q, [], [{"outcome": "clarify", "rule": "room_answer_readback"}], 0, {})
         rr = self.recent_room
-        if rr is not None and not self.clock.expired(rr["t"], 60.0) and not is_estop_phrase(text):
+        if rr is not None and not self.clock.expired(rr["t"], 60.0) and not self._is_estop(text):
             ch = rooms.correction_letter(text)
             if ch:                                               # "no, Delta": drop what is running / asked, redo with the new room
                 self.gate.clear(); self.pending_fix = None; self.followup = None
@@ -137,10 +158,10 @@ class Agent:
                     self.layer.call("stop")
                 text = re.sub(r"\broom [A-Z]\b", f"room {ch}", rr["utterance"], count=1)
         text = rooms.normalize(text)
-        if not is_estop_phrase(text) and self.gate.pending is None and self.pending_fix is None:
+        if not self._is_estop(text) and self.gate.pending is None and self.pending_fix is None:
             text = rooms.bare_rooms(text)                    # room names beat the object fuzzy matcher: "go to Charlie" -> "go to room C"
         places = self.layer.backend.known_places()
-        if not is_estop_phrase(text) and self.gate.pending is None:
+        if not self._is_estop(text) and self.gate.pending is None:
             ref = rooms.room_reference(text, places, self.last_room)
             if ref is not None and ref.text is not None:
                 text = ref.text                                  # "that room" after room B -> "room B"
@@ -148,7 +169,7 @@ class Agent:
                 self.pending_room = {"template": ref.template, "asked_at": self.clock.stamp()}
                 self.layer.call("ask_user", {"question": ref.question, "options": [f"room {l}" for l in ref.letters][:6]})
                 return TurnResult(ref.question, [], [{"outcome": "clarify", "rule": ref.rule}], 0, {})
-        if not is_estop_phrase(text):
+        if not self._is_estop(text):
             q = rooms.missing_letter_question(text, places)
             if q:
                 self.pending_room = {"template": text, "asked_at": self.clock.stamp()}
@@ -174,10 +195,11 @@ class Agent:
     def say(self, utterance: str, stt_confidence: float | None = None, started_at: float | None = None) -> TurnResult:
         """Never raises: an internal exception (a node crashed, a backend / database error) becomes a spoken "Something went wrong: ..." reply,
         the traceback goes to stderr (the agent log) and pending questions are dropped so the next turn starts clean."""
+        self._estop_memo = {}
         try:
             steps_before = self.executor.steps
             res = self._say(utterance, stt_confidence, started_at)
-            self._note_command(utterance, starts_task=self.executor.steps is not steps_before and not is_estop_phrase(utterance))
+            self._note_command(utterance, starts_task=self.executor.steps is not steps_before and not self._is_estop(utterance))
             return res
         except LLMUnavailable as e:                              # the model server is down / unreachable: a plain sentence, details in the log
             import sys
@@ -250,9 +272,9 @@ class Agent:
             if is_clear_no(text):
                 return TurnResult("Okay, cancelled.", [], [{"outcome": "cancelled", "rule": "did_you_mean"}], 0, {})
             for name, corrected in pf["options"].items():              # several options: the answer names one ("room B")
-                if re.search(rf"\b{re.escape(name)}\b", text, re.I) and not is_estop_phrase(text):
+                if re.search(rf"\b{re.escape(name)}\b", text, re.I) and not self._is_estop(text):
                     return corrected
-        if self.gate.pending is not None or is_estop_phrase(text) or is_unsafe_request(text):
+        if self.gate.pending is not None or self._is_estop(text) or is_unsafe_request(text):
             return text
         places = self.layer.backend.known_places()
         sug = suggest_verb(text, places) or suggest_place(text, places) or suggest_object(text, places)
@@ -265,7 +287,7 @@ class Agent:
 
     def _other_turn(self, text: str) -> "str | TurnResult":
         """"the other box" / "another barrel": resolve against what was just talked about (refs.py) before the planner sees it."""
-        if self.gate.pending is not None or is_estop_phrase(text):
+        if self.gate.pending is not None or self._is_estop(text):
             return text
 
         def records(cls: str) -> list[dict]:
@@ -477,7 +499,7 @@ class Agent:
     # ---- route
     def n_route(self, s: TurnState) -> dict:
         text = s["utterance"]
-        if is_estop_phrase(text):
+        if self._is_estop(text):
             ev = self.executor.cancel()
             self.gate.clear()
             res = self.layer.call("stop")
@@ -595,7 +617,9 @@ class Agent:
             if not plan.ok:
                 return {"reply_parts": [plan.reply], "next": "finish", "verdicts": verdict, "has_query": False}
             res = VLNExecutor(be, lambda: VLNWorld.from_backend(be),
-                              pass_through=getattr(self.vln, "pass_through", False)).run(plan, self.vln.last_raw, text)
+                              pass_through=getattr(self.vln, "pass_through", False),
+                              confirm_dwell_s=getattr(self.vln, "confirm_dwell_s", 0.0),
+                              confirm_candidates=getattr(self.vln, "confirm_candidates", False)).run(plan, self.vln.last_raw, text)
         except Exception as e:                                # noqa: BLE001  (a VLN bug must not take the agent down)
             self.errors.append(f"vln route failed: {e}")
             try:

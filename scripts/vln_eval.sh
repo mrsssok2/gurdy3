@@ -8,6 +8,9 @@
 #   SAVE_FRAMES=1 ...                                      # also save body RGB frames per episode (logs/<id>.attemptN.stack/frames; VLM replay)
 #   PASS_THROUGH=1 ...                                     # do not stop at intermediate waypoints (executor flag, default off)
 #   REPAIR_FINAL_PASS=1 ...                                # validator repair: a final 'pass' on an object -> 'stop' (default off)
+#   VLN_FIXES="stop_goal vocab_phrases ..." ...            # fixes after blind VLN v1 (docs/results/vln_fixes_1201.md), default none
+#   CODES_FROM_VERDICTS=1 ...                              # score refusals of agent layers outside VLN too (fix 4; default off)
+#   SIGHTINGS=1 CONFIRM_DWELL_S=2.5 ...                    # fix 6 prep: detector sighting log per episode; dwell before NOT_CONFIRMED
 #   ONLY=id1,id2  ATTEMPTS=3  WALL_MIN=600  WALL_FACTOR=4  GUI=false  RUN_DIR=brain/runs/vln_eval/<ts> (resume: valid episodes skipped)
 # Holds the shared GPU lock (scripts/gpu_lock.sh) for the WHOLE batch. Refuses to start when `docker ps` is not empty.
 # Builds the colcon workspace in the container first if the world is not installed (a fresh worktree has no ros2_ws/install;
@@ -74,6 +77,8 @@ fi
 OLLAMA_ARG=""
 [ "${PASS_THROUGH:-0}" = 1 ] && OLLAMA_ARG="--pass-through"          # (extra runner args travel in the same variable)
 [ "${REPAIR_FINAL_PASS:-0}" = 1 ] && OLLAMA_ARG="$OLLAMA_ARG --repair-final-pass"
+for f in ${VLN_FIXES:-}; do OLLAMA_ARG="$OLLAMA_ARG --vln-fix $f"; done     # fixes after blind VLN v1, e.g. VLN_FIXES="stop_goal via_first" (default none)
+[ -n "${CONFIRM_DWELL_S:-}" ] && OLLAMA_ARG="$OLLAMA_ARG --confirm-dwell-s $CONFIRM_DWELL_S"   # fix 6 prep (default 0 = off)
 if [ "$MODEL" != keyword ]; then
   . scripts/lib_ollama.sh
   # warm up with the planner client's OWN num_ctx (brain/fetch/picker.py NUM_CTX): another value makes the first real call reload
@@ -95,7 +100,7 @@ if [ "$MODEL" != keyword ]; then
   log "LLM preflight OK: $(tail -n 1 "$RUN/llm_preflight.json" | cut -c1-300)"
 fi
 cat > "$RUN/meta.json" <<JSON
-{"started": "$(date -u +%FT%TZ)", "commit": "$(git rev-parse --short HEAD 2>/dev/null)", "dirty": $(git status --porcelain 2>/dev/null | grep -q . && echo true || echo false), "suite": "$SUITE_FILE", "world": "$WORLD", "model": "$MODEL", "landmarks": "$LANDMARKS", "pass_through": ${PASS_THROUGH:-0}, "repair_final_pass": ${REPAIR_FINAL_PASS:-0}, "episodes": $N, "attempts_max": $ATTEMPTS}
+{"started": "$(date -u +%FT%TZ)", "commit": "$(git rev-parse --short HEAD 2>/dev/null)", "dirty": $(git status --porcelain 2>/dev/null | grep -q . && echo true || echo false), "suite": "$SUITE_FILE", "world": "$WORLD", "model": "$MODEL", "landmarks": "$LANDMARKS", "pass_through": ${PASS_THROUGH:-0}, "repair_final_pass": ${REPAIR_FINAL_PASS:-0}, "vln_fixes": "${VLN_FIXES:-}", "confirm_dwell_s": "${CONFIRM_DWELL_S:-0}", "sightings": ${SIGHTINGS:-0}, "codes_from_verdicts": $([ "${CODES_FROM_VERDICTS:-0}" = 1 ] && echo true || echo false), "episodes": $N, "attempts_max": $ATTEMPTS}
 JSON
 trap 'docker rm -f gurdy3_vln_eval >/dev/null 2>&1; log "exiting"' EXIT
 log "VLN eval: $N episodes of $SUITE_FILE, world $WORLD, model $MODEL, landmarks $LANDMARKS, run dir $RUN"
@@ -111,11 +116,12 @@ run_one() {
     t_att=$SECONDS
     timeout -k 30 "$wall" docker compose run --rm -T --name gurdy3_vln_eval -e OLLAMA_URL -e EP="$id" -e OUT="$out" -e CHAT="$chat" \
       -e SUITE_FILE="$SUITE_FILE" -e WORLD="$WORLD" -e MAP_NAME="$MAP_NAME" -e MAP_ID="$MAP_ID" -e PLACES_FILE="$PLACES_FILE" \
-      -e LANDMARKS="$LANDMARKS" -e OLLAMA_ARG="$OLLAMA_ARG" -e GUI="$GUI" -e SAVE_FRAMES="${SAVE_FRAMES:-0}" sim bash -c '
+      -e LANDMARKS="$LANDMARKS" -e OLLAMA_ARG="$OLLAMA_ARG" -e GUI="$GUI" -e SAVE_FRAMES="${SAVE_FRAMES:-0}" -e SIGHTINGS="${SIGHTINGS:-0}" sim bash -c '
       cd ~/gurdy2 && source ros2_ws/install/setup.bash && export PYTHONPATH=$HOME/gurdy2:$HOME/gurdy2/gurdy_core:$HOME/gurdy2/sim_mujoco:$PYTHONPATH
       source scripts/lib_nav_start.sh; mkdir -p "$CHAT"; cp "$PLACES_FILE" "$CHAT/places.yaml"
       trap "stop_nav_stack" EXIT
       FRAMES_ARG=""; [ "$SAVE_FRAMES" = 1 ] && FRAMES_ARG="detector_frames:=$HOME/gurdy2/$CHAT/frames"
+      [ "$SIGHTINGS" = 1 ] && FRAMES_ARG="$FRAMES_ARG detector_log:=$HOME/gurdy2/$CHAT/sightings.jsonl"     # fix 6 prep: every detector sighting
       start_nav_stack "$CHAT" gui:=$GUI world:=$WORLD $FRAMES_ARG perception:=true estop_gate:=true target_frame:=map nav:=localization map:=$MAP_NAME navigation:=true controller:=policy odom_source:=ground_truth > "$CHAT/start.log" 2>&1 < /dev/null \
         || { echo "Nav2 never became ready"; tail -20 "$CHAT/launch.log"; exit 5; }
       ros2 launch gurdy_safety monitors.launch.py odom_topic:=/odom > "$CHAT/monitors.log" 2>&1 < /dev/null &

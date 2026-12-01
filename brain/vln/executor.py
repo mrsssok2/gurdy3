@@ -45,13 +45,16 @@ class VLNResult:
 
 class VLNExecutor:
     def __init__(self, backend, world_fn, dt: float = 0.5, leg_timeout_s: float = 400.0, max_replans: int = 1,
-                 pass_through: bool = False):
+                 pass_through: bool = False, confirm_dwell_s: float = 0.0, confirm_candidates: bool = False):
         """pass_through (default off, 2026-11-29): intermediate waypoints (doors, room entries, 'pass' landmarks) are not stopped at:
         within PASS_THROUGH_M (and, for a 'pass' landmark, after the PASS_CHECK distance was met) the leg ends via the backend's
         pass_through() and the next leg starts at once. overnight_1129_vln: stopping at every waypoint cost 50-57 s and 2.4-3.0 m on
         legs of 0.6-1.8 m. The FINAL waypoint is always a normal arrival. Backends without pass_through(): unchanged behaviour."""
         self.b, self.world_fn, self.dt, self.leg_timeout_s, self.max_replans = backend, world_fn, dt, leg_timeout_s, max_replans
         self.pass_through = bool(pass_through) and callable(getattr(backend, "pass_through", None))
+        # fix 6 prep after blind VLN v1 (b09 LANDMARK_NOT_CONFIRMED, cause open), both default off:
+        self.confirm_dwell_s = float(confirm_dwell_s)   # after the look-turn, stand this long before checking (a track needs 8 hits / 2 s)
+        self.confirm_candidates = bool(confirm_candidates)   # an UNCONFIRMED live track of the class within CAND_M also re-observes it
 
     # ---- backend access (mock today; the same names exist on RosBackend except pose / time)
     def _pose(self):
@@ -223,7 +226,29 @@ class VLNExecutor:
         o = self._landmark_now(L["id"])
         seen = o is not None and (o.get("last_seen") or -1) >= since
         moved = None if o is None else math.hypot(o["x"] - L["x"], o["y"] - L["y"])
+        if not seen and self.confirm_candidates:
+            seen = self._candidate_seen(L, since)
         return seen, moved
+
+    CAND_M = 1.0                                                 # = seed_landmarks' match radius
+
+    def _candidate_seen(self, L, since) -> bool:
+        """An unconfirmed detector track (semantic_map 'candidates') of the landmark's class (+ colour when both have one), within
+        CAND_M of the landmark's map position, seen after `since`. Re-observation only: the position still comes from the map."""
+        p = getattr(self.b, "p", None)
+        get = getattr(p, "semantic_candidates", None)
+        try:
+            cands = (get() if callable(get) else None) or []
+        except Exception:                                        # noqa: BLE001
+            cands = []
+        for c in cands:
+            if c.get("class") != L.get("class"):
+                continue
+            if L.get("color") and c.get("color") and c["color"] != L["color"]:
+                continue
+            if math.hypot(c["x"] - L["x"], c["y"] - L["y"]) <= self.CAND_M and (c.get("last_seen") if c.get("last_seen") is not None else -1) >= since:
+                return True
+        return False
 
     def _arrive(self, plan, world):
         x, y, _ = self._pose()
@@ -244,6 +269,16 @@ class VLNExecutor:
                         if self._estop():
                             self.b.stop()
                             return VLNResult(False, "ESTOP", self._stop_reply("emergency stop"))
+                        self._step()
+                        self._sample(world)
+                if self.confirm_dwell_s > 0:                     # fix 6 prep: stand still and let the detector build its track
+                    t0 = self.b.now()
+                    while self.b.now() - t0 < self.confirm_dwell_s:
+                        if self._estop():
+                            self.b.stop()
+                            return VLNResult(False, "ESTOP", self._stop_reply("emergency stop"))
+                        if self._confirm_landmark(L, self.last_leg_t0)[0]:
+                            break
                         self._step()
                         self._sample(world)
                 seen, moved = self._confirm_landmark(L, self.last_leg_t0)

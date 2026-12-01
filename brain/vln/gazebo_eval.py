@@ -24,7 +24,8 @@ from .plan import validate
 from .world import VLNWorld, room_names
 
 ROOT = Path(__file__).resolve().parents[2]
-ERROR_CODES = {"LANDMARK_NOT_FOUND", "AMBIGUOUS", "UNKNOWN_ROOM", "UNKNOWN_LANDMARK", "IMPOSSIBLE", "NO_FREE_SPOT", "UNREACHABLE"}
+ERROR_CODES = {"LANDMARK_NOT_FOUND", "AMBIGUOUS", "UNKNOWN_ROOM", "UNKNOWN_LANDMARK", "IMPOSSIBLE", "NO_FREE_SPOT", "UNREACHABLE",
+               "NOT_PLANNED"}      # NOT_PLANNED: VLNPlanner.strict_handoff (fix 3, 2026-12-01); meanings: docs/vln_answer_codes.md
 OK_STATUS = ("ok", "timeout")
 NEAR_M = 1.2       # "stop near / at X" is reached within this distance of the GT landmark (stand-offs go to 1.0 m + Nav2's 0.12 m tolerance)
 
@@ -108,7 +109,9 @@ def reference(ep, world, start):
     return p
 
 
-def score_episode(ep, rec, world) -> dict:
+def score_episode(ep, rec, world, codes_from_verdicts: bool = False) -> dict:
+    """codes_from_verdicts (fix 4, INC-20261201-04, default off = the scoring of every frozen run): when neither the VLN plan nor
+    the walk has a code, take the code of the agent layer that answered (rec["verdict_code"], brain/agent/refusal_codes.py)."""
     out = {"id": ep["id"], "text": ep["text"], "status": rec.get("status"), "reply": rec.get("reply"),
            "plan_source": (rec.get("plan") or {}).get("source"), "planner": rec.get("planner")}       # INC-20261130-02
     if rec.get("status") not in OK_STATUS:
@@ -117,6 +120,8 @@ def score_episode(ep, rec, world) -> dict:
     plan = rec.get("plan") or {}
     res = rec.get("result") or {}
     got = plan.get("error") if plan.get("error") else (res.get("code") if res and not res.get("ok") else None)
+    if got is None and codes_from_verdicts:
+        got = rec.get("verdict_code")
     if "error" in ep["expect"]:
         a = M.answer_episode(ep["expect"]["error"], got, traj)
         return {**out, "kind": "answer", **a}
@@ -202,10 +207,13 @@ def report_md(name: str, scores: list, agg: dict, meta: dict | None = None) -> s
     return "\n".join(L) + "\n"
 
 
-def score_run(run_dir, suite_path) -> dict:
+def score_run(run_dir, suite_path, codes_from_verdicts: bool | None = None) -> dict:
     run = Path(run_dir)
     s = load_suite(suite_path)
     w = gt_world(s)
+    meta = json.loads((run / "meta.json").read_text()) if (run / "meta.json").exists() else None
+    if codes_from_verdicts is None:                       # recorded by vln_eval.sh at the start (CODES_FROM_VERDICTS=1); absent = off
+        codes_from_verdicts = bool((meta or {}).get("codes_from_verdicts"))
     scores = []
     for ep in s["episodes"]:
         f = run / "episodes" / f"{ep['id']}.json"
@@ -215,9 +223,8 @@ def score_run(run_dir, suite_path) -> dict:
             rec = json.loads(f.read_text())
         except ValueError as e:
             rec = {"status": "unreadable", "error": str(e)}
-        scores.append(score_episode(ep, rec, w))
+        scores.append(score_episode(ep, rec, w, codes_from_verdicts))
     agg = aggregate(scores)
-    meta = json.loads((run / "meta.json").read_text()) if (run / "meta.json").exists() else None
     (run / "scores.json").write_text(json.dumps(scores, indent=1) + "\n")
     (run / "summary.json").write_text(json.dumps(agg, indent=1) + "\n")
     (run / "report.md").write_text(report_md(s["name"], scores, agg, meta))

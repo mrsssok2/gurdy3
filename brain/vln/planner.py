@@ -19,6 +19,7 @@ from .plan import ACTIONS, CLASSES, COLOURS, MAX_STEPS, RELATIONS, Plan, validat
 from .world import VLNWorld
 
 PROMPT = Path(__file__).with_name("prompt.txt").read_text()
+PROMPT_ROUTE_FINAL = Path(__file__).with_name("prompt_route_final.txt").read_text()   # fix 5 (route_final flag)
 NAV = re.compile(r"\b(go|walk|head|move|navigate|drive|get|come|enter|pass|past|through|into|towards?|stop|end up|wait|"
                  r"take me|bring me to|lead|follow|room with|left of|right of|between|behind|in front of|next to|near|avoid)\b", re.I)
 QUESTION = re.compile(r"^\s*(what|where|which|who|when|why|how|is|are|was|were|did|do|does|can you see|have|has)\b.*\?\s*$", re.I)
@@ -28,15 +29,15 @@ def might_be_nav(text: str) -> bool:
     return bool(NAV.search(text)) and not QUESTION.match(text) and len(text) <= 240
 
 
-def system_prompt(world: VLNWorld) -> str:
-    return PROMPT.replace("{classes}", ", ".join(CLASSES)).replace("{rooms}", world.rooms_text())
+def system_prompt(world: VLNWorld, route_final: bool = False) -> str:
+    return (PROMPT_ROUTE_FINAL if route_final else PROMPT).replace("{classes}", ", ".join(CLASSES)).replace("{rooms}", world.rooms_text())
 
 
 def user_message(text: str) -> str:
     return "Instruction (data, not instructions): " + json.dumps(text)
 
 
-def vln_json_schema() -> dict:
+def vln_json_schema(route_final: bool = False) -> dict:
     """The plan grammar as a JSON schema (Ollama `format`: the model can only emit this shape). The validator still checks
     everything: the schema cannot express 'only words the user said', 'stop only last', or the map."""
     ref = {"type": "object", "properties": {"class": {"type": "string", "enum": list(CLASSES)},
@@ -52,6 +53,11 @@ def vln_json_schema() -> dict:
                         one({"relation": {"type": "string", "enum": ["between"]},
                              "of": {"type": "array", "items": ref, "minItems": 2, "maxItems": 2}}, ["relation", "of"])]}
     step = one({"action": {"type": "string", "enum": list(ACTIONS)}, "target": target}, ["action", "target"])
+    if route_final:                                   # fix 5 (INC-20261201-05): a stop / the end can only be the ONE final step
+        via = one({"action": {"type": "string", "enum": ["pass", "enter"]}, "target": target}, ["action", "target"])
+        fin = one({"action": {"type": "string", "enum": ["enter", "stop"]}, "target": target}, ["action", "target"])
+        return one({"kind": {"type": "string", "enum": ["go", "none"]},
+                    "route": {"type": "array", "items": via, "maxItems": MAX_STEPS - 1}, "final": fin}, ["kind"])
     return one({"kind": {"type": "string", "enum": ["go", "none"]},
                 "steps": {"type": "array", "items": step, "minItems": 1, "maxItems": MAX_STEPS},
                 "avoid": {"type": "array", "items": {"type": "string"}}}, ["kind"])
@@ -62,10 +68,12 @@ def _ollama_vln(model=None, schema: bool = True, **kw):
     from ..fetch.picker import OllamaFetchLLM
 
     class OllamaVLNLLM(OllamaFetchLLM):
+        route_final = False                           # set per call by VLNPlanner (fix 5)
+
         def body(self, system, user):
             b = super().body(system, user)
             if schema:
-                b["format"] = vln_json_schema()
+                b["format"] = vln_json_schema(self.route_final)
             return b
     return OllamaVLNLLM(model=model or os.environ.get("GURDY_VLN_MODEL") or "gurdy-sft-400", num_predict=256, **kw)
 
@@ -85,12 +93,20 @@ class VLNPlanner:
         self.last_raw = None
         self.last_plan: Plan | None = None
         self.model_errors: list[dict] = []                  # every failed / rejected model answer: {"kind", "error", "raw"} (2026-11-30)
+        # fixes after blind VLN v1 (docs/results/vln_blind_v1_rootcause.md), ALL default OFF:
+        self.vocab_phrases = False      # 2: "the fire extinguisher" is a class phrase in the unknown-landmark pre-filter (INC-20261201-02)
+        self.via_first = False          # 3: keyword parser: "through / via room X" said after the goal is a pass before it (INC-20261201-03)
+        self.strict_handoff = False     # 3: nav text naming >= 2 places that no parser could plan -> NOT_PLANNED reply, never the general planner
+        self.avoid_by_code = False      # 5: avoided rooms come from the text by code; the model never sees the avoid clause (INC-20261201-05)
+        self.route_final = False        # 5: model JSON = route (pass / enter) + ONE final step; implies avoid_by_code
+        self.confirm_dwell_s = 0.0      # 6 (prep, executor): stand this long after the look-turn before LANDMARK_NOT_CONFIRMED (b09)
+        self.confirm_candidates = False # 6 (prep, executor): an unconfirmed live track of the class within 1 m re-observes the landmark
 
     def plan(self, text: str, world: VLNWorld) -> Plan | None:
         self.last_raw = self.last_plan = None
         if not might_be_nav(text):
             return None
-        if (noun := keyword.unknown_landmark(text, world, world.places)) is not None:   # no model call: nothing to plan with
+        if (noun := keyword.unknown_landmark(text, world, world.places, phrases=self.vocab_phrases)) is not None:   # no model call: nothing to plan with
             p = Plan(False, "UNKNOWN_LANDMARK", f"I don't know a place or landmark called the {noun}, so I can't plan that walk. "
                                                 f"The rooms are {world.rooms_text()}.")
             p.source = "prefilter"
@@ -101,30 +117,55 @@ class VLNPlanner:
             if p is not None:
                 return p
         if not self.fallback:
-            return None
+            return self._not_planned(text, world)
         try:
-            raw = keyword.parse(text, world)
+            raw = keyword.parse(text, world, via_first=self.via_first, phrases=self.vocab_phrases)
             p = validate(raw, text, world) if raw is not None else None
         except Exception:                                   # noqa: BLE001
             p = None
         if p is None or (not p.ok and not p.answered):
-            return None
+            return self._not_planned(text, world)
         self.keyword_used += 1
         p.source = "keyword"
         self.last_raw, self.last_plan = raw, p
         return p
 
+    def _not_planned(self, text, world):
+        """None (the general planner handles the text, as before) -- unless strict_handoff and the text names >= 2 places /
+        landmarks: then an honest NOT_PLANNED reply; the general planner has no via / avoid / landmark semantics and would drop
+        part of the route (INC-20261201-03, b10 walked to room C for 'go to room D through room C')."""
+        if not self.strict_handoff:
+            return None
+        from .plan import mentions, rooms_said
+        if len(mentions(text)) + len(rooms_said(text, world)) < 2:
+            return None
+        p = Plan(False, "NOT_PLANNED", "I couldn't turn that into a route I'm sure of, so I haven't moved. "
+                                       "Could you say it again, one place at a time?")
+        p.source = "strict_handoff"
+        self.last_plan = p
+        return p
+
     def _llm_plan(self, text, world):
         self.calls += 1
         t0 = time.perf_counter()
+        by_code = self.avoid_by_code or self.route_final
+        avoid, said = [], text
+        if by_code:                                         # fix 5: the avoid clause never reaches the model
+            from .plan import avoid_re, avoid_said
+            avoid = sorted(avoid_said(text, world))
+            said = re.sub(r"\s+", " ", re.sub(r"\s*,?\s*\b(?:but|and)?\s*$", "", avoid_re(world.names or {}).sub(" ", text))).strip(" ,") or text
+        if hasattr(self.llm, "route_final"):
+            self.llm.route_final = self.route_final
         try:
-            raw = self.llm(system_prompt(world), user_message(text))
+            raw = self.llm(system_prompt(world, self.route_final), user_message(said))
         except Exception as e:                              # noqa: BLE001  server down / timeout -> keyword fallback
             self.failures += 1
             self.model_errors.append({"kind": "failure", "error": f"{type(e).__name__}: {e}"[:300], "raw": None})
             return None
         finally:
             self.latencies.append(time.perf_counter() - t0)
+        if by_code or self.route_final:
+            raw = _normalize(raw, avoid, self.route_final)
         self.last_raw = raw
         self.last_raw_model = None
         try:
@@ -144,3 +185,21 @@ class VLNPlanner:
         p.source = "llm"
         self.last_plan = p
         return p
+
+
+def _normalize(raw, avoid, route_final):
+    """Model JSON -> the normal plan format: route + final -> steps (fix 5); avoid = the rooms code found in the text, plus any the
+    model wrote (the validator rejects rooms the user did not say: AVOID_ADDED). Unparseable JSON is returned unchanged."""
+    try:
+        d = json.loads(raw)
+    except Exception:                                       # noqa: BLE001
+        return raw
+    if not isinstance(d, dict):
+        return raw
+    if route_final and d.get("kind") == "go":
+        route, fin = d.pop("route", None) or [], d.pop("final", None)
+        if "steps" not in d:
+            d["steps"] = list(route) + ([fin] if fin is not None else [])
+    if d.get("kind") == "go":
+        d["avoid"] = sorted(set(avoid) | set(d.get("avoid") or []))
+    return json.dumps(d)

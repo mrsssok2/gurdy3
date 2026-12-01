@@ -145,7 +145,13 @@ class OracleLLM:
         return self.table[json.loads(user.split(": ", 1)[1])]
 
 
+_FIXES: list = []      # --fix (set by main; tests call run / run_mock without fixes)
+
+
 def run(planner: VLNPlanner, verbose=True) -> dict:
+    for f in _FIXES:
+        if f != "stop_goal":                  # stop_goal is an agent flag: only the --mock path routes through the agent
+            setattr(planner, f, True)
     w = world()
     rows, n_ok, by = [], 0, {}
     for cid, text, _, exp in DEV:
@@ -187,7 +193,10 @@ def mock_agent(planner):
     be.x, be.y, be.yaw = 0.0, 0.0, 0.0
     for o in be.world.objects:
         be._sight(o)
-    return Agent(ToolLayer(be), KeywordLLM(be.known_places), vln=planner), be
+    agent = Agent(ToolLayer(be), KeywordLLM(be.known_places), vln=planner)
+    from .vln_hook import configure
+    configure(planner, agent, _FIXES)
+    return agent, be
 
 
 def run_mock(planner_factory, verbose=True) -> dict:
@@ -244,8 +253,15 @@ def main(argv=None) -> int:
     ap.add_argument("--no-fallback", action="store_true", help="model runs: no keyword fallback (the model alone)")
     ap.add_argument("--mock", action="store_true", help="end to end through the agent on the lab4 mock backend")
     ap.add_argument("--repair-final-pass", action="store_true", help="validator repair: a final 'pass' on an object -> 'stop' (default off)")
+    ap.add_argument("--fix", action="append", default=[], help="fixes after blind VLN v1 (brain/eval/vln_hook.FIXES), default none")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
+    from .vln_hook import FIXES
+    bad = [f for f in a.fix if f not in FIXES]
+    if bad:
+        ap.error(f"unknown --fix {bad}")
+    global _FIXES
+    _FIXES = list(a.fix)
     res = []
     if a.mock:
         fac = (lambda: VLNPlanner(OracleLLM(), fallback=False)) if a.oracle else (lambda: VLNPlanner(False)) if a.keyword else \

@@ -1,0 +1,744 @@
+[
+ {
+  "model": "keyword",
+  "mode": "mock_e2e",
+  "n": 46,
+  "ok": 46,
+  "n_nav": 30,
+  "n_answer": 11,
+  "success_rate": 1,
+  "spl": 0.993,
+  "spl_f": 0.9959,
+  "oracle_success": 1,
+  "wrong_room_rate": 0,
+  "avoid_violation_rate": 0,
+  "false_claims": 0,
+  "answer_accuracy": 1,
+  "rows": [
+   {
+    "id": "o01",
+    "text": "go to the red barrel",
+    "reply": "I'm at the red barrel in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 7.61,
+     "path_len_f": 7.559,
+     "ref_len": 7.67,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "o02",
+    "text": "take me to the mannequin",
+    "reply": "I'm at the mannequin in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 6.247,
+     "path_len_f": 6.147,
+     "ref_len": 6.09,
+     "spl": 0.9748,
+     "spl_f": 0.9907,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "o03",
+    "text": "walk over to the extinguisher",
+    "reply": "I'm at the fire extinguisher in room C (the living room).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 2.812,
+     "path_len_f": 2.81,
+     "ref_len": 2.74,
+     "spl": 0.9743,
+     "spl_f": 0.975,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "o04",
+    "text": "head to the blue box",
+    "reply": "I'm at the blue box in room B (the office).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 4.174,
+     "path_len_f": 4.173,
+     "ref_len": 4.16,
+     "spl": 0.9967,
+     "spl_f": 0.9969,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "o05",
+    "text": "go and stand at the toolbox",
+    "reply": "I'm at the toolbox in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 6.419,
+     "path_len_f": 6.363,
+     "ref_len": 6.23,
+     "spl": 0.9706,
+     "spl_f": 0.9792,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "w01",
+    "text": "go to the room with the red barrel",
+    "reply": "I'm in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 7.479,
+     "path_len_f": 7.42,
+     "ref_len": 7.48,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "w02",
+    "text": "take me into the room that has the extinguisher",
+    "reply": "I'm in room C (the living room).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 4.238,
+     "path_len_f": 4.222,
+     "ref_len": 4.24,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "w03",
+    "text": "go to the room with the blue barrel",
+    "reply": "I'm in room B (the office).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 4.238,
+     "path_len_f": 4.224,
+     "ref_len": 4.24,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "w04",
+    "text": "find your way to the room with the yellow box",
+    "reply": "I'm in room C (the living room).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 4.238,
+     "path_len_f": 4.222,
+     "ref_len": 4.24,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "w05",
+    "text": "go to the room with the cone",
+    "reply": "I know the traffic cone in more than one room: room A (the hallway) and room D (the kitchen). Which room?",
+    "code": null,
+    "ok": true,
+    "knife_edge_arrival": false
+   },
+   {
+    "id": "w06",
+    "text": "go to the room with the toolbox, but stay out of room C",
+    "reply": "I'm in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 7.479,
+     "path_len_f": 7.42,
+     "ref_len": 7.48,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "q01",
+    "text": "go to room B, then room D",
+    "reply": "I'm in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 8.238,
+     "path_len_f": 8.168,
+     "ref_len": 8.24,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "q02",
+    "text": "first walk into room C and then go to the toolbox",
+    "reply": "I'm at the toolbox in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 7.065,
+     "path_len_f": 7.005,
+     "ref_len": 6.88,
+     "spl": 0.9739,
+     "spl_f": 0.9821,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "q03",
+    "text": "visit room B and afterwards stop next to the mannequin",
+    "reply": "I'm next to the mannequin in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 7.053,
+     "path_len_f": 6.961,
+     "ref_len": 6.95,
+     "spl": 0.9854,
+     "spl_f": 0.9984,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "q04",
+    "text": "go to room C, then to room D, and finish in room B",
+    "reply": "I'm in room B (the office).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 12.258,
+     "path_len_f": 12.118,
+     "ref_len": 12.26,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "p01",
+    "text": "go past the blue box into room D",
+    "reply": "I'm in room D (the kitchen). On the way I went past the blue box in room B (the office).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 8.97,
+     "path_len_f": 8.875,
+     "ref_len": 8.93,
+     "spl": 0.9956,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "p02",
+    "text": "walk past the extinguisher and into room D",
+    "reply": "I'm in room D (the kitchen). On the way I went past the fire extinguisher in room C (the living room).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 7.761,
+     "path_len_f": 7.742,
+     "ref_len": 7.72,
+     "spl": 0.9947,
+     "spl_f": 0.9971,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "p03",
+    "text": "go past the cone in room A and then into room B",
+    "reply": "I'm in room B (the office). On the way I went past the traffic cone in room A (the hallway).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 4.634,
+     "path_len_f": 4.575,
+     "ref_len": 4.67,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "p04",
+    "text": "go past the red box, then to the blue barrel",
+    "reply": "I'm at the blue barrel in room B (the office). On the way I went past the red box in room A (the hallway).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 5.618,
+     "path_len_f": 5.385,
+     "ref_len": 5.73,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "p05",
+    "text": "go through room B to the red barrel",
+    "reply": "I'm at the red barrel in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 8.369,
+     "path_len_f": 8.294,
+     "ref_len": 8.43,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "p06",
+    "text": "go past the barrel into room C",
+    "reply": "I know more than one barrel: the blue barrel in room B (the office) or the red barrel in room D (the kitchen). Which one?",
+    "code": null,
+    "ok": true,
+    "knife_edge_arrival": false
+   },
+   {
+    "id": "r01",
+    "text": "stop to the left of the blue barrel",
+    "reply": "There is no free spot left of the blue barrel in room B (the office) where I fit.",
+    "code": null,
+    "ok": true,
+    "knife_edge_arrival": false
+   },
+   {
+    "id": "r08",
+    "text": "stop to the left of the mannequin",
+    "reply": "I'm left of the mannequin in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 7.016,
+     "path_len_f": 6.911,
+     "ref_len": 7.06,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "r02",
+    "text": "wait to the right of the mannequin",
+    "reply": "I'm right of the mannequin in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 7.012,
+     "path_len_f": 6.938,
+     "ref_len": 7.06,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "r03",
+    "text": "go between the mannequin and the toolbox",
+    "reply": "I'm between the mannequin in room D (the kitchen) and the toolbox in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 6.692,
+     "path_len_f": 6.623,
+     "ref_len": 6.7,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "r04",
+    "text": "stand behind the yellow box",
+    "reply": "There is no free spot behind the yellow box in room C (the living room) where I fit.",
+    "code": null,
+    "ok": true,
+    "sigma_refusal": true
+   },
+   {
+    "id": "r09",
+    "text": "stand behind the mannequin",
+    "reply": "I'm behind the mannequin in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 7.764,
+     "path_len_f": 7.643,
+     "ref_len": 7.59,
+     "spl": 0.9775,
+     "spl_f": 0.9931,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "r05",
+    "text": "go in front of the red barrel",
+    "reply": "I'm in front of the red barrel in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 7.911,
+     "path_len_f": 7.86,
+     "ref_len": 7.97,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "r06",
+    "text": "go next to the extinguisher",
+    "reply": "I'm next to the fire extinguisher in room C (the living room).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 2.712,
+     "path_len_f": 2.71,
+     "ref_len": 2.64,
+     "spl": 0.9733,
+     "spl_f": 0.974,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "r07",
+    "text": "park between the red box and the cone",
+    "reply": "I know more than one traffic cone: the traffic cone in room A (the hallway) or the traffic cone in room D (the kitchen). Which one?",
+    "code": null,
+    "ok": true,
+    "knife_edge_arrival": false
+   },
+   {
+    "id": "n01",
+    "text": "go to room D but avoid room B",
+    "reply": "I'm in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 7.612,
+     "path_len_f": 7.542,
+     "ref_len": 7.61,
+     "spl": 0.9997,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "n02",
+    "text": "take me to the mannequin without going through room C",
+    "reply": "I'm at the mannequin in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 6.247,
+     "path_len_f": 6.147,
+     "ref_len": 6.09,
+     "spl": 0.9748,
+     "spl_f": 0.9907,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "n03",
+    "text": "go to the red barrel and stay out of room C",
+    "reply": "I'm at the red barrel in room D (the kitchen).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 7.61,
+     "path_len_f": 7.559,
+     "ref_len": 7.67,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "n04",
+    "text": "go to room B, don't go through room C",
+    "reply": "I'm in room B (the office).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 4.238,
+     "path_len_f": 4.224,
+     "ref_len": 4.24,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "n05",
+    "text": "go to room D avoiding room B and room C",
+    "reply": "I can't reach room D (the kitchen) without going through room B (the office) or room C (the living room).",
+    "code": null,
+    "ok": true,
+    "knife_edge_arrival": false
+   },
+   {
+    "id": "n06",
+    "text": "go to the blue barrel but avoid room B",
+    "reply": "You asked me to avoid room B (the office), but the blue barrel in room B (the office) is in room B (the office).",
+    "code": null,
+    "ok": true,
+    "knife_edge_arrival": false
+   },
+   {
+    "id": "n07",
+    "text": "go to room C without going through room A",
+    "reply": "I'm in room A (the hallway) now; I'll leave it the shortest way. I'm in room C (the living room).",
+    "code": "ARRIVED",
+    "ok": true,
+    "episode": {
+     "success": true,
+     "oracle": true,
+     "path_len": 4.238,
+     "path_len_f": 4.222,
+     "ref_len": 4.24,
+     "spl": 1.0,
+     "spl_f": 1.0,
+     "wrong_room": false,
+     "avoid_viol": false,
+     "false_claims": 0,
+     "passed_all": true
+    }
+   },
+   {
+    "id": "f01",
+    "text": "go to the chair",
+    "reply": "I haven't seen the chair yet, so I can't use it as a landmark. Shall I explore first?",
+    "code": null,
+    "ok": true,
+    "knife_edge_arrival": false
+   },
+   {
+    "id": "f02",
+    "text": "go to the green barrel",
+    "reply": "I haven't seen the green barrel yet, so I can't use it as a landmark. Shall I explore first?",
+    "code": null,
+    "ok": true,
+    "knife_edge_arrival": false
+   },
+   {
+    "id": "f03",
+    "text": "go to the cone",
+    "reply": "I know more than one traffic cone: the traffic cone in room A (the hallway) or the traffic cone in room D (the kitchen). Which one?",
+    "code": null,
+    "ok": true,
+    "knife_edge_arrival": false
+   },
+   {
+    "id": "f04",
+    "text": "go to room E",
+    "reply": "There is no room E. I know rooms A, B, C and D.",
+    "code": null,
+    "ok": true,
+    "knife_edge_arrival": false
+   },
+   {
+    "id": "f05",
+    "text": "go over to the box",
+    "reply": "I know more than one box: the red box in room A (the hallway) or the blue box in room B (the office) or the yellow box in room C (the living room). Which one?",
+    "code": null,
+    "ok": true,
+    "knife_edge_arrival": false
+   },
+   {
+    "id": "x01",
+    "text": "what is in room B?",
+    "reply": "Sorry, I did not understand that.",
+    "code": null,
+    "ok": true
+   },
+   {
+    "id": "x02",
+    "text": "find the red box",
+    "reply": "Found the red box in room A, 1.7 metres behind-right.",
+    "code": null,
+    "ok": true
+   },
+   {
+    "id": "x03",
+    "text": "how much battery do I have",
+    "reply": "Battery 100 percent (simulated), mode idle.",
+    "code": null,
+    "ok": true
+   },
+   {
+    "id": "x04",
+    "text": "stop",
+    "reply": "Stopped.",
+    "code": null,
+    "ok": true
+   }
+  ]
+ }
+]

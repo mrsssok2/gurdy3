@@ -23,7 +23,8 @@ from ..vln import gazebo_eval as G
 
 class EpisodeRunner:
     def __init__(self, port, backend, gt_pose, gt_objects=(), landmarks: str = "gt", planner=None, watchdog_s: float = 1.0,
-                 hang_s: float = 90.0, sample_dt: float = 0.25):
+                 hang_s: float = 90.0, sample_dt: float = 0.25, stop_goal: bool = False):
+        self.stop_goal = stop_goal                                  # Agent.stop_goal (fix 1, default off)
         self.p, self.b, self.gt_pose, self.gt_objects = port, backend, gt_pose, list(gt_objects)
         self.landmarks, self.planner, self.watchdog_s, self.hang_s, self.sample_dt = landmarks, planner, watchdog_s, hang_s, sample_dt
 
@@ -98,6 +99,7 @@ class EpisodeRunner:
         self.b.tick = tick_and_sample
         planner = self.planner or VLNPlanner(False)
         agent = Agent(ToolLayer(self.b), KeywordLLM(self.b.known_places), vln=planner)
+        agent.stop_goal = self.stop_goal
         self.done = threading.Event()
         wd = threading.Thread(target=self._watchdog, daemon=True) if self.watchdog_s > 0 else None
         w0 = time.time()
@@ -119,6 +121,8 @@ class EpisodeRunner:
             rec["routed"] = "vln" if (p is not None) else "planner"
             rec["planner"] = planner_counts(planner)                 # which parser planned + the model's call record (INC-20261130-02)
             rec["calls"] = [(c.get("tool"), c.get("args")) for c in (r.calls or [])]
+            from ..agent.refusal_codes import code_of
+            rec["verdicts"], rec["verdict_code"] = list(r.verdicts or []), code_of(r.verdicts)      # fix 4 (scored only with the flag)
             rec["errors"] = list(agent.errors)
             rec["status"] = "sim_hang" if self.hung else ("timeout" if self.timed_out else "ok")
         except Exception as e:                                      # noqa: BLE001  a crash is data
@@ -129,6 +133,10 @@ class EpisodeRunner:
             rec["sim_s"], rec["wall_s"] = round(self.p.now() - self.t0, 1), round(time.time() - w0, 1)
             rec["zones_left"] = [z.get("name") for z in getattr(self.b, "zones", []) if z.get("temporary")]
         return rec
+
+
+VLN_FIXES = ("stop_goal", "vocab_phrases", "via_first", "strict_handoff", "avoid_by_code", "route_final",   # stop_goal is an Agent flag
+             "confirm_candidates")                                                                           # fix 6 prep (executor)
 
 
 def planner_counts(planner) -> dict:
@@ -148,6 +156,9 @@ def main() -> None:
     ap.add_argument("--landmarks", choices=("gt", "map"), default="gt")
     ap.add_argument("--pass-through", action="store_true", help="do not stop at intermediate waypoints (brain/vln/executor.py, default off)")
     ap.add_argument("--repair-final-pass", action="store_true", help="validator repair of a final 'pass' -> 'stop' (brain/vln/plan.py, default off)")
+    ap.add_argument("--vln-fix", action="append", default=[], choices=VLN_FIXES,
+                    help="fixes after blind VLN v1 (docs/results/vln_blind_v1_rootcause.md), each default off; repeatable")
+    ap.add_argument("--confirm-dwell-s", type=float, default=0.0, help="fix 6 prep: stand after the look-turn before NOT_CONFIRMED (default 0)")
     ap.add_argument("--ready-s", type=float, default=90.0); ap.add_argument("--hang-s", type=float, default=90.0)
     a = ap.parse_args()
     suite = G.load_suite(a.suite)
@@ -174,7 +185,12 @@ def main() -> None:
             planner = VLNPlanner(model=a.ollama) if a.ollama else VLNPlanner(False)
             planner.pass_through = a.pass_through
             planner.repair_final_pass = a.repair_final_pass
-            rec = EpisodeRunner(port, be, port.gt_pose, G.gt_objects(suite), a.landmarks, planner, hang_s=a.hang_s).run(ep)
+            for f in a.vln_fix:
+                if f != "stop_goal":
+                    setattr(planner, f, True)
+            planner.confirm_dwell_s = a.confirm_dwell_s
+            rec = EpisodeRunner(port, be, port.gt_pose, G.gt_objects(suite), a.landmarks, planner, hang_s=a.hang_s,
+                                stop_goal="stop_goal" in a.vln_fix).run(ep)
             rec["ready"] = ready
             code = {"sim_hang": 3, "error": 4}.get(rec["status"], 0)
     except Exception as e:                                          # noqa: BLE001
