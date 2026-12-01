@@ -34,6 +34,10 @@ from ultralytics import YOLO  # noqa: E402  (import late: --help works without i
 data = str(Path(a.data_yaml).resolve()) if a.data_yaml else str(Path(a.data).resolve() / "dataset.yaml")
 runs = Path("vision/runs").resolve()
 if not a.export_only:
+    import sys  # noqa: E402
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from train_guard import refuse_on_laptop  # noqa: E402  (CLAUDE.md rule 10: no YOLO training on the laptop)
+    refuse_on_laptop()
     YOLO(a.model).train(data=data, epochs=a.epochs, imgsz=a.imgsz, batch=a.batch, device=a.device, workers=a.workers,
                         project=str(runs), name=a.name, exist_ok=True, patience=a.patience, cos_lr=True, close_mosaic=10,
                         fliplr=0.5, flipud=0.0, hsv_h=0.02, hsv_s=0.5, hsv_v=0.4, degrees=0.0, amp=True, plots=True, seed=0,

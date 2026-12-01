@@ -15,6 +15,11 @@ def main():
     ap.add_argument("--last", required=True)
     ap.add_argument("--workers", type=int, required=True)
     a = ap.parse_args()
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from train_guard import refuse_on_laptop          # CLAUDE.md rule 10: no YOLO training on the laptop
+    refuse_on_laptop()
     from ultralytics import YOLO
     from ultralytics.engine.trainer import BaseTrainer
 

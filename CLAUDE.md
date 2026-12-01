@@ -120,6 +120,11 @@ Extras (after the core): 5.5 DPO, 5.10 VLM, Phase 5b VLN, Experiment B v2, YOLO 
    `ps -o pid,ppid,etime,args -p PID`. Never touch processes of another project (gurdy4, humanoid, ...), the overnight run, or the
    GPU lock holder (`scripts/gpu_lock.sh status`). If unsure whose a process is, ask. Tests that ran while something was killed
    are re-run to confirm they were not cut off.
+10. **No YOLO training on this laptop (user, 2026-12-01).** Every sudden shutdown / freeze so far happened during Ultralytics YOLO
+   training (det_v3_s 11-27, overnight_1127 11-28, det_v32_s 11-29, det_v33_s 12-01; likely heat / power, cause not established,
+   `docs/results/laptop_shutdown_1201.md`, INC-20261201-10). YOLO training runs on Vast only (`scripts/p9b_v33_vast.sh` pattern);
+   dataset rendering in Gazebo on the laptop is allowed. A shutdown can also write EMPTY git objects: after one, run `git fsck --full`
+   before anything else.
 
 ## Lessons from Gurdy 1.0 (design constraints, not trivia)
 | Gurdy 1.0 problem | Gurdy 2.0 rule |
