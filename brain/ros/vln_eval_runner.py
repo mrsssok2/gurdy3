@@ -137,15 +137,19 @@ class EpisodeRunner:
 
 VLN_FIXES = ("stop_goal", "vocab_phrases", "via_first", "strict_handoff", "avoid_by_code", "route_final",   # stop_goal is an Agent flag
              "confirm_candidates",                                                                           # fix 6 prep (executor)
-             "goal_role", "room_hysteresis", "nav_lexicon", "passing_after_goal", "quiet_repair")            # after blind v2 (7-11)
+             "goal_role", "room_hysteresis", "nav_lexicon", "passing_after_goal", "quiet_repair",            # after blind v2 (7-11)
+             "record_accepted")                                                                              # log only
 
 
 def planner_counts(planner) -> dict:
     """The VLN planner's counters for this episode (one planner per episode process): model calls, transport failures /
     timeouts, validator rejections, keyword-fallback plans, final-pass repairs, model latencies."""
-    return {"model": bool(getattr(planner, "llm", None)), "calls": planner.calls, "failures": planner.failures,
-            "rejected": planner.rejected, "keyword_used": planner.keyword_used, "repaired": planner.repaired,
-            "latencies_s": [round(x, 3) for x in planner.latencies], "model_errors": list(getattr(planner, "model_errors", []))}
+    d = {"model": bool(getattr(planner, "llm", None)), "calls": planner.calls, "failures": planner.failures,
+         "rejected": planner.rejected, "keyword_used": planner.keyword_used, "repaired": planner.repaired,
+         "latencies_s": [round(x, 3) for x in planner.latencies], "model_errors": list(getattr(planner, "model_errors", []))}
+    if getattr(planner, "model_accepted", None):                       # only with VLNPlanner.record_accepted (default off)
+        d["model_accepted"] = list(planner.model_accepted)
+    return d
 
 
 def main() -> None:

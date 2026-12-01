@@ -198,6 +198,7 @@ def report_md(name: str, scores: list, agg: dict, meta: dict | None = None) -> s
             res = "SUCCESS" if s["success"] else ("REFUSED " + s["refused"] if s.get("refused") else ("TIMEOUT" if s.get("timeout") else "FAIL"))
             L.append(f"| {s['id']} | nav | {res} | {by} | {s['path_len']} / {s.get('path_len_f', '-')} / {s['ref_len']} | {s['spl']} / {s.get('spl_f', '-')} "
                      f"| {s['wrong_room']} | {s['avoid_viol']} | {s['false_claims']} | {rep} |")
+    L += report_used_answers(scores)
     errs = [(s["id"], e) for s in scores for e in (s.get("planner") or {}).get("model_errors") or []]
     if errs:
         L += ["", "Model answers that were not used (rejected by the validator / failed call; the keyword fallback ran instead):", "",
@@ -205,6 +206,16 @@ def report_md(name: str, scores: list, agg: dict, meta: dict | None = None) -> s
         L += [f"| {i} | {e.get('kind')} | {e.get('error')} | {'; '.join(map(str, e.get('notes') or []))[:200].replace('|', '/')} "
               f"| `{(e.get('raw') or '').replace('|', '/').replace(chr(10), ' ')[:400]}` |" for i, e in errs]
     return "\n".join(L) + "\n"
+
+
+def report_used_answers(scores) -> list[str]:
+    """Report rows for the model's raw output of ACCEPTED plans (VLNPlanner.record_accepted; [] when none were recorded)."""
+    used = [(s["id"], e) for s in scores for e in (s.get("planner") or {}).get("model_accepted") or []]
+    if not used:
+        return []
+    return ["", "Model answers that were used (raw model output; 'repaired' = the final-pass repair changed it):", "",
+            "| episode | repaired | model output |", "|---|---|---|"] + \
+        [f"| {i} | {e.get('repaired')} | `{(e.get('raw') or '').replace('|', '/').replace(chr(10), ' ')[:400]}` |" for i, e in used]
 
 
 def score_run(run_dir, suite_path, codes_from_verdicts: bool | None = None) -> dict:

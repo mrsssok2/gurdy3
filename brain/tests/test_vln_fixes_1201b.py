@@ -224,3 +224,72 @@ def test_new_fixes_registered():
     from brain.ros.vln_eval_runner import VLN_FIXES
     for f in ("goal_role", "room_hysteresis", "nav_lexicon", "passing_after_goal", "quiet_repair"):
         assert f in FIXES and f in VLN_FIXES
+
+
+# ------------------------------------------------------------------ after the v2 root cause: raw of ACCEPTED plans + goal check on re-plans
+def test_record_accepted_off_by_default():
+    pl = VLNPlanner(FakeLLM(RIGHT))
+    assert pl.plan(SWAPPED_TEXT, _vworld()).ok
+    assert pl.record_accepted is False and pl.model_accepted == []
+    from brain.ros.vln_eval_runner import planner_counts
+    assert "model_accepted" not in planner_counts(pl)                      # episode records unchanged with the flag off
+
+
+def test_record_accepted_keeps_the_model_raw_even_when_repaired():
+    pl = VLNPlanner(FakeLLM(ENDS_PASS))
+    pl.repair_final_pass = pl.record_accepted = True
+    p = pl.plan("go to the toolbox", _vworld())
+    assert p.ok and p.repaired
+    (e,) = pl.model_accepted
+    assert e["kind"] == "accepted" and json.loads(e["raw"]) == ENDS_PASS and e["repaired"] is True
+    assert json.loads(e["used"])["steps"][-1]["action"] == "stop"
+    from brain.ros.vln_eval_runner import planner_counts
+    assert planner_counts(pl)["model_accepted"] == pl.model_accepted
+
+
+def test_report_lists_used_model_answers():
+    from brain.vln.gazebo_eval import report_used_answers
+    rows = report_used_answers([{"id": "x1", "planner": {"model_accepted": [{"kind": "accepted", "raw": '{"kind": "go"}', "repaired": False}]}},
+                                {"id": "x2", "planner": {}}])
+    assert any("x1" in r and '{"kind": "go"}' in r for r in rows) and not any("x2" in r for r in rows)
+    assert report_used_answers([{"id": "x2", "planner": {}}]) == []
+
+
+def test_replan_validates_with_goal_role(monkeypatch):
+    from brain.vln import executor as E
+    a, be = _agent(VLNPlanner(False))
+    from brain.vln.world import VLNWorld
+    w = VLNWorld.from_backend(be)
+    raw = json.dumps({"kind": "go", "steps": [{"action": "enter", "target": {"room": "room B"}}], "avoid": []})
+    plan = validate(raw, "go to room B", w)
+    seen = []
+    real = E.validate
+
+    def spy(*args, **kw):
+        seen.append(kw)
+        return real(*args, **kw)
+    monkeypatch.setattr(E, "validate", spy)
+    for goal_role in (False, True):
+        seen.clear()
+        ex = E.VLNExecutor(be, lambda: VLNWorld.from_backend(be), goal_role=goal_role)
+        calls = iter([E.VLNResult(False, "WRONG_ROOM", "x"), None])
+        monkeypatch.setattr(ex, "_walk", lambda p, w: next(calls))
+        monkeypatch.setattr(ex, "_arrive", lambda p, w: E.VLNResult(True, "ARRIVED", "ok"))
+        assert ex.run(plan, raw, "go to room B").ok
+        assert seen and seen[-1].get("goal_role", False) is goal_role
+
+
+def test_agent_passes_goal_role_to_the_executor(monkeypatch):
+    from brain.vln import executor as E
+    got = {}
+    orig = E.VLNExecutor.__init__
+
+    def init(self, *a, **kw):
+        got.update(kw)
+        orig(self, *a, **kw)
+    monkeypatch.setattr(E.VLNExecutor, "__init__", init)
+    pl = VLNPlanner(False)
+    pl.goal_role = True
+    a, _ = _agent(pl)
+    a.say("go to room B")
+    assert got.get("goal_role") is True

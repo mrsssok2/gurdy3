@@ -94,10 +94,14 @@ spent c06 text changes route.
 Brain suite: 1884 passed, 7 skipped. The 36 in-tree RESULTS.md checks were deselected (the untracked demo folder; they pass in a clean
 worktree).
 
-## Not done
+## Follow-ups (2026-12-01, later)
 
-* Gazebo check of fixes 7-11. Fix 8 in particular needs real pose noise at the doors.
-* Recording the raw model output of accepted plans (runner).
-* The executor's re-plan re-validates without `goal_role`. That does not matter here (the c13 plan was never re-planned), but a re-plan
-  path should get the same flags.
-* A new blind claim needs a new suite (blind v3).
+* Done, tests first (`test_vln_fixes_1201b.py`, now 39 tests):
+  - Raw model output of ACCEPTED plans is recorded behind `VLNPlanner.record_accepted` / `--vln-fix record_accepted` (default off;
+    log only). It goes into the episode record's `planner.model_accepted` and a report table "Model answers that were used". Episode
+    records are unchanged with the flag off.
+  - Mid-walk re-plans validate with the goal check when `goal_role` is on (`VLNExecutor(goal_role=)`, passed by the agent).
+* Gazebo check of fixes 7-11 QUEUED, not run: `scripts/queue_vln_fixes711.sh`. It makes one run of regression v2 with the blind v2
+  config + fixes 7-11 + record_accepted, after the fix 6 and needed-scans queues. It is DEV-like, not a blind claim. Fix 8 can only show
+  there.
+* A new blind claim needs a new suite (blind v3, the user writes it).

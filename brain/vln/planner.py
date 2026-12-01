@@ -114,6 +114,8 @@ class VLNPlanner:
         self.nav_lexicon = False        # 9: "make your way to / proceed to / approach ..." reach the VLN planner (INC-20261201-08)
         self.passing_after_goal = False # 10: keyword parser: "go to X, passing Y" = pass Y, then X (INC-20261201-06)
         self.quiet_repair = False       # 11: the internal "repaired: ..." note is not said to the user (INC-20261201-09)
+        self.record_accepted = False    # record the model's raw output of ACCEPTED plans too (c13's had to be reconstructed)
+        self.model_accepted: list[dict] = []   # with record_accepted: {"kind": "accepted", "raw", "repaired", "used"}
 
     def plan(self, text: str, world: VLNWorld) -> Plan | None:
         self.last_raw = self.last_plan = None
@@ -198,6 +200,9 @@ class VLNPlanner:
             return None
         p.source = "llm"
         self.last_plan = p
+        if self.record_accepted:
+            self.model_accepted.append({"kind": "accepted", "raw": ((self.last_raw_model or raw) or "")[:2000],
+                                        "repaired": bool(p.repaired), "used": (self.last_raw or "")[:2000]})
         return p
 
 

@@ -620,7 +620,8 @@ class Agent:
                               pass_through=getattr(self.vln, "pass_through", False),
                               confirm_dwell_s=getattr(self.vln, "confirm_dwell_s", 0.0),
                               confirm_candidates=getattr(self.vln, "confirm_candidates", False),
-                              room_hysteresis=getattr(self.vln, "room_hysteresis", False)).run(plan, self.vln.last_raw, text)
+                              room_hysteresis=getattr(self.vln, "room_hysteresis", False),
+                              goal_role=getattr(self.vln, "goal_role", False)).run(plan, self.vln.last_raw, text)
         except Exception as e:                                # noqa: BLE001  (a VLN bug must not take the agent down)
             self.errors.append(f"vln route failed: {e}")
             try:

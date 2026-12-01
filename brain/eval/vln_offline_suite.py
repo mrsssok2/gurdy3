@@ -33,7 +33,7 @@ def run_episode(ep, suite, planner, fixes) -> dict:
     agent = Agent(ToolLayer(be), KeywordLLM(be.known_places), vln=planner)
     configure(planner, agent, fixes)
     before = dict(calls=planner.calls, failures=planner.failures, rejected=planner.rejected, keyword_used=planner.keyword_used,
-                  repaired=planner.repaired, n_err=len(planner.model_errors))
+                  repaired=planner.repaired, n_err=len(planner.model_errors), n_acc=len(planner.model_accepted))
     planner.last_plan = None
     r = agent.say(ep["text"])
     p, v = planner.last_plan, agent.vln_last
@@ -46,7 +46,8 @@ def run_episode(ep, suite, planner, fixes) -> dict:
            "result": None if v is None else {"ok": v.ok, "code": v.code, "reply": v.reply, "claims": v.claims},
            "verdicts": list(r.verdicts or []), "verdict_code": code_of(r.verdicts),
            "planner": {k: getattr(planner, k) - before[k] for k in ("calls", "failures", "rejected", "keyword_used", "repaired")}
-                      | {"model_errors": planner.model_errors[before["n_err"]:]},
+                      | {"model_errors": planner.model_errors[before["n_err"]:]}
+                      | ({"model_accepted": planner.model_accepted[before["n_acc"]:]} if planner.model_accepted[before["n_acc"]:] else {}),
            "calls": [(c.get("tool"), c.get("args")) for c in (r.calls or [])], "errors": list(agent.errors)}
     return rec
 

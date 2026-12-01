@@ -60,7 +60,7 @@ class VLNResult:
 class VLNExecutor:
     def __init__(self, backend, world_fn, dt: float = 0.5, leg_timeout_s: float = 400.0, max_replans: int = 1,
                  pass_through: bool = False, confirm_dwell_s: float = 0.0, confirm_candidates: bool = False,
-                 room_hysteresis: bool = False):
+                 room_hysteresis: bool = False, goal_role: bool = False):
         """pass_through (default off, 2026-11-29): intermediate waypoints (doors, room entries, 'pass' landmarks) are not stopped at:
         within PASS_THROUGH_M (and, for a 'pass' landmark, after the PASS_CHECK distance was met) the leg ends via the backend's
         pass_through() and the next leg starts at once. overnight_1129_vln: stopping at every waypoint cost 50-57 s and 2.4-3.0 m on
@@ -71,6 +71,7 @@ class VLNExecutor:
         self.confirm_dwell_s = float(confirm_dwell_s)   # after the look-turn, stand this long before checking (a track needs 8 hits / 2 s)
         self.confirm_candidates = bool(confirm_candidates)   # an UNCONFIRMED live track of the class within CAND_M also re-observes it
         self.room_hysteresis = bool(room_hysteresis)         # fix 8 after blind v2 (INC-20261201-07): see order_step
+        self.goal_role = bool(goal_role)                     # fix 7 on mid-walk re-plans too (VLNPlanner.goal_role)
 
     # ---- backend access (mock today; the same names exist on RosBackend except pose / time)
     def _pose(self):
@@ -130,7 +131,7 @@ class VLNExecutor:
                 if res is not None and res.code == "WRONG_ROOM" and replans < self.max_replans:
                     replans += 1
                     world = self.world_fn()
-                    p2 = validate(raw, text, world)
+                    p2 = validate(raw, text, world, goal_role=True) if self.goal_role else validate(raw, text, world)
                     if p2.ok:
                         plan = p2
                         continue
