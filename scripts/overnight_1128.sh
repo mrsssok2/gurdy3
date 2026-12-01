@@ -17,7 +17,8 @@
 #   c) summary docs/results/overnight_1128.md (scripts/overnight_1128_report.py) + commit + push.
 # Rules: a block is skipped after 3 failed stack starts IN A ROW; a unit is not started when it could overrun the deadline
 # (DEADLINE_H, default 10 h from THIS start); every saved log passes scripts/redact_logs.py; the token is random, memory only.
-# Env: SIM_MARGIN_S (600), HANG_S (600), POLL_S (15), FETCH_UNIT_S (2400), DEADLINE_H (10), EPOCHS (40), SKIP_CONE=1, SKIP_FETCH=1.
+# Env: SIM_MARGIN_S (600), HANG_S (600), POLL_S (15), FETCH_UNIT_S (2400), DEADLINE_H (10), EPOCHS (40), SKIP_CONE=1, SKIP_FETCH=1,
+#   FETCH_EXTRA_ADD (extra run_text fetch flags for every try, e.g. "--search-scan needed"; default none = unchanged).
 # Per-try limit (INC-20261130-01): in SIM seconds = FetchConfig.search_max_s + SIM_MARGIN_S (scripts/fetch_sim_limit.py), read on
 # the sim clock (gt_track samples, else the gz world clock); WALL time is only a hang guard: e-stop when the sim clock has not
 # advanced for HANG_S wall s. Every try records sim_limit_s / sim_used_s / wall_s / sim_ratio / stop. TRY_TIMEOUT_S is gone.
@@ -210,7 +211,7 @@ print(p['class'], p['model'], p['x'], p['y'], p['yaw'], p['command'].replace(' '
     log "b) $id: $cmd at ($x, $y), $dist m"
     raw=$RAW/fetch/$id; repo=$OUT/fetch/$id
     rm -rf "$repo"                                                # a try cut off by a power loss is redone from scratch
-    if ! start_stack "$raw" "--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl"; then
+    if ! start_stack "$raw" "--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl${FETCH_EXTRA_ADD:+ $FETCH_EXTRA_ADD}"; then
       FAILS=$((FAILS + 1)); event stack_fail block=fetch at="$id" n="$FAILS"
       stop_stack "$repo"; save_logs "$raw" "$repo"
       record "$OUT/fetch/tries.jsonl" id="$id" class="$cls" model="$model" command="$cmd" dist_m="$dist" status=start_failed; continue
