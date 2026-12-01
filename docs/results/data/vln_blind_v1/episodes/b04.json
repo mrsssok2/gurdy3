@@ -1,0 +1,128 @@
+{
+ "episode": "b04",
+ "text": "go to the fire extinguisher",
+ "status": "ok",
+ "landmarks": "gt",
+ "limit_s": 900.0,
+ "gt_traj": [
+  [
+   0.01,
+   -0.0,
+   0.0
+  ],
+  [
+   0.35,
+   -0.0,
+   0.0
+  ],
+  [
+   0.72,
+   -0.0,
+   0.0
+  ],
+  [
+   1.09,
+   -0.0,
+   0.0
+  ],
+  [
+   1.44,
+   -0.0,
+   0.0
+  ],
+  [
+   1.78,
+   -0.0,
+   0.0
+  ],
+  [
+   2.15,
+   -0.0,
+   0.0
+  ]
+ ],
+ "tf_traj": [
+  [
+   0.01,
+   -0.0,
+   0.0
+  ],
+  [
+   0.35,
+   -0.0,
+   0.0
+  ],
+  [
+   0.72,
+   -0.0,
+   0.0
+  ],
+  [
+   1.09,
+   -0.0,
+   0.0
+  ],
+  [
+   1.44,
+   -0.0,
+   0.0
+  ],
+  [
+   1.78,
+   -0.0,
+   0.0
+  ],
+  [
+   2.15,
+   -0.0,
+   0.0
+  ]
+ ],
+ "gt_tf_max_m": 0.0,
+ "max_tilt": 0.0,
+ "reply": "I don't know a place or landmark called the fire, so I can't plan that walk. The rooms are room A (the hallway), room B (the office), room C (the living room), room D (the kitchen).",
+ "plan": {
+  "ok": false,
+  "error": "UNKNOWN_LANDMARK",
+  "reply": "I don't know a place or landmark called the fire, so I can't plan that walk. The rooms are room A (the hallway), room B (the office), room C (the living room), room D (the kitchen).",
+  "source": "prefilter",
+  "rooms": [],
+  "avoid": [],
+  "summary": "",
+  "waypoints": [],
+  "goal": null,
+  "length_m": 0.0,
+  "notes": []
+ },
+ "result": null,
+ "routed": "vln",
+ "planner": {
+  "model": true,
+  "calls": 0,
+  "failures": 0,
+  "rejected": 0,
+  "keyword_used": 0,
+  "repaired": 0,
+  "latencies_s": [],
+  "model_errors": []
+ },
+ "calls": [],
+ "errors": [],
+ "sim_s": 2.1,
+ "wall_s": 3.0,
+ "zones_left": [],
+ "ready": {
+  "ready": true,
+  "wall_s": 1.2,
+  "polls": 2,
+  "checks": {
+   "nav_action_server": true,
+   "bt_navigator_active": true,
+   "global_costmap_active": true,
+   "local_costmap_active": true,
+   "global_costmap_has_map": true,
+   "localized": true,
+   "plan_to_room_B": true
+  }
+ }
+}

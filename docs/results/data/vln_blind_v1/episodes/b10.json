@@ -1,0 +1,168 @@
+{
+ "episode": "b10",
+ "text": "go to room D through room C",
+ "status": "ok",
+ "landmarks": "gt",
+ "limit_s": 900.0,
+ "gt_traj": [
+  [
+   0.03,
+   -0.0,
+   0.0
+  ],
+  [
+   0.62,
+   -0.0,
+   0.0
+  ],
+  [
+   0.89,
+   -0.003,
+   0.001
+  ],
+  [
+   1.17,
+   -0.023,
+   -0.013
+  ],
+  [
+   1.43,
+   -0.049,
+   -0.019
+  ],
+  [
+   1.81,
+   -0.09,
+   -0.017
+  ],
+  [
+   2.08,
+   -0.111,
+   -0.012
+  ],
+  [
+   2.33,
+   -0.135,
+   0.001
+  ],
+  [
+   2.63,
+   -0.16,
+   0.01
+  ]
+ ],
+ "tf_traj": [
+  [
+   0.03,
+   -0.0,
+   0.0
+  ],
+  [
+   0.62,
+   -0.0,
+   0.0
+  ],
+  [
+   0.89,
+   -0.003,
+   0.001
+  ],
+  [
+   1.17,
+   -0.023,
+   -0.013
+  ],
+  [
+   1.43,
+   -0.049,
+   -0.019
+  ],
+  [
+   1.81,
+   -0.09,
+   -0.017
+  ],
+  [
+   2.08,
+   -0.111,
+   -0.012
+  ],
+  [
+   2.33,
+   -0.135,
+   0.001
+  ],
+  [
+   2.63,
+   -0.16,
+   0.01
+  ]
+ ],
+ "gt_tf_max_m": 0.0,
+ "max_tilt": 5.0,
+ "reply": "Going to room C, 4.4 metres.",
+ "plan": {
+  "ok": false,
+  "error": "DROPPED",
+  "reply": null,
+  "source": "",
+  "rooms": [],
+  "avoid": [],
+  "summary": "",
+  "waypoints": [],
+  "goal": null,
+  "length_m": 0.0,
+  "notes": [
+   "room"
+  ]
+ },
+ "result": null,
+ "routed": "vln",
+ "planner": {
+  "model": true,
+  "calls": 1,
+  "failures": 0,
+  "rejected": 1,
+  "keyword_used": 0,
+  "repaired": 0,
+  "latencies_s": [
+   1.118
+  ],
+  "model_errors": [
+   {
+    "kind": "rejected",
+    "error": "DROPPED",
+    "notes": [
+     "room"
+    ],
+    "raw": "{\"kind\":\"go\",\"steps\":[{\"action\":\"enter\",\"target\":{\"room\":\"room D\"}}]}"
+   }
+  ]
+ },
+ "calls": [
+  [
+   "go_to",
+   {
+    "place": "room C"
+   }
+  ]
+ ],
+ "errors": [],
+ "sim_s": 2.6,
+ "wall_s": 6.4,
+ "zones_left": [],
+ "ready": {
+  "ready": true,
+  "wall_s": 0.2,
+  "polls": 1,
+  "checks": {
+   "nav_action_server": true,
+   "bt_navigator_active": true,
+   "global_costmap_active": true,
+   "local_costmap_active": true,
+   "global_costmap_has_map": true,
+   "localized": true,
+   "plan_to_room_B": true
+  }
+ }
+}

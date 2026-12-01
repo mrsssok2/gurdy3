@@ -1,0 +1,135 @@
+# REGRESSION set (was blind VLN v1, run 2026-12-01, suite SPENT after that run; sha256 of the original b9dc0c9dee5d5f394cf34e5642d0e6ef033532871f12621db72be28471062b71).
+# Never use it for a blind claim again; fixes may be checked on it (DEV-like). Original header follows.
+# Blind VLN v1. Author: independent AI assistant (coach chat), NOT the builder session.
+# Written 2026-12-01 from the format + world list only; DEV set never seen. Expectations frozen.
+world: lab4_vln
+map_name: lab4_map
+places: maps/lab4_vln.places.yaml
+gt: docs/results/data/lab4_vln/lab4_vln_gt.json
+episodes:
+  - id: b01
+    text: walk into room C
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room C}}
+      avoid: []
+  - id: b02
+    text: go to room D
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room D}}
+      avoid: []
+  - id: b03
+    text: stop next to the blue barrel
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: barrel, color: blue}}}
+      avoid: []
+  - id: b04
+    text: go to the fire extinguisher
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: fire_extinguisher}}}
+      avoid: []
+  - id: b05
+    text: walk to the toolbox and stop beside it
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: toolbox}}}
+      avoid: []
+  - id: b06
+    text: go to the yellow crate
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: box, color: yellow}}}
+      avoid: []
+  - id: b07
+    text: go into the room with the mannequin
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room_with: {class: mannequin}}}
+      avoid: []
+  - id: b08
+    text: go past the blue box and stop at the cone in room D
+    expect:
+      kind: go
+      steps:
+        - {action: pass, target: {object: {class: box, color: blue}}}
+        - {action: stop, target: {object: {class: traffic_cone, in_room: room D}}}
+      avoid: []
+  - id: b09
+    text: enter room B, then room D, and stop near the chair
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room B}}
+        - {action: enter, target: {room: room D}}
+        - {action: stop, target: {object: {class: chair}}}
+      avoid: []
+  - id: b10
+    text: go to room D through room C
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room C}}
+        - {action: enter, target: {room: room D}}
+      avoid: []
+  - id: b11
+    text: go to room D but stay out of room B
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room D}}
+      avoid: [room B]
+  - id: b12
+    text: go to the red drum without going through room C
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: barrel, color: red}}}
+      avoid: [room C]
+  - id: b13
+    text: go to the yellow box but avoid room B
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: box, color: yellow}}}
+      avoid: [room B]
+  - id: b14
+    text: stop between the toolbox and the chair
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {relation: between, of: [{class: toolbox}, {class: chair}]}}
+      avoid: []
+  - id: b15
+    text: stop to the left of the blue barrel
+    expect: {error: NO_FREE_SPOT}
+  - id: b16
+    text: go to room F
+    expect: {error: UNKNOWN_ROOM}
+  - id: b17
+    text: walk over to the sofa
+    expect: {error: UNKNOWN_LANDMARK}
+  - id: b18
+    text: go to the green box
+    expect: {error: LANDMARK_NOT_FOUND}
+  - id: b19
+    text: stop near the barrel
+    expect: {error: AMBIGUOUS}
+  - id: b20
+    text: go to room C but avoid room C
+    expect: {error: IMPOSSIBLE}
+  - id: b21
+    text: go to room D but avoid room B and room C
+    expect: {error: UNREACHABLE}
+  - id: b22
+    text: go to the fire extinguisher in room D
+    expect: {error: LANDMARK_NOT_FOUND}
