@@ -374,7 +374,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("plan"); p.add_argument("--out", required=True); p.add_argument("--scenes", type=int, default=200)
     p.add_argument("--views", type=int, default=12); p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--profile", default="v1", choices=["v1", "v2", "v3-body", "v3-wrist"],
+    p.add_argument("--profile", default="v1", choices=["v1", "v2", "v3-body", "v3-wrist", "v3-body-far"],
                    help="scene sampler profile (v2: distractor families, more mannequins; v3-*: + small pickable classes, Phase 9b)")
     p.add_argument("--robot-yaml", default=str(Path(__file__).resolve().parents[1] / "ros2_ws/src/gurdy_description/config/robot.yaml"), help="camera intrinsics source")
     p.set_defaults(fn=cmd_plan)

@@ -1,0 +1,98 @@
+# Phase 9b v3.3: retrain for mini cones seen from far (PLAN, not run)
+
+Prepared 2026-12-01 on the CPU (no render, no training). Planned to run overnight on 2026-12-02 on this laptop, under the GPU lock.
+
+## Why
+
+Mini cones are found close up but missed at search range:
+
+* det_v32_s small-class recall on the synth_v32_body test set by distance (`phase9b_recall_by_distance_det_v32_s.md`):
+
+  | distance | recall |
+  |---|---|
+  | < 1 m | 98.4 % |
+  | 1-2 m | 90.5 % |
+  | 2-3 m | 60.6 % |
+  | > 3 m | 21.1 % |
+
+* In Gazebo, mini_cone_3 was seen as an orange cone only 6x in a 468 s search, and was never confirmed (overnight_1129).
+* Mini cones are 2 of the 5 full-fetch failures in overnight_1128 (cone 1/3).
+
+Cause in the data: the `v3-body` scene sampler put the body camera only **0.3-2.0 m** from a small object
+(`vision/scene_small.py sample_views_v3`). The detector has seldom seen a small object beyond 2 m, which is where a fetch search sees it.
+
+The colour label (brown vs orange) is a separate rule (`gurdy_core/vision/color_match.py`, fixed 2026-11-29). This retrain does not
+change it.
+
+## What
+
+**1. New profile `v3-body-far`** (`vision/scene_small.py`).
+* Body camera, at least 2 mini cones per scene in the catalogue's coloured variants.
+* Of the small-object views, 80 % aim at a mini cone, and 70 % of them are 1.5-3.5 m away.
+* Mini-cone sightings per 40 scenes:
+
+  | profile | < 1 m | 1-2 m | 2-3 m | > 3 m |
+  |---|---|---|---|---|
+  | v3-body | 42 | 71 | 18 | 35 |
+  | v3-body-far | 88 | 138 | 170 | 146 |
+
+* The `v3-body` / `v3-wrist` sampling is byte-identical to before. A test pins the hash of 20 scenes each.
+
+**2. New set `datasets/synth_v33_far`.**
+* 240 scenes x 12 views, seed 33, v3.1 label rule.
+* Split by scene 14/3/3, as for every set.
+
+**3. Training.**
+* Fine-tune det_v32_s (`vision/runs/det_v32_s/weights/best.pt`) for a FIXED 40 epochs, with 2 workers (INC-20261129-01).
+* Training mix `datasets/synth_v12323.yaml`: v1 + v2 + v32_body + v32_wrist + v33_far.
+* Resumable after a power cut.
+
+**4. Evaluation.**
+* det_v33_s on v1, v2, v3_body, v3_wrist, v32_body, v32_wrist and v33_far.
+* det_v32_s on v33_far, for comparison.
+* Recall by distance for both models, and mini-cone recall JSONs on the far set and on the coloured (v32) sets.
+
+**5. Decision** (`scripts/p9b_v33_decide.py`, set before any result). Switch to det_v33_s ONLY if all of these hold:
+* (a) The agreed acceptance passes (`p9b_report.py`): old classes drop <= 0.01 mAP50 vs det_v2_s; small classes >= 0.80 wrist /
+  >= 0.70 body.
+* (b) Mini-cone recall on the synth_v33_far test split is >= det_v32_s's **+ 0.10** (absolute).
+* (c) Coloured mini-cone recall on the synth_v32 test sets is >= det_v32_s's **- 0.02** (absolute).
+
+Missing data never switches. Otherwise det_v32_s stays. Without `APPLY=1` the result is a decision only. Rollback:
+`detector_model:=det_v32_s.onnx`.
+
+## The command (overnight 2026-12-02)
+
+```bash
+nohup scripts/p9b_v33_night.sh all > /tmp/p9b_v33.out 2>&1 &
+```
+
+* It waits until the GPU lock is free AND load1 < 8 for 5 min, then holds the lock for the whole run.
+* It refuses to start when `docker ps` is not empty.
+* Stages: `plan|render|train|eval|report|decide`. Each stage is resumable, so after a power cut run the same command again.
+* The runtime detector is NOT switched unless you add `APPLY=1` (or run `APPLY=1 scripts/p9b_v33_night.sh decide` after reviewing).
+
+Estimated time, from rates measured on 2026-11-27/28 (`p9b_v32_night.sh` header). These are estimates, not measurements:
+
+| stage | estimate |
+|---|---|
+| render | 240 scenes x 11.7 s = ~47 min |
+| train | 49.5 s / epoch on ~8.0k images. The mix grows to ~10k (+~2.0k far images), so ~62 s / epoch x 40 = ~41 min |
+| eval | ~15 min |
+| **total** | **~1 h 45 min** + the 5 min quiet gate |
+
+Disk: ~0.5 GB for the new set (synth_v32_body is 572 MB for 350 scenes).
+
+## After the run
+
+1. Read `docs/results/phase9b_v32_vs_v33.md`, `docs/results/data/p9b_v33/decision.json` and the far recall by distance.
+2. Regenerate RESULTS.md if a result file was committed.
+3. If it switches: Gazebo fetch retest of the mini cones, then a 1-placement run per small class as a regression check. The synthetic
+   test sets cannot show Gazebo behaviour.
+
+## Tests (host, CPU)
+
+* `vision/tests/test_small_objects.py`: the far profile is deterministic and labelled, has at least 2 cones and at least 3 colours, and
+  far sightings outnumber near ones; the old v3 profiles are pinned by hash.
+* `brain/tests/test_p9b_v33.py`: the decision rule (each condition; missing data never switches), `--apply` edits only on a switch, and
+  the night script's syntax, lock, quiet gate and main().

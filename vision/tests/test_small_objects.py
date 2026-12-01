@@ -121,7 +121,7 @@ def ss():
     return scene_small
 
 
-@pytest.mark.parametrize("profile", ["v3-body", "v3-wrist"])
+@pytest.mark.parametrize("profile", ["v3-body", "v3-wrist", "v3-body-far"])
 def test_v3_scene_deterministic_and_labelled(ss, profile, tmp_path):
     a = ss.sample_scene_v3(11, 12, profile)
     b = ss.sample_scene_v3(11, 12, profile)
@@ -159,3 +159,35 @@ def test_v1_v2_scenes_unchanged_by_the_v3_module(ss):
     ss.sample_scene_v3(3, 12, "v3-body")
     after = [json.dumps(S.sample_scene(s, 12, None, p)) for s in (0, 5) for p in ("v1", "v2")]
     assert before == after
+
+
+def test_v3_old_profiles_unchanged_by_the_far_profile(ss):
+    """v3-body / v3-wrist datasets stay reproducible: hash of 20 scenes each, taken at HEAD 3b5af09 before v3-body-far existed."""
+    import hashlib
+    h = hashlib.sha256()
+    for p in ("v3-body", "v3-wrist"):
+        for s in range(20):
+            h.update(json.dumps(ss.sample_scene_v3(s, 12, p)).encode())
+    assert h.hexdigest() == "4303f1204fe95de2e3e0c39a82a4660e1c224931bfa247f2252adf98e53740d3"
+
+
+def test_v3_body_far_cones_seen_from_far(ss):
+    """v3-body-far: >= 2 mini cones per scene (coloured variants), body camera, most mini-cone sightings beyond 1.5 m."""
+    far = near = scenes = 0
+    colours = set()
+    for seed in range(12):
+        sc = ss.sample_scene_v3(seed, 12, "v3-body-far")
+        scenes += 1
+        cones = [o for o in sc["small"] if o["cls"] == "mini_cone"]
+        assert len(cones) >= ss.FAR_CONES
+        colours |= {o["colour"] if isinstance(o["colour"], str) else json.dumps(o["colour"]) for o in cones}
+        for v in sc["views"]:
+            for g in ss.gt_for_view_v3(sc, v):
+                if g["cls"] == "mini_cone":
+                    d = math.hypot(g["p_cam"][0], g["p_cam"][2])
+                    far += d > 1.5
+                    near += d <= 1.5
+    assert len(colours) >= 3
+    assert far > near and far >= 2 * scenes
+    xml = ss.world_sdf_v3(ss.sample_scene_v3(0, 12, "v3-body-far"), "/tmp")
+    assert "finger" not in xml

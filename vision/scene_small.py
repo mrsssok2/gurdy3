@@ -27,7 +27,11 @@ from vision import scene as S
 from vision import small_objects as SO
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILES = ("v3-body", "v3-wrist")
+PROFILES = ("v3-body", "v3-wrist", "v3-body-far")
+# v3-body-far (Phase 9b v3.3, 2026-12-01): body camera, >= FAR_CONES coloured mini cones per scene, small-object views at
+# FAR_DIST (70 %) instead of v3-body's 0.3-2.0 m (det_v32_s mini-cone recall 2-3 m 60.6 %, > 3 m 21.1 %; fetch searches see
+# cones from 2-3.5 m). Other profiles sample exactly as before.
+FAR_CONES, FAR_DIST, FAR_SHARE = 2, (1.5, 3.5), 0.7
 
 
 def wrist_camera(arm_yaml: Path | None = None) -> dict:
@@ -85,8 +89,10 @@ def sample_scene_v3(seed: int, n_views: int, profile: str, body_camera: dict | N
         return None
 
     sc["small"] = []
-    for _ in range(int(rng.integers(2, 7))):
+    for k in range(int(rng.integers(2, 7))):
         cls = SMALL_CLASSES[int(rng.integers(len(SMALL_CLASSES)))]
+        if profile == "v3-body-far" and k < FAR_CONES:
+            cls = "mini_cone"
         cat = SO.CATALOG[cls]
         xy = place(0.5 * math.hypot(*cat["size"][:2]))
         if xy:
@@ -130,6 +136,10 @@ def sample_views_v3(sc, rng, n):
                 else:                                                  # body camera
                     z, pitch, dist = float(rng.uniform(0.10, 0.30)), float(sc["camera"]["pitch_down"] + rng.normal(0, 0.07)), \
                         float(rng.uniform(0.3, 2.0))
+                    if sc["profile"] == "v3-body-far":
+                        cones = [c for c in sc["small"] if c["cls"] == "mini_cone"]
+                        o = cones[int(rng.integers(len(cones)))] if cones and rng.random() < 0.8 else o
+                        dist = float(rng.uniform(*FAR_DIST)) if rng.random() < FAR_SHARE else float(rng.uniform(0.3, FAR_DIST[0]))
                 x, y = o["x"] - dist * math.cos(th), o["y"] - dist * math.sin(th)
                 yaw = th + float(rng.uniform(-0.3, 0.3))
             elif sc["objects"] and u < 0.9:
