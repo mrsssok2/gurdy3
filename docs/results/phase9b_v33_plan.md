@@ -61,7 +61,21 @@ change it.
 Missing data never switches. Otherwise det_v32_s stays. Without `APPLY=1` the result is a decision only. Rollback:
 `detector_model:=det_v32_s.onnx`.
 
-## The command (overnight 2026-12-02)
+## UPDATE 2026-12-01: training moves to Vast (CLAUDE.md hard rule 10)
+
+The local run rendered synth_v33_far (240/240 scenes). The laptop then shut down at epoch 7/40 of the training
+(`laptop_shutdown_1201.md`, INC-20261201-10). The training is NOT resumed locally; the rendered set is reused. Flow
+(`scripts/p9b_v33_vast.sh`):
+1. laptop `pack`: datasets + det_v32_s weights + code at HEAD, with a sha256 manifest.
+2. upload.
+3. box: `box /workspace`. Preflight, then a 1-epoch speed probe, then a STOP (y/N) showing the projected cost from PRICE_PER_H. Then
+   40 epochs, ONNX export, the same eval as below, and the results tar.
+4. laptop `unpack RESULTS.tar SHA`: verify, then `p9b_v33_night.sh report` + `decide` on the CPU.
+
+The decision rule and the acceptance are unchanged. The laptop's partial epochs are not used (`data/p9b_v33/det_v33_s_results_cut_at_epoch7.csv`
+is kept for the record). The section below is the original local plan, superseded for training.
+
+## The command (overnight 2026-12-02, SUPERSEDED: no YOLO training on the laptop)
 
 ```bash
 nohup scripts/p9b_v33_night.sh all > /tmp/p9b_v33.out 2>&1 &
