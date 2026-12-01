@@ -45,13 +45,34 @@ def brief(run_dir, frozen: dict | None = None) -> dict:
     if frozen:
         out["frozen"] = {k: frozen.get(k) for k in ("commit", "suite_sha256", "model", "keyword_fallback", "repair_final_pass",
                                                      "pass_through", "landmarks")}
+        if frozen.get("config") == "v2":                  # blind v2: the fixes + scoring flag, and did the eval really use them?
+            out["frozen"].update({"config": "v2", "vln_fixes": ",".join(frozen.get("vln_fixes") or []),
+                                  "route_final": frozen.get("route_final"), "codes_from_verdicts": frozen.get("codes_from_verdicts")})
+            out["config_check"] = config_check(run, frozen)
     return out
+
+
+def config_check(run: Path, frozen: dict) -> str:
+    """OK when the eval's meta.json (written by vln_eval.sh at its start) has the frozen fixes and scoring flag, else MISMATCH
+    with the differing keys (names only)."""
+    try:
+        meta = json.loads((run / "meta.json").read_text())
+    except (OSError, ValueError):
+        return "MISMATCH (no meta.json)"
+    bad = []
+    if sorted((meta.get("vln_fixes") or "").split()) != sorted(frozen.get("vln_fixes") or []):
+        bad.append("vln_fixes")
+    if bool(meta.get("codes_from_verdicts")) != bool(frozen.get("codes_from_verdicts")):
+        bad.append("codes_from_verdicts")
+    return "OK" if not bad else "MISMATCH " + ",".join(bad)
 
 
 def text(b: dict) -> str:
     L = [f"status: {b['status']}", f"landmarks: {b['landmarks']}"]
     if "frozen" in b:
         L.append("frozen: " + ", ".join(f"{k} {v}" for k, v in b["frozen"].items()))
+    if "config_check" in b:
+        L.append(f"config check: {b['config_check']}")
     L.append("totals: " + ", ".join(f"{k} {v}" for k, v in b["totals"].items()))
     L.append("failure codes: " + (", ".join(f"{k} x{v}" for k, v in b["failure_codes"].items()) or "none"))
     L.append("unused model answers: " + (", ".join(f"{k} x{v}" for k, v in b["unused_model_answers"].items()) or "none"))

@@ -96,3 +96,73 @@ def test_gt_landmarks_are_labelled_in_the_full_report():
     md = G.report_md("t", [], {"n": 0}, {"model": "gurdy-sft-400", "landmarks": "gt"})
     assert "Landmark positions from ground truth" in md
     assert "Landmark positions" not in G.report_md("t", [], {"n": 0}, {"model": "keyword", "landmarks": "map"})
+
+
+# ------------------------------------------------------------------ CONFIG=v2 (user decisions 2026-12-01, blind v2)
+V2_FIXES = ["stop_goal", "vocab_phrases", "via_first", "strict_handoff", "avoid_by_code"]
+
+
+def _fake_eval_v2(tmp_path, meta_fixes=" ".join(V2_FIXES), meta_codes="true"):
+    """Like _fake_eval, plus the run's meta.json as vln_eval.sh would write it (vln_fixes / codes_from_verdicts)."""
+    f = _fake_eval(tmp_path)
+    s = f.read_text().replace("grep -E '^(MODEL|REPAIR_FINAL_PASS|PASS_THROUGH|LANDMARKS)='",
+                              "grep -E '^(MODEL|REPAIR_FINAL_PASS|PASS_THROUGH|LANDMARKS|VLN_FIXES|CODES_FROM_VERDICTS)='")
+    s += f'''echo '{{"vln_fixes": "{meta_fixes}", "codes_from_verdicts": {meta_codes}}}' > "$RUN_DIR/meta.json"\n'''
+    f.write_text(s)
+    return f
+
+
+def test_v2_dry_run_records_fixes_and_scoring_in_frozen(tmp_path):
+    if not _tracked_clean():
+        import pytest
+        pytest.skip("tracked files modified: the launcher refuses by design")
+    suite = tmp_path / "suite.yaml"
+    suite.write_text(SECRET)
+    r, run = _run(tmp_path, suite, DRY_RUN=1, CONFIG="v2")
+    assert r.returncode == 0, r.stdout + r.stderr
+    fr = json.loads((run / "frozen.json").read_text())
+    assert fr["config"] == "v2" and fr["vln_fixes"] == V2_FIXES and fr["route_final"] is False and fr["codes_from_verdicts"] is True
+    assert fr["model"] == "gurdy-sft-400" and fr["repair_final_pass"] == 1 and fr["pass_through"] == 0 and fr["landmarks"] == "gt"
+    assert f'VLN_FIXES={" ".join(V2_FIXES)}' in r.stdout and "CODES_FROM_VERDICTS=1" in r.stdout and "route_final" not in r.stdout
+
+
+def test_v1_unchanged_and_unknown_config_refused(tmp_path):
+    suite = tmp_path / "suite.yaml"
+    suite.write_text(SECRET)
+    r, _ = _run(tmp_path, suite, DRY_RUN=1, CONFIG="v9")
+    assert r.returncode == 2 and "unknown CONFIG" in r.stdout
+    if not _tracked_clean():
+        return
+    r, run = _run(tmp_path, suite, DRY_RUN=1)
+    fr = json.loads((run / "frozen.json").read_text())
+    assert "vln_fixes" not in fr and "codes_from_verdicts" not in fr and "config" not in fr      # v1 frozen.json byte-for-byte keys
+    assert "VLN_FIXES" not in r.stdout and "CODES_FROM_VERDICTS" not in r.stdout
+
+
+def test_v2_full_flow_passes_flags_and_brief_checks_them(tmp_path):
+    if not _tracked_clean():
+        import pytest
+        pytest.skip("tracked files modified: the launcher refuses by design")
+    suite = tmp_path / "suite.yaml"
+    suite.write_text(SECRET)
+    r, run = _run(tmp_path, suite, VLN_EVAL=_fake_eval_v2(tmp_path), CONFIG="v2")
+    assert r.returncode == 0, r.stdout + r.stderr
+    env = (tmp_path / "env.txt").read_text().splitlines()
+    assert "CODES_FROM_VERDICTS=1" in env and f"VLN_FIXES={' '.join(V2_FIXES)}" in env
+    brief = (run / "brief.txt").read_text()
+    assert "vln_fixes " + ",".join(V2_FIXES) in brief and "codes_from_verdicts True" in brief and "route_final False" in brief
+    assert "config check: OK" in brief
+    for text in (brief, (run / "launcher.log").read_text(), r.stdout):
+        assert SECRET not in text
+
+
+def test_brief_flags_a_run_whose_eval_did_not_use_the_frozen_flags(tmp_path):
+    run = tmp_path / "eval"
+    run.mkdir()
+    (run / "meta.json").write_text(json.dumps({"vln_fixes": "stop_goal", "codes_from_verdicts": False}))
+    fr = {"config": "v2", "vln_fixes": V2_FIXES, "route_final": False, "codes_from_verdicts": True}
+    t = B.text(B.brief(run, fr))
+    assert "config check: MISMATCH" in t and "vln_fixes" in t.split("config check:")[1]
+    (run / "meta.json").write_text(json.dumps({"vln_fixes": " ".join(V2_FIXES), "codes_from_verdicts": True}))
+    assert "config check: OK" in B.text(B.brief(run, fr))
+    assert "config check" not in B.text(B.brief(run, {"model": "gurdy-sft-400"}))          # v1 brief unchanged
