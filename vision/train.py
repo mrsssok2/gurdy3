@@ -27,6 +27,8 @@ ap.add_argument("--data-yaml", default="", help="use this dataset yaml instead o
 ap.add_argument("--export-only", action="store_true")
 ap.add_argument("--time-h", type=float, default=0.0, help="wall-time budget in hours (Ultralytics `time`, overrides --epochs; "
                 "the LR schedule follows it). 0 = off (default): train for --epochs")
+ap.add_argument("--export-hw", type=int, nargs=2, default=[256, 320], metavar=("H", "W"),
+                help="ONNX input size (default 256 320 = every detector so far; v3.4: 512 640 = the 320x240 frame upscaled x2)")
 a = ap.parse_args()
 
 from ultralytics import YOLO  # noqa: E402  (import late: --help works without it)
@@ -43,11 +45,11 @@ if not a.export_only:
                         fliplr=0.5, flipud=0.0, hsv_h=0.02, hsv_s=0.5, hsv_v=0.4, degrees=0.0, amp=True, plots=True, seed=0,
                         **({"time": a.time_h} if a.time_h > 0 else {}))
 best = runs / a.name / "weights" / "best.pt"
-onnx = YOLO(str(best)).export(format="onnx", imgsz=[256, 320], opset=12, simplify=True, dynamic=False, half=False)
+onnx = YOLO(str(best)).export(format="onnx", imgsz=list(a.export_hw), opset=12, simplify=True, dynamic=False, half=False)
 dst = Path("models/detector")
 dst.mkdir(parents=True, exist_ok=True)
 shutil.copy(onnx, dst / f"{a.name}.onnx")
-(dst / f"{a.name}.json").write_text(json.dumps({"input_hw": [256, 320], "classes": YOLO(str(best)).names,
+(dst / f"{a.name}.json").write_text(json.dumps({"input_hw": list(a.export_hw), "imgsz": a.imgsz, "classes": YOLO(str(best)).names,
                                                 "trainer": "ultralytics (AGPL-3.0)", "data": data, "epochs": a.epochs,
                                                 **({"time_h": a.time_h} if a.time_h > 0 else {}),
                                                 "base": a.model}, indent=1))
