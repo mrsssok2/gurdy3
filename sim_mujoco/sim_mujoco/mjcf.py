@@ -25,9 +25,35 @@ def _v(a) -> str:
     return " ".join(f"{float(x):.9g}" for x in a)
 
 
+def _arm_bodies(arm_load: dict) -> str:
+    """Faster gait v1 (rl/heldout/speed_v1.yaml 'loads'): the arm in a FIXED pose (default 'folded') + payload at the grasp centre,
+    as WELDED child bodies of base_link (no joints / actuators / contacts), one per part of gurdy_core.arm.arm_point_masses (the
+    same masses / positions as arm.yaml + the arm kinematics). Each part's own inertia: isotropic m L^2 / 12 with L its characteristic
+    length from arm.yaml (rods: length; boxes: largest side) -- small next to the parallel-axis terms MuJoCo adds exactly."""
+    import yaml
+
+    from gurdy_core import arm as A
+    a = A.load_arm()
+    q = a.poses[arm_load.get("pose", "folded")]
+    payload = float(arm_load.get("payload_kg", 0.0))
+    d = yaml.safe_load(open(A.default_arm_yaml()))
+    lk = d["links"]
+    L = {"base": max(d["mount"]["base"]["size"]), "turret": max(lk["turret"]["size"]), "upper_arm": lk["upper_arm"]["length"],
+         "elbow_servo": 0.03, "forearm": lk["forearm"]["length"], "wrist_servo": 0.03, "wrist": max(lk["wrist"]["size"]),
+         "palm": max(lk["palm"]["size"]), "fingers": lk["finger"]["length"], "payload": 0.05}
+    names = ["base", "turret", "upper_arm", "elbow_servo", "forearm", "wrist_servo", "wrist", "palm", "fingers", "payload"]
+    out = []
+    for name, (mass, pos) in zip(names, A.arm_point_masses(a, q, payload)):
+        i = mass * L[name] ** 2 / 12
+        out.append(f'\n      <body name="arm_{name}" pos="{_v(pos)}"><inertial pos="0 0 0" mass="{mass:.9g}" '
+                   f'diaginertia="{i:.9g} {i:.9g} {i:.9g}"/></body>')
+    return "".join(out)
+
+
 def build_mjcf(robot: Robot | None = None, fixed_base: bool = False, base_z: float | None = None,
-               hfield: dict | None = None) -> str:
-    """hfield (step 2.8 terrain): {"n": grid points per side, "half": half size [m],
+               hfield: dict | None = None, arm_load: dict | None = None) -> str:
+    """arm_load (faster gait v1; default None = the old model, byte-identical): {"pose": "folded", "payload_kg": 0.08}.
+    hfield (step 2.8 terrain): {"n": grid points per side, "half": half size [m],
     "elevation": height range [m], "z_offset": world z of data value 0}. Adds a heightfield geom
     "terrain" (same contact class as the floor) next to the floor plane; the env fills
     model.hfield_data at runtime and switches the two on/off via contype."""
@@ -112,7 +138,7 @@ def build_mjcf(robot: Robot | None = None, fixed_base: bool = False, base_z: flo
       <inertial pos="0 0 0" mass="{r.body_mass}" diaginertia="{_v(r.body_inertia())}"/>
       <geom name="body" class="collision" type="box" size="{bx} {by} {bz}" rgba="0.25 0.27 0.3 1"/>
       <site name="imu" pos="{_v(r.sensors['imu']['pos'])}"/>
-      <camera name="depth_camera" pos="{_v(cam['pos'])}" xyaxes="{cam_xyaxes}" fovy="{fovy_deg:.6g}"/>{''.join(legs)}
+      <camera name="depth_camera" pos="{_v(cam['pos'])}" xyaxes="{cam_xyaxes}" fovy="{fovy_deg:.6g}"/>{''.join(legs)}{_arm_bodies(arm_load) if arm_load else ''}
     </body>
   </worldbody>
   <actuator>
