@@ -1,0 +1,45 @@
+2026-12-02 10:58:22 IST commit bef8b45, port 11437, num_thread 4, nice 19, steps: dev blind agent, models: gurdy-sft-400 gurdy-vln-v1
+2026-12-02 10:58:22 IST CPU-only Ollama pid 817043 on :11437
+2026-12-02 10:59:12 IST warm VLN gurdy-sft-400: pass (try 1)
+2026-12-02 10:59:12 IST START dev46_alone_gurdy-sft-400
+2026-12-02 11:01:22 IST END dev46_alone_gurdy-sft-400 rc=0 130 s
+2026-12-02 11:01:22 IST START dev46_fallback_gurdy-sft-400
+2026-12-02 11:04:03 IST END dev46_fallback_gurdy-sft-400 rc=0 161 s
+2026-12-02 11:04:03 IST START vln_episodes_dev_gurdy-sft-400
+2026-12-02 11:04:14 IST END vln_episodes_dev_gurdy-sft-400 rc=0 11 s
+2026-12-02 11:04:14 IST START vln_regression_v1_gurdy-sft-400
+2026-12-02 11:05:11 IST END vln_regression_v1_gurdy-sft-400 rc=0 57 s
+2026-12-02 11:05:11 IST START vln_regression_v2_gurdy-sft-400
+2026-12-02 11:05:56 IST END vln_regression_v2_gurdy-sft-400 rc=0 45 s
+2026-12-02 11:06:35 IST warm VLN gurdy-vln-v1: pass (try 1)
+2026-12-02 11:06:35 IST START dev46_alone_gurdy-vln-v1
+2026-12-02 11:09:02 IST END dev46_alone_gurdy-vln-v1 rc=0 147 s
+2026-12-02 11:09:02 IST START dev46_fallback_gurdy-vln-v1
+2026-12-02 11:11:11 IST END dev46_fallback_gurdy-vln-v1 rc=0 129 s
+2026-12-02 11:11:11 IST START vln_episodes_dev_gurdy-vln-v1
+2026-12-02 11:11:20 IST END vln_episodes_dev_gurdy-vln-v1 rc=0 9 s
+2026-12-02 11:11:20 IST START vln_regression_v1_gurdy-vln-v1
+2026-12-02 11:12:46 IST END vln_regression_v1_gurdy-vln-v1 rc=0 86 s
+2026-12-02 11:12:46 IST START vln_regression_v2_gurdy-vln-v1
+2026-12-02 11:14:02 IST END vln_regression_v2_gurdy-vln-v1 rc=0 76 s
+2026-12-02 11:14:05 IST warm VLN gurdy-vln-v1: pass (try 1)
+2026-12-02 11:14:10 IST warm VLN gurdy-sft-400: pass (try 1)
+2026-12-02 11:14:10 IST START blind_v3_offline
+2026-12-02 11:40:02 IST END blind_v3_offline rc=0 1552 s
+2026-12-02 11:40:02 IST blind brief: brain/runs/vln_blind_offline/v3_20261202_054402/brief.txt (the run's own log stays in brain/runs, gitignored: it may hold tracebacks with case text)
+2026-12-02 11:40:47 IST warm agent gurdy-sft-400: pass
+2026-12-02 11:40:47 IST START agent_v1_gurdy-sft-400
+2026-12-02 11:49:54 IST END agent_v1_gurdy-sft-400 rc=0 547 s
+2026-12-02 11:49:54 IST START agent_v1_1_gurdy-sft-400
+2026-12-02 12:01:16 IST END agent_v1_1_gurdy-sft-400 rc=0 682 s
+2026-12-02 12:01:16 IST START agent_ood_v1_gurdy-sft-400
+2026-12-02 12:04:12 IST END agent_ood_v1_gurdy-sft-400 rc=0 176 s
+2026-12-02 12:04:58 IST warm agent gurdy-vln-v1: pass
+2026-12-02 12:04:58 IST START agent_v1_gurdy-vln-v1
+2026-12-02 12:12:24 IST END agent_v1_gurdy-vln-v1 rc=0 446 s
+2026-12-02 12:12:24 IST START agent_v1_1_gurdy-vln-v1
+2026-12-02 12:19:40 IST END agent_v1_1_gurdy-vln-v1 rc=0 436 s
+2026-12-02 12:19:40 IST START agent_ood_v1_gurdy-vln-v1
+2026-12-02 12:22:21 IST END agent_ood_v1_gurdy-vln-v1 rc=0 161 s
+2026-12-02 12:22:21 IST stopped CPU Ollama pid 817043
+2026-12-02 12:22:21 IST DONE

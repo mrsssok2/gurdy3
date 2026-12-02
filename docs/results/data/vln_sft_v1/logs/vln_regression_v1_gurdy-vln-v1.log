@@ -1,0 +1,23 @@
+  b01                        nav    OK  src=llm             | "I'm in room C (the living room)."
+  b02                        nav    OK  src=llm             | "I'm in room D (the kitchen)."
+  b03                        nav    OK  src=keyword         | "I'm next to the blue barrel in room B (the office)."
+  b04                        nav    OK  src=llm             | "I'm at the fire extinguisher in room C (the living room)."
+  b05                        nav    BAD src=                | 'That is outside the area I have mapped. Shall I go?'
+  b06                        nav    OK  src=llm             | "I'm at the yellow box in room C (the living room)."
+  b07                        nav    OK  src=llm             | "I'm in room D (the kitchen)."
+  b08                        nav    OK  src=llm             | "I'm at the traffic cone in room D (the kitchen). On the way I went past the blue box in ro"
+  b09                        nav    OK  src=llm             | "I'm at the chair in room D (the kitchen)."
+  b10                        nav    OK  src=llm             | "I'm in room D (the kitchen)."
+  b11                        nav    OK  src=llm             | "I'm in room D (the kitchen)."
+  b12                        nav    OK  src=llm             | "I'm at the red barrel in room D (the kitchen)."
+  b13                        nav    OK  src=llm             | "I'm at the yellow box in room C (the living room)."
+  b14                        nav    OK  src=keyword         | "I'm between the toolbox in room D (the kitchen) and the chair in room D (the kitchen)."
+  b15                        answer OK  src=keyword        got NO_FREE_SPOT | 'There is no free spot left of the blue barrel in room B (the office) where I fit.'
+  b16                        answer OK  src=planner        got UNKNOWN_ROOM | 'There is no room F. I know rooms A, B, C and D.'
+  b17                        answer OK  src=prefilter      got UNKNOWN_LANDMARK | "I don't know a place or landmark called the sofa, so I can't plan that walk. The rooms are"
+  b18                        answer OK  src=llm            got LANDMARK_NOT_FOUND | "I haven't seen the green box yet, so I can't use it as a landmark. Shall I explore first?"
+  b19                        answer OK  src=llm            got AMBIGUOUS | 'I know more than one barrel: the blue barrel in room B (the office) or the red barrel in r'
+  b20                        answer OK  src=llm            got IMPOSSIBLE | 'You asked me to avoid room C (the living room), but room C (the living room) is in room C '
+  b21                        answer BAD src=llm            got IMPOSSIBLE | "I can't reach room D (the kitchen) without going through room B (the office) or room C (th"
+  b22                        answer OK  src=llm            got LANDMARK_NOT_FOUND | "I haven't seen the fire extinguisher in room D yet, so I can't use it as a landmark. Shall"
+{'nav': '13/14', 'answers': '7/8', 'overall': '20/22', 'false_claims': 0, 'avoid_violation_rate': 0, 'llm_calls': 20, 'llm_rejected': 4, 'llm_failures': 0, 'keyword_used': 3}

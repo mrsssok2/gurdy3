@@ -1,0 +1,4 @@
+== gurdy-sft-400
+  WRONG w04 'find your way to the room with the yellow box': rooms ['room A', 'room C'] goal {'kind': 'point', 'x': -1.104, 'y': 4.019, 'radius': 0.5, 'room': 'room C'} (expected ['room A', 'room C'] room C)
+        raw '{"kind": "go", "steps": [{"action": "stop", "target": {"object": {"class": "box", "color": "yellow"}}}], "avoid": []}'
+{'n': 46, 'ok': 45, 'by_type': {'object goal': '5/5', 'room with X': '5/6', 'sequential': '4/4', 'past / through': '6/6', 'relational': '9/9', 'negation': '7/7', 'failure': '5/5', 'not nav': '4/4'}, 'calls': 43, 'failures': 0, 'rejected': 9, 'keyword_used': 8, 'repaired': 8, 'repair_final_pass': True, 'latency_p50_s': 3.387, 'latency_p95_s': 7.543}

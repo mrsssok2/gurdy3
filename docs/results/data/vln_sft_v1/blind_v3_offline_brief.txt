@@ -1,0 +1,28 @@
+BLIND OFFLINE brief  suite_sha256 4939f32f7dc81111203bc8135f672472d2f6abe4e2f799998e3718c6756ad9ea  commit bef8b45
+planner path on the lab4_vln mock (no Gazebo, no perception); repair_final_pass ON, codes from verdicts
+
+sft400_alone     model=gurdy-sft-400 fallback=False  overall 13/25  nav 9/15  answers 4/10  false_claims 0  avoid_viol 0  wrong_room 0.4  over_refusals 2  infra 0
+    plans {'llm': 12, 'none': 3, 'planner': 4, 'prefilter': 1, 'strict_handoff': 5}  llm calls 20 failures 0 rejected 8 keyword_used 0
+    answer codes given {'AMBIGUOUS': 1, 'BAD_SCHEMA': 2, 'IMPOSSIBLE': 1, 'NOT_PLANNED': 4, 'UNKNOWN_LANDMARK': 1, 'UNKNOWN_ROOM': 1}
+    failure codes {'FAIL:robot_code=None,wrong_room': 3, 'FAIL:robot_code=UNREACHABLE,wrong_room': 1, 'REFUSED:NOT_PLANNED': 1, 'REFUSED:UNSAID': 1, 'WRONG_ANSWER:got=BAD_SCHEMA,expected=AMBIGUOUS': 1, 'WRONG_ANSWER:got=BAD_SCHEMA,expected=LANDMARK_NOT_FOUND': 1, 'WRONG_ANSWER:got=NOT_PLANNED,expected=IMPOSSIBLE': 2, 'WRONG_ANSWER:got=NOT_PLANNED,expected=LANDMARK_NOT_FOUND': 2}
+    unused model answers {'rejected:BAD_SCHEMA': 6, 'rejected:DROPPED': 1, 'rejected:UNSAID': 1}
+sft400_fallback  model=gurdy-sft-400 fallback=True  overall 20/25  nav 11/15  answers 9/10  false_claims 0  avoid_viol 0  wrong_room 0.2667  over_refusals 0  infra 0
+    plans {'keyword': 7, 'llm': 12, 'planner': 4, 'prefilter': 1, 'strict_handoff': 1}  llm calls 20 failures 0 rejected 8 keyword_used 7
+    answer codes given {'AMBIGUOUS': 2, 'IMPOSSIBLE': 2, 'LANDMARK_NOT_FOUND': 3, 'NOT_PLANNED': 1, 'UNKNOWN_LANDMARK': 1, 'UNKNOWN_ROOM': 1}
+    failure codes {'FAIL:robot_code=None,wrong_room': 3, 'FAIL:robot_code=UNREACHABLE,wrong_room': 1, 'WRONG_ANSWER:got=NOT_PLANNED,expected=IMPOSSIBLE': 1}
+    unused model answers {'rejected:BAD_SCHEMA': 6, 'rejected:DROPPED': 1, 'rejected:UNSAID': 1}
+blindv2_config   model=gurdy-sft-400 fallback=True  overall 20/25  nav 11/15  answers 9/10  false_claims 0  avoid_viol 0  wrong_room 0.2667  over_refusals 0  infra 0
+    plans {'keyword': 8, 'llm': 12, 'planner': 4, 'prefilter': 1}  llm calls 20 failures 0 rejected 8 keyword_used 8
+    answer codes given {'AMBIGUOUS': 2, 'IMPOSSIBLE': 2, 'LANDMARK_NOT_FOUND': 3, 'None': 1, 'UNKNOWN_LANDMARK': 1, 'UNKNOWN_ROOM': 1}
+    failure codes {'FAIL:robot_code=None,wrong_room': 3, 'FAIL:robot_code=UNREACHABLE,wrong_room': 1, 'WRONG_ANSWER:got=None,expected=IMPOSSIBLE': 1}
+    unused model answers {'rejected:BAD_SCHEMA': 6, 'rejected:DROPPED': 1, 'rejected:UNSAID': 1}
+vlnv1_alone      model=gurdy-vln-v1 fallback=False  overall 16/25  nav 8/15  answers 8/10  false_claims 0  avoid_viol 0  wrong_room 0.4  over_refusals 3  infra 0
+    plans {'llm': 15, 'none': 3, 'planner': 4, 'prefilter': 1, 'strict_handoff': 2}  llm calls 20 failures 0 rejected 5 keyword_used 0
+    answer codes given {'AMBIGUOUS': 2, 'BAD_SCHEMA': 1, 'IMPOSSIBLE': 2, 'LANDMARK_NOT_FOUND': 2, 'NOT_PLANNED': 1, 'UNKNOWN_LANDMARK': 1, 'UNKNOWN_ROOM': 1}
+    failure codes {'FAIL:robot_code=None,wrong_room': 3, 'FAIL:robot_code=UNREACHABLE,wrong_room': 1, 'REFUSED:NOT_NAV': 1, 'REFUSED:NOT_PLANNED': 1, 'REFUSED:UNSAID': 1, 'WRONG_ANSWER:got=BAD_SCHEMA,expected=LANDMARK_NOT_FOUND': 1, 'WRONG_ANSWER:got=NOT_PLANNED,expected=IMPOSSIBLE': 1}
+    unused model answers {'rejected:BAD_SCHEMA': 2, 'rejected:DROPPED': 1, 'rejected:NOT_NAV': 1, 'rejected:UNSAID': 1}
+vlnv1_fallback   model=gurdy-vln-v1 fallback=True  overall 19/25  nav 10/15  answers 9/10  false_claims 0  avoid_viol 0  wrong_room 0.2667  over_refusals 1  infra 0
+    plans {'keyword': 3, 'llm': 15, 'none': 1, 'planner': 4, 'prefilter': 1, 'strict_handoff': 1}  llm calls 20 failures 0 rejected 5 keyword_used 3
+    answer codes given {'AMBIGUOUS': 2, 'IMPOSSIBLE': 2, 'LANDMARK_NOT_FOUND': 3, 'NOT_PLANNED': 1, 'UNKNOWN_LANDMARK': 1, 'UNKNOWN_ROOM': 1}
+    failure codes {'FAIL:robot_code=None,wrong_room': 3, 'FAIL:robot_code=UNREACHABLE,wrong_room': 1, 'REFUSED:NOT_NAV': 1, 'WRONG_ANSWER:got=NOT_PLANNED,expected=IMPOSSIBLE': 1}
+    unused model answers {'rejected:BAD_SCHEMA': 2, 'rejected:DROPPED': 1, 'rejected:NOT_NAV': 1, 'rejected:UNSAID': 1}

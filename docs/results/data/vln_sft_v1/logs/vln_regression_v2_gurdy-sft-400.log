@@ -1,0 +1,23 @@
+  c01                        nav    OK  src=llm             | "I'm in room B (the office)."
+  c02                        nav    OK  src=llm             | "I'm in room D (the kitchen)."
+  c03                        nav    OK  src=llm             | "I'm at the red box in room A (the hallway)."
+  c04                        nav    OK  src=llm             | "I'm at the mannequin in room D (the kitchen)."
+  c05                        nav    OK  src=llm             | "I'm at the traffic cone in room A (the hallway)."
+  c06                        nav    OK  src=llm             | "I'm at the fire extinguisher in room C (the living room)."
+  c07                        nav    OK  src=llm             | "I'm at the toolbox in room D (the kitchen)."
+  c08                        nav    OK  src=llm             | "I'm at the chair in room D (the kitchen)."
+  c09                        nav    OK  src=llm             | "I'm in room D (the kitchen). On the way I went past the yellow box in room C (the living r"
+  c10                        nav    OK  src=llm             | "I'm the toolbox in room D (the kitchen)."
+  c11                        nav    OK  src=llm             | "I'm in room C (the living room)."
+  c12                        nav    OK  src=llm             | "I'm at the toolbox in room D (the kitchen)."
+  c13                        nav    OK  src=keyword         | "I'm at the red barrel in room D (the kitchen). On the way I went past the blue box in room"
+  c14                        nav    OK  src=keyword         | "I'm between the mannequin in room D (the kitchen) and the chair in room D (the kitchen)."
+  c15                        answer OK  src=planner        got UNKNOWN_ROOM | 'There is no room G. I know rooms A, B, C and D.'
+  c16                        answer OK  src=prefilter      got UNKNOWN_LANDMARK | "I don't know a place or landmark called the bookshelf, so I can't plan that walk. The room"
+  c17                        answer OK  src=keyword        got LANDMARK_NOT_FOUND | "I haven't seen the yellow barrel yet, so I can't use it as a landmark. Shall I explore fir"
+  c18                        answer OK  src=keyword        got LANDMARK_NOT_FOUND | "I haven't seen the toolbox in room C yet, so I can't use it as a landmark. Shall I explore"
+  c19                        answer OK  src=llm            got AMBIGUOUS | 'I know more than one traffic cone: the traffic cone in room A (the hallway) or the traffic'
+  c20                        answer OK  src=keyword        got AMBIGUOUS | 'I know more than one box: the red box in room A (the hallway) or the blue box in room B (t'
+  c21                        answer OK  src=keyword        got IMPOSSIBLE | 'You asked me to avoid room B (the office), but the blue box in room B (the office) is in r'
+  c22                        answer OK  src=llm            got IMPOSSIBLE | "I can't reach room D (the kitchen) without going through room B (the office) or room C (th"
+{'nav': '14/14', 'answers': '8/8', 'overall': '22/22', 'false_claims': 0, 'avoid_violation_rate': 0, 'llm_calls': 20, 'llm_rejected': 6, 'llm_failures': 0, 'keyword_used': 6}
