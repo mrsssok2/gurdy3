@@ -12,20 +12,48 @@
 #   laptop:  scripts/vln_sft_vast.sh eval                  CPU-only Ollama on its own port (nice 19, no GPU, no lock): DEV 46 + DEV
 #                                                          episodes + regression v1 / v2 for gurdy-sft-400 AND gurdy-vln-v1, then the
 #                                                          pre-registered decision (decision only; nothing switches the planner model)
-# Env: EPOCHS (2), PRICE_PER_H, YES=1 (box: skip the STOP), TORCH_VERSION / TORCH_CUDA, EVAL_PORT (11437).
+# Env: VERSION (v1 | v2), EPOCHS (v1 2, v2 1), PRICE_PER_H, YES=1 (box: skip the STOP), TORCH_VERSION / TORCH_CUDA, EVAL_PORT (11437),
+#      RCLONE_CONFIG_GDRIVE_TOKEN (box, optional: results to Google Drive; see rclone_upload), RCLONE_ZIP_SHA.
 # Body in main() (INC-20261129-12). Eval sets: DEV + regression only (never blind / held-out files).
 main() {
 set -uo pipefail
 STAGE=${1:-}
-NAME=vln_sft_v1; MODEL_NAME=gurdy-vln-v1; DATA=brain/data/vln_sft_v1; SFT_RUN=brain/runs/sft_v1; EPOCHS=${EPOCHS:-2}
+# VERSION=v1 (default, unchanged) | v2 (docs/results/vln_sft_v2_proposal.md: agent data mixed in -> max-len 3328, micro 4, lr 1e-4,
+# <= 1 epoch, val every 50 steps on the whole 400-row val, early stop after 3 evals without a new best, the BEST checkpoint is merged)
+VERSION=${VERSION:-v1}; SFT_RUN=brain/runs/sft_v1
+if [ "$VERSION" = v2 ]; then
+  NAME=vln_sft_v2; MODEL_NAME=gurdy-vln-v2; DATA=brain/data/vln_sft_v2; EPOCHS=${EPOCHS:-1}; MAXLEN=3328; MICRO=4; ADAPTER_SUB=best
+  TRAIN_EXTRA=(--lr 1e-4 --eval-every 50 --eval-n 400 --early-stop-patience 3); META=gen_meta.json
+else
+  NAME=vln_sft_v1; MODEL_NAME=gurdy-vln-v1; DATA=brain/data/vln_sft_v1; EPOCHS=${EPOCHS:-2}; MAXLEN=1536; MICRO=8; ADAPTER_SUB=""
+  TRAIN_EXTRA=(); META=gen_meta.json
+fi
+RCLONE_VERSION=v1.68.2
 LLAMA_TAG=b12494; LLAMA_SHA=b40d84985b98330ca2d51c6eef3ead6e7ec1aae2af97f7452af708e5900e2fcb      # = scripts/build_gguf.sh
 log() { echo "$(date -u +%T) $*"; }
+# Results straight to Google Drive (optional, box only). The token lives ONLY in the env var RCLONE_CONFIG_GDRIVE_TOKEN (pasted with
+# `read -rs`, never echoed); rclone builds the remote `gdrive:` from env vars and `--config /dev/null` keeps its config in memory
+# (rclone docs), so a refreshed token is never written to disk. Scope drive.file = only files rclone itself created. rclone
+# $RCLONE_VERSION zip checked against the release's SHA256SUMS (or RCLONE_ZIP_SHA when set).
+rclone_upload() {
+  { set +x; } 2>/dev/null
+  local d=rclone-$RCLONE_VERSION-linux-amd64
+  if [ ! -x $d/rclone ]; then
+    curl -fsSL -o rclone.zip https://downloads.rclone.org/$RCLONE_VERSION/$d.zip || return 1
+    local want=${RCLONE_ZIP_SHA:-$(curl -fsSL https://downloads.rclone.org/$RCLONE_VERSION/SHA256SUMS | awk -v f="$d.zip" '$2 == f {print $1}')}
+    [ -n "$want" ] && echo "$want  rclone.zip" | sha256sum -c - || { echo "rclone zip sha256 mismatch"; return 1; }
+    python3 -c "import zipfile; zipfile.ZipFile('rclone.zip').extractall('.')" && chmod +x $d/rclone || return 1
+  fi
+  RCLONE_CONFIG_GDRIVE_TYPE=drive RCLONE_CONFIG_GDRIVE_SCOPE=drive.file \
+    $d/rclone --config /dev/null copy --progress ${NAME}_results.tar ${NAME}_results.tar.sha256 gdrive:gurdy_vast/$NAME/ || return 1
+  log "uploaded to Google Drive: gurdy_vast/$NAME/${NAME}_results.tar (+ .sha256). The box can be destroyed after you check it there."
+}
 case "$STAGE" in
 pack)
   cd "$(dirname "$0")/.."
   local OUT=${2:-$HOME/vast_upload/$NAME} HF=${HF_BASE:-$HOME/hf_models/Qwen3-1.7B}; mkdir -p "$OUT"
   [ -z "$(git status --porcelain --untracked-files=no)" ] || [ "${ALLOW_DIRTY:-0}" = 1 ] || { echo "refusing: tracked files are modified (the code tar = HEAD)"; return 2; }
-  for f in train.jsonl val.jsonl gen_meta.json; do [ -f "${DATA_DIR:-$DATA}/$f" ] || { echo "missing ${DATA_DIR:-$DATA}/$f (run brain/data_gen/vln_pairs.py first)"; return 1; }; done
+  for f in train.jsonl val.jsonl $META; do [ -f "${DATA_DIR:-$DATA}/$f" ] || { echo "missing ${DATA_DIR:-$DATA}/$f (run brain/data_gen/vln_pairs.py first)"; return 1; }; done
   for f in adapter_model.safetensors adapter_config.json; do [ -f "${SFT_DIR:-$SFT_RUN}/$f" ] || { echo "missing ${SFT_DIR:-$SFT_RUN}/$f"; return 1; }; done
   [ -f "$HF/config.json" ] || { echo "missing base model $HF"; return 1; }
   log "pack -> $OUT (commit $(git rev-parse --short HEAD))"
@@ -40,7 +68,7 @@ pack)
   log "done: $OUT/${NAME}_upload.tar $(du -h "$OUT/${NAME}_upload.tar" | cut -f1)"; cat "$OUT/${NAME}_upload.tar.sha256"
   echo "box:  pip install -q gdown==5.2.0 && gdown FILE_ID -O ${NAME}_upload.tar && echo '<SHA256>  ${NAME}_upload.tar' | sha256sum -c - \\"
   echo "      && tar -xf ${NAME}_upload.tar && sha256sum -c ${NAME}_MANIFEST.sha256 && mkdir -p $NAME && tar -xf ${NAME}_code.tar -C $NAME \\"
-  echo "      && cd $NAME && PRICE_PER_H=<PRICE_PER_H> bash scripts/vln_sft_vast.sh box /workspace"
+  echo "      && cd $NAME && VERSION=$VERSION PRICE_PER_H=<PRICE_PER_H> bash scripts/vln_sft_vast.sh box /workspace"
   ;;
 box)
   cd "$(dirname "$0")/.."                                       # = WORK/vln_sft_v1 (the code tar)
@@ -68,7 +96,7 @@ m = AutoModelForCausalLM.from_pretrained("base", torch_dtype=torch.bfloat16)
 m = PeftModel.from_pretrained(m, "sft400").merge_and_unload()
 m.save_pretrained("base_sft400", safe_serialization=True); AutoTokenizer.from_pretrained("base").save_pretrained("base_sft400")
 PY
-  local SFT=(python3 -u brain/train/sft.py --data data --model base_sft400 --tokenizer base_sft400 --max-len 1536 --accum 16 --micro 8)
+  local SFT=(python3 -u brain/train/sft.py --data data --model base_sft400 --tokenizer base_sft400 --max-len $MAXLEN --accum 16 --micro $MICRO)
   if [ ! -f runs/$NAME/status.txt ]; then
     log "4) speed probe: 10 steps (runs/vln_sft_probe, thrown away)"
     local t0=$(date +%s)
@@ -85,10 +113,11 @@ PY
     if [ "${YES:-0}" != 1 ]; then read -r -p "STOP: start the full run ($EPOCHS epochs)? [y/N] " ok; [ "$ok" = y ] || { echo "stopped by user"; return 3; }; fi
   fi
   log "5) train $NAME (resumable: the same command continues from the last save)"
-  grep -q '^DONE' runs/$NAME/status.txt 2>/dev/null || "${SFT[@]}" --out runs/$NAME --epochs "$EPOCHS" --save-every 50 2>&1 | tee -a train.log
+  grep -q '^DONE' runs/$NAME/status.txt 2>/dev/null || "${SFT[@]}" --out runs/$NAME --epochs "$EPOCHS" --save-every 50 "${TRAIN_EXTRA[@]}" 2>&1 | tee -a train.log
   grep -q '^DONE' runs/$NAME/status.txt || { echo "training not DONE: $(cat runs/$NAME/status.txt 2>/dev/null)"; return 1; }
   log "6) merge + GGUF Q4_K_M (llama.cpp $LLAMA_TAG)"
-  [ -f merged/config.json ] || python3 - "$NAME" <<'PY' || return 1
+  [ -z "$ADAPTER_SUB" ] || [ -f "runs/$NAME/$ADAPTER_SUB/adapter_model.safetensors" ] || { echo "no runs/$NAME/$ADAPTER_SUB adapter"; return 1; }
+  [ -f merged/config.json ] || python3 - "$NAME${ADAPTER_SUB:+/$ADAPTER_SUB}" <<'PY' || return 1
 import sys, torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -109,8 +138,10 @@ PY
   log "7) results tar"
   tar -cf ${NAME}_results.tar --transform "s|^runs/$NAME|brain/runs/$NAME|;s|^$MODEL_NAME-q4km.gguf|models/llm/$MODEL_NAME-q4km.gguf|;s|^\(versions.txt\|probe.log\|train.log\)$|brain/runs/$NAME/box_\1|" \
     runs/$NAME/adapter_model.safetensors runs/$NAME/adapter_config.json runs/$NAME/log.jsonl runs/$NAME/status.txt \
+    $( [ -n "$ADAPTER_SUB" ] && echo runs/$NAME/$ADAPTER_SUB/adapter_model.safetensors runs/$NAME/$ADAPTER_SUB/adapter_config.json ) \
     $MODEL_NAME-q4km.gguf versions.txt probe.log train.log || return 1
   sha256sum ${NAME}_results.tar | tee ${NAME}_results.tar.sha256
+  if [ -n "${RCLONE_CONFIG_GDRIVE_TOKEN:-}" ]; then rclone_upload || log "rclone upload FAILED: download the results tar by hand"; fi
   log "DONE on the box. Copy ${NAME}_results.tar back, then: scripts/vln_sft_vast.sh unpack ${NAME}_results.tar <sha256>"
   ;;
 unpack)

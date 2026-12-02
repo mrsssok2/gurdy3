@@ -1,0 +1,88 @@
+{
+ "agent_mix": {
+  "dir": "brain/data/full",
+  "families": 52,
+  "train": 2600,
+  "val": 160
+ },
+ "blind_check": "sha256 of normalised text only",
+ "blind_files": [
+  "brain/eval/blind/vln_blind_v3.yaml"
+ ],
+ "blind_hits": 6,
+ "counts": {
+  "train": {
+   "ambiguous": 180,
+   "avoid": 540,
+   "impossible": 60,
+   "multi": 360,
+   "none": 1440,
+   "not_found": 120,
+   "object": 720,
+   "pass_room": 240,
+   "relation": 660,
+   "room": 480,
+   "room_with": 300,
+   "unknown_room": 60,
+   "via_first": 420,
+   "via_last": 420
+  },
+  "val": {
+   "ambiguous": 7,
+   "avoid": 22,
+   "impossible": 2,
+   "multi": 14,
+   "none": 58,
+   "not_found": 4,
+   "object": 29,
+   "pass_room": 9,
+   "relation": 27,
+   "room": 20,
+   "room_with": 12,
+   "unknown_room": 2,
+   "via_first": 17,
+   "via_last": 17
+  }
+ },
+ "drops": {
+  "avoid:IMPOSSIBLE": 208,
+  "duplicate": 17,
+  "relation:NO_FREE_SPOT": 71,
+  "structure": 1135
+ },
+ "guard_files": [
+  "brain/eval/vln_dev.py",
+  "brain/eval/vln_episodes_dev.yaml",
+  "brain/eval/vln_regression_v1.yaml",
+  "brain/eval/vln_regression_v2.yaml"
+ ],
+ "guard_hits": 179,
+ "jaccard_max": 0.8,
+ "room_names": 160,
+ "seed": 0,
+ "templates": {
+  "train": 211,
+  "val": 38
+ },
+ "version": "v2",
+ "weights": {
+  "ambiguous": 3,
+  "avoid": 9,
+  "impossible": 1,
+  "multi": 6,
+  "none": 24,
+  "not_found": 2,
+  "object": 12,
+  "pass_room": 4,
+  "relation": 11,
+  "room": 8,
+  "room_with": 5,
+  "unknown_room": 1,
+  "via_first": 7,
+  "via_last": 7
+ },
+ "worlds": {
+  "train": 600,
+  "val": 80
+ }
+}

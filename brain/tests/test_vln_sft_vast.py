@@ -88,3 +88,39 @@ def test_unpack_refuses_wrong_sha_and_foreign_paths(tmp_path):
 def test_box_needs_a_manifest(tmp_path):
     r = run("box", str(tmp_path))
     assert r.returncode == 1 and "manifest check FAILED" in r.stdout
+
+
+# ---------------------------------------------------------------- VERSION=v2 (docs/results/vln_sft_v2_proposal.md)
+def test_v2_profile_settings_and_best_adapter():
+    t = S.read_text()
+    v2 = t[t.index('if [ "$VERSION" = v2 ]'):t.index("\nelse\n", t.index('if [ "$VERSION" = v2 ]'))]
+    for s in ("NAME=vln_sft_v2", "MODEL_NAME=gurdy-vln-v2", "DATA=brain/data/vln_sft_v2", "EPOCHS=${EPOCHS:-1}", "MAXLEN=3328",
+              "--early-stop-patience 3", "--lr 1e-4", "ADAPTER_SUB=best"):
+        assert s in v2, s
+    assert '"$NAME${ADAPTER_SUB:+/$ADAPTER_SUB}"' in t                     # v2 merges runs/vln_sft_v2/best
+    assert 'NAME=vln_sft_v1; MODEL_NAME=gurdy-vln-v1; DATA=brain/data/vln_sft_v1; EPOCHS=${EPOCHS:-2}; MAXLEN=1536; MICRO=8' in t
+
+
+def test_rclone_token_only_in_env_never_written():
+    t = S.read_text()
+    for line in t.splitlines():
+        if "RCLONE_CONFIG_GDRIVE_TOKEN" in line and not line.lstrip().startswith("#"):
+            assert ">" not in line.replace("2>/dev/null", "") and "echo" not in line and "tee" not in line, line
+    assert "--config /dev/null" in t and "RCLONE_CONFIG_GDRIVE_SCOPE=drive.file" in t and "set +x" in t
+    assert "SHA256SUMS" in t and "sha256sum -c" in t[t.index("rclone_upload() {"):]
+
+
+def test_pack_v2_on_a_fake_tree(tmp_path):
+    data = tmp_path / "vln_sft_v2"; data.mkdir()
+    for f in ("train.jsonl", "val.jsonl", "gen_meta.json", "system.txt"):
+        (data / f).write_text("{}\n")
+    sft = tmp_path / "sft_v1"; sft.mkdir()
+    (sft / "adapter_model.safetensors").write_bytes(b"w"); (sft / "adapter_config.json").write_text("{}")
+    hf = tmp_path / "Qwen3-1.7B"; hf.mkdir()
+    (hf / "config.json").write_text("c")
+    out = tmp_path / "out"
+    r = run("pack", str(out), env={"VERSION": "v2", "DATA_DIR": str(data), "SFT_DIR": str(sft), "HF_BASE": str(hf), "ALLOW_DIRTY": "1"})
+    assert r.returncode == 0, r.stdout + r.stderr
+    tarfile.open(out / "vln_sft_v2_upload.tar").extractall(out, filter="data")
+    assert "data/system.txt" in tarfile.open(out / "vln_sft_v2_data.tar").getnames()
+    assert "VERSION=v2" in r.stdout

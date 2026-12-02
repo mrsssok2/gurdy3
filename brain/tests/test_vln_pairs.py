@@ -170,3 +170,26 @@ def test_sft_needs_no_system_file_when_every_example_has_one():
     from brain.train import sft
     with pytest.raises(ValueError):
         sft.encode_example(FakeTok(), None, {"user": "u", "assistant": "a"}, 4096)
+
+
+# ---------------------------------------------------------------- sft.py: early stop on val loss (VLN SFT v2)
+def test_early_stop_waits_patience_evals_without_improvement():
+    from brain.train.sft import EarlyStop
+    es = EarlyStop(patience=3)
+    assert [es.update(s, v) for s, v in [(50, 0.5), (100, 0.4), (150, 0.41), (200, 0.42)]] == [False] * 4
+    assert es.best == 0.4 and es.best_step == 100
+    assert es.update(250, 0.45) is True                       # 3rd eval in a row without a new best
+
+
+def test_early_stop_improvement_resets_and_zero_patience_never_stops():
+    from brain.train.sft import EarlyStop
+    es = EarlyStop(patience=2)
+    assert not es.update(1, 1.0) and not es.update(2, 1.1) and not es.update(3, 0.9) and not es.update(4, 0.95)
+    assert es.update(5, 0.99) is True and es.best_step == 3
+    off = EarlyStop(patience=0)
+    assert not any(off.update(s, 1.0 + s) for s in range(20))
+
+
+def test_sft_has_the_early_stop_flag():
+    src = (ROOT / "brain/train/sft.py").read_text()
+    assert '"--early-stop-patience"' in src and "early_stop" in src

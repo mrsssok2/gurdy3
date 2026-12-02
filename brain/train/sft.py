@@ -43,6 +43,21 @@ def encode_example(tok, system: str | None, ex: dict, max_len: int):
     return p + a, len(a)
 
 
+class EarlyStop:
+    """Stop when `patience` evaluations in a row bring no new best val loss (0 = never). VLN SFT v2: v1 learned its templates in
+    ~100 of 750 steps (docs/results/vln_sft_v1.md); the best checkpoint (out/best) is the one to keep."""
+
+    def __init__(self, patience: int = 0):
+        self.patience, self.best, self.best_step, self.bad = patience, float("inf"), None, 0
+
+    def update(self, step: int, val: float) -> bool:
+        if val < self.best:
+            self.best, self.best_step, self.bad = val, step, 0
+            return False
+        self.bad += 1
+        return self.patience > 0 and self.bad >= self.patience
+
+
 def order(n: int, seed: int, epoch: int) -> list[int]:
     idx = list(range(n))
     random.Random(seed * 1000 + epoch).shuffle(idx)
@@ -147,6 +162,8 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tiny", action="store_true", help="CPU smoke test with a tiny random model")
     ap.add_argument("--system-file", default=None, help="default: <data>/system.txt")
+    ap.add_argument("--early-stop-patience", type=int, default=0,
+                    help="stop after N periodic evals without a new best val loss (0 = off, the old behaviour)")
     args = ap.parse_args(argv)
 
     import torch
@@ -211,6 +228,7 @@ def main(argv=None):
     t0, tok_seen, last = time.time(), 0, time.time()
     write_status(f"RUNNING step {step}/{total}")
     best = float("inf")
+    es, early_stop = EarlyStop(args.early_stop_patience), False
     while step < total:
         epoch, within = divmod(step * args.accum, len(train))
         ord_ = order(len(train), args.seed, epoch)
@@ -248,8 +266,13 @@ def main(argv=None):
         if "val_loss" in rec and rec["val_loss"] < best:
             best = rec["val_loss"]
             model.save_pretrained(out / "best")
+        if "val_loss" in rec and es.update(step, rec["val_loss"]):
+            early_stop = True
+            print(f"early stop at step {step}: no new best val loss for {args.early_stop_patience} evals (best {es.best:.4g} at step "
+                  f"{es.best_step})", flush=True)
+            break
     save(final=True)
-    write_status(f"DONE step {step}/{total} best_val {best:.4f}")
+    write_status(f"DONE step {step}/{total} best_val {best:.4f}" + (f" early_stop best_step {es.best_step}" if early_stop else ""))
     print("DONE", flush=True)
 
 
