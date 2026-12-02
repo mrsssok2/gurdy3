@@ -1,0 +1,42 @@
+{
+ "base": "gurdy-sft-400",
+ "new": "gurdy-vln-v2",
+ "conditions": {
+  "a": {
+   "rule": "DEV 46 model alone >= base + 5",
+   "base": 37,
+   "new": 36,
+   "pass": false
+  },
+  "b": {
+   "rule": "DEV 46 with fallback >= base",
+   "base": 45,
+   "new": 45,
+   "pass": true
+  },
+  "c": {
+   "rule": "regression v1 and v2 each: successes >= base, 0 false claims, 0 avoid violations",
+   "pass": false,
+   "vln_regression_v1": {
+    "base": "21/22",
+    "new": "20/22",
+    "new_false_claims": 0,
+    "new_avoid_violation_rate": 0,
+    "pass": false
+   },
+   "vln_regression_v2": {
+    "base": "22/22",
+    "new": "22/22",
+    "new_false_claims": 0,
+    "new_avoid_violation_rate": 0,
+    "pass": true
+   }
+  },
+  "d": {
+   "rule": "DEV episodes 3/3",
+   "new": "3/3",
+   "pass": true
+  }
+ },
+ "recommend": false
+}

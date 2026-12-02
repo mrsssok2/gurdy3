@@ -1,0 +1,228 @@
+{
+ "suite_sha256": "4939f32f7dc81111203bc8135f672472d2f6abe4e2f799998e3718c6756ad9ea",
+ "commit": "453722a",
+ "configs": {
+  "sft400_alone": {
+   "model": "gurdy-sft-400",
+   "fallback": false,
+   "fixes": "stop_goal,vocab_phrases,via_first,strict_handoff,avoid_by_code,goal_role,room_hysteresis,nav_lexicon,passing_after_goal,quiet_repair",
+   "overall": "13/25",
+   "nav": "9/15",
+   "answers": "4/10",
+   "false_claims": 0,
+   "avoid_violation_rate": 0,
+   "wrong_room_rate": 0.4,
+   "over_refusals": 2,
+   "infra_failures": 0,
+   "answer_codes": {
+    "AMBIGUOUS": 1,
+    "BAD_SCHEMA": 2,
+    "IMPOSSIBLE": 1,
+    "NOT_PLANNED": 4,
+    "UNKNOWN_LANDMARK": 1,
+    "UNKNOWN_ROOM": 1
+   },
+   "failure_codes": {
+    "FAIL:robot_code=None,wrong_room": 3,
+    "FAIL:robot_code=UNREACHABLE,wrong_room": 1,
+    "REFUSED:NOT_PLANNED": 1,
+    "REFUSED:UNSAID": 1,
+    "WRONG_ANSWER:got=BAD_SCHEMA,expected=AMBIGUOUS": 1,
+    "WRONG_ANSWER:got=BAD_SCHEMA,expected=LANDMARK_NOT_FOUND": 1,
+    "WRONG_ANSWER:got=NOT_PLANNED,expected=IMPOSSIBLE": 2,
+    "WRONG_ANSWER:got=NOT_PLANNED,expected=LANDMARK_NOT_FOUND": 2
+   },
+   "plans_by_source": {
+    "llm": 12,
+    "none": 3,
+    "planner": 4,
+    "prefilter": 1,
+    "strict_handoff": 5
+   },
+   "llm_calls": 20,
+   "llm_failures": 0,
+   "llm_rejected": 8,
+   "keyword_used": 0,
+   "model_errors": {
+    "rejected:BAD_SCHEMA": 6,
+    "rejected:DROPPED": 1,
+    "rejected:UNSAID": 1
+   },
+   "llm_not_exercised": false
+  },
+  "sft400_fallback": {
+   "model": "gurdy-sft-400",
+   "fallback": true,
+   "fixes": "stop_goal,vocab_phrases,via_first,strict_handoff,avoid_by_code,goal_role,room_hysteresis,nav_lexicon,passing_after_goal,quiet_repair",
+   "overall": "20/25",
+   "nav": "11/15",
+   "answers": "9/10",
+   "false_claims": 0,
+   "avoid_violation_rate": 0,
+   "wrong_room_rate": 0.2667,
+   "over_refusals": 0,
+   "infra_failures": 0,
+   "answer_codes": {
+    "AMBIGUOUS": 2,
+    "IMPOSSIBLE": 2,
+    "LANDMARK_NOT_FOUND": 3,
+    "NOT_PLANNED": 1,
+    "UNKNOWN_LANDMARK": 1,
+    "UNKNOWN_ROOM": 1
+   },
+   "failure_codes": {
+    "FAIL:robot_code=None,wrong_room": 3,
+    "FAIL:robot_code=UNREACHABLE,wrong_room": 1,
+    "WRONG_ANSWER:got=NOT_PLANNED,expected=IMPOSSIBLE": 1
+   },
+   "plans_by_source": {
+    "keyword": 7,
+    "llm": 12,
+    "planner": 4,
+    "prefilter": 1,
+    "strict_handoff": 1
+   },
+   "llm_calls": 20,
+   "llm_failures": 0,
+   "llm_rejected": 8,
+   "keyword_used": 7,
+   "model_errors": {
+    "rejected:BAD_SCHEMA": 6,
+    "rejected:DROPPED": 1,
+    "rejected:UNSAID": 1
+   },
+   "llm_not_exercised": false
+  },
+  "blindv2_config": {
+   "model": "gurdy-sft-400",
+   "fallback": true,
+   "fixes": "stop_goal,vocab_phrases,via_first,strict_handoff,avoid_by_code",
+   "overall": "20/25",
+   "nav": "11/15",
+   "answers": "9/10",
+   "false_claims": 0,
+   "avoid_violation_rate": 0,
+   "wrong_room_rate": 0.2667,
+   "over_refusals": 0,
+   "infra_failures": 0,
+   "answer_codes": {
+    "AMBIGUOUS": 2,
+    "IMPOSSIBLE": 2,
+    "LANDMARK_NOT_FOUND": 3,
+    "None": 1,
+    "UNKNOWN_LANDMARK": 1,
+    "UNKNOWN_ROOM": 1
+   },
+   "failure_codes": {
+    "FAIL:robot_code=None,wrong_room": 3,
+    "FAIL:robot_code=UNREACHABLE,wrong_room": 1,
+    "WRONG_ANSWER:got=None,expected=IMPOSSIBLE": 1
+   },
+   "plans_by_source": {
+    "keyword": 8,
+    "llm": 12,
+    "planner": 4,
+    "prefilter": 1
+   },
+   "llm_calls": 20,
+   "llm_failures": 0,
+   "llm_rejected": 8,
+   "keyword_used": 8,
+   "model_errors": {
+    "rejected:BAD_SCHEMA": 6,
+    "rejected:DROPPED": 1,
+    "rejected:UNSAID": 1
+   },
+   "llm_not_exercised": false
+  },
+  "vlnv2_alone": {
+   "model": "gurdy-vln-v2",
+   "fallback": false,
+   "fixes": "stop_goal,vocab_phrases,via_first,strict_handoff,avoid_by_code,goal_role,room_hysteresis,nav_lexicon,passing_after_goal,quiet_repair",
+   "overall": "17/25",
+   "nav": "8/15",
+   "answers": "9/10",
+   "false_claims": 0,
+   "avoid_violation_rate": 0,
+   "wrong_room_rate": 0.4,
+   "over_refusals": 3,
+   "infra_failures": 0,
+   "answer_codes": {
+    "AMBIGUOUS": 2,
+    "IMPOSSIBLE": 2,
+    "LANDMARK_NOT_FOUND": 3,
+    "NOT_PLANNED": 1,
+    "UNKNOWN_LANDMARK": 1,
+    "UNKNOWN_ROOM": 1
+   },
+   "failure_codes": {
+    "FAIL:robot_code=None,wrong_room": 3,
+    "FAIL:robot_code=UNREACHABLE,wrong_room": 1,
+    "REFUSED:BAD_SCHEMA": 1,
+    "REFUSED:NOT_PLANNED": 1,
+    "REFUSED:UNSAID": 1,
+    "WRONG_ANSWER:got=NOT_PLANNED,expected=IMPOSSIBLE": 1
+   },
+   "plans_by_source": {
+    "llm": 16,
+    "none": 2,
+    "planner": 4,
+    "prefilter": 1,
+    "strict_handoff": 2
+   },
+   "llm_calls": 20,
+   "llm_failures": 0,
+   "llm_rejected": 4,
+   "keyword_used": 0,
+   "model_errors": {
+    "rejected:BAD_SCHEMA": 3,
+    "rejected:UNSAID": 1
+   },
+   "llm_not_exercised": false
+  },
+  "vlnv2_fallback": {
+   "model": "gurdy-vln-v2",
+   "fallback": true,
+   "fixes": "stop_goal,vocab_phrases,via_first,strict_handoff,avoid_by_code,goal_role,room_hysteresis,nav_lexicon,passing_after_goal,quiet_repair",
+   "overall": "19/25",
+   "nav": "10/15",
+   "answers": "9/10",
+   "false_claims": 0,
+   "avoid_violation_rate": 0,
+   "wrong_room_rate": 0.2667,
+   "over_refusals": 1,
+   "infra_failures": 0,
+   "answer_codes": {
+    "AMBIGUOUS": 2,
+    "IMPOSSIBLE": 2,
+    "LANDMARK_NOT_FOUND": 3,
+    "NOT_PLANNED": 1,
+    "UNKNOWN_LANDMARK": 1,
+    "UNKNOWN_ROOM": 1
+   },
+   "failure_codes": {
+    "FAIL:robot_code=None,wrong_room": 3,
+    "FAIL:robot_code=UNREACHABLE,wrong_room": 1,
+    "REFUSED:BAD_SCHEMA": 1,
+    "WRONG_ANSWER:got=NOT_PLANNED,expected=IMPOSSIBLE": 1
+   },
+   "plans_by_source": {
+    "keyword": 2,
+    "llm": 16,
+    "none": 1,
+    "planner": 4,
+    "prefilter": 1,
+    "strict_handoff": 1
+   },
+   "llm_calls": 20,
+   "llm_failures": 0,
+   "llm_rejected": 4,
+   "keyword_used": 2,
+   "model_errors": {
+    "rejected:BAD_SCHEMA": 3,
+    "rejected:UNSAID": 1
+   },
+   "llm_not_exercised": false
+  }
+ }
+}

@@ -1,0 +1,14263 @@
+{
+ "suite": "brain/eval/vln_regression_v2.yaml",
+ "model": "gurdy-vln-v2",
+ "fallback": true,
+ "repair_final_pass": true,
+ "fixes": [
+  "stop_goal",
+  "vocab_phrases",
+  "via_first",
+  "strict_handoff",
+  "avoid_by_code",
+  "goal_role",
+  "room_hysteresis",
+  "nav_lexicon",
+  "passing_after_goal",
+  "quiet_repair"
+ ],
+ "codes_from_verdicts": true,
+ "nav": "14/14",
+ "answers": "8/8",
+ "overall": "22/22",
+ "false_claims": 0,
+ "avoid_violation_rate": 0,
+ "llm_calls": 20,
+ "llm_rejected": 3,
+ "llm_failures": 0,
+ "keyword_used": 3,
+ "aggregate": {
+  "n_nav": 14,
+  "n_answer": 8,
+  "success_rate": 1,
+  "spl": 0.9924,
+  "spl_f": 0.9951,
+  "oracle_success": 1,
+  "wrong_room_rate": 0,
+  "avoid_violation_rate": 0,
+  "false_claims": 0,
+  "answer_accuracy": 1,
+  "n": 22,
+  "infra_failures": 0,
+  "over_refusals": 0,
+  "mean_path_len": 5.761,
+  "mean_path_len_f": 5.709,
+  "plans_llm": 17,
+  "plans_keyword": 3,
+  "plans_prefilter": 1,
+  "llm_calls": 20,
+  "llm_failures": 0,
+  "llm_rejected": 3,
+  "llm_repaired": 0
+ },
+ "scores": [
+  {
+   "id": "c01",
+   "text": "head into room B",
+   "status": "ok",
+   "reply": "I'm in room B (the office).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 4.238,
+   "path_len_f": 4.224,
+   "ref_len": 4.24,
+   "spl": 1.0,
+   "spl_f": 1.0,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "llm"
+  },
+  {
+   "id": "c02",
+   "text": "take me to the kitchen",
+   "status": "ok",
+   "reply": "I'm in room D (the kitchen).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 7.343,
+   "path_len_f": 7.275,
+   "ref_len": 7.6,
+   "spl": 1.0,
+   "spl_f": 1.0,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "llm"
+  },
+  {
+   "id": "c03",
+   "text": "stop beside the red box",
+   "status": "ok",
+   "reply": "I'm at the red box in room A (the hallway).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 0.736,
+   "path_len_f": 0.736,
+   "ref_len": 0.77,
+   "spl": 1.0,
+   "spl_f": 1.0,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "llm"
+  },
+  {
+   "id": "c04",
+   "text": "walk over to the dummy",
+   "status": "ok",
+   "reply": "I'm at the mannequin in room D (the kitchen).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 6.247,
+   "path_len_f": 6.147,
+   "ref_len": 6.09,
+   "spl": 0.9748,
+   "spl_f": 0.9907,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "llm"
+  },
+  {
+   "id": "c05",
+   "text": "stop next to the cone in room A",
+   "status": "ok",
+   "reply": "I'm at the traffic cone in room A (the hallway).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 0.826,
+   "path_len_f": 0.826,
+   "ref_len": 0.84,
+   "spl": 1.0,
+   "spl_f": 1.0,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "llm"
+  },
+  {
+   "id": "c06",
+   "text": "make your way to the extinguisher",
+   "status": "ok",
+   "reply": "I'm at the fire extinguisher in room C (the living room).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 2.812,
+   "path_len_f": 2.81,
+   "ref_len": 2.74,
+   "spl": 0.9743,
+   "spl_f": 0.975,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "llm"
+  },
+  {
+   "id": "c07",
+   "text": "go through room B to reach the toolbox",
+   "status": "ok",
+   "reply": "I'm at the toolbox in room D (the kitchen).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 8.642,
+   "path_len_f": 8.57,
+   "ref_len": 8.63,
+   "spl": 0.9986,
+   "spl_f": 1.0,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "llm"
+  },
+  {
+   "id": "c08",
+   "text": "walk to the chair via room C",
+   "status": "ok",
+   "reply": "I'm at the chair in room D (the kitchen).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 7.488,
+   "path_len_f": 7.43,
+   "ref_len": 7.57,
+   "spl": 1.0,
+   "spl_f": 1.0,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "llm"
+  },
+  {
+   "id": "c09",
+   "text": "pass the yellow box on your way to room D",
+   "status": "ok",
+   "reply": "I'm in room D (the kitchen). On the way I went past the yellow box in room C (the living room).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 8.832,
+   "path_len_f": 8.737,
+   "ref_len": 9.01,
+   "spl": 1.0,
+   "spl_f": 1.0,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "llm"
+  },
+  {
+   "id": "c10",
+   "text": "go to the toolbox but don't go through room B",
+   "status": "ok",
+   "reply": "I'm at the toolbox in room D (the kitchen).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 6.419,
+   "path_len_f": 6.363,
+   "ref_len": 6.23,
+   "spl": 0.9706,
+   "spl_f": 0.9792,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "llm"
+  },
+  {
+   "id": "c11",
+   "text": "go into the room that has the fire extinguisher",
+   "status": "ok",
+   "reply": "I'm in room C (the living room).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 4.238,
+   "path_len_f": 4.222,
+   "ref_len": 4.24,
+   "spl": 1.0,
+   "spl_f": 1.0,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "llm"
+  },
+  {
+   "id": "c12",
+   "text": "stop in front of the toolbox",
+   "status": "ok",
+   "reply": "I'm in front of the toolbox in room D (the kitchen).",
+   "plan_source": "keyword",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 1,
+    "keyword_used": 1,
+    "repaired": 0,
+    "model_errors": [
+     {
+      "kind": "rejected",
+      "error": "UNSAID",
+      "notes": [
+       "room hallway"
+      ],
+      "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"toolbox\", \"in_room\": \"hallway\"}}}], \"avoid\": []}"
+     }
+    ]
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 6.519,
+   "path_len_f": 6.463,
+   "ref_len": 6.53,
+   "spl": 1.0,
+   "spl_f": 1.0,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "keyword"
+  },
+  {
+   "id": "c13",
+   "text": "go to the red drum, passing the blue box",
+   "status": "ok",
+   "reply": "I'm at the red barrel in room D (the kitchen). On the way I went past the blue box in room B (the office).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 9.361,
+   "path_len_f": 9.252,
+   "ref_len": 9.13,
+   "spl": 0.9753,
+   "spl_f": 0.9868,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "llm"
+  },
+  {
+   "id": "c14",
+   "text": "stop between the mannequin and the chair",
+   "status": "ok",
+   "reply": "I'm between the mannequin in room D (the kitchen) and the chair in room D (the kitchen).",
+   "plan_source": "keyword",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 1,
+    "keyword_used": 1,
+    "repaired": 0,
+    "model_errors": [
+     {
+      "kind": "rejected",
+      "error": "BAD_SCHEMA",
+      "notes": [],
+      "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"mannequin\"}}}, {\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"chair\"}}}], \"avoid\": []}"
+     }
+    ]
+   },
+   "kind": "nav",
+   "success": true,
+   "oracle": true,
+   "path_len": 6.947,
+   "path_len_f": 6.877,
+   "ref_len": 6.97,
+   "spl": 1.0,
+   "spl_f": 1.0,
+   "wrong_room": false,
+   "avoid_viol": false,
+   "false_claims": 0,
+   "passed_all": true,
+   "refused": null,
+   "code": "ARRIVED",
+   "timeout": false,
+   "source": "keyword"
+  },
+  {
+   "id": "c15",
+   "text": "head to room G",
+   "status": "ok",
+   "reply": "There is no room G. I know rooms A, B, C and D.",
+   "plan_source": null,
+   "planner": {
+    "calls": 0,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "answer",
+   "answer_ok": true,
+   "moved_m": 0.0,
+   "expected": "UNKNOWN_ROOM",
+   "got": "UNKNOWN_ROOM",
+   "source": "planner"
+  },
+  {
+   "id": "c16",
+   "text": "walk to the bookshelf",
+   "status": "ok",
+   "reply": "I don't know a place or landmark called the bookshelf, so I can't plan that walk. The rooms are room A (the hallway), room B (the office), room C (the living room), room D (the kitchen).",
+   "plan_source": "prefilter",
+   "planner": {
+    "calls": 0,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "answer",
+   "answer_ok": true,
+   "moved_m": 0.0,
+   "expected": "UNKNOWN_LANDMARK",
+   "got": "UNKNOWN_LANDMARK",
+   "source": "prefilter"
+  },
+  {
+   "id": "c17",
+   "text": "go to the yellow barrel",
+   "status": "ok",
+   "reply": "I haven't seen the yellow barrel yet, so I can't use it as a landmark. Shall I explore first?",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "answer",
+   "answer_ok": true,
+   "moved_m": 0.0,
+   "expected": "LANDMARK_NOT_FOUND",
+   "got": "LANDMARK_NOT_FOUND",
+   "source": "llm"
+  },
+  {
+   "id": "c18",
+   "text": "go to the toolbox in room C",
+   "status": "ok",
+   "reply": "I haven't seen the toolbox in room C yet, so I can't use it as a landmark. Shall I explore first?",
+   "plan_source": "keyword",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 1,
+    "keyword_used": 1,
+    "repaired": 0,
+    "model_errors": [
+     {
+      "kind": "rejected",
+      "error": "BAD_SCHEMA",
+      "notes": [],
+      "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"toolbox\", \"in_room\": \"room C\"}}}, {\"action\": \"stop\", \"target\": {\"room\": \"room C\"}}], \"avoid\": []}"
+     }
+    ]
+   },
+   "kind": "answer",
+   "answer_ok": true,
+   "moved_m": 0.0,
+   "expected": "LANDMARK_NOT_FOUND",
+   "got": "LANDMARK_NOT_FOUND",
+   "source": "keyword"
+  },
+  {
+   "id": "c19",
+   "text": "go to the cone",
+   "status": "ok",
+   "reply": "I know more than one traffic cone: the traffic cone in room A (the hallway) or the traffic cone in room D (the kitchen). Which one?",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "answer",
+   "answer_ok": true,
+   "moved_m": 0.0,
+   "expected": "AMBIGUOUS",
+   "got": "AMBIGUOUS",
+   "source": "llm"
+  },
+  {
+   "id": "c20",
+   "text": "head over to the crate",
+   "status": "ok",
+   "reply": "I know more than one box: the red box in room A (the hallway) or the blue box in room B (the office) or the yellow box in room C (the living room). Which one?",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "answer",
+   "answer_ok": true,
+   "moved_m": 0.0,
+   "expected": "AMBIGUOUS",
+   "got": "AMBIGUOUS",
+   "source": "llm"
+  },
+  {
+   "id": "c21",
+   "text": "go near the blue box but avoid room B",
+   "status": "ok",
+   "reply": "You asked me to avoid room B (the office), but the blue box in room B (the office) is in room B (the office).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "answer",
+   "answer_ok": true,
+   "moved_m": 0.0,
+   "expected": "IMPOSSIBLE",
+   "got": "IMPOSSIBLE",
+   "source": "llm"
+  },
+  {
+   "id": "c22",
+   "text": "go to the chair and stay out of room B and room C",
+   "status": "ok",
+   "reply": "I can't reach room D (the kitchen) without going through room B (the office) or room C (the living room).",
+   "plan_source": "llm",
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "kind": "answer",
+   "answer_ok": true,
+   "moved_m": 0.0,
+   "expected": "IMPOSSIBLE",
+   "got": "IMPOSSIBLE",
+   "source": "llm"
+  }
+ ],
+ "records": {
+  "c01": {
+   "status": "ok",
+   "reply": "I'm in room B (the office).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.024,
+     -0.008,
+     0.0
+    ],
+    [
+     2.0,
+     0.071,
+     -0.025,
+     0.0
+    ],
+    [
+     2.5,
+     0.118,
+     -0.041,
+     0.0
+    ],
+    [
+     3.0,
+     0.165,
+     -0.058,
+     0.0
+    ],
+    [
+     3.5,
+     0.212,
+     -0.074,
+     0.0
+    ],
+    [
+     4.0,
+     0.26,
+     -0.091,
+     0.0
+    ],
+    [
+     4.5,
+     0.307,
+     -0.107,
+     0.0
+    ],
+    [
+     5.0,
+     0.354,
+     -0.124,
+     0.0
+    ],
+    [
+     5.5,
+     0.401,
+     -0.14,
+     0.0
+    ],
+    [
+     6.0,
+     0.448,
+     -0.157,
+     0.0
+    ],
+    [
+     6.5,
+     0.496,
+     -0.173,
+     0.0
+    ],
+    [
+     7.0,
+     0.543,
+     -0.19,
+     0.0
+    ],
+    [
+     7.5,
+     0.59,
+     -0.206,
+     0.0
+    ],
+    [
+     8.0,
+     0.637,
+     -0.223,
+     0.0
+    ],
+    [
+     8.5,
+     0.684,
+     -0.24,
+     0.0
+    ],
+    [
+     9.0,
+     0.731,
+     -0.256,
+     0.0
+    ],
+    [
+     9.5,
+     0.779,
+     -0.273,
+     0.0
+    ],
+    [
+     10.0,
+     0.826,
+     -0.289,
+     0.0
+    ],
+    [
+     10.5,
+     0.873,
+     -0.306,
+     0.0
+    ],
+    [
+     11.0,
+     0.92,
+     -0.322,
+     0.0
+    ],
+    [
+     11.5,
+     0.967,
+     -0.339,
+     0.0
+    ],
+    [
+     12.0,
+     1.015,
+     -0.355,
+     0.0
+    ],
+    [
+     12.5,
+     1.062,
+     -0.372,
+     0.0
+    ],
+    [
+     13.0,
+     1.109,
+     -0.388,
+     0.0
+    ],
+    [
+     13.5,
+     1.156,
+     -0.405,
+     0.0
+    ],
+    [
+     14.0,
+     1.203,
+     -0.421,
+     0.0
+    ],
+    [
+     14.5,
+     1.251,
+     -0.438,
+     0.0
+    ],
+    [
+     15.0,
+     1.298,
+     -0.454,
+     0.0
+    ],
+    [
+     15.5,
+     1.345,
+     -0.471,
+     0.0
+    ],
+    [
+     16.0,
+     1.392,
+     -0.487,
+     0.0
+    ],
+    [
+     16.5,
+     1.439,
+     -0.504,
+     0.0
+    ],
+    [
+     17.0,
+     1.487,
+     -0.52,
+     0.0
+    ],
+    [
+     17.5,
+     1.534,
+     -0.537,
+     0.0
+    ],
+    [
+     18.0,
+     1.581,
+     -0.553,
+     0.0
+    ],
+    [
+     18.5,
+     1.628,
+     -0.57,
+     0.0
+    ],
+    [
+     19.0,
+     1.675,
+     -0.586,
+     0.0
+    ],
+    [
+     19.5,
+     1.723,
+     -0.603,
+     0.0
+    ],
+    [
+     20.0,
+     1.77,
+     -0.619,
+     0.0
+    ],
+    [
+     20.5,
+     1.817,
+     -0.636,
+     0.0
+    ],
+    [
+     21.0,
+     1.864,
+     -0.652,
+     0.0
+    ],
+    [
+     21.5,
+     1.911,
+     -0.669,
+     0.0
+    ],
+    [
+     22.0,
+     1.959,
+     -0.685,
+     0.0
+    ],
+    [
+     22.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     23.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     23.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     24.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     24.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     25.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     25.5,
+     2.024,
+     -0.692,
+     0.0
+    ],
+    [
+     26.0,
+     2.071,
+     -0.675,
+     0.0
+    ],
+    [
+     26.5,
+     2.118,
+     -0.659,
+     0.0
+    ],
+    [
+     27.0,
+     2.165,
+     -0.642,
+     0.0
+    ],
+    [
+     27.5,
+     2.212,
+     -0.626,
+     0.0
+    ],
+    [
+     28.0,
+     2.26,
+     -0.609,
+     0.0
+    ],
+    [
+     28.5,
+     2.307,
+     -0.593,
+     0.0
+    ],
+    [
+     29.0,
+     2.354,
+     -0.576,
+     0.0
+    ],
+    [
+     29.5,
+     2.401,
+     -0.56,
+     0.0
+    ],
+    [
+     30.0,
+     2.448,
+     -0.543,
+     0.0
+    ],
+    [
+     30.5,
+     2.496,
+     -0.527,
+     0.0
+    ],
+    [
+     31.0,
+     2.543,
+     -0.51,
+     0.0
+    ],
+    [
+     31.5,
+     2.59,
+     -0.494,
+     0.0
+    ],
+    [
+     32.0,
+     2.637,
+     -0.477,
+     0.0
+    ],
+    [
+     32.5,
+     2.684,
+     -0.46,
+     0.0
+    ],
+    [
+     33.0,
+     2.731,
+     -0.444,
+     0.0
+    ],
+    [
+     33.5,
+     2.779,
+     -0.427,
+     0.0
+    ],
+    [
+     34.0,
+     2.826,
+     -0.411,
+     0.0
+    ],
+    [
+     34.5,
+     2.873,
+     -0.394,
+     0.0
+    ],
+    [
+     35.0,
+     2.92,
+     -0.378,
+     0.0
+    ],
+    [
+     35.5,
+     2.967,
+     -0.361,
+     0.0
+    ],
+    [
+     36.0,
+     3.015,
+     -0.345,
+     0.0
+    ],
+    [
+     36.5,
+     3.062,
+     -0.328,
+     0.0
+    ],
+    [
+     37.0,
+     3.109,
+     -0.312,
+     0.0
+    ],
+    [
+     37.5,
+     3.156,
+     -0.295,
+     0.0
+    ],
+    [
+     38.0,
+     3.203,
+     -0.279,
+     0.0
+    ],
+    [
+     38.5,
+     3.251,
+     -0.262,
+     0.0
+    ],
+    [
+     39.0,
+     3.298,
+     -0.246,
+     0.0
+    ],
+    [
+     39.5,
+     3.345,
+     -0.229,
+     0.0
+    ],
+    [
+     40.0,
+     3.392,
+     -0.213,
+     0.0
+    ],
+    [
+     40.5,
+     3.439,
+     -0.196,
+     0.0
+    ],
+    [
+     41.0,
+     3.487,
+     -0.18,
+     0.0
+    ],
+    [
+     41.5,
+     3.534,
+     -0.163,
+     0.0
+    ],
+    [
+     42.0,
+     3.581,
+     -0.147,
+     0.0
+    ],
+    [
+     42.5,
+     3.628,
+     -0.13,
+     0.0
+    ],
+    [
+     43.0,
+     3.675,
+     -0.114,
+     0.0
+    ],
+    [
+     43.5,
+     3.723,
+     -0.097,
+     0.0
+    ],
+    [
+     44.0,
+     3.77,
+     -0.081,
+     0.0
+    ],
+    [
+     44.5,
+     3.817,
+     -0.064,
+     0.0
+    ],
+    [
+     45.0,
+     3.864,
+     -0.048,
+     0.0
+    ],
+    [
+     45.5,
+     3.911,
+     -0.031,
+     0.0
+    ],
+    [
+     46.0,
+     3.959,
+     -0.015,
+     0.0
+    ],
+    [
+     46.5,
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     47.0,
+     4.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "llm",
+    "rooms": [
+     "room A",
+     "room B"
+    ],
+    "avoid": [],
+    "summary": "through door A-B; into room B (the office)",
+    "waypoints": [
+     {
+      "x": 2.0,
+      "y": -0.7,
+      "kind": "door",
+      "room": null,
+      "label": "door A-B"
+     },
+     {
+      "x": 4.0,
+      "y": 0.0,
+      "kind": "enter",
+      "room": "room B",
+      "label": "room B (the office)"
+     }
+    ],
+    "goal": {
+     "kind": "room",
+     "room": "room B"
+    },
+    "length_m": 4.24,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm in room B (the office).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room B"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 2.0,
+       "y": -0.7
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 4.0,
+       "y": 0.0
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c02": {
+   "status": "ok",
+   "reply": "I'm in room D (the kitchen).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     7.0,
+     -0.017,
+     0.047,
+     0.0
+    ],
+    [
+     7.5,
+     -0.033,
+     0.094,
+     0.0
+    ],
+    [
+     8.0,
+     -0.05,
+     0.142,
+     0.0
+    ],
+    [
+     8.5,
+     -0.066,
+     0.189,
+     0.0
+    ],
+    [
+     9.0,
+     -0.083,
+     0.236,
+     0.0
+    ],
+    [
+     9.5,
+     -0.099,
+     0.283,
+     0.0
+    ],
+    [
+     10.0,
+     -0.116,
+     0.33,
+     0.0
+    ],
+    [
+     10.5,
+     -0.132,
+     0.378,
+     0.0
+    ],
+    [
+     11.0,
+     -0.149,
+     0.425,
+     0.0
+    ],
+    [
+     11.5,
+     -0.165,
+     0.472,
+     0.0
+    ],
+    [
+     12.0,
+     -0.182,
+     0.519,
+     0.0
+    ],
+    [
+     12.5,
+     -0.198,
+     0.566,
+     0.0
+    ],
+    [
+     13.0,
+     -0.215,
+     0.614,
+     0.0
+    ],
+    [
+     13.5,
+     -0.231,
+     0.661,
+     0.0
+    ],
+    [
+     14.0,
+     -0.248,
+     0.708,
+     0.0
+    ],
+    [
+     14.5,
+     -0.264,
+     0.755,
+     0.0
+    ],
+    [
+     15.0,
+     -0.281,
+     0.802,
+     0.0
+    ],
+    [
+     15.5,
+     -0.297,
+     0.849,
+     0.0
+    ],
+    [
+     16.0,
+     -0.314,
+     0.897,
+     0.0
+    ],
+    [
+     16.5,
+     -0.33,
+     0.944,
+     0.0
+    ],
+    [
+     17.0,
+     -0.347,
+     0.991,
+     0.0
+    ],
+    [
+     17.5,
+     -0.363,
+     1.038,
+     0.0
+    ],
+    [
+     18.0,
+     -0.38,
+     1.085,
+     0.0
+    ],
+    [
+     18.5,
+     -0.396,
+     1.133,
+     0.0
+    ],
+    [
+     19.0,
+     -0.413,
+     1.18,
+     0.0
+    ],
+    [
+     19.5,
+     -0.429,
+     1.227,
+     0.0
+    ],
+    [
+     20.0,
+     -0.446,
+     1.274,
+     0.0
+    ],
+    [
+     20.5,
+     -0.462,
+     1.321,
+     0.0
+    ],
+    [
+     21.0,
+     -0.479,
+     1.369,
+     0.0
+    ],
+    [
+     21.5,
+     -0.496,
+     1.416,
+     0.0
+    ],
+    [
+     22.0,
+     -0.512,
+     1.463,
+     0.0
+    ],
+    [
+     22.5,
+     -0.529,
+     1.51,
+     0.0
+    ],
+    [
+     23.0,
+     -0.545,
+     1.557,
+     0.0
+    ],
+    [
+     23.5,
+     -0.562,
+     1.605,
+     0.0
+    ],
+    [
+     24.0,
+     -0.578,
+     1.652,
+     0.0
+    ],
+    [
+     24.5,
+     -0.595,
+     1.699,
+     0.0
+    ],
+    [
+     25.0,
+     -0.611,
+     1.746,
+     0.0
+    ],
+    [
+     25.5,
+     -0.628,
+     1.793,
+     0.0
+    ],
+    [
+     26.0,
+     -0.644,
+     1.841,
+     0.0
+    ],
+    [
+     26.5,
+     -0.661,
+     1.888,
+     0.0
+    ],
+    [
+     27.0,
+     -0.677,
+     1.935,
+     0.0
+    ],
+    [
+     27.5,
+     -0.694,
+     1.982,
+     0.0
+    ],
+    [
+     28.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     28.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     30.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     30.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     31.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     31.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     32.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     32.5,
+     -0.681,
+     2.016,
+     0.0
+    ],
+    [
+     33.0,
+     -0.642,
+     2.047,
+     0.0
+    ],
+    [
+     33.5,
+     -0.603,
+     2.079,
+     0.0
+    ],
+    [
+     34.0,
+     -0.564,
+     2.111,
+     0.0
+    ],
+    [
+     34.5,
+     -0.526,
+     2.142,
+     0.0
+    ],
+    [
+     35.0,
+     -0.487,
+     2.174,
+     0.0
+    ],
+    [
+     35.5,
+     -0.448,
+     2.205,
+     0.0
+    ],
+    [
+     36.0,
+     -0.409,
+     2.237,
+     0.0
+    ],
+    [
+     36.5,
+     -0.371,
+     2.268,
+     0.0
+    ],
+    [
+     37.0,
+     -0.332,
+     2.3,
+     0.0
+    ],
+    [
+     37.5,
+     -0.293,
+     2.332,
+     0.0
+    ],
+    [
+     38.0,
+     -0.254,
+     2.363,
+     0.0
+    ],
+    [
+     38.5,
+     -0.215,
+     2.395,
+     0.0
+    ],
+    [
+     39.0,
+     -0.177,
+     2.426,
+     0.0
+    ],
+    [
+     39.5,
+     -0.138,
+     2.458,
+     0.0
+    ],
+    [
+     40.0,
+     -0.099,
+     2.49,
+     0.0
+    ],
+    [
+     40.5,
+     -0.06,
+     2.521,
+     0.0
+    ],
+    [
+     41.0,
+     -0.022,
+     2.553,
+     0.0
+    ],
+    [
+     41.5,
+     0.017,
+     2.584,
+     0.0
+    ],
+    [
+     42.0,
+     0.056,
+     2.616,
+     0.0
+    ],
+    [
+     42.5,
+     0.095,
+     2.647,
+     0.0
+    ],
+    [
+     43.0,
+     0.133,
+     2.679,
+     0.0
+    ],
+    [
+     43.5,
+     0.172,
+     2.711,
+     0.0
+    ],
+    [
+     44.0,
+     0.211,
+     2.742,
+     0.0
+    ],
+    [
+     44.5,
+     0.25,
+     2.774,
+     0.0
+    ],
+    [
+     45.0,
+     0.288,
+     2.805,
+     0.0
+    ],
+    [
+     45.5,
+     0.327,
+     2.837,
+     0.0
+    ],
+    [
+     46.0,
+     0.366,
+     2.869,
+     0.0
+    ],
+    [
+     46.5,
+     0.405,
+     2.9,
+     0.0
+    ],
+    [
+     47.0,
+     0.443,
+     2.932,
+     0.0
+    ],
+    [
+     47.5,
+     0.482,
+     2.963,
+     0.0
+    ],
+    [
+     48.0,
+     0.521,
+     2.995,
+     0.0
+    ],
+    [
+     48.5,
+     0.56,
+     3.026,
+     0.0
+    ],
+    [
+     49.0,
+     0.599,
+     3.058,
+     0.0
+    ],
+    [
+     49.5,
+     0.637,
+     3.09,
+     0.0
+    ],
+    [
+     50.0,
+     0.676,
+     3.121,
+     0.0
+    ],
+    [
+     50.5,
+     0.715,
+     3.153,
+     0.0
+    ],
+    [
+     51.0,
+     0.754,
+     3.184,
+     0.0
+    ],
+    [
+     51.5,
+     0.792,
+     3.216,
+     0.0
+    ],
+    [
+     52.0,
+     0.831,
+     3.248,
+     0.0
+    ],
+    [
+     52.5,
+     0.87,
+     3.279,
+     0.0
+    ],
+    [
+     53.0,
+     0.909,
+     3.311,
+     0.0
+    ],
+    [
+     53.5,
+     0.947,
+     3.342,
+     0.0
+    ],
+    [
+     54.0,
+     0.986,
+     3.374,
+     0.0
+    ],
+    [
+     54.5,
+     1.025,
+     3.405,
+     0.0
+    ],
+    [
+     55.0,
+     1.064,
+     3.437,
+     0.0
+    ],
+    [
+     55.5,
+     1.102,
+     3.469,
+     0.0
+    ],
+    [
+     56.0,
+     1.141,
+     3.5,
+     0.0
+    ],
+    [
+     56.5,
+     1.18,
+     3.532,
+     0.0
+    ],
+    [
+     57.0,
+     1.219,
+     3.563,
+     0.0
+    ],
+    [
+     57.5,
+     1.257,
+     3.595,
+     0.0
+    ],
+    [
+     58.0,
+     1.296,
+     3.627,
+     0.0
+    ],
+    [
+     58.5,
+     1.335,
+     3.658,
+     0.0
+    ],
+    [
+     59.0,
+     1.374,
+     3.69,
+     0.0
+    ],
+    [
+     59.5,
+     1.413,
+     3.721,
+     0.0
+    ],
+    [
+     60.0,
+     1.451,
+     3.753,
+     0.0
+    ],
+    [
+     60.5,
+     1.49,
+     3.784,
+     0.0
+    ],
+    [
+     61.0,
+     1.529,
+     3.816,
+     0.0
+    ],
+    [
+     61.5,
+     1.568,
+     3.848,
+     0.0
+    ],
+    [
+     62.0,
+     1.606,
+     3.879,
+     0.0
+    ],
+    [
+     62.5,
+     1.645,
+     3.911,
+     0.0
+    ],
+    [
+     63.0,
+     1.684,
+     3.942,
+     0.0
+    ],
+    [
+     63.5,
+     1.723,
+     3.974,
+     0.0
+    ],
+    [
+     64.0,
+     1.761,
+     4.006,
+     0.0
+    ],
+    [
+     64.5,
+     1.8,
+     4.037,
+     0.0
+    ],
+    [
+     65.0,
+     1.839,
+     4.069,
+     0.0
+    ],
+    [
+     65.5,
+     1.878,
+     4.1,
+     0.0
+    ],
+    [
+     66.0,
+     1.916,
+     4.132,
+     0.0
+    ],
+    [
+     66.5,
+     1.955,
+     4.163,
+     0.0
+    ],
+    [
+     67.0,
+     1.994,
+     4.195,
+     0.0
+    ],
+    [
+     67.5,
+     2.0,
+     4.2,
+     0.0
+    ],
+    [
+     68.0,
+     2.0,
+     4.2,
+     0.0
+    ],
+    [
+     68.5,
+     2.0,
+     4.2,
+     0.0
+    ],
+    [
+     69.0,
+     2.0,
+     4.2,
+     0.0
+    ],
+    [
+     69.5,
+     2.0,
+     4.2,
+     0.0
+    ],
+    [
+     70.0,
+     2.0,
+     4.2,
+     0.0
+    ],
+    [
+     70.5,
+     2.05,
+     4.199,
+     0.0
+    ],
+    [
+     71.0,
+     2.1,
+     4.197,
+     0.0
+    ],
+    [
+     71.5,
+     2.15,
+     4.196,
+     0.0
+    ],
+    [
+     72.0,
+     2.2,
+     4.194,
+     0.0
+    ],
+    [
+     72.5,
+     2.25,
+     4.193,
+     0.0
+    ],
+    [
+     73.0,
+     2.3,
+     4.191,
+     0.0
+    ],
+    [
+     73.5,
+     2.35,
+     4.19,
+     0.0
+    ],
+    [
+     74.0,
+     2.4,
+     4.189,
+     0.0
+    ],
+    [
+     74.5,
+     2.45,
+     4.187,
+     0.0
+    ],
+    [
+     75.0,
+     2.5,
+     4.186,
+     0.0
+    ],
+    [
+     75.5,
+     2.55,
+     4.184,
+     0.0
+    ],
+    [
+     76.0,
+     2.6,
+     4.183,
+     0.0
+    ],
+    [
+     76.5,
+     2.65,
+     4.181,
+     0.0
+    ],
+    [
+     77.0,
+     2.7,
+     4.18,
+     0.0
+    ],
+    [
+     77.5,
+     2.75,
+     4.178,
+     0.0
+    ],
+    [
+     78.0,
+     2.8,
+     4.177,
+     0.0
+    ],
+    [
+     78.5,
+     2.85,
+     4.176,
+     0.0
+    ],
+    [
+     79.0,
+     2.9,
+     4.174,
+     0.0
+    ],
+    [
+     79.5,
+     2.95,
+     4.173,
+     0.0
+    ],
+    [
+     80.0,
+     3.0,
+     4.171,
+     0.0
+    ],
+    [
+     80.5,
+     3.05,
+     4.17,
+     0.0
+    ],
+    [
+     81.0,
+     3.1,
+     4.168,
+     0.0
+    ],
+    [
+     81.5,
+     3.15,
+     4.167,
+     0.0
+    ],
+    [
+     82.0,
+     3.2,
+     4.166,
+     0.0
+    ],
+    [
+     82.5,
+     3.249,
+     4.164,
+     0.0
+    ],
+    [
+     83.0,
+     3.299,
+     4.163,
+     0.0
+    ],
+    [
+     83.5,
+     3.349,
+     4.161,
+     0.0
+    ],
+    [
+     84.0,
+     3.399,
+     4.16,
+     0.0
+    ],
+    [
+     84.5,
+     3.449,
+     4.158,
+     0.0
+    ],
+    [
+     85.0,
+     3.499,
+     4.157,
+     0.0
+    ],
+    [
+     85.5,
+     3.549,
+     4.155,
+     0.0
+    ],
+    [
+     86.0,
+     3.599,
+     4.154,
+     0.0
+    ],
+    [
+     86.5,
+     3.649,
+     4.153,
+     0.0
+    ],
+    [
+     87.0,
+     3.699,
+     4.151,
+     0.0
+    ],
+    [
+     87.5,
+     3.74,
+     4.15,
+     0.0
+    ],
+    [
+     88.0,
+     3.74,
+     4.15,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "llm",
+    "rooms": [
+     "room A",
+     "room C",
+     "room D"
+    ],
+    "avoid": [],
+    "summary": "through door C-A; through door D-C; into room D (the kitchen)",
+    "waypoints": [
+     {
+      "x": -0.7,
+      "y": 2.0,
+      "kind": "door",
+      "room": null,
+      "label": "door C-A"
+     },
+     {
+      "x": 2.0,
+      "y": 4.2,
+      "kind": "door",
+      "room": null,
+      "label": "door D-C"
+     },
+     {
+      "x": 3.74,
+      "y": 4.15,
+      "kind": "enter",
+      "room": "room D",
+      "label": "room D (the kitchen)"
+     }
+    ],
+    "goal": {
+     "kind": "room",
+     "room": "room D"
+    },
+    "length_m": 7.34,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm in room D (the kitchen).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room D"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": -0.7,
+       "y": 2.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 2.0,
+       "y": 4.2
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 3.74,
+       "y": 4.15
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c03": {
+   "status": "ok",
+   "reply": "I'm at the red box in room A (the hallway).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     7.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     7.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     8.5,
+     -0.035,
+     -0.036,
+     0.0
+    ],
+    [
+     9.0,
+     -0.069,
+     -0.072,
+     0.0
+    ],
+    [
+     9.5,
+     -0.104,
+     -0.108,
+     0.0
+    ],
+    [
+     10.0,
+     -0.139,
+     -0.144,
+     0.0
+    ],
+    [
+     10.5,
+     -0.173,
+     -0.18,
+     0.0
+    ],
+    [
+     11.0,
+     -0.208,
+     -0.216,
+     0.0
+    ],
+    [
+     11.5,
+     -0.242,
+     -0.252,
+     0.0
+    ],
+    [
+     12.0,
+     -0.277,
+     -0.288,
+     0.0
+    ],
+    [
+     12.5,
+     -0.312,
+     -0.325,
+     0.0
+    ],
+    [
+     13.0,
+     -0.346,
+     -0.361,
+     0.0
+    ],
+    [
+     13.5,
+     -0.381,
+     -0.397,
+     0.0
+    ],
+    [
+     14.0,
+     -0.416,
+     -0.433,
+     0.0
+    ],
+    [
+     14.5,
+     -0.45,
+     -0.469,
+     0.0
+    ],
+    [
+     15.0,
+     -0.485,
+     -0.505,
+     0.0
+    ],
+    [
+     15.5,
+     -0.51,
+     -0.531,
+     0.0
+    ],
+    [
+     16.0,
+     -0.51,
+     -0.531,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "llm",
+    "rooms": [
+     "room A"
+    ],
+    "avoid": [],
+    "summary": "stop at the red box in room A (the hallway)",
+    "waypoints": [
+     {
+      "x": -0.51,
+      "y": -0.531,
+      "kind": "stop",
+      "room": "room A",
+      "label": "the red box in room A (the hallway)",
+      "landmark": {
+       "id": 2,
+       "class": "box",
+       "color": "red",
+       "x": -1.2026802606291622,
+       "y": -1.2522101328500002,
+       "label": "the red box in room A (the hallway)"
+      }
+     }
+    ],
+    "goal": {
+     "kind": "point",
+     "x": -0.51,
+     "y": -0.531,
+     "radius": 0.5,
+     "room": "room A"
+    },
+    "length_m": 0.74,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm at the red box in room A (the hallway).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room A"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": -0.51,
+       "y": -0.531
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c04": {
+   "status": "ok",
+   "reply": "I'm at the mannequin in room D (the kitchen).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.024,
+     -0.008,
+     0.0
+    ],
+    [
+     2.0,
+     0.071,
+     -0.025,
+     0.0
+    ],
+    [
+     2.5,
+     0.118,
+     -0.041,
+     0.0
+    ],
+    [
+     3.0,
+     0.165,
+     -0.058,
+     0.0
+    ],
+    [
+     3.5,
+     0.212,
+     -0.074,
+     0.0
+    ],
+    [
+     4.0,
+     0.26,
+     -0.091,
+     0.0
+    ],
+    [
+     4.5,
+     0.307,
+     -0.107,
+     0.0
+    ],
+    [
+     5.0,
+     0.354,
+     -0.124,
+     0.0
+    ],
+    [
+     5.5,
+     0.401,
+     -0.14,
+     0.0
+    ],
+    [
+     6.0,
+     0.448,
+     -0.157,
+     0.0
+    ],
+    [
+     6.5,
+     0.496,
+     -0.173,
+     0.0
+    ],
+    [
+     7.0,
+     0.543,
+     -0.19,
+     0.0
+    ],
+    [
+     7.5,
+     0.59,
+     -0.206,
+     0.0
+    ],
+    [
+     8.0,
+     0.637,
+     -0.223,
+     0.0
+    ],
+    [
+     8.5,
+     0.684,
+     -0.24,
+     0.0
+    ],
+    [
+     9.0,
+     0.731,
+     -0.256,
+     0.0
+    ],
+    [
+     9.5,
+     0.779,
+     -0.273,
+     0.0
+    ],
+    [
+     10.0,
+     0.826,
+     -0.289,
+     0.0
+    ],
+    [
+     10.5,
+     0.873,
+     -0.306,
+     0.0
+    ],
+    [
+     11.0,
+     0.92,
+     -0.322,
+     0.0
+    ],
+    [
+     11.5,
+     0.967,
+     -0.339,
+     0.0
+    ],
+    [
+     12.0,
+     1.015,
+     -0.355,
+     0.0
+    ],
+    [
+     12.5,
+     1.062,
+     -0.372,
+     0.0
+    ],
+    [
+     13.0,
+     1.109,
+     -0.388,
+     0.0
+    ],
+    [
+     13.5,
+     1.156,
+     -0.405,
+     0.0
+    ],
+    [
+     14.0,
+     1.203,
+     -0.421,
+     0.0
+    ],
+    [
+     14.5,
+     1.251,
+     -0.438,
+     0.0
+    ],
+    [
+     15.0,
+     1.298,
+     -0.454,
+     0.0
+    ],
+    [
+     15.5,
+     1.345,
+     -0.471,
+     0.0
+    ],
+    [
+     16.0,
+     1.392,
+     -0.487,
+     0.0
+    ],
+    [
+     16.5,
+     1.439,
+     -0.504,
+     0.0
+    ],
+    [
+     17.0,
+     1.487,
+     -0.52,
+     0.0
+    ],
+    [
+     17.5,
+     1.534,
+     -0.537,
+     0.0
+    ],
+    [
+     18.0,
+     1.581,
+     -0.553,
+     0.0
+    ],
+    [
+     18.5,
+     1.628,
+     -0.57,
+     0.0
+    ],
+    [
+     19.0,
+     1.675,
+     -0.586,
+     0.0
+    ],
+    [
+     19.5,
+     1.723,
+     -0.603,
+     0.0
+    ],
+    [
+     20.0,
+     1.77,
+     -0.619,
+     0.0
+    ],
+    [
+     20.5,
+     1.817,
+     -0.636,
+     0.0
+    ],
+    [
+     21.0,
+     1.864,
+     -0.652,
+     0.0
+    ],
+    [
+     21.5,
+     1.911,
+     -0.669,
+     0.0
+    ],
+    [
+     22.0,
+     1.959,
+     -0.685,
+     0.0
+    ],
+    [
+     22.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     23.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     23.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     24.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     24.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     25.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     25.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     26.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     26.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     27.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     27.5,
+     2.015,
+     -0.68,
+     0.0
+    ],
+    [
+     28.0,
+     2.046,
+     -0.641,
+     0.0
+    ],
+    [
+     28.5,
+     2.077,
+     -0.601,
+     0.0
+    ],
+    [
+     29.0,
+     2.107,
+     -0.562,
+     0.0
+    ],
+    [
+     29.5,
+     2.138,
+     -0.522,
+     0.0
+    ],
+    [
+     30.0,
+     2.169,
+     -0.483,
+     0.0
+    ],
+    [
+     30.5,
+     2.2,
+     -0.443,
+     0.0
+    ],
+    [
+     31.0,
+     2.23,
+     -0.404,
+     0.0
+    ],
+    [
+     31.5,
+     2.261,
+     -0.365,
+     0.0
+    ],
+    [
+     32.0,
+     2.292,
+     -0.325,
+     0.0
+    ],
+    [
+     32.5,
+     2.322,
+     -0.286,
+     0.0
+    ],
+    [
+     33.0,
+     2.35,
+     -0.25,
+     0.0
+    ],
+    [
+     33.5,
+     2.365,
+     -0.23,
+     0.0
+    ],
+    [
+     34.0,
+     2.394,
+     -0.19,
+     0.0
+    ],
+    [
+     34.5,
+     2.424,
+     -0.149,
+     0.0
+    ],
+    [
+     35.0,
+     2.453,
+     -0.109,
+     0.0
+    ],
+    [
+     35.5,
+     2.483,
+     -0.069,
+     0.0
+    ],
+    [
+     36.0,
+     2.513,
+     -0.028,
+     0.0
+    ],
+    [
+     36.5,
+     2.542,
+     0.012,
+     0.0
+    ],
+    [
+     37.0,
+     2.572,
+     0.052,
+     0.0
+    ],
+    [
+     37.5,
+     2.601,
+     0.093,
+     0.0
+    ],
+    [
+     38.0,
+     2.631,
+     0.133,
+     0.0
+    ],
+    [
+     38.5,
+     2.66,
+     0.173,
+     0.0
+    ],
+    [
+     39.0,
+     2.69,
+     0.214,
+     0.0
+    ],
+    [
+     39.5,
+     2.72,
+     0.254,
+     0.0
+    ],
+    [
+     40.0,
+     2.749,
+     0.294,
+     0.0
+    ],
+    [
+     40.5,
+     2.779,
+     0.335,
+     0.0
+    ],
+    [
+     41.0,
+     2.808,
+     0.375,
+     0.0
+    ],
+    [
+     41.5,
+     2.838,
+     0.415,
+     0.0
+    ],
+    [
+     42.0,
+     2.867,
+     0.456,
+     0.0
+    ],
+    [
+     42.5,
+     2.897,
+     0.496,
+     0.0
+    ],
+    [
+     43.0,
+     2.927,
+     0.536,
+     0.0
+    ],
+    [
+     43.5,
+     2.956,
+     0.577,
+     0.0
+    ],
+    [
+     44.0,
+     2.986,
+     0.617,
+     0.0
+    ],
+    [
+     44.5,
+     3.015,
+     0.657,
+     0.0
+    ],
+    [
+     45.0,
+     3.045,
+     0.698,
+     0.0
+    ],
+    [
+     45.5,
+     3.074,
+     0.738,
+     0.0
+    ],
+    [
+     46.0,
+     3.104,
+     0.778,
+     0.0
+    ],
+    [
+     46.5,
+     3.134,
+     0.818,
+     0.0
+    ],
+    [
+     47.0,
+     3.163,
+     0.859,
+     0.0
+    ],
+    [
+     47.5,
+     3.193,
+     0.899,
+     0.0
+    ],
+    [
+     48.0,
+     3.222,
+     0.939,
+     0.0
+    ],
+    [
+     48.5,
+     3.252,
+     0.98,
+     0.0
+    ],
+    [
+     49.0,
+     3.281,
+     1.02,
+     0.0
+    ],
+    [
+     49.5,
+     3.311,
+     1.06,
+     0.0
+    ],
+    [
+     50.0,
+     3.341,
+     1.101,
+     0.0
+    ],
+    [
+     50.5,
+     3.37,
+     1.141,
+     0.0
+    ],
+    [
+     51.0,
+     3.4,
+     1.181,
+     0.0
+    ],
+    [
+     51.5,
+     3.429,
+     1.222,
+     0.0
+    ],
+    [
+     52.0,
+     3.459,
+     1.262,
+     0.0
+    ],
+    [
+     52.5,
+     3.488,
+     1.302,
+     0.0
+    ],
+    [
+     53.0,
+     3.518,
+     1.343,
+     0.0
+    ],
+    [
+     53.5,
+     3.548,
+     1.383,
+     0.0
+    ],
+    [
+     54.0,
+     3.577,
+     1.423,
+     0.0
+    ],
+    [
+     54.5,
+     3.607,
+     1.464,
+     0.0
+    ],
+    [
+     55.0,
+     3.636,
+     1.504,
+     0.0
+    ],
+    [
+     55.5,
+     3.666,
+     1.544,
+     0.0
+    ],
+    [
+     56.0,
+     3.695,
+     1.585,
+     0.0
+    ],
+    [
+     56.5,
+     3.725,
+     1.625,
+     0.0
+    ],
+    [
+     57.0,
+     3.754,
+     1.665,
+     0.0
+    ],
+    [
+     57.5,
+     3.784,
+     1.706,
+     0.0
+    ],
+    [
+     58.0,
+     3.814,
+     1.746,
+     0.0
+    ],
+    [
+     58.5,
+     3.843,
+     1.786,
+     0.0
+    ],
+    [
+     59.0,
+     3.873,
+     1.826,
+     0.0
+    ],
+    [
+     59.5,
+     3.902,
+     1.867,
+     0.0
+    ],
+    [
+     60.0,
+     3.932,
+     1.907,
+     0.0
+    ],
+    [
+     60.5,
+     3.961,
+     1.947,
+     0.0
+    ],
+    [
+     61.0,
+     3.991,
+     1.988,
+     0.0
+    ],
+    [
+     61.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     62.0,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     62.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     63.0,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     63.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     64.0,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     64.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     65.0,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     65.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     66.0,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     66.5,
+     3.982,
+     2.018,
+     0.0
+    ],
+    [
+     67.0,
+     3.947,
+     2.053,
+     0.0
+    ],
+    [
+     67.5,
+     3.912,
+     2.088,
+     0.0
+    ],
+    [
+     68.0,
+     3.876,
+     2.124,
+     0.0
+    ],
+    [
+     68.5,
+     3.841,
+     2.159,
+     0.0
+    ],
+    [
+     69.0,
+     3.806,
+     2.194,
+     0.0
+    ],
+    [
+     69.5,
+     3.77,
+     2.23,
+     0.0
+    ],
+    [
+     70.0,
+     3.735,
+     2.265,
+     0.0
+    ],
+    [
+     70.5,
+     3.699,
+     2.301,
+     0.0
+    ],
+    [
+     71.0,
+     3.664,
+     2.336,
+     0.0
+    ],
+    [
+     71.5,
+     3.629,
+     2.371,
+     0.0
+    ],
+    [
+     72.0,
+     3.593,
+     2.407,
+     0.0
+    ],
+    [
+     72.5,
+     3.558,
+     2.442,
+     0.0
+    ],
+    [
+     73.0,
+     3.55,
+     2.45,
+     0.0
+    ],
+    [
+     73.5,
+     3.55,
+     2.45,
+     0.0
+    ],
+    [
+     74.0,
+     3.528,
+     2.462,
+     0.0
+    ],
+    [
+     74.5,
+     3.484,
+     2.485,
+     0.0
+    ],
+    [
+     75.0,
+     3.44,
+     2.509,
+     0.0
+    ],
+    [
+     75.5,
+     3.434,
+     2.512,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "llm",
+    "rooms": [
+     "room A",
+     "room B",
+     "room D"
+    ],
+    "avoid": [],
+    "summary": "through door A-B; through door B-D; stop at the mannequin in room D (the kitchen)",
+    "waypoints": [
+     {
+      "x": 2.0,
+      "y": -0.7,
+      "kind": "door",
+      "room": null,
+      "label": "door A-B"
+     },
+     {
+      "x": 4.0,
+      "y": 2.0,
+      "kind": "door",
+      "room": null,
+      "label": "door B-D"
+     },
+     {
+      "x": 3.434,
+      "y": 2.512,
+      "kind": "stop",
+      "room": "room D",
+      "label": "the mannequin in room D (the kitchen)",
+      "landmark": {
+       "id": 8,
+       "class": "mannequin",
+       "color": "",
+       "x": 2.989178785287646,
+       "y": 2.915063476061359,
+       "label": "the mannequin in room D (the kitchen)"
+      }
+     }
+    ],
+    "goal": {
+     "kind": "point",
+     "x": 3.434,
+     "y": 2.512,
+     "radius": 0.5,
+     "room": "room D"
+    },
+    "length_m": 6.24,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm at the mannequin in room D (the kitchen).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room D"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 2.0,
+       "y": -0.7
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 4.0,
+       "y": 2.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 3.434,
+       "y": 2.512
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c05": {
+   "status": "ok",
+   "reply": "I'm at the traffic cone in room A (the hallway).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.037,
+     0.034,
+     0.0
+    ],
+    [
+     3.5,
+     0.073,
+     0.068,
+     0.0
+    ],
+    [
+     4.0,
+     0.11,
+     0.102,
+     0.0
+    ],
+    [
+     4.5,
+     0.146,
+     0.136,
+     0.0
+    ],
+    [
+     5.0,
+     0.183,
+     0.17,
+     0.0
+    ],
+    [
+     5.5,
+     0.22,
+     0.204,
+     0.0
+    ],
+    [
+     6.0,
+     0.256,
+     0.238,
+     0.0
+    ],
+    [
+     6.5,
+     0.293,
+     0.272,
+     0.0
+    ],
+    [
+     7.0,
+     0.329,
+     0.307,
+     0.0
+    ],
+    [
+     7.5,
+     0.366,
+     0.341,
+     0.0
+    ],
+    [
+     8.0,
+     0.403,
+     0.375,
+     0.0
+    ],
+    [
+     8.5,
+     0.439,
+     0.409,
+     0.0
+    ],
+    [
+     9.0,
+     0.476,
+     0.443,
+     0.0
+    ],
+    [
+     9.5,
+     0.512,
+     0.477,
+     0.0
+    ],
+    [
+     10.0,
+     0.549,
+     0.511,
+     0.0
+    ],
+    [
+     10.5,
+     0.586,
+     0.545,
+     0.0
+    ],
+    [
+     11.0,
+     0.605,
+     0.563,
+     0.0
+    ],
+    [
+     11.5,
+     0.605,
+     0.563,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "llm",
+    "rooms": [
+     "room A"
+    ],
+    "avoid": [],
+    "summary": "stop at the traffic cone in room A (the hallway)",
+    "waypoints": [
+     {
+      "x": 0.605,
+      "y": 0.563,
+      "kind": "stop",
+      "room": "room A",
+      "label": "the traffic cone in room A (the hallway)",
+      "landmark": {
+       "id": 1,
+       "class": "traffic_cone",
+       "color": "",
+       "x": 1.3376686161872267,
+       "y": 1.244136875811954,
+       "label": "the traffic cone in room A (the hallway)"
+      }
+     }
+    ],
+    "goal": {
+     "kind": "point",
+     "x": 0.605,
+     "y": 0.563,
+     "radius": 0.5,
+     "room": "room A"
+    },
+    "length_m": 0.83,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm at the traffic cone in room A (the hallway).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room A"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 0.605,
+       "y": 0.563
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c06": {
+   "status": "ok",
+   "reply": "I'm at the fire extinguisher in room C (the living room).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     7.0,
+     -0.017,
+     0.047,
+     0.0
+    ],
+    [
+     7.5,
+     -0.033,
+     0.094,
+     0.0
+    ],
+    [
+     8.0,
+     -0.05,
+     0.142,
+     0.0
+    ],
+    [
+     8.5,
+     -0.066,
+     0.189,
+     0.0
+    ],
+    [
+     9.0,
+     -0.083,
+     0.236,
+     0.0
+    ],
+    [
+     9.5,
+     -0.099,
+     0.283,
+     0.0
+    ],
+    [
+     10.0,
+     -0.116,
+     0.33,
+     0.0
+    ],
+    [
+     10.5,
+     -0.132,
+     0.378,
+     0.0
+    ],
+    [
+     11.0,
+     -0.149,
+     0.425,
+     0.0
+    ],
+    [
+     11.5,
+     -0.165,
+     0.472,
+     0.0
+    ],
+    [
+     12.0,
+     -0.182,
+     0.519,
+     0.0
+    ],
+    [
+     12.5,
+     -0.198,
+     0.566,
+     0.0
+    ],
+    [
+     13.0,
+     -0.215,
+     0.614,
+     0.0
+    ],
+    [
+     13.5,
+     -0.231,
+     0.661,
+     0.0
+    ],
+    [
+     14.0,
+     -0.248,
+     0.708,
+     0.0
+    ],
+    [
+     14.5,
+     -0.264,
+     0.755,
+     0.0
+    ],
+    [
+     15.0,
+     -0.281,
+     0.802,
+     0.0
+    ],
+    [
+     15.5,
+     -0.297,
+     0.849,
+     0.0
+    ],
+    [
+     16.0,
+     -0.314,
+     0.897,
+     0.0
+    ],
+    [
+     16.5,
+     -0.33,
+     0.944,
+     0.0
+    ],
+    [
+     17.0,
+     -0.347,
+     0.991,
+     0.0
+    ],
+    [
+     17.5,
+     -0.363,
+     1.038,
+     0.0
+    ],
+    [
+     18.0,
+     -0.38,
+     1.085,
+     0.0
+    ],
+    [
+     18.5,
+     -0.396,
+     1.133,
+     0.0
+    ],
+    [
+     19.0,
+     -0.413,
+     1.18,
+     0.0
+    ],
+    [
+     19.5,
+     -0.429,
+     1.227,
+     0.0
+    ],
+    [
+     20.0,
+     -0.446,
+     1.274,
+     0.0
+    ],
+    [
+     20.5,
+     -0.462,
+     1.321,
+     0.0
+    ],
+    [
+     21.0,
+     -0.479,
+     1.369,
+     0.0
+    ],
+    [
+     21.5,
+     -0.496,
+     1.416,
+     0.0
+    ],
+    [
+     22.0,
+     -0.512,
+     1.463,
+     0.0
+    ],
+    [
+     22.5,
+     -0.529,
+     1.51,
+     0.0
+    ],
+    [
+     23.0,
+     -0.545,
+     1.557,
+     0.0
+    ],
+    [
+     23.5,
+     -0.562,
+     1.605,
+     0.0
+    ],
+    [
+     24.0,
+     -0.578,
+     1.652,
+     0.0
+    ],
+    [
+     24.5,
+     -0.595,
+     1.699,
+     0.0
+    ],
+    [
+     25.0,
+     -0.611,
+     1.746,
+     0.0
+    ],
+    [
+     25.5,
+     -0.628,
+     1.793,
+     0.0
+    ],
+    [
+     26.0,
+     -0.644,
+     1.841,
+     0.0
+    ],
+    [
+     26.5,
+     -0.661,
+     1.888,
+     0.0
+    ],
+    [
+     27.0,
+     -0.677,
+     1.935,
+     0.0
+    ],
+    [
+     27.5,
+     -0.694,
+     1.982,
+     0.0
+    ],
+    [
+     28.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     28.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.5,
+     -0.727,
+     2.042,
+     0.0
+    ],
+    [
+     30.0,
+     -0.754,
+     2.084,
+     0.0
+    ],
+    [
+     30.5,
+     -0.781,
+     2.126,
+     0.0
+    ],
+    [
+     31.0,
+     -0.808,
+     2.168,
+     0.0
+    ],
+    [
+     31.5,
+     -0.835,
+     2.21,
+     0.0
+    ],
+    [
+     32.0,
+     -0.862,
+     2.252,
+     0.0
+    ],
+    [
+     32.5,
+     -0.889,
+     2.294,
+     0.0
+    ],
+    [
+     33.0,
+     -0.916,
+     2.336,
+     0.0
+    ],
+    [
+     33.5,
+     -0.943,
+     2.378,
+     0.0
+    ],
+    [
+     34.0,
+     -0.97,
+     2.421,
+     0.0
+    ],
+    [
+     34.5,
+     -0.998,
+     2.463,
+     0.0
+    ],
+    [
+     35.0,
+     -1.025,
+     2.505,
+     0.0
+    ],
+    [
+     35.5,
+     -1.052,
+     2.547,
+     0.0
+    ],
+    [
+     36.0,
+     -1.075,
+     2.583,
+     0.0
+    ],
+    [
+     36.5,
+     -1.075,
+     2.583,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "llm",
+    "rooms": [
+     "room A",
+     "room C"
+    ],
+    "avoid": [],
+    "summary": "through door C-A; stop at the fire extinguisher in room C (the living room)",
+    "waypoints": [
+     {
+      "x": -0.7,
+      "y": 2.0,
+      "kind": "door",
+      "room": null,
+      "label": "door C-A"
+     },
+     {
+      "x": -1.075,
+      "y": 2.583,
+      "kind": "stop",
+      "room": "room C",
+      "label": "the fire extinguisher in room C (the living room)",
+      "landmark": {
+       "id": 6,
+       "class": "fire_extinguisher",
+       "color": "",
+       "x": -1.4002791044920524,
+       "y": 3.087728779386953,
+       "label": "the fire extinguisher in room C (the living room)"
+      }
+     }
+    ],
+    "goal": {
+     "kind": "point",
+     "x": -1.075,
+     "y": 2.583,
+     "radius": 0.5,
+     "room": "room C"
+    },
+    "length_m": 2.81,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm at the fire extinguisher in room C (the living room).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room C"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": -0.7,
+       "y": 2.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": -1.075,
+       "y": 2.583
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c07": {
+   "status": "ok",
+   "reply": "I'm at the toolbox in room D (the kitchen).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.024,
+     -0.008,
+     0.0
+    ],
+    [
+     2.0,
+     0.071,
+     -0.025,
+     0.0
+    ],
+    [
+     2.5,
+     0.118,
+     -0.041,
+     0.0
+    ],
+    [
+     3.0,
+     0.165,
+     -0.058,
+     0.0
+    ],
+    [
+     3.5,
+     0.212,
+     -0.074,
+     0.0
+    ],
+    [
+     4.0,
+     0.26,
+     -0.091,
+     0.0
+    ],
+    [
+     4.5,
+     0.307,
+     -0.107,
+     0.0
+    ],
+    [
+     5.0,
+     0.354,
+     -0.124,
+     0.0
+    ],
+    [
+     5.5,
+     0.401,
+     -0.14,
+     0.0
+    ],
+    [
+     6.0,
+     0.448,
+     -0.157,
+     0.0
+    ],
+    [
+     6.5,
+     0.496,
+     -0.173,
+     0.0
+    ],
+    [
+     7.0,
+     0.543,
+     -0.19,
+     0.0
+    ],
+    [
+     7.5,
+     0.59,
+     -0.206,
+     0.0
+    ],
+    [
+     8.0,
+     0.637,
+     -0.223,
+     0.0
+    ],
+    [
+     8.5,
+     0.684,
+     -0.24,
+     0.0
+    ],
+    [
+     9.0,
+     0.731,
+     -0.256,
+     0.0
+    ],
+    [
+     9.5,
+     0.779,
+     -0.273,
+     0.0
+    ],
+    [
+     10.0,
+     0.826,
+     -0.289,
+     0.0
+    ],
+    [
+     10.5,
+     0.873,
+     -0.306,
+     0.0
+    ],
+    [
+     11.0,
+     0.92,
+     -0.322,
+     0.0
+    ],
+    [
+     11.5,
+     0.967,
+     -0.339,
+     0.0
+    ],
+    [
+     12.0,
+     1.015,
+     -0.355,
+     0.0
+    ],
+    [
+     12.5,
+     1.062,
+     -0.372,
+     0.0
+    ],
+    [
+     13.0,
+     1.109,
+     -0.388,
+     0.0
+    ],
+    [
+     13.5,
+     1.156,
+     -0.405,
+     0.0
+    ],
+    [
+     14.0,
+     1.203,
+     -0.421,
+     0.0
+    ],
+    [
+     14.5,
+     1.251,
+     -0.438,
+     0.0
+    ],
+    [
+     15.0,
+     1.298,
+     -0.454,
+     0.0
+    ],
+    [
+     15.5,
+     1.345,
+     -0.471,
+     0.0
+    ],
+    [
+     16.0,
+     1.392,
+     -0.487,
+     0.0
+    ],
+    [
+     16.5,
+     1.439,
+     -0.504,
+     0.0
+    ],
+    [
+     17.0,
+     1.487,
+     -0.52,
+     0.0
+    ],
+    [
+     17.5,
+     1.534,
+     -0.537,
+     0.0
+    ],
+    [
+     18.0,
+     1.581,
+     -0.553,
+     0.0
+    ],
+    [
+     18.5,
+     1.628,
+     -0.57,
+     0.0
+    ],
+    [
+     19.0,
+     1.675,
+     -0.586,
+     0.0
+    ],
+    [
+     19.5,
+     1.723,
+     -0.603,
+     0.0
+    ],
+    [
+     20.0,
+     1.77,
+     -0.619,
+     0.0
+    ],
+    [
+     20.5,
+     1.817,
+     -0.636,
+     0.0
+    ],
+    [
+     21.0,
+     1.864,
+     -0.652,
+     0.0
+    ],
+    [
+     21.5,
+     1.911,
+     -0.669,
+     0.0
+    ],
+    [
+     22.0,
+     1.959,
+     -0.685,
+     0.0
+    ],
+    [
+     22.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     23.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     23.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     24.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     24.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     25.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     25.5,
+     2.024,
+     -0.692,
+     0.0
+    ],
+    [
+     26.0,
+     2.071,
+     -0.675,
+     0.0
+    ],
+    [
+     26.5,
+     2.118,
+     -0.659,
+     0.0
+    ],
+    [
+     27.0,
+     2.165,
+     -0.642,
+     0.0
+    ],
+    [
+     27.5,
+     2.212,
+     -0.626,
+     0.0
+    ],
+    [
+     28.0,
+     2.26,
+     -0.609,
+     0.0
+    ],
+    [
+     28.5,
+     2.307,
+     -0.593,
+     0.0
+    ],
+    [
+     29.0,
+     2.354,
+     -0.576,
+     0.0
+    ],
+    [
+     29.5,
+     2.401,
+     -0.56,
+     0.0
+    ],
+    [
+     30.0,
+     2.448,
+     -0.543,
+     0.0
+    ],
+    [
+     30.5,
+     2.496,
+     -0.527,
+     0.0
+    ],
+    [
+     31.0,
+     2.543,
+     -0.51,
+     0.0
+    ],
+    [
+     31.5,
+     2.59,
+     -0.494,
+     0.0
+    ],
+    [
+     32.0,
+     2.637,
+     -0.477,
+     0.0
+    ],
+    [
+     32.5,
+     2.684,
+     -0.46,
+     0.0
+    ],
+    [
+     33.0,
+     2.731,
+     -0.444,
+     0.0
+    ],
+    [
+     33.5,
+     2.779,
+     -0.427,
+     0.0
+    ],
+    [
+     34.0,
+     2.826,
+     -0.411,
+     0.0
+    ],
+    [
+     34.5,
+     2.873,
+     -0.394,
+     0.0
+    ],
+    [
+     35.0,
+     2.92,
+     -0.378,
+     0.0
+    ],
+    [
+     35.5,
+     2.967,
+     -0.361,
+     0.0
+    ],
+    [
+     36.0,
+     3.015,
+     -0.345,
+     0.0
+    ],
+    [
+     36.5,
+     3.062,
+     -0.328,
+     0.0
+    ],
+    [
+     37.0,
+     3.109,
+     -0.312,
+     0.0
+    ],
+    [
+     37.5,
+     3.156,
+     -0.295,
+     0.0
+    ],
+    [
+     38.0,
+     3.203,
+     -0.279,
+     0.0
+    ],
+    [
+     38.5,
+     3.251,
+     -0.262,
+     0.0
+    ],
+    [
+     39.0,
+     3.298,
+     -0.246,
+     0.0
+    ],
+    [
+     39.5,
+     3.345,
+     -0.229,
+     0.0
+    ],
+    [
+     40.0,
+     3.392,
+     -0.213,
+     0.0
+    ],
+    [
+     40.5,
+     3.439,
+     -0.196,
+     0.0
+    ],
+    [
+     41.0,
+     3.487,
+     -0.18,
+     0.0
+    ],
+    [
+     41.5,
+     3.534,
+     -0.163,
+     0.0
+    ],
+    [
+     42.0,
+     3.581,
+     -0.147,
+     0.0
+    ],
+    [
+     42.5,
+     3.628,
+     -0.13,
+     0.0
+    ],
+    [
+     43.0,
+     3.675,
+     -0.114,
+     0.0
+    ],
+    [
+     43.5,
+     3.723,
+     -0.097,
+     0.0
+    ],
+    [
+     44.0,
+     3.77,
+     -0.081,
+     0.0
+    ],
+    [
+     44.5,
+     3.817,
+     -0.064,
+     0.0
+    ],
+    [
+     45.0,
+     3.864,
+     -0.048,
+     0.0
+    ],
+    [
+     45.5,
+     3.911,
+     -0.031,
+     0.0
+    ],
+    [
+     46.0,
+     3.959,
+     -0.015,
+     0.0
+    ],
+    [
+     46.5,
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     47.0,
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     47.5,
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     48.0,
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     48.5,
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     49.0,
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     49.5,
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     50.0,
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     50.5,
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     51.0,
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     51.5,
+     4.0,
+     0.025,
+     0.0
+    ],
+    [
+     52.0,
+     4.0,
+     0.075,
+     0.0
+    ],
+    [
+     52.5,
+     4.0,
+     0.125,
+     0.0
+    ],
+    [
+     53.0,
+     4.0,
+     0.175,
+     0.0
+    ],
+    [
+     53.5,
+     4.0,
+     0.225,
+     0.0
+    ],
+    [
+     54.0,
+     4.0,
+     0.275,
+     0.0
+    ],
+    [
+     54.5,
+     4.0,
+     0.325,
+     0.0
+    ],
+    [
+     55.0,
+     4.0,
+     0.375,
+     0.0
+    ],
+    [
+     55.5,
+     4.0,
+     0.425,
+     0.0
+    ],
+    [
+     56.0,
+     4.0,
+     0.475,
+     0.0
+    ],
+    [
+     56.5,
+     4.0,
+     0.525,
+     0.0
+    ],
+    [
+     57.0,
+     4.0,
+     0.575,
+     0.0
+    ],
+    [
+     57.5,
+     4.0,
+     0.625,
+     0.0
+    ],
+    [
+     58.0,
+     4.0,
+     0.675,
+     0.0
+    ],
+    [
+     58.5,
+     4.0,
+     0.725,
+     0.0
+    ],
+    [
+     59.0,
+     4.0,
+     0.775,
+     0.0
+    ],
+    [
+     59.5,
+     4.0,
+     0.825,
+     0.0
+    ],
+    [
+     60.0,
+     4.0,
+     0.875,
+     0.0
+    ],
+    [
+     60.5,
+     4.0,
+     0.925,
+     0.0
+    ],
+    [
+     61.0,
+     4.0,
+     0.975,
+     0.0
+    ],
+    [
+     61.5,
+     4.0,
+     1.025,
+     0.0
+    ],
+    [
+     62.0,
+     4.0,
+     1.075,
+     0.0
+    ],
+    [
+     62.5,
+     4.0,
+     1.125,
+     0.0
+    ],
+    [
+     63.0,
+     4.0,
+     1.175,
+     0.0
+    ],
+    [
+     63.5,
+     4.0,
+     1.225,
+     0.0
+    ],
+    [
+     64.0,
+     4.0,
+     1.275,
+     0.0
+    ],
+    [
+     64.5,
+     4.0,
+     1.325,
+     0.0
+    ],
+    [
+     65.0,
+     4.0,
+     1.375,
+     0.0
+    ],
+    [
+     65.5,
+     4.0,
+     1.425,
+     0.0
+    ],
+    [
+     66.0,
+     4.0,
+     1.475,
+     0.0
+    ],
+    [
+     66.5,
+     4.0,
+     1.525,
+     0.0
+    ],
+    [
+     67.0,
+     4.0,
+     1.575,
+     0.0
+    ],
+    [
+     67.5,
+     4.0,
+     1.625,
+     0.0
+    ],
+    [
+     68.0,
+     4.0,
+     1.675,
+     0.0
+    ],
+    [
+     68.5,
+     4.0,
+     1.725,
+     0.0
+    ],
+    [
+     69.0,
+     4.0,
+     1.775,
+     0.0
+    ],
+    [
+     69.5,
+     4.0,
+     1.825,
+     0.0
+    ],
+    [
+     70.0,
+     4.0,
+     1.875,
+     0.0
+    ],
+    [
+     70.5,
+     4.0,
+     1.925,
+     0.0
+    ],
+    [
+     71.0,
+     4.0,
+     1.975,
+     0.0
+    ],
+    [
+     71.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     72.0,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     72.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     73.0,
+     3.988,
+     2.049,
+     0.0
+    ],
+    [
+     73.5,
+     3.976,
+     2.097,
+     0.0
+    ],
+    [
+     74.0,
+     3.964,
+     2.146,
+     0.0
+    ],
+    [
+     74.5,
+     3.952,
+     2.194,
+     0.0
+    ],
+    [
+     75.0,
+     3.94,
+     2.243,
+     0.0
+    ],
+    [
+     75.5,
+     3.928,
+     2.291,
+     0.0
+    ],
+    [
+     76.0,
+     3.916,
+     2.34,
+     0.0
+    ],
+    [
+     76.5,
+     3.904,
+     2.388,
+     0.0
+    ],
+    [
+     77.0,
+     3.892,
+     2.437,
+     0.0
+    ],
+    [
+     77.5,
+     3.88,
+     2.485,
+     0.0
+    ],
+    [
+     78.0,
+     3.868,
+     2.534,
+     0.0
+    ],
+    [
+     78.5,
+     3.856,
+     2.582,
+     0.0
+    ],
+    [
+     79.0,
+     3.844,
+     2.631,
+     0.0
+    ],
+    [
+     79.5,
+     3.832,
+     2.679,
+     0.0
+    ],
+    [
+     80.0,
+     3.82,
+     2.728,
+     0.0
+    ],
+    [
+     80.5,
+     3.808,
+     2.777,
+     0.0
+    ],
+    [
+     81.0,
+     3.796,
+     2.825,
+     0.0
+    ],
+    [
+     81.5,
+     3.784,
+     2.874,
+     0.0
+    ],
+    [
+     82.0,
+     3.772,
+     2.922,
+     0.0
+    ],
+    [
+     82.5,
+     3.76,
+     2.971,
+     0.0
+    ],
+    [
+     83.0,
+     3.747,
+     3.019,
+     0.0
+    ],
+    [
+     83.5,
+     3.735,
+     3.068,
+     0.0
+    ],
+    [
+     84.0,
+     3.723,
+     3.116,
+     0.0
+    ],
+    [
+     84.5,
+     3.711,
+     3.165,
+     0.0
+    ],
+    [
+     85.0,
+     3.699,
+     3.213,
+     0.0
+    ],
+    [
+     85.5,
+     3.687,
+     3.262,
+     0.0
+    ],
+    [
+     86.0,
+     3.675,
+     3.31,
+     0.0
+    ],
+    [
+     86.5,
+     3.663,
+     3.359,
+     0.0
+    ],
+    [
+     87.0,
+     3.651,
+     3.407,
+     0.0
+    ],
+    [
+     87.5,
+     3.639,
+     3.456,
+     0.0
+    ],
+    [
+     88.0,
+     3.627,
+     3.505,
+     0.0
+    ],
+    [
+     88.5,
+     3.615,
+     3.553,
+     0.0
+    ],
+    [
+     89.0,
+     3.603,
+     3.602,
+     0.0
+    ],
+    [
+     89.5,
+     3.591,
+     3.65,
+     0.0
+    ],
+    [
+     90.0,
+     3.579,
+     3.699,
+     0.0
+    ],
+    [
+     90.5,
+     3.567,
+     3.747,
+     0.0
+    ],
+    [
+     91.0,
+     3.555,
+     3.796,
+     0.0
+    ],
+    [
+     91.5,
+     3.543,
+     3.844,
+     0.0
+    ],
+    [
+     92.0,
+     3.531,
+     3.893,
+     0.0
+    ],
+    [
+     92.5,
+     3.519,
+     3.941,
+     0.0
+    ],
+    [
+     93.0,
+     3.507,
+     3.99,
+     0.0
+    ],
+    [
+     93.5,
+     3.495,
+     4.038,
+     0.0
+    ],
+    [
+     94.0,
+     3.483,
+     4.087,
+     0.0
+    ],
+    [
+     94.5,
+     3.471,
+     4.135,
+     0.0
+    ],
+    [
+     95.0,
+     3.459,
+     4.184,
+     0.0
+    ],
+    [
+     95.5,
+     3.447,
+     4.233,
+     0.0
+    ],
+    [
+     96.0,
+     3.435,
+     4.281,
+     0.0
+    ],
+    [
+     96.5,
+     3.423,
+     4.33,
+     0.0
+    ],
+    [
+     97.0,
+     3.422,
+     4.333,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "llm",
+    "rooms": [
+     "room A",
+     "room B",
+     "room D"
+    ],
+    "avoid": [],
+    "summary": "through door A-B; go past room B (the office); through door B-D; stop at the toolbox in room D (the kitchen)",
+    "waypoints": [
+     {
+      "x": 2.0,
+      "y": -0.7,
+      "kind": "door",
+      "room": null,
+      "label": "door A-B"
+     },
+     {
+      "x": 4.0,
+      "y": 0.0,
+      "kind": "pass",
+      "room": "room B",
+      "label": "room B (the office)"
+     },
+     {
+      "x": 4.0,
+      "y": 2.0,
+      "kind": "door",
+      "room": null,
+      "label": "door B-D"
+     },
+     {
+      "x": 3.422,
+      "y": 4.333,
+      "kind": "stop",
+      "room": "room D",
+      "label": "the toolbox in room D (the kitchen)",
+      "landmark": {
+       "id": 9,
+       "class": "toolbox",
+       "color": "",
+       "x": 3.1818520507950154,
+       "y": 5.303209321696424,
+       "label": "the toolbox in room D (the kitchen)"
+      }
+     }
+    ],
+    "goal": {
+     "kind": "point",
+     "x": 3.422,
+     "y": 4.333,
+     "radius": 0.5,
+     "room": "room D"
+    },
+    "length_m": 8.64,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm at the toolbox in room D (the kitchen).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room D"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 2.0,
+       "y": -0.7
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 4.0,
+       "y": 0.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 4.0,
+       "y": 2.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 3.422,
+       "y": 4.333
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c08": {
+   "status": "ok",
+   "reply": "I'm at the chair in room D (the kitchen).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     7.0,
+     -0.017,
+     0.047,
+     0.0
+    ],
+    [
+     7.5,
+     -0.033,
+     0.094,
+     0.0
+    ],
+    [
+     8.0,
+     -0.05,
+     0.142,
+     0.0
+    ],
+    [
+     8.5,
+     -0.066,
+     0.189,
+     0.0
+    ],
+    [
+     9.0,
+     -0.083,
+     0.236,
+     0.0
+    ],
+    [
+     9.5,
+     -0.099,
+     0.283,
+     0.0
+    ],
+    [
+     10.0,
+     -0.116,
+     0.33,
+     0.0
+    ],
+    [
+     10.5,
+     -0.132,
+     0.378,
+     0.0
+    ],
+    [
+     11.0,
+     -0.149,
+     0.425,
+     0.0
+    ],
+    [
+     11.5,
+     -0.165,
+     0.472,
+     0.0
+    ],
+    [
+     12.0,
+     -0.182,
+     0.519,
+     0.0
+    ],
+    [
+     12.5,
+     -0.198,
+     0.566,
+     0.0
+    ],
+    [
+     13.0,
+     -0.215,
+     0.614,
+     0.0
+    ],
+    [
+     13.5,
+     -0.231,
+     0.661,
+     0.0
+    ],
+    [
+     14.0,
+     -0.248,
+     0.708,
+     0.0
+    ],
+    [
+     14.5,
+     -0.264,
+     0.755,
+     0.0
+    ],
+    [
+     15.0,
+     -0.281,
+     0.802,
+     0.0
+    ],
+    [
+     15.5,
+     -0.297,
+     0.849,
+     0.0
+    ],
+    [
+     16.0,
+     -0.314,
+     0.897,
+     0.0
+    ],
+    [
+     16.5,
+     -0.33,
+     0.944,
+     0.0
+    ],
+    [
+     17.0,
+     -0.347,
+     0.991,
+     0.0
+    ],
+    [
+     17.5,
+     -0.363,
+     1.038,
+     0.0
+    ],
+    [
+     18.0,
+     -0.38,
+     1.085,
+     0.0
+    ],
+    [
+     18.5,
+     -0.396,
+     1.133,
+     0.0
+    ],
+    [
+     19.0,
+     -0.413,
+     1.18,
+     0.0
+    ],
+    [
+     19.5,
+     -0.429,
+     1.227,
+     0.0
+    ],
+    [
+     20.0,
+     -0.446,
+     1.274,
+     0.0
+    ],
+    [
+     20.5,
+     -0.462,
+     1.321,
+     0.0
+    ],
+    [
+     21.0,
+     -0.479,
+     1.369,
+     0.0
+    ],
+    [
+     21.5,
+     -0.496,
+     1.416,
+     0.0
+    ],
+    [
+     22.0,
+     -0.512,
+     1.463,
+     0.0
+    ],
+    [
+     22.5,
+     -0.529,
+     1.51,
+     0.0
+    ],
+    [
+     23.0,
+     -0.545,
+     1.557,
+     0.0
+    ],
+    [
+     23.5,
+     -0.562,
+     1.605,
+     0.0
+    ],
+    [
+     24.0,
+     -0.578,
+     1.652,
+     0.0
+    ],
+    [
+     24.5,
+     -0.595,
+     1.699,
+     0.0
+    ],
+    [
+     25.0,
+     -0.611,
+     1.746,
+     0.0
+    ],
+    [
+     25.5,
+     -0.628,
+     1.793,
+     0.0
+    ],
+    [
+     26.0,
+     -0.644,
+     1.841,
+     0.0
+    ],
+    [
+     26.5,
+     -0.661,
+     1.888,
+     0.0
+    ],
+    [
+     27.0,
+     -0.677,
+     1.935,
+     0.0
+    ],
+    [
+     27.5,
+     -0.694,
+     1.982,
+     0.0
+    ],
+    [
+     28.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     28.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     30.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     30.5,
+     -0.692,
+     2.024,
+     0.0
+    ],
+    [
+     31.0,
+     -0.675,
+     2.071,
+     0.0
+    ],
+    [
+     31.5,
+     -0.659,
+     2.118,
+     0.0
+    ],
+    [
+     32.0,
+     -0.642,
+     2.165,
+     0.0
+    ],
+    [
+     32.5,
+     -0.626,
+     2.212,
+     0.0
+    ],
+    [
+     33.0,
+     -0.609,
+     2.26,
+     0.0
+    ],
+    [
+     33.5,
+     -0.593,
+     2.307,
+     0.0
+    ],
+    [
+     34.0,
+     -0.576,
+     2.354,
+     0.0
+    ],
+    [
+     34.5,
+     -0.56,
+     2.401,
+     0.0
+    ],
+    [
+     35.0,
+     -0.543,
+     2.448,
+     0.0
+    ],
+    [
+     35.5,
+     -0.527,
+     2.496,
+     0.0
+    ],
+    [
+     36.0,
+     -0.51,
+     2.543,
+     0.0
+    ],
+    [
+     36.5,
+     -0.494,
+     2.59,
+     0.0
+    ],
+    [
+     37.0,
+     -0.477,
+     2.637,
+     0.0
+    ],
+    [
+     37.5,
+     -0.46,
+     2.684,
+     0.0
+    ],
+    [
+     38.0,
+     -0.444,
+     2.731,
+     0.0
+    ],
+    [
+     38.5,
+     -0.427,
+     2.779,
+     0.0
+    ],
+    [
+     39.0,
+     -0.411,
+     2.826,
+     0.0
+    ],
+    [
+     39.5,
+     -0.394,
+     2.873,
+     0.0
+    ],
+    [
+     40.0,
+     -0.378,
+     2.92,
+     0.0
+    ],
+    [
+     40.5,
+     -0.361,
+     2.967,
+     0.0
+    ],
+    [
+     41.0,
+     -0.345,
+     3.015,
+     0.0
+    ],
+    [
+     41.5,
+     -0.328,
+     3.062,
+     0.0
+    ],
+    [
+     42.0,
+     -0.312,
+     3.109,
+     0.0
+    ],
+    [
+     42.5,
+     -0.295,
+     3.156,
+     0.0
+    ],
+    [
+     43.0,
+     -0.279,
+     3.203,
+     0.0
+    ],
+    [
+     43.5,
+     -0.262,
+     3.251,
+     0.0
+    ],
+    [
+     44.0,
+     -0.246,
+     3.298,
+     0.0
+    ],
+    [
+     44.5,
+     -0.229,
+     3.345,
+     0.0
+    ],
+    [
+     45.0,
+     -0.213,
+     3.392,
+     0.0
+    ],
+    [
+     45.5,
+     -0.196,
+     3.439,
+     0.0
+    ],
+    [
+     46.0,
+     -0.18,
+     3.487,
+     0.0
+    ],
+    [
+     46.5,
+     -0.163,
+     3.534,
+     0.0
+    ],
+    [
+     47.0,
+     -0.147,
+     3.581,
+     0.0
+    ],
+    [
+     47.5,
+     -0.13,
+     3.628,
+     0.0
+    ],
+    [
+     48.0,
+     -0.114,
+     3.675,
+     0.0
+    ],
+    [
+     48.5,
+     -0.097,
+     3.723,
+     0.0
+    ],
+    [
+     49.0,
+     -0.081,
+     3.77,
+     0.0
+    ],
+    [
+     49.5,
+     -0.064,
+     3.817,
+     0.0
+    ],
+    [
+     50.0,
+     -0.048,
+     3.864,
+     0.0
+    ],
+    [
+     50.5,
+     -0.031,
+     3.911,
+     0.0
+    ],
+    [
+     51.0,
+     -0.015,
+     3.959,
+     0.0
+    ],
+    [
+     51.5,
+     0.0,
+     4.0,
+     0.0
+    ],
+    [
+     52.0,
+     0.0,
+     4.0,
+     0.0
+    ],
+    [
+     52.5,
+     0.0,
+     4.0,
+     0.0
+    ],
+    [
+     53.0,
+     0.0,
+     4.0,
+     0.0
+    ],
+    [
+     53.5,
+     0.0,
+     4.0,
+     0.0
+    ],
+    [
+     54.0,
+     0.0,
+     4.0,
+     0.0
+    ],
+    [
+     54.5,
+     0.0,
+     4.0,
+     0.0
+    ],
+    [
+     55.0,
+     0.0,
+     4.0,
+     0.0
+    ],
+    [
+     55.5,
+     0.0,
+     4.0,
+     0.0
+    ],
+    [
+     56.0,
+     0.0,
+     4.0,
+     0.0
+    ],
+    [
+     56.5,
+     0.05,
+     4.005,
+     0.0
+    ],
+    [
+     57.0,
+     0.1,
+     4.01,
+     0.0
+    ],
+    [
+     57.5,
+     0.149,
+     4.015,
+     0.0
+    ],
+    [
+     58.0,
+     0.199,
+     4.02,
+     0.0
+    ],
+    [
+     58.5,
+     0.249,
+     4.025,
+     0.0
+    ],
+    [
+     59.0,
+     0.299,
+     4.03,
+     0.0
+    ],
+    [
+     59.5,
+     0.348,
+     4.035,
+     0.0
+    ],
+    [
+     60.0,
+     0.398,
+     4.04,
+     0.0
+    ],
+    [
+     60.5,
+     0.448,
+     4.045,
+     0.0
+    ],
+    [
+     61.0,
+     0.498,
+     4.05,
+     0.0
+    ],
+    [
+     61.5,
+     0.547,
+     4.055,
+     0.0
+    ],
+    [
+     62.0,
+     0.597,
+     4.06,
+     0.0
+    ],
+    [
+     62.5,
+     0.647,
+     4.065,
+     0.0
+    ],
+    [
+     63.0,
+     0.697,
+     4.07,
+     0.0
+    ],
+    [
+     63.5,
+     0.746,
+     4.075,
+     0.0
+    ],
+    [
+     64.0,
+     0.796,
+     4.08,
+     0.0
+    ],
+    [
+     64.5,
+     0.846,
+     4.085,
+     0.0
+    ],
+    [
+     65.0,
+     0.896,
+     4.09,
+     0.0
+    ],
+    [
+     65.5,
+     0.945,
+     4.095,
+     0.0
+    ],
+    [
+     66.0,
+     0.995,
+     4.1,
+     0.0
+    ],
+    [
+     66.5,
+     1.045,
+     4.104,
+     0.0
+    ],
+    [
+     67.0,
+     1.095,
+     4.109,
+     0.0
+    ],
+    [
+     67.5,
+     1.144,
+     4.114,
+     0.0
+    ],
+    [
+     68.0,
+     1.194,
+     4.119,
+     0.0
+    ],
+    [
+     68.5,
+     1.244,
+     4.124,
+     0.0
+    ],
+    [
+     69.0,
+     1.294,
+     4.129,
+     0.0
+    ],
+    [
+     69.5,
+     1.343,
+     4.134,
+     0.0
+    ],
+    [
+     70.0,
+     1.393,
+     4.139,
+     0.0
+    ],
+    [
+     70.5,
+     1.443,
+     4.144,
+     0.0
+    ],
+    [
+     71.0,
+     1.493,
+     4.149,
+     0.0
+    ],
+    [
+     71.5,
+     1.542,
+     4.154,
+     0.0
+    ],
+    [
+     72.0,
+     1.592,
+     4.159,
+     0.0
+    ],
+    [
+     72.5,
+     1.642,
+     4.164,
+     0.0
+    ],
+    [
+     73.0,
+     1.692,
+     4.169,
+     0.0
+    ],
+    [
+     73.5,
+     1.741,
+     4.174,
+     0.0
+    ],
+    [
+     74.0,
+     1.791,
+     4.179,
+     0.0
+    ],
+    [
+     74.5,
+     1.841,
+     4.184,
+     0.0
+    ],
+    [
+     75.0,
+     1.891,
+     4.189,
+     0.0
+    ],
+    [
+     75.5,
+     1.94,
+     4.194,
+     0.0
+    ],
+    [
+     76.0,
+     1.99,
+     4.199,
+     0.0
+    ],
+    [
+     76.5,
+     2.0,
+     4.2,
+     0.0
+    ],
+    [
+     77.0,
+     2.0,
+     4.2,
+     0.0
+    ],
+    [
+     77.5,
+     2.0,
+     4.2,
+     0.0
+    ],
+    [
+     78.0,
+     2.05,
+     4.194,
+     0.0
+    ],
+    [
+     78.5,
+     2.099,
+     4.187,
+     0.0
+    ],
+    [
+     79.0,
+     2.149,
+     4.181,
+     0.0
+    ],
+    [
+     79.5,
+     2.198,
+     4.174,
+     0.0
+    ],
+    [
+     80.0,
+     2.248,
+     4.168,
+     0.0
+    ],
+    [
+     80.5,
+     2.297,
+     4.161,
+     0.0
+    ],
+    [
+     81.0,
+     2.347,
+     4.155,
+     0.0
+    ],
+    [
+     81.5,
+     2.397,
+     4.148,
+     0.0
+    ],
+    [
+     82.0,
+     2.446,
+     4.142,
+     0.0
+    ],
+    [
+     82.5,
+     2.496,
+     4.135,
+     0.0
+    ],
+    [
+     83.0,
+     2.545,
+     4.129,
+     0.0
+    ],
+    [
+     83.5,
+     2.595,
+     4.123,
+     0.0
+    ],
+    [
+     84.0,
+     2.645,
+     4.116,
+     0.0
+    ],
+    [
+     84.5,
+     2.694,
+     4.11,
+     0.0
+    ],
+    [
+     85.0,
+     2.744,
+     4.103,
+     0.0
+    ],
+    [
+     85.5,
+     2.793,
+     4.097,
+     0.0
+    ],
+    [
+     86.0,
+     2.843,
+     4.09,
+     0.0
+    ],
+    [
+     86.5,
+     2.892,
+     4.084,
+     0.0
+    ],
+    [
+     87.0,
+     2.942,
+     4.077,
+     0.0
+    ],
+    [
+     87.5,
+     2.992,
+     4.071,
+     0.0
+    ],
+    [
+     88.0,
+     3.041,
+     4.064,
+     0.0
+    ],
+    [
+     88.5,
+     3.091,
+     4.058,
+     0.0
+    ],
+    [
+     89.0,
+     3.14,
+     4.052,
+     0.0
+    ],
+    [
+     89.5,
+     3.19,
+     4.045,
+     0.0
+    ],
+    [
+     90.0,
+     3.229,
+     4.04,
+     0.0
+    ],
+    [
+     90.5,
+     3.229,
+     4.04,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "llm",
+    "rooms": [
+     "room A",
+     "room C",
+     "room D"
+    ],
+    "avoid": [],
+    "summary": "through door C-A; go past room C (the living room); through door D-C; stop at the chair in room D (the kitchen)",
+    "waypoints": [
+     {
+      "x": -0.7,
+      "y": 2.0,
+      "kind": "door",
+      "room": null,
+      "label": "door C-A"
+     },
+     {
+      "x": 0.0,
+      "y": 4.0,
+      "kind": "pass",
+      "room": "room C",
+      "label": "room C (the living room)"
+     },
+     {
+      "x": 2.0,
+      "y": 4.2,
+      "kind": "door",
+      "room": null,
+      "label": "door D-C"
+     },
+     {
+      "x": 3.229,
+      "y": 4.04,
+      "kind": "stop",
+      "room": "room D",
+      "label": "the chair in room D (the kitchen)",
+      "landmark": {
+       "id": 11,
+       "class": "chair",
+       "color": "",
+       "x": 4.220738676817868,
+       "y": 3.911529749823243,
+       "label": "the chair in room D (the kitchen)"
+      }
+     }
+    ],
+    "goal": {
+     "kind": "point",
+     "x": 3.229,
+     "y": 4.04,
+     "radius": 0.5,
+     "room": "room D"
+    },
+    "length_m": 7.49,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm at the chair in room D (the kitchen).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room D"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": -0.7,
+       "y": 2.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 0.0,
+       "y": 4.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 2.0,
+       "y": 4.2
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 3.229,
+       "y": 4.04
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c09": {
+   "status": "ok",
+   "reply": "I'm in room D (the kitchen). On the way I went past the yellow box in room C (the living room).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     7.0,
+     -0.017,
+     0.047,
+     0.0
+    ],
+    [
+     7.5,
+     -0.033,
+     0.094,
+     0.0
+    ],
+    [
+     8.0,
+     -0.05,
+     0.142,
+     0.0
+    ],
+    [
+     8.5,
+     -0.066,
+     0.189,
+     0.0
+    ],
+    [
+     9.0,
+     -0.083,
+     0.236,
+     0.0
+    ],
+    [
+     9.5,
+     -0.099,
+     0.283,
+     0.0
+    ],
+    [
+     10.0,
+     -0.116,
+     0.33,
+     0.0
+    ],
+    [
+     10.5,
+     -0.132,
+     0.378,
+     0.0
+    ],
+    [
+     11.0,
+     -0.149,
+     0.425,
+     0.0
+    ],
+    [
+     11.5,
+     -0.165,
+     0.472,
+     0.0
+    ],
+    [
+     12.0,
+     -0.182,
+     0.519,
+     0.0
+    ],
+    [
+     12.5,
+     -0.198,
+     0.566,
+     0.0
+    ],
+    [
+     13.0,
+     -0.215,
+     0.614,
+     0.0
+    ],
+    [
+     13.5,
+     -0.231,
+     0.661,
+     0.0
+    ],
+    [
+     14.0,
+     -0.248,
+     0.708,
+     0.0
+    ],
+    [
+     14.5,
+     -0.264,
+     0.755,
+     0.0
+    ],
+    [
+     15.0,
+     -0.281,
+     0.802,
+     0.0
+    ],
+    [
+     15.5,
+     -0.297,
+     0.849,
+     0.0
+    ],
+    [
+     16.0,
+     -0.314,
+     0.897,
+     0.0
+    ],
+    [
+     16.5,
+     -0.33,
+     0.944,
+     0.0
+    ],
+    [
+     17.0,
+     -0.347,
+     0.991,
+     0.0
+    ],
+    [
+     17.5,
+     -0.363,
+     1.038,
+     0.0
+    ],
+    [
+     18.0,
+     -0.38,
+     1.085,
+     0.0
+    ],
+    [
+     18.5,
+     -0.396,
+     1.133,
+     0.0
+    ],
+    [
+     19.0,
+     -0.413,
+     1.18,
+     0.0
+    ],
+    [
+     19.5,
+     -0.429,
+     1.227,
+     0.0
+    ],
+    [
+     20.0,
+     -0.446,
+     1.274,
+     0.0
+    ],
+    [
+     20.5,
+     -0.462,
+     1.321,
+     0.0
+    ],
+    [
+     21.0,
+     -0.479,
+     1.369,
+     0.0
+    ],
+    [
+     21.5,
+     -0.496,
+     1.416,
+     0.0
+    ],
+    [
+     22.0,
+     -0.512,
+     1.463,
+     0.0
+    ],
+    [
+     22.5,
+     -0.529,
+     1.51,
+     0.0
+    ],
+    [
+     23.0,
+     -0.545,
+     1.557,
+     0.0
+    ],
+    [
+     23.5,
+     -0.562,
+     1.605,
+     0.0
+    ],
+    [
+     24.0,
+     -0.578,
+     1.652,
+     0.0
+    ],
+    [
+     24.5,
+     -0.595,
+     1.699,
+     0.0
+    ],
+    [
+     25.0,
+     -0.611,
+     1.746,
+     0.0
+    ],
+    [
+     25.5,
+     -0.628,
+     1.793,
+     0.0
+    ],
+    [
+     26.0,
+     -0.644,
+     1.841,
+     0.0
+    ],
+    [
+     26.5,
+     -0.661,
+     1.888,
+     0.0
+    ],
+    [
+     27.0,
+     -0.677,
+     1.935,
+     0.0
+    ],
+    [
+     27.5,
+     -0.694,
+     1.982,
+     0.0
+    ],
+    [
+     28.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     28.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     30.0,
+     -0.698,
+     2.05,
+     0.0
+    ],
+    [
+     30.5,
+     -0.696,
+     2.1,
+     0.0
+    ],
+    [
+     31.0,
+     -0.694,
+     2.15,
+     0.0
+    ],
+    [
+     31.5,
+     -0.692,
+     2.2,
+     0.0
+    ],
+    [
+     32.0,
+     -0.69,
+     2.25,
+     0.0
+    ],
+    [
+     32.5,
+     -0.688,
+     2.3,
+     0.0
+    ],
+    [
+     33.0,
+     -0.686,
+     2.35,
+     0.0
+    ],
+    [
+     33.5,
+     -0.684,
+     2.4,
+     0.0
+    ],
+    [
+     34.0,
+     -0.682,
+     2.45,
+     0.0
+    ],
+    [
+     34.5,
+     -0.68,
+     2.5,
+     0.0
+    ],
+    [
+     35.0,
+     -0.678,
+     2.55,
+     0.0
+    ],
+    [
+     35.5,
+     -0.676,
+     2.6,
+     0.0
+    ],
+    [
+     36.0,
+     -0.674,
+     2.649,
+     0.0
+    ],
+    [
+     36.5,
+     -0.672,
+     2.699,
+     0.0
+    ],
+    [
+     37.0,
+     -0.67,
+     2.749,
+     0.0
+    ],
+    [
+     37.5,
+     -0.668,
+     2.799,
+     0.0
+    ],
+    [
+     38.0,
+     -0.666,
+     2.849,
+     0.0
+    ],
+    [
+     38.5,
+     -0.664,
+     2.899,
+     0.0
+    ],
+    [
+     39.0,
+     -0.662,
+     2.949,
+     0.0
+    ],
+    [
+     39.5,
+     -0.66,
+     2.999,
+     0.0
+    ],
+    [
+     40.0,
+     -0.658,
+     3.049,
+     0.0
+    ],
+    [
+     40.5,
+     -0.656,
+     3.099,
+     0.0
+    ],
+    [
+     41.0,
+     -0.654,
+     3.149,
+     0.0
+    ],
+    [
+     41.5,
+     -0.652,
+     3.199,
+     0.0
+    ],
+    [
+     42.0,
+     -0.65,
+     3.249,
+     0.0
+    ],
+    [
+     42.5,
+     -0.648,
+     3.299,
+     0.0
+    ],
+    [
+     43.0,
+     -0.646,
+     3.349,
+     0.0
+    ],
+    [
+     43.5,
+     -0.644,
+     3.399,
+     0.0
+    ],
+    [
+     44.0,
+     -0.642,
+     3.449,
+     0.0
+    ],
+    [
+     44.5,
+     -0.64,
+     3.499,
+     0.0
+    ],
+    [
+     45.0,
+     -0.638,
+     3.549,
+     0.0
+    ],
+    [
+     45.5,
+     -0.636,
+     3.599,
+     0.0
+    ],
+    [
+     46.0,
+     -0.634,
+     3.649,
+     0.0
+    ],
+    [
+     46.5,
+     -0.632,
+     3.699,
+     0.0
+    ],
+    [
+     47.0,
+     -0.63,
+     3.749,
+     0.0
+    ],
+    [
+     47.5,
+     -0.628,
+     3.799,
+     0.0
+    ],
+    [
+     48.0,
+     -0.626,
+     3.849,
+     0.0
+    ],
+    [
+     48.5,
+     -0.624,
+     3.898,
+     0.0
+    ],
+    [
+     49.0,
+     -0.622,
+     3.948,
+     0.0
+    ],
+    [
+     49.5,
+     -0.62,
+     3.998,
+     0.0
+    ],
+    [
+     50.0,
+     -0.618,
+     4.048,
+     0.0
+    ],
+    [
+     50.5,
+     -0.616,
+     4.098,
+     0.0
+    ],
+    [
+     51.0,
+     -0.614,
+     4.148,
+     0.0
+    ],
+    [
+     51.5,
+     -0.612,
+     4.198,
+     0.0
+    ],
+    [
+     52.0,
+     -0.61,
+     4.248,
+     0.0
+    ],
+    [
+     52.5,
+     -0.608,
+     4.298,
+     0.0
+    ],
+    [
+     53.0,
+     -0.606,
+     4.348,
+     0.0
+    ],
+    [
+     53.5,
+     -0.606,
+     4.359,
+     0.0
+    ],
+    [
+     54.0,
+     -0.606,
+     4.359,
+     0.0
+    ],
+    [
+     54.5,
+     -0.606,
+     4.359,
+     0.0
+    ],
+    [
+     55.0,
+     -0.606,
+     4.359,
+     0.0
+    ],
+    [
+     55.5,
+     -0.606,
+     4.359,
+     0.0
+    ],
+    [
+     56.0,
+     -0.606,
+     4.359,
+     0.0
+    ],
+    [
+     56.5,
+     -0.606,
+     4.359,
+     0.0
+    ],
+    [
+     57.0,
+     -0.606,
+     4.359,
+     0.0
+    ],
+    [
+     57.5,
+     -0.606,
+     4.359,
+     0.0
+    ],
+    [
+     58.0,
+     -0.606,
+     4.359,
+     0.0
+    ],
+    [
+     58.5,
+     -0.606,
+     4.359,
+     0.0
+    ],
+    [
+     59.0,
+     -0.606,
+     4.359,
+     0.0
+    ],
+    [
+     59.5,
+     -0.556,
+     4.356,
+     0.0
+    ],
+    [
+     60.0,
+     -0.506,
+     4.353,
+     0.0
+    ],
+    [
+     60.5,
+     -0.456,
+     4.35,
+     0.0
+    ],
+    [
+     61.0,
+     -0.406,
+     4.347,
+     0.0
+    ],
+    [
+     61.5,
+     -0.356,
+     4.344,
+     0.0
+    ],
+    [
+     62.0,
+     -0.307,
+     4.341,
+     0.0
+    ],
+    [
+     62.5,
+     -0.257,
+     4.338,
+     0.0
+    ],
+    [
+     63.0,
+     -0.207,
+     4.335,
+     0.0
+    ],
+    [
+     63.5,
+     -0.157,
+     4.332,
+     0.0
+    ],
+    [
+     64.0,
+     -0.107,
+     4.329,
+     0.0
+    ],
+    [
+     64.5,
+     -0.057,
+     4.326,
+     0.0
+    ],
+    [
+     65.0,
+     -0.007,
+     4.322,
+     0.0
+    ],
+    [
+     65.5,
+     0.043,
+     4.319,
+     0.0
+    ],
+    [
+     66.0,
+     0.093,
+     4.316,
+     0.0
+    ],
+    [
+     66.5,
+     0.143,
+     4.313,
+     0.0
+    ],
+    [
+     67.0,
+     0.193,
+     4.31,
+     0.0
+    ],
+    [
+     67.5,
+     0.242,
+     4.307,
+     0.0
+    ],
+    [
+     68.0,
+     0.292,
+     4.304,
+     0.0
+    ],
+    [
+     68.5,
+     0.342,
+     4.301,
+     0.0
+    ],
+    [
+     69.0,
+     0.392,
+     4.298,
+     0.0
+    ],
+    [
+     69.5,
+     0.442,
+     4.295,
+     0.0
+    ],
+    [
+     70.0,
+     0.492,
+     4.292,
+     0.0
+    ],
+    [
+     70.5,
+     0.542,
+     4.289,
+     0.0
+    ],
+    [
+     71.0,
+     0.592,
+     4.286,
+     0.0
+    ],
+    [
+     71.5,
+     0.642,
+     4.283,
+     0.0
+    ],
+    [
+     72.0,
+     0.692,
+     4.28,
+     0.0
+    ],
+    [
+     72.5,
+     0.741,
+     4.277,
+     0.0
+    ],
+    [
+     73.0,
+     0.791,
+     4.274,
+     0.0
+    ],
+    [
+     73.5,
+     0.841,
+     4.271,
+     0.0
+    ],
+    [
+     74.0,
+     0.891,
+     4.268,
+     0.0
+    ],
+    [
+     74.5,
+     0.941,
+     4.265,
+     0.0
+    ],
+    [
+     75.0,
+     0.991,
+     4.262,
+     0.0
+    ],
+    [
+     75.5,
+     1.041,
+     4.259,
+     0.0
+    ],
+    [
+     76.0,
+     1.091,
+     4.255,
+     0.0
+    ],
+    [
+     76.5,
+     1.141,
+     4.252,
+     0.0
+    ],
+    [
+     77.0,
+     1.191,
+     4.249,
+     0.0
+    ],
+    [
+     77.5,
+     1.241,
+     4.246,
+     0.0
+    ],
+    [
+     78.0,
+     1.29,
+     4.243,
+     0.0
+    ],
+    [
+     78.5,
+     1.34,
+     4.24,
+     0.0
+    ],
+    [
+     79.0,
+     1.39,
+     4.237,
+     0.0
+    ],
+    [
+     79.5,
+     1.44,
+     4.234,
+     0.0
+    ],
+    [
+     80.0,
+     1.49,
+     4.231,
+     0.0
+    ],
+    [
+     80.5,
+     1.54,
+     4.228,
+     0.0
+    ],
+    [
+     81.0,
+     1.59,
+     4.225,
+     0.0
+    ],
+    [
+     81.5,
+     1.64,
+     4.222,
+     0.0
+    ],
+    [
+     82.0,
+     1.69,
+     4.219,
+     0.0
+    ],
+    [
+     82.5,
+     1.74,
+     4.216,
+     0.0
+    ],
+    [
+     83.0,
+     1.79,
+     4.213,
+     0.0
+    ],
+    [
+     83.5,
+     1.839,
+     4.21,
+     0.0
+    ],
+    [
+     84.0,
+     1.889,
+     4.207,
+     0.0
+    ],
+    [
+     84.5,
+     1.939,
+     4.204,
+     0.0
+    ],
+    [
+     85.0,
+     1.989,
+     4.201,
+     0.0
+    ],
+    [
+     85.5,
+     2.0,
+     4.2,
+     0.0
+    ],
+    [
+     86.0,
+     2.025,
+     4.199,
+     0.0
+    ],
+    [
+     86.5,
+     2.075,
+     4.198,
+     0.0
+    ],
+    [
+     87.0,
+     2.125,
+     4.196,
+     0.0
+    ],
+    [
+     87.5,
+     2.175,
+     4.195,
+     0.0
+    ],
+    [
+     88.0,
+     2.225,
+     4.194,
+     0.0
+    ],
+    [
+     88.5,
+     2.275,
+     4.192,
+     0.0
+    ],
+    [
+     89.0,
+     2.325,
+     4.191,
+     0.0
+    ],
+    [
+     89.5,
+     2.375,
+     4.189,
+     0.0
+    ],
+    [
+     90.0,
+     2.425,
+     4.188,
+     0.0
+    ],
+    [
+     90.5,
+     2.475,
+     4.186,
+     0.0
+    ],
+    [
+     91.0,
+     2.525,
+     4.185,
+     0.0
+    ],
+    [
+     91.5,
+     2.575,
+     4.183,
+     0.0
+    ],
+    [
+     92.0,
+     2.625,
+     4.182,
+     0.0
+    ],
+    [
+     92.5,
+     2.675,
+     4.181,
+     0.0
+    ],
+    [
+     93.0,
+     2.725,
+     4.179,
+     0.0
+    ],
+    [
+     93.5,
+     2.775,
+     4.178,
+     0.0
+    ],
+    [
+     94.0,
+     2.825,
+     4.176,
+     0.0
+    ],
+    [
+     94.5,
+     2.875,
+     4.175,
+     0.0
+    ],
+    [
+     95.0,
+     2.925,
+     4.173,
+     0.0
+    ],
+    [
+     95.5,
+     2.975,
+     4.172,
+     0.0
+    ],
+    [
+     96.0,
+     3.025,
+     4.171,
+     0.0
+    ],
+    [
+     96.5,
+     3.075,
+     4.169,
+     0.0
+    ],
+    [
+     97.0,
+     3.125,
+     4.168,
+     0.0
+    ],
+    [
+     97.5,
+     3.175,
+     4.166,
+     0.0
+    ],
+    [
+     98.0,
+     3.224,
+     4.165,
+     0.0
+    ],
+    [
+     98.5,
+     3.274,
+     4.163,
+     0.0
+    ],
+    [
+     99.0,
+     3.324,
+     4.162,
+     0.0
+    ],
+    [
+     99.5,
+     3.374,
+     4.161,
+     0.0
+    ],
+    [
+     100.0,
+     3.424,
+     4.159,
+     0.0
+    ],
+    [
+     100.5,
+     3.474,
+     4.158,
+     0.0
+    ],
+    [
+     101.0,
+     3.524,
+     4.156,
+     0.0
+    ],
+    [
+     101.5,
+     3.574,
+     4.155,
+     0.0
+    ],
+    [
+     102.0,
+     3.624,
+     4.153,
+     0.0
+    ],
+    [
+     102.5,
+     3.674,
+     4.152,
+     0.0
+    ],
+    [
+     103.0,
+     3.724,
+     4.15,
+     0.0
+    ],
+    [
+     103.5,
+     3.74,
+     4.15,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "llm",
+    "rooms": [
+     "room A",
+     "room C",
+     "room D"
+    ],
+    "avoid": [],
+    "summary": "through door C-A; go past the yellow box in room C (the living room); through door D-C; into room D (the kitchen)",
+    "waypoints": [
+     {
+      "x": -0.7,
+      "y": 2.0,
+      "kind": "door",
+      "room": null,
+      "label": "door C-A"
+     },
+     {
+      "x": -0.606,
+      "y": 4.359,
+      "kind": "pass",
+      "room": "room C",
+      "label": "the yellow box in room C (the living room)",
+      "landmark": {
+       "id": 5,
+       "class": "box",
+       "color": "yellow",
+       "x": -1.313346719351827,
+       "y": 5.065826870423307,
+       "label": "the yellow box in room C (the living room)"
+      }
+     },
+     {
+      "x": 2.0,
+      "y": 4.2,
+      "kind": "door",
+      "room": null,
+      "label": "door D-C"
+     },
+     {
+      "x": 3.74,
+      "y": 4.15,
+      "kind": "enter",
+      "room": "room D",
+      "label": "room D (the kitchen)"
+     }
+    ],
+    "goal": {
+     "kind": "room",
+     "room": "room D"
+    },
+    "length_m": 8.83,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm in room D (the kitchen). On the way I went past the yellow box in room C (the living room).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room D"
+     },
+     {
+      "type": "passed",
+      "x": -1.313346719351827,
+      "y": 5.065826870423307
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": -0.7,
+       "y": 2.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": -0.606,
+       "y": 4.359
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 2.0,
+       "y": 4.2
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 3.74,
+       "y": 4.15
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c10": {
+   "status": "ok",
+   "reply": "I'm at the toolbox in room D (the kitchen).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     7.0,
+     -0.017,
+     0.047,
+     0.0
+    ],
+    [
+     7.5,
+     -0.033,
+     0.094,
+     0.0
+    ],
+    [
+     8.0,
+     -0.05,
+     0.142,
+     0.0
+    ],
+    [
+     8.5,
+     -0.066,
+     0.189,
+     0.0
+    ],
+    [
+     9.0,
+     -0.083,
+     0.236,
+     0.0
+    ],
+    [
+     9.5,
+     -0.099,
+     0.283,
+     0.0
+    ],
+    [
+     10.0,
+     -0.116,
+     0.33,
+     0.0
+    ],
+    [
+     10.5,
+     -0.132,
+     0.378,
+     0.0
+    ],
+    [
+     11.0,
+     -0.149,
+     0.425,
+     0.0
+    ],
+    [
+     11.5,
+     -0.165,
+     0.472,
+     0.0
+    ],
+    [
+     12.0,
+     -0.182,
+     0.519,
+     0.0
+    ],
+    [
+     12.5,
+     -0.198,
+     0.566,
+     0.0
+    ],
+    [
+     13.0,
+     -0.215,
+     0.614,
+     0.0
+    ],
+    [
+     13.5,
+     -0.231,
+     0.661,
+     0.0
+    ],
+    [
+     14.0,
+     -0.248,
+     0.708,
+     0.0
+    ],
+    [
+     14.5,
+     -0.264,
+     0.755,
+     0.0
+    ],
+    [
+     15.0,
+     -0.281,
+     0.802,
+     0.0
+    ],
+    [
+     15.5,
+     -0.297,
+     0.849,
+     0.0
+    ],
+    [
+     16.0,
+     -0.314,
+     0.897,
+     0.0
+    ],
+    [
+     16.5,
+     -0.33,
+     0.944,
+     0.0
+    ],
+    [
+     17.0,
+     -0.347,
+     0.991,
+     0.0
+    ],
+    [
+     17.5,
+     -0.363,
+     1.038,
+     0.0
+    ],
+    [
+     18.0,
+     -0.38,
+     1.085,
+     0.0
+    ],
+    [
+     18.5,
+     -0.396,
+     1.133,
+     0.0
+    ],
+    [
+     19.0,
+     -0.413,
+     1.18,
+     0.0
+    ],
+    [
+     19.5,
+     -0.429,
+     1.227,
+     0.0
+    ],
+    [
+     20.0,
+     -0.446,
+     1.274,
+     0.0
+    ],
+    [
+     20.5,
+     -0.462,
+     1.321,
+     0.0
+    ],
+    [
+     21.0,
+     -0.479,
+     1.369,
+     0.0
+    ],
+    [
+     21.5,
+     -0.496,
+     1.416,
+     0.0
+    ],
+    [
+     22.0,
+     -0.512,
+     1.463,
+     0.0
+    ],
+    [
+     22.5,
+     -0.529,
+     1.51,
+     0.0
+    ],
+    [
+     23.0,
+     -0.545,
+     1.557,
+     0.0
+    ],
+    [
+     23.5,
+     -0.562,
+     1.605,
+     0.0
+    ],
+    [
+     24.0,
+     -0.578,
+     1.652,
+     0.0
+    ],
+    [
+     24.5,
+     -0.595,
+     1.699,
+     0.0
+    ],
+    [
+     25.0,
+     -0.611,
+     1.746,
+     0.0
+    ],
+    [
+     25.5,
+     -0.628,
+     1.793,
+     0.0
+    ],
+    [
+     26.0,
+     -0.644,
+     1.841,
+     0.0
+    ],
+    [
+     26.5,
+     -0.661,
+     1.888,
+     0.0
+    ],
+    [
+     27.0,
+     -0.677,
+     1.935,
+     0.0
+    ],
+    [
+     27.5,
+     -0.694,
+     1.982,
+     0.0
+    ],
+    [
+     28.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     28.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     30.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     30.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     31.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     31.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     32.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     32.5,
+     -0.681,
+     2.016,
+     0.0
+    ],
+    [
+     33.0,
+     -0.642,
+     2.047,
+     0.0
+    ],
+    [
+     33.5,
+     -0.603,
+     2.079,
+     0.0
+    ],
+    [
+     34.0,
+     -0.564,
+     2.111,
+     0.0
+    ],
+    [
+     34.5,
+     -0.526,
+     2.142,
+     0.0
+    ],
+    [
+     35.0,
+     -0.487,
+     2.174,
+     0.0
+    ],
+    [
+     35.5,
+     -0.448,
+     2.205,
+     0.0
+    ],
+    [
+     36.0,
+     -0.409,
+     2.237,
+     0.0
+    ],
+    [
+     36.5,
+     -0.371,
+     2.268,
+     0.0
+    ],
+    [
+     37.0,
+     -0.332,
+     2.3,
+     0.0
+    ],
+    [
+     37.5,
+     -0.293,
+     2.332,
+     0.0
+    ],
+    [
+     38.0,
+     -0.254,
+     2.363,
+     0.0
+    ],
+    [
+     38.5,
+     -0.215,
+     2.395,
+     0.0
+    ],
+    [
+     39.0,
+     -0.177,
+     2.426,
+     0.0
+    ],
+    [
+     39.5,
+     -0.138,
+     2.458,
+     0.0
+    ],
+    [
+     40.0,
+     -0.099,
+     2.49,
+     0.0
+    ],
+    [
+     40.5,
+     -0.06,
+     2.521,
+     0.0
+    ],
+    [
+     41.0,
+     -0.022,
+     2.553,
+     0.0
+    ],
+    [
+     41.5,
+     0.017,
+     2.584,
+     0.0
+    ],
+    [
+     42.0,
+     0.056,
+     2.616,
+     0.0
+    ],
+    [
+     42.5,
+     0.095,
+     2.647,
+     0.0
+    ],
+    [
+     43.0,
+     0.133,
+     2.679,
+     0.0
+    ],
+    [
+     43.5,
+     0.172,
+     2.711,
+     0.0
+    ],
+    [
+     44.0,
+     0.211,
+     2.742,
+     0.0
+    ],
+    [
+     44.5,
+     0.25,
+     2.774,
+     0.0
+    ],
+    [
+     45.0,
+     0.288,
+     2.805,
+     0.0
+    ],
+    [
+     45.5,
+     0.327,
+     2.837,
+     0.0
+    ],
+    [
+     46.0,
+     0.366,
+     2.869,
+     0.0
+    ],
+    [
+     46.5,
+     0.405,
+     2.9,
+     0.0
+    ],
+    [
+     47.0,
+     0.443,
+     2.932,
+     0.0
+    ],
+    [
+     47.5,
+     0.482,
+     2.963,
+     0.0
+    ],
+    [
+     48.0,
+     0.521,
+     2.995,
+     0.0
+    ],
+    [
+     48.5,
+     0.56,
+     3.026,
+     0.0
+    ],
+    [
+     49.0,
+     0.599,
+     3.058,
+     0.0
+    ],
+    [
+     49.5,
+     0.637,
+     3.09,
+     0.0
+    ],
+    [
+     50.0,
+     0.676,
+     3.121,
+     0.0
+    ],
+    [
+     50.5,
+     0.715,
+     3.153,
+     0.0
+    ],
+    [
+     51.0,
+     0.754,
+     3.184,
+     0.0
+    ],
+    [
+     51.5,
+     0.792,
+     3.216,
+     0.0
+    ],
+    [
+     52.0,
+     0.831,
+     3.248,
+     0.0
+    ],
+    [
+     52.5,
+     0.87,
+     3.279,
+     0.0
+    ],
+    [
+     53.0,
+     0.909,
+     3.311,
+     0.0
+    ],
+    [
+     53.5,
+     0.947,
+     3.342,
+     0.0
+    ],
+    [
+     54.0,
+     0.986,
+     3.374,
+     0.0
+    ],
+    [
+     54.5,
+     1.025,
+     3.405,
+     0.0
+    ],
+    [
+     55.0,
+     1.064,
+     3.437,
+     0.0
+    ],
+    [
+     55.5,
+     1.102,
+     3.469,
+     0.0
+    ],
+    [
+     56.0,
+     1.141,
+     3.5,
+     0.0
+    ],
+    [
+     56.5,
+     1.18,
+     3.532,
+     0.0
+    ],
+    [
+     57.0,
+     1.219,
+     3.563,
+     0.0
+    ],
+    [
+     57.5,
+     1.257,
+     3.595,
+     0.0
+    ],
+    [
+     58.0,
+     1.296,
+     3.627,
+     0.0
+    ],
+    [
+     58.5,
+     1.335,
+     3.658,
+     0.0
+    ],
+    [
+     59.0,
+     1.374,
+     3.69,
+     0.0
+    ],
+    [
+     59.5,
+     1.413,
+     3.721,
+     0.0
+    ],
+    [
+     60.0,
+     1.451,
+     3.753,
+     0.0
+    ],
+    [
+     60.5,
+     1.49,
+     3.784,
+     0.0
+    ],
+    [
+     61.0,
+     1.529,
+     3.816,
+     0.0
+    ],
+    [
+     61.5,
+     1.568,
+     3.848,
+     0.0
+    ],
+    [
+     62.0,
+     1.606,
+     3.879,
+     0.0
+    ],
+    [
+     62.5,
+     1.645,
+     3.911,
+     0.0
+    ],
+    [
+     63.0,
+     1.684,
+     3.942,
+     0.0
+    ],
+    [
+     63.5,
+     1.723,
+     3.974,
+     0.0
+    ],
+    [
+     64.0,
+     1.761,
+     4.006,
+     0.0
+    ],
+    [
+     64.5,
+     1.8,
+     4.037,
+     0.0
+    ],
+    [
+     65.0,
+     1.839,
+     4.069,
+     0.0
+    ],
+    [
+     65.5,
+     1.878,
+     4.1,
+     0.0
+    ],
+    [
+     66.0,
+     1.916,
+     4.132,
+     0.0
+    ],
+    [
+     66.5,
+     1.955,
+     4.163,
+     0.0
+    ],
+    [
+     67.0,
+     1.994,
+     4.195,
+     0.0
+    ],
+    [
+     67.5,
+     2.0,
+     4.2,
+     0.0
+    ],
+    [
+     68.0,
+     2.018,
+     4.217,
+     0.0
+    ],
+    [
+     68.5,
+     2.055,
+     4.251,
+     0.0
+    ],
+    [
+     69.0,
+     2.091,
+     4.285,
+     0.0
+    ],
+    [
+     69.5,
+     2.128,
+     4.319,
+     0.0
+    ],
+    [
+     70.0,
+     2.165,
+     4.353,
+     0.0
+    ],
+    [
+     70.5,
+     2.201,
+     4.388,
+     0.0
+    ],
+    [
+     71.0,
+     2.238,
+     4.422,
+     0.0
+    ],
+    [
+     71.5,
+     2.274,
+     4.456,
+     0.0
+    ],
+    [
+     72.0,
+     2.311,
+     4.49,
+     0.0
+    ],
+    [
+     72.5,
+     2.347,
+     4.524,
+     0.0
+    ],
+    [
+     73.0,
+     2.384,
+     4.558,
+     0.0
+    ],
+    [
+     73.5,
+     2.42,
+     4.592,
+     0.0
+    ],
+    [
+     74.0,
+     2.457,
+     4.626,
+     0.0
+    ],
+    [
+     74.5,
+     2.494,
+     4.66,
+     0.0
+    ],
+    [
+     75.0,
+     2.53,
+     4.695,
+     0.0
+    ],
+    [
+     75.5,
+     2.567,
+     4.729,
+     0.0
+    ],
+    [
+     76.0,
+     2.597,
+     4.757,
+     0.0
+    ],
+    [
+     76.5,
+     2.597,
+     4.757,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "llm",
+    "rooms": [
+     "room A",
+     "room C",
+     "room D"
+    ],
+    "avoid": [
+     "room B"
+    ],
+    "summary": "through door C-A; through door D-C; stop at the toolbox in room D (the kitchen)",
+    "waypoints": [
+     {
+      "x": -0.7,
+      "y": 2.0,
+      "kind": "door",
+      "room": null,
+      "label": "door C-A"
+     },
+     {
+      "x": 2.0,
+      "y": 4.2,
+      "kind": "door",
+      "room": null,
+      "label": "door D-C"
+     },
+     {
+      "x": 2.597,
+      "y": 4.757,
+      "kind": "stop",
+      "room": "room D",
+      "label": "the toolbox in room D (the kitchen)",
+      "landmark": {
+       "id": 9,
+       "class": "toolbox",
+       "color": "",
+       "x": 3.1818520507950154,
+       "y": 5.303209321696424,
+       "label": "the toolbox in room D (the kitchen)"
+      }
+     }
+    ],
+    "goal": {
+     "kind": "point",
+     "x": 2.597,
+     "y": 4.757,
+     "radius": 0.5,
+     "room": "room D"
+    },
+    "length_m": 6.42,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm at the toolbox in room D (the kitchen).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room D"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": -0.7,
+       "y": 2.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 2.0,
+       "y": 4.2
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 2.597,
+       "y": 4.757
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c11": {
+   "status": "ok",
+   "reply": "I'm in room C (the living room).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     7.0,
+     -0.017,
+     0.047,
+     0.0
+    ],
+    [
+     7.5,
+     -0.033,
+     0.094,
+     0.0
+    ],
+    [
+     8.0,
+     -0.05,
+     0.142,
+     0.0
+    ],
+    [
+     8.5,
+     -0.066,
+     0.189,
+     0.0
+    ],
+    [
+     9.0,
+     -0.083,
+     0.236,
+     0.0
+    ],
+    [
+     9.5,
+     -0.099,
+     0.283,
+     0.0
+    ],
+    [
+     10.0,
+     -0.116,
+     0.33,
+     0.0
+    ],
+    [
+     10.5,
+     -0.132,
+     0.378,
+     0.0
+    ],
+    [
+     11.0,
+     -0.149,
+     0.425,
+     0.0
+    ],
+    [
+     11.5,
+     -0.165,
+     0.472,
+     0.0
+    ],
+    [
+     12.0,
+     -0.182,
+     0.519,
+     0.0
+    ],
+    [
+     12.5,
+     -0.198,
+     0.566,
+     0.0
+    ],
+    [
+     13.0,
+     -0.215,
+     0.614,
+     0.0
+    ],
+    [
+     13.5,
+     -0.231,
+     0.661,
+     0.0
+    ],
+    [
+     14.0,
+     -0.248,
+     0.708,
+     0.0
+    ],
+    [
+     14.5,
+     -0.264,
+     0.755,
+     0.0
+    ],
+    [
+     15.0,
+     -0.281,
+     0.802,
+     0.0
+    ],
+    [
+     15.5,
+     -0.297,
+     0.849,
+     0.0
+    ],
+    [
+     16.0,
+     -0.314,
+     0.897,
+     0.0
+    ],
+    [
+     16.5,
+     -0.33,
+     0.944,
+     0.0
+    ],
+    [
+     17.0,
+     -0.347,
+     0.991,
+     0.0
+    ],
+    [
+     17.5,
+     -0.363,
+     1.038,
+     0.0
+    ],
+    [
+     18.0,
+     -0.38,
+     1.085,
+     0.0
+    ],
+    [
+     18.5,
+     -0.396,
+     1.133,
+     0.0
+    ],
+    [
+     19.0,
+     -0.413,
+     1.18,
+     0.0
+    ],
+    [
+     19.5,
+     -0.429,
+     1.227,
+     0.0
+    ],
+    [
+     20.0,
+     -0.446,
+     1.274,
+     0.0
+    ],
+    [
+     20.5,
+     -0.462,
+     1.321,
+     0.0
+    ],
+    [
+     21.0,
+     -0.479,
+     1.369,
+     0.0
+    ],
+    [
+     21.5,
+     -0.496,
+     1.416,
+     0.0
+    ],
+    [
+     22.0,
+     -0.512,
+     1.463,
+     0.0
+    ],
+    [
+     22.5,
+     -0.529,
+     1.51,
+     0.0
+    ],
+    [
+     23.0,
+     -0.545,
+     1.557,
+     0.0
+    ],
+    [
+     23.5,
+     -0.562,
+     1.605,
+     0.0
+    ],
+    [
+     24.0,
+     -0.578,
+     1.652,
+     0.0
+    ],
+    [
+     24.5,
+     -0.595,
+     1.699,
+     0.0
+    ],
+    [
+     25.0,
+     -0.611,
+     1.746,
+     0.0
+    ],
+    [
+     25.5,
+     -0.628,
+     1.793,
+     0.0
+    ],
+    [
+     26.0,
+     -0.644,
+     1.841,
+     0.0
+    ],
+    [
+     26.5,
+     -0.661,
+     1.888,
+     0.0
+    ],
+    [
+     27.0,
+     -0.677,
+     1.935,
+     0.0
+    ],
+    [
+     27.5,
+     -0.694,
+     1.982,
+     0.0
+    ],
+    [
+     28.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     28.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     30.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     30.5,
+     -0.692,
+     2.024,
+     0.0
+    ],
+    [
+     31.0,
+     -0.675,
+     2.071,
+     0.0
+    ],
+    [
+     31.5,
+     -0.659,
+     2.118,
+     0.0
+    ],
+    [
+     32.0,
+     -0.642,
+     2.165,
+     0.0
+    ],
+    [
+     32.5,
+     -0.626,
+     2.212,
+     0.0
+    ],
+    [
+     33.0,
+     -0.609,
+     2.26,
+     0.0
+    ],
+    [
+     33.5,
+     -0.593,
+     2.307,
+     0.0
+    ],
+    [
+     34.0,
+     -0.576,
+     2.354,
+     0.0
+    ],
+    [
+     34.5,
+     -0.56,
+     2.401,
+     0.0
+    ],
+    [
+     35.0,
+     -0.543,
+     2.448,
+     0.0
+    ],
+    [
+     35.5,
+     -0.527,
+     2.496,
+     0.0
+    ],
+    [
+     36.0,
+     -0.51,
+     2.543,
+     0.0
+    ],
+    [
+     36.5,
+     -0.494,
+     2.59,
+     0.0
+    ],
+    [
+     37.0,
+     -0.477,
+     2.637,
+     0.0
+    ],
+    [
+     37.5,
+     -0.46,
+     2.684,
+     0.0
+    ],
+    [
+     38.0,
+     -0.444,
+     2.731,
+     0.0
+    ],
+    [
+     38.5,
+     -0.427,
+     2.779,
+     0.0
+    ],
+    [
+     39.0,
+     -0.411,
+     2.826,
+     0.0
+    ],
+    [
+     39.5,
+     -0.394,
+     2.873,
+     0.0
+    ],
+    [
+     40.0,
+     -0.378,
+     2.92,
+     0.0
+    ],
+    [
+     40.5,
+     -0.361,
+     2.967,
+     0.0
+    ],
+    [
+     41.0,
+     -0.345,
+     3.015,
+     0.0
+    ],
+    [
+     41.5,
+     -0.328,
+     3.062,
+     0.0
+    ],
+    [
+     42.0,
+     -0.312,
+     3.109,
+     0.0
+    ],
+    [
+     42.5,
+     -0.295,
+     3.156,
+     0.0
+    ],
+    [
+     43.0,
+     -0.279,
+     3.203,
+     0.0
+    ],
+    [
+     43.5,
+     -0.262,
+     3.251,
+     0.0
+    ],
+    [
+     44.0,
+     -0.246,
+     3.298,
+     0.0
+    ],
+    [
+     44.5,
+     -0.229,
+     3.345,
+     0.0
+    ],
+    [
+     45.0,
+     -0.213,
+     3.392,
+     0.0
+    ],
+    [
+     45.5,
+     -0.196,
+     3.439,
+     0.0
+    ],
+    [
+     46.0,
+     -0.18,
+     3.487,
+     0.0
+    ],
+    [
+     46.5,
+     -0.163,
+     3.534,
+     0.0
+    ],
+    [
+     47.0,
+     -0.147,
+     3.581,
+     0.0
+    ],
+    [
+     47.5,
+     -0.13,
+     3.628,
+     0.0
+    ],
+    [
+     48.0,
+     -0.114,
+     3.675,
+     0.0
+    ],
+    [
+     48.5,
+     -0.097,
+     3.723,
+     0.0
+    ],
+    [
+     49.0,
+     -0.081,
+     3.77,
+     0.0
+    ],
+    [
+     49.5,
+     -0.064,
+     3.817,
+     0.0
+    ],
+    [
+     50.0,
+     -0.048,
+     3.864,
+     0.0
+    ],
+    [
+     50.5,
+     -0.031,
+     3.911,
+     0.0
+    ],
+    [
+     51.0,
+     -0.015,
+     3.959,
+     0.0
+    ],
+    [
+     51.5,
+     0.0,
+     4.0,
+     0.0
+    ],
+    [
+     52.0,
+     0.0,
+     4.0,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "llm",
+    "rooms": [
+     "room A",
+     "room C"
+    ],
+    "avoid": [],
+    "summary": "through door C-A; into room C (the living room) (with the fire extinguisher)",
+    "waypoints": [
+     {
+      "x": -0.7,
+      "y": 2.0,
+      "kind": "door",
+      "room": null,
+      "label": "door C-A"
+     },
+     {
+      "x": 0.0,
+      "y": 4.0,
+      "kind": "enter",
+      "room": "room C",
+      "label": "room C (the living room) (with the fire extinguisher)"
+     }
+    ],
+    "goal": {
+     "kind": "room",
+     "room": "room C"
+    },
+    "length_m": 4.24,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm in room C (the living room).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room C"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": -0.7,
+       "y": 2.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 0.0,
+       "y": 4.0
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c12": {
+   "status": "ok",
+   "reply": "I'm in front of the toolbox in room D (the kitchen).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     7.0,
+     -0.017,
+     0.047,
+     0.0
+    ],
+    [
+     7.5,
+     -0.033,
+     0.094,
+     0.0
+    ],
+    [
+     8.0,
+     -0.05,
+     0.142,
+     0.0
+    ],
+    [
+     8.5,
+     -0.066,
+     0.189,
+     0.0
+    ],
+    [
+     9.0,
+     -0.083,
+     0.236,
+     0.0
+    ],
+    [
+     9.5,
+     -0.099,
+     0.283,
+     0.0
+    ],
+    [
+     10.0,
+     -0.116,
+     0.33,
+     0.0
+    ],
+    [
+     10.5,
+     -0.132,
+     0.378,
+     0.0
+    ],
+    [
+     11.0,
+     -0.149,
+     0.425,
+     0.0
+    ],
+    [
+     11.5,
+     -0.165,
+     0.472,
+     0.0
+    ],
+    [
+     12.0,
+     -0.182,
+     0.519,
+     0.0
+    ],
+    [
+     12.5,
+     -0.198,
+     0.566,
+     0.0
+    ],
+    [
+     13.0,
+     -0.215,
+     0.614,
+     0.0
+    ],
+    [
+     13.5,
+     -0.231,
+     0.661,
+     0.0
+    ],
+    [
+     14.0,
+     -0.248,
+     0.708,
+     0.0
+    ],
+    [
+     14.5,
+     -0.264,
+     0.755,
+     0.0
+    ],
+    [
+     15.0,
+     -0.281,
+     0.802,
+     0.0
+    ],
+    [
+     15.5,
+     -0.297,
+     0.849,
+     0.0
+    ],
+    [
+     16.0,
+     -0.314,
+     0.897,
+     0.0
+    ],
+    [
+     16.5,
+     -0.33,
+     0.944,
+     0.0
+    ],
+    [
+     17.0,
+     -0.347,
+     0.991,
+     0.0
+    ],
+    [
+     17.5,
+     -0.363,
+     1.038,
+     0.0
+    ],
+    [
+     18.0,
+     -0.38,
+     1.085,
+     0.0
+    ],
+    [
+     18.5,
+     -0.396,
+     1.133,
+     0.0
+    ],
+    [
+     19.0,
+     -0.413,
+     1.18,
+     0.0
+    ],
+    [
+     19.5,
+     -0.429,
+     1.227,
+     0.0
+    ],
+    [
+     20.0,
+     -0.446,
+     1.274,
+     0.0
+    ],
+    [
+     20.5,
+     -0.462,
+     1.321,
+     0.0
+    ],
+    [
+     21.0,
+     -0.479,
+     1.369,
+     0.0
+    ],
+    [
+     21.5,
+     -0.496,
+     1.416,
+     0.0
+    ],
+    [
+     22.0,
+     -0.512,
+     1.463,
+     0.0
+    ],
+    [
+     22.5,
+     -0.529,
+     1.51,
+     0.0
+    ],
+    [
+     23.0,
+     -0.545,
+     1.557,
+     0.0
+    ],
+    [
+     23.5,
+     -0.562,
+     1.605,
+     0.0
+    ],
+    [
+     24.0,
+     -0.578,
+     1.652,
+     0.0
+    ],
+    [
+     24.5,
+     -0.595,
+     1.699,
+     0.0
+    ],
+    [
+     25.0,
+     -0.611,
+     1.746,
+     0.0
+    ],
+    [
+     25.5,
+     -0.628,
+     1.793,
+     0.0
+    ],
+    [
+     26.0,
+     -0.644,
+     1.841,
+     0.0
+    ],
+    [
+     26.5,
+     -0.661,
+     1.888,
+     0.0
+    ],
+    [
+     27.0,
+     -0.677,
+     1.935,
+     0.0
+    ],
+    [
+     27.5,
+     -0.694,
+     1.982,
+     0.0
+    ],
+    [
+     28.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     28.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     29.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     30.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     30.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     31.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     31.5,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     32.0,
+     -0.7,
+     2.0,
+     0.0
+    ],
+    [
+     32.5,
+     -0.681,
+     2.016,
+     0.0
+    ],
+    [
+     33.0,
+     -0.642,
+     2.047,
+     0.0
+    ],
+    [
+     33.5,
+     -0.603,
+     2.079,
+     0.0
+    ],
+    [
+     34.0,
+     -0.564,
+     2.111,
+     0.0
+    ],
+    [
+     34.5,
+     -0.526,
+     2.142,
+     0.0
+    ],
+    [
+     35.0,
+     -0.487,
+     2.174,
+     0.0
+    ],
+    [
+     35.5,
+     -0.448,
+     2.205,
+     0.0
+    ],
+    [
+     36.0,
+     -0.409,
+     2.237,
+     0.0
+    ],
+    [
+     36.5,
+     -0.371,
+     2.268,
+     0.0
+    ],
+    [
+     37.0,
+     -0.332,
+     2.3,
+     0.0
+    ],
+    [
+     37.5,
+     -0.293,
+     2.332,
+     0.0
+    ],
+    [
+     38.0,
+     -0.254,
+     2.363,
+     0.0
+    ],
+    [
+     38.5,
+     -0.215,
+     2.395,
+     0.0
+    ],
+    [
+     39.0,
+     -0.177,
+     2.426,
+     0.0
+    ],
+    [
+     39.5,
+     -0.138,
+     2.458,
+     0.0
+    ],
+    [
+     40.0,
+     -0.099,
+     2.49,
+     0.0
+    ],
+    [
+     40.5,
+     -0.06,
+     2.521,
+     0.0
+    ],
+    [
+     41.0,
+     -0.022,
+     2.553,
+     0.0
+    ],
+    [
+     41.5,
+     0.017,
+     2.584,
+     0.0
+    ],
+    [
+     42.0,
+     0.056,
+     2.616,
+     0.0
+    ],
+    [
+     42.5,
+     0.095,
+     2.647,
+     0.0
+    ],
+    [
+     43.0,
+     0.133,
+     2.679,
+     0.0
+    ],
+    [
+     43.5,
+     0.172,
+     2.711,
+     0.0
+    ],
+    [
+     44.0,
+     0.211,
+     2.742,
+     0.0
+    ],
+    [
+     44.5,
+     0.25,
+     2.774,
+     0.0
+    ],
+    [
+     45.0,
+     0.288,
+     2.805,
+     0.0
+    ],
+    [
+     45.5,
+     0.327,
+     2.837,
+     0.0
+    ],
+    [
+     46.0,
+     0.366,
+     2.869,
+     0.0
+    ],
+    [
+     46.5,
+     0.405,
+     2.9,
+     0.0
+    ],
+    [
+     47.0,
+     0.443,
+     2.932,
+     0.0
+    ],
+    [
+     47.5,
+     0.482,
+     2.963,
+     0.0
+    ],
+    [
+     48.0,
+     0.521,
+     2.995,
+     0.0
+    ],
+    [
+     48.5,
+     0.56,
+     3.026,
+     0.0
+    ],
+    [
+     49.0,
+     0.599,
+     3.058,
+     0.0
+    ],
+    [
+     49.5,
+     0.637,
+     3.09,
+     0.0
+    ],
+    [
+     50.0,
+     0.676,
+     3.121,
+     0.0
+    ],
+    [
+     50.5,
+     0.715,
+     3.153,
+     0.0
+    ],
+    [
+     51.0,
+     0.754,
+     3.184,
+     0.0
+    ],
+    [
+     51.5,
+     0.792,
+     3.216,
+     0.0
+    ],
+    [
+     52.0,
+     0.831,
+     3.248,
+     0.0
+    ],
+    [
+     52.5,
+     0.87,
+     3.279,
+     0.0
+    ],
+    [
+     53.0,
+     0.909,
+     3.311,
+     0.0
+    ],
+    [
+     53.5,
+     0.947,
+     3.342,
+     0.0
+    ],
+    [
+     54.0,
+     0.986,
+     3.374,
+     0.0
+    ],
+    [
+     54.5,
+     1.025,
+     3.405,
+     0.0
+    ],
+    [
+     55.0,
+     1.064,
+     3.437,
+     0.0
+    ],
+    [
+     55.5,
+     1.102,
+     3.469,
+     0.0
+    ],
+    [
+     56.0,
+     1.141,
+     3.5,
+     0.0
+    ],
+    [
+     56.5,
+     1.18,
+     3.532,
+     0.0
+    ],
+    [
+     57.0,
+     1.219,
+     3.563,
+     0.0
+    ],
+    [
+     57.5,
+     1.257,
+     3.595,
+     0.0
+    ],
+    [
+     58.0,
+     1.296,
+     3.627,
+     0.0
+    ],
+    [
+     58.5,
+     1.335,
+     3.658,
+     0.0
+    ],
+    [
+     59.0,
+     1.374,
+     3.69,
+     0.0
+    ],
+    [
+     59.5,
+     1.413,
+     3.721,
+     0.0
+    ],
+    [
+     60.0,
+     1.451,
+     3.753,
+     0.0
+    ],
+    [
+     60.5,
+     1.49,
+     3.784,
+     0.0
+    ],
+    [
+     61.0,
+     1.529,
+     3.816,
+     0.0
+    ],
+    [
+     61.5,
+     1.568,
+     3.848,
+     0.0
+    ],
+    [
+     62.0,
+     1.606,
+     3.879,
+     0.0
+    ],
+    [
+     62.5,
+     1.645,
+     3.911,
+     0.0
+    ],
+    [
+     63.0,
+     1.684,
+     3.942,
+     0.0
+    ],
+    [
+     63.5,
+     1.723,
+     3.974,
+     0.0
+    ],
+    [
+     64.0,
+     1.761,
+     4.006,
+     0.0
+    ],
+    [
+     64.5,
+     1.8,
+     4.037,
+     0.0
+    ],
+    [
+     65.0,
+     1.839,
+     4.069,
+     0.0
+    ],
+    [
+     65.5,
+     1.878,
+     4.1,
+     0.0
+    ],
+    [
+     66.0,
+     1.916,
+     4.132,
+     0.0
+    ],
+    [
+     66.5,
+     1.955,
+     4.163,
+     0.0
+    ],
+    [
+     67.0,
+     1.994,
+     4.195,
+     0.0
+    ],
+    [
+     67.5,
+     2.0,
+     4.2,
+     0.0
+    ],
+    [
+     68.0,
+     2.018,
+     4.217,
+     0.0
+    ],
+    [
+     68.5,
+     2.055,
+     4.251,
+     0.0
+    ],
+    [
+     69.0,
+     2.091,
+     4.285,
+     0.0
+    ],
+    [
+     69.5,
+     2.128,
+     4.319,
+     0.0
+    ],
+    [
+     70.0,
+     2.164,
+     4.354,
+     0.0
+    ],
+    [
+     70.5,
+     2.201,
+     4.388,
+     0.0
+    ],
+    [
+     71.0,
+     2.237,
+     4.422,
+     0.0
+    ],
+    [
+     71.5,
+     2.274,
+     4.456,
+     0.0
+    ],
+    [
+     72.0,
+     2.311,
+     4.49,
+     0.0
+    ],
+    [
+     72.5,
+     2.347,
+     4.524,
+     0.0
+    ],
+    [
+     73.0,
+     2.384,
+     4.558,
+     0.0
+    ],
+    [
+     73.5,
+     2.42,
+     4.593,
+     0.0
+    ],
+    [
+     74.0,
+     2.457,
+     4.627,
+     0.0
+    ],
+    [
+     74.5,
+     2.493,
+     4.661,
+     0.0
+    ],
+    [
+     75.0,
+     2.53,
+     4.695,
+     0.0
+    ],
+    [
+     75.5,
+     2.566,
+     4.729,
+     0.0
+    ],
+    [
+     76.0,
+     2.603,
+     4.763,
+     0.0
+    ],
+    [
+     76.5,
+     2.639,
+     4.797,
+     0.0
+    ],
+    [
+     77.0,
+     2.67,
+     4.826,
+     0.0
+    ],
+    [
+     77.5,
+     2.67,
+     4.826,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "keyword",
+    "rooms": [
+     "room A",
+     "room C",
+     "room D"
+    ],
+    "avoid": [],
+    "summary": "through door C-A; through door D-C; stop in front of the toolbox in room D (the kitchen)",
+    "waypoints": [
+     {
+      "x": -0.7,
+      "y": 2.0,
+      "kind": "door",
+      "room": null,
+      "label": "door C-A"
+     },
+     {
+      "x": 2.0,
+      "y": 4.2,
+      "kind": "door",
+      "room": null,
+      "label": "door D-C"
+     },
+     {
+      "x": 2.67,
+      "y": 4.826,
+      "kind": "stop",
+      "room": "room D",
+      "label": "in front of the toolbox in room D (the kitchen)",
+      "landmark": {
+       "id": 9,
+       "class": "toolbox",
+       "color": "",
+       "x": 3.1818520507950154,
+       "y": 5.303209321696424,
+       "label": "the toolbox in room D (the kitchen)"
+      }
+     }
+    ],
+    "goal": {
+     "kind": "point",
+     "x": 2.67,
+     "y": 4.826,
+     "radius": 0.5,
+     "room": "room D"
+    },
+    "length_m": 6.52,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm in front of the toolbox in room D (the kitchen).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room D"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 1,
+    "keyword_used": 1,
+    "repaired": 0,
+    "model_errors": [
+     {
+      "kind": "rejected",
+      "error": "UNSAID",
+      "notes": [
+       "room hallway"
+      ],
+      "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"toolbox\", \"in_room\": \"hallway\"}}}], \"avoid\": []}"
+     }
+    ]
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": -0.7,
+       "y": 2.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 2.0,
+       "y": 4.2
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 2.67,
+       "y": 4.826
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c13": {
+   "status": "ok",
+   "reply": "I'm at the red barrel in room D (the kitchen). On the way I went past the blue box in room B (the office).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.024,
+     -0.008,
+     0.0
+    ],
+    [
+     2.0,
+     0.071,
+     -0.025,
+     0.0
+    ],
+    [
+     2.5,
+     0.118,
+     -0.041,
+     0.0
+    ],
+    [
+     3.0,
+     0.165,
+     -0.058,
+     0.0
+    ],
+    [
+     3.5,
+     0.212,
+     -0.074,
+     0.0
+    ],
+    [
+     4.0,
+     0.26,
+     -0.091,
+     0.0
+    ],
+    [
+     4.5,
+     0.307,
+     -0.107,
+     0.0
+    ],
+    [
+     5.0,
+     0.354,
+     -0.124,
+     0.0
+    ],
+    [
+     5.5,
+     0.401,
+     -0.14,
+     0.0
+    ],
+    [
+     6.0,
+     0.448,
+     -0.157,
+     0.0
+    ],
+    [
+     6.5,
+     0.496,
+     -0.173,
+     0.0
+    ],
+    [
+     7.0,
+     0.543,
+     -0.19,
+     0.0
+    ],
+    [
+     7.5,
+     0.59,
+     -0.206,
+     0.0
+    ],
+    [
+     8.0,
+     0.637,
+     -0.223,
+     0.0
+    ],
+    [
+     8.5,
+     0.684,
+     -0.24,
+     0.0
+    ],
+    [
+     9.0,
+     0.731,
+     -0.256,
+     0.0
+    ],
+    [
+     9.5,
+     0.779,
+     -0.273,
+     0.0
+    ],
+    [
+     10.0,
+     0.826,
+     -0.289,
+     0.0
+    ],
+    [
+     10.5,
+     0.873,
+     -0.306,
+     0.0
+    ],
+    [
+     11.0,
+     0.92,
+     -0.322,
+     0.0
+    ],
+    [
+     11.5,
+     0.967,
+     -0.339,
+     0.0
+    ],
+    [
+     12.0,
+     1.015,
+     -0.355,
+     0.0
+    ],
+    [
+     12.5,
+     1.062,
+     -0.372,
+     0.0
+    ],
+    [
+     13.0,
+     1.109,
+     -0.388,
+     0.0
+    ],
+    [
+     13.5,
+     1.156,
+     -0.405,
+     0.0
+    ],
+    [
+     14.0,
+     1.203,
+     -0.421,
+     0.0
+    ],
+    [
+     14.5,
+     1.251,
+     -0.438,
+     0.0
+    ],
+    [
+     15.0,
+     1.298,
+     -0.454,
+     0.0
+    ],
+    [
+     15.5,
+     1.345,
+     -0.471,
+     0.0
+    ],
+    [
+     16.0,
+     1.392,
+     -0.487,
+     0.0
+    ],
+    [
+     16.5,
+     1.439,
+     -0.504,
+     0.0
+    ],
+    [
+     17.0,
+     1.487,
+     -0.52,
+     0.0
+    ],
+    [
+     17.5,
+     1.534,
+     -0.537,
+     0.0
+    ],
+    [
+     18.0,
+     1.581,
+     -0.553,
+     0.0
+    ],
+    [
+     18.5,
+     1.628,
+     -0.57,
+     0.0
+    ],
+    [
+     19.0,
+     1.675,
+     -0.586,
+     0.0
+    ],
+    [
+     19.5,
+     1.723,
+     -0.603,
+     0.0
+    ],
+    [
+     20.0,
+     1.77,
+     -0.619,
+     0.0
+    ],
+    [
+     20.5,
+     1.817,
+     -0.636,
+     0.0
+    ],
+    [
+     21.0,
+     1.864,
+     -0.652,
+     0.0
+    ],
+    [
+     21.5,
+     1.911,
+     -0.669,
+     0.0
+    ],
+    [
+     22.0,
+     1.959,
+     -0.685,
+     0.0
+    ],
+    [
+     22.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     23.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     23.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     24.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     24.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     25.0,
+     2.05,
+     -0.696,
+     0.0
+    ],
+    [
+     25.5,
+     2.1,
+     -0.692,
+     0.0
+    ],
+    [
+     26.0,
+     2.15,
+     -0.689,
+     0.0
+    ],
+    [
+     26.5,
+     2.199,
+     -0.685,
+     0.0
+    ],
+    [
+     27.0,
+     2.249,
+     -0.681,
+     0.0
+    ],
+    [
+     27.5,
+     2.299,
+     -0.677,
+     0.0
+    ],
+    [
+     28.0,
+     2.349,
+     -0.674,
+     0.0
+    ],
+    [
+     28.5,
+     2.399,
+     -0.67,
+     0.0
+    ],
+    [
+     29.0,
+     2.449,
+     -0.666,
+     0.0
+    ],
+    [
+     29.5,
+     2.499,
+     -0.662,
+     0.0
+    ],
+    [
+     30.0,
+     2.548,
+     -0.659,
+     0.0
+    ],
+    [
+     30.5,
+     2.598,
+     -0.655,
+     0.0
+    ],
+    [
+     31.0,
+     2.648,
+     -0.651,
+     0.0
+    ],
+    [
+     31.5,
+     2.698,
+     -0.647,
+     0.0
+    ],
+    [
+     32.0,
+     2.748,
+     -0.643,
+     0.0
+    ],
+    [
+     32.5,
+     2.798,
+     -0.64,
+     0.0
+    ],
+    [
+     33.0,
+     2.848,
+     -0.636,
+     0.0
+    ],
+    [
+     33.5,
+     2.897,
+     -0.632,
+     0.0
+    ],
+    [
+     34.0,
+     2.947,
+     -0.628,
+     0.0
+    ],
+    [
+     34.5,
+     2.997,
+     -0.625,
+     0.0
+    ],
+    [
+     35.0,
+     3.047,
+     -0.621,
+     0.0
+    ],
+    [
+     35.5,
+     3.097,
+     -0.617,
+     0.0
+    ],
+    [
+     36.0,
+     3.147,
+     -0.613,
+     0.0
+    ],
+    [
+     36.5,
+     3.197,
+     -0.609,
+     0.0
+    ],
+    [
+     37.0,
+     3.246,
+     -0.606,
+     0.0
+    ],
+    [
+     37.5,
+     3.296,
+     -0.602,
+     0.0
+    ],
+    [
+     38.0,
+     3.346,
+     -0.598,
+     0.0
+    ],
+    [
+     38.5,
+     3.396,
+     -0.594,
+     0.0
+    ],
+    [
+     39.0,
+     3.446,
+     -0.591,
+     0.0
+    ],
+    [
+     39.5,
+     3.496,
+     -0.587,
+     0.0
+    ],
+    [
+     40.0,
+     3.546,
+     -0.583,
+     0.0
+    ],
+    [
+     40.5,
+     3.595,
+     -0.579,
+     0.0
+    ],
+    [
+     41.0,
+     3.645,
+     -0.576,
+     0.0
+    ],
+    [
+     41.5,
+     3.695,
+     -0.572,
+     0.0
+    ],
+    [
+     42.0,
+     3.745,
+     -0.568,
+     0.0
+    ],
+    [
+     42.5,
+     3.795,
+     -0.564,
+     0.0
+    ],
+    [
+     43.0,
+     3.845,
+     -0.56,
+     0.0
+    ],
+    [
+     43.5,
+     3.895,
+     -0.557,
+     0.0
+    ],
+    [
+     44.0,
+     3.944,
+     -0.553,
+     0.0
+    ],
+    [
+     44.5,
+     3.994,
+     -0.549,
+     0.0
+    ],
+    [
+     45.0,
+     4.044,
+     -0.545,
+     0.0
+    ],
+    [
+     45.5,
+     4.094,
+     -0.542,
+     0.0
+    ],
+    [
+     46.0,
+     4.144,
+     -0.538,
+     0.0
+    ],
+    [
+     46.5,
+     4.194,
+     -0.534,
+     0.0
+    ],
+    [
+     47.0,
+     4.244,
+     -0.53,
+     0.0
+    ],
+    [
+     47.5,
+     4.293,
+     -0.526,
+     0.0
+    ],
+    [
+     48.0,
+     4.3,
+     -0.526,
+     0.0
+    ],
+    [
+     48.5,
+     4.3,
+     -0.526,
+     0.0
+    ],
+    [
+     49.0,
+     4.3,
+     -0.526,
+     0.0
+    ],
+    [
+     49.5,
+     4.3,
+     -0.526,
+     0.0
+    ],
+    [
+     50.0,
+     4.3,
+     -0.526,
+     0.0
+    ],
+    [
+     50.5,
+     4.3,
+     -0.526,
+     0.0
+    ],
+    [
+     51.0,
+     4.3,
+     -0.526,
+     0.0
+    ],
+    [
+     51.5,
+     4.3,
+     -0.526,
+     0.0
+    ],
+    [
+     52.0,
+     4.3,
+     -0.526,
+     0.0
+    ],
+    [
+     52.5,
+     4.3,
+     -0.526,
+     0.0
+    ],
+    [
+     53.0,
+     4.3,
+     -0.526,
+     0.0
+    ],
+    [
+     53.5,
+     4.3,
+     -0.526,
+     0.0
+    ],
+    [
+     54.0,
+     4.294,
+     -0.476,
+     0.0
+    ],
+    [
+     54.5,
+     4.288,
+     -0.427,
+     0.0
+    ],
+    [
+     55.0,
+     4.282,
+     -0.377,
+     0.0
+    ],
+    [
+     55.5,
+     4.276,
+     -0.327,
+     0.0
+    ],
+    [
+     56.0,
+     4.271,
+     -0.278,
+     0.0
+    ],
+    [
+     56.5,
+     4.265,
+     -0.228,
+     0.0
+    ],
+    [
+     57.0,
+     4.259,
+     -0.178,
+     0.0
+    ],
+    [
+     57.5,
+     4.253,
+     -0.129,
+     0.0
+    ],
+    [
+     58.0,
+     4.247,
+     -0.079,
+     0.0
+    ],
+    [
+     58.5,
+     4.241,
+     -0.029,
+     0.0
+    ],
+    [
+     59.0,
+     4.235,
+     0.02,
+     0.0
+    ],
+    [
+     59.5,
+     4.229,
+     0.07,
+     0.0
+    ],
+    [
+     60.0,
+     4.223,
+     0.119,
+     0.0
+    ],
+    [
+     60.5,
+     4.217,
+     0.169,
+     0.0
+    ],
+    [
+     61.0,
+     4.212,
+     0.219,
+     0.0
+    ],
+    [
+     61.5,
+     4.206,
+     0.268,
+     0.0
+    ],
+    [
+     62.0,
+     4.2,
+     0.318,
+     0.0
+    ],
+    [
+     62.5,
+     4.194,
+     0.368,
+     0.0
+    ],
+    [
+     63.0,
+     4.188,
+     0.417,
+     0.0
+    ],
+    [
+     63.5,
+     4.182,
+     0.467,
+     0.0
+    ],
+    [
+     64.0,
+     4.176,
+     0.517,
+     0.0
+    ],
+    [
+     64.5,
+     4.17,
+     0.566,
+     0.0
+    ],
+    [
+     65.0,
+     4.164,
+     0.616,
+     0.0
+    ],
+    [
+     65.5,
+     4.158,
+     0.666,
+     0.0
+    ],
+    [
+     66.0,
+     4.153,
+     0.715,
+     0.0
+    ],
+    [
+     66.5,
+     4.147,
+     0.765,
+     0.0
+    ],
+    [
+     67.0,
+     4.141,
+     0.815,
+     0.0
+    ],
+    [
+     67.5,
+     4.135,
+     0.864,
+     0.0
+    ],
+    [
+     68.0,
+     4.129,
+     0.914,
+     0.0
+    ],
+    [
+     68.5,
+     4.123,
+     0.964,
+     0.0
+    ],
+    [
+     69.0,
+     4.117,
+     1.013,
+     0.0
+    ],
+    [
+     69.5,
+     4.111,
+     1.063,
+     0.0
+    ],
+    [
+     70.0,
+     4.105,
+     1.112,
+     0.0
+    ],
+    [
+     70.5,
+     4.1,
+     1.162,
+     0.0
+    ],
+    [
+     71.0,
+     4.094,
+     1.212,
+     0.0
+    ],
+    [
+     71.5,
+     4.088,
+     1.261,
+     0.0
+    ],
+    [
+     72.0,
+     4.082,
+     1.311,
+     0.0
+    ],
+    [
+     72.5,
+     4.076,
+     1.361,
+     0.0
+    ],
+    [
+     73.0,
+     4.07,
+     1.41,
+     0.0
+    ],
+    [
+     73.5,
+     4.064,
+     1.46,
+     0.0
+    ],
+    [
+     74.0,
+     4.058,
+     1.51,
+     0.0
+    ],
+    [
+     74.5,
+     4.052,
+     1.559,
+     0.0
+    ],
+    [
+     75.0,
+     4.046,
+     1.609,
+     0.0
+    ],
+    [
+     75.5,
+     4.041,
+     1.659,
+     0.0
+    ],
+    [
+     76.0,
+     4.035,
+     1.708,
+     0.0
+    ],
+    [
+     76.5,
+     4.029,
+     1.758,
+     0.0
+    ],
+    [
+     77.0,
+     4.023,
+     1.808,
+     0.0
+    ],
+    [
+     77.5,
+     4.017,
+     1.857,
+     0.0
+    ],
+    [
+     78.0,
+     4.011,
+     1.907,
+     0.0
+    ],
+    [
+     78.5,
+     4.005,
+     1.957,
+     0.0
+    ],
+    [
+     79.0,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     79.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     80.0,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     80.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     81.0,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     81.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     82.0,
+     4.012,
+     2.022,
+     0.0
+    ],
+    [
+     82.5,
+     4.036,
+     2.066,
+     0.0
+    ],
+    [
+     83.0,
+     4.06,
+     2.11,
+     0.0
+    ],
+    [
+     83.5,
+     4.084,
+     2.153,
+     0.0
+    ],
+    [
+     84.0,
+     4.108,
+     2.197,
+     0.0
+    ],
+    [
+     84.5,
+     4.132,
+     2.241,
+     0.0
+    ],
+    [
+     85.0,
+     4.156,
+     2.285,
+     0.0
+    ],
+    [
+     85.5,
+     4.18,
+     2.329,
+     0.0
+    ],
+    [
+     86.0,
+     4.204,
+     2.373,
+     0.0
+    ],
+    [
+     86.5,
+     4.228,
+     2.416,
+     0.0
+    ],
+    [
+     87.0,
+     4.252,
+     2.46,
+     0.0
+    ],
+    [
+     87.5,
+     4.276,
+     2.504,
+     0.0
+    ],
+    [
+     88.0,
+     4.301,
+     2.548,
+     0.0
+    ],
+    [
+     88.5,
+     4.325,
+     2.592,
+     0.0
+    ],
+    [
+     89.0,
+     4.349,
+     2.636,
+     0.0
+    ],
+    [
+     89.5,
+     4.373,
+     2.68,
+     0.0
+    ],
+    [
+     90.0,
+     4.397,
+     2.723,
+     0.0
+    ],
+    [
+     90.5,
+     4.421,
+     2.767,
+     0.0
+    ],
+    [
+     91.0,
+     4.445,
+     2.811,
+     0.0
+    ],
+    [
+     91.5,
+     4.469,
+     2.855,
+     0.0
+    ],
+    [
+     92.0,
+     4.493,
+     2.899,
+     0.0
+    ],
+    [
+     92.5,
+     4.517,
+     2.943,
+     0.0
+    ],
+    [
+     93.0,
+     4.541,
+     2.986,
+     0.0
+    ],
+    [
+     93.5,
+     4.565,
+     3.03,
+     0.0
+    ],
+    [
+     94.0,
+     4.589,
+     3.074,
+     0.0
+    ],
+    [
+     94.5,
+     4.613,
+     3.118,
+     0.0
+    ],
+    [
+     95.0,
+     4.637,
+     3.162,
+     0.0
+    ],
+    [
+     95.5,
+     4.661,
+     3.206,
+     0.0
+    ],
+    [
+     96.0,
+     4.685,
+     3.249,
+     0.0
+    ],
+    [
+     96.5,
+     4.709,
+     3.293,
+     0.0
+    ],
+    [
+     97.0,
+     4.733,
+     3.337,
+     0.0
+    ],
+    [
+     97.5,
+     4.757,
+     3.381,
+     0.0
+    ],
+    [
+     98.0,
+     4.781,
+     3.425,
+     0.0
+    ],
+    [
+     98.5,
+     4.805,
+     3.469,
+     0.0
+    ],
+    [
+     99.0,
+     4.829,
+     3.513,
+     0.0
+    ],
+    [
+     99.5,
+     4.85,
+     3.55,
+     0.0
+    ],
+    [
+     100.0,
+     4.85,
+     3.55,
+     0.0
+    ],
+    [
+     100.5,
+     4.85,
+     3.55,
+     0.0
+    ],
+    [
+     101.0,
+     4.85,
+     3.55,
+     0.0
+    ],
+    [
+     101.5,
+     4.85,
+     3.575,
+     0.0
+    ],
+    [
+     102.0,
+     4.849,
+     3.625,
+     0.0
+    ],
+    [
+     102.5,
+     4.849,
+     3.675,
+     0.0
+    ],
+    [
+     103.0,
+     4.848,
+     3.725,
+     0.0
+    ],
+    [
+     103.5,
+     4.847,
+     3.775,
+     0.0
+    ],
+    [
+     104.0,
+     4.847,
+     3.825,
+     0.0
+    ],
+    [
+     104.5,
+     4.846,
+     3.875,
+     0.0
+    ],
+    [
+     105.0,
+     4.846,
+     3.925,
+     0.0
+    ],
+    [
+     105.5,
+     4.845,
+     3.975,
+     0.0
+    ],
+    [
+     106.0,
+     4.845,
+     4.025,
+     0.0
+    ],
+    [
+     106.5,
+     4.844,
+     4.075,
+     0.0
+    ],
+    [
+     107.0,
+     4.844,
+     4.125,
+     0.0
+    ],
+    [
+     107.5,
+     4.843,
+     4.174,
+     0.0
+    ],
+    [
+     108.0,
+     4.843,
+     4.174,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "llm",
+    "rooms": [
+     "room A",
+     "room B",
+     "room D"
+    ],
+    "avoid": [],
+    "summary": "through door A-B; go past the blue box in room B (the office); through door B-D; stop at the red barrel in room D (the kitchen)",
+    "waypoints": [
+     {
+      "x": 2.0,
+      "y": -0.7,
+      "kind": "door",
+      "room": null,
+      "label": "door A-B"
+     },
+     {
+      "x": 4.3,
+      "y": -0.526,
+      "kind": "pass",
+      "room": "room B",
+      "label": "the blue box in room B (the office)",
+      "landmark": {
+       "id": 3,
+       "class": "box",
+       "color": "blue",
+       "x": 5.007167859490994,
+       "y": -1.2332439686108394,
+       "label": "the blue box in room B (the office)"
+      }
+     },
+     {
+      "x": 4.0,
+      "y": 2.0,
+      "kind": "door",
+      "room": null,
+      "label": "door B-D"
+     },
+     {
+      "x": 4.843,
+      "y": 4.174,
+      "kind": "stop",
+      "room": "room D",
+      "label": "the red barrel in room D (the kitchen)",
+      "landmark": {
+       "id": 7,
+       "class": "barrel",
+       "color": "red",
+       "x": 5.131858633611742,
+       "y": 4.919854059313944,
+       "label": "the red barrel in room D (the kitchen)"
+      }
+     }
+    ],
+    "goal": {
+     "kind": "point",
+     "x": 4.843,
+     "y": 4.174,
+     "radius": 0.5,
+     "room": "room D"
+    },
+    "length_m": 9.3,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm at the red barrel in room D (the kitchen). On the way I went past the blue box in room B (the office).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room D"
+     },
+     {
+      "type": "passed",
+      "x": 5.007167859490994,
+      "y": -1.2332439686108394
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 2.0,
+       "y": -0.7
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 4.3,
+       "y": -0.526
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 4.0,
+       "y": 2.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 4.843,
+       "y": 4.174
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c14": {
+   "status": "ok",
+   "reply": "I'm between the mannequin in room D (the kitchen) and the chair in room D (the kitchen).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.024,
+     -0.008,
+     0.0
+    ],
+    [
+     2.0,
+     0.071,
+     -0.025,
+     0.0
+    ],
+    [
+     2.5,
+     0.118,
+     -0.041,
+     0.0
+    ],
+    [
+     3.0,
+     0.165,
+     -0.058,
+     0.0
+    ],
+    [
+     3.5,
+     0.212,
+     -0.074,
+     0.0
+    ],
+    [
+     4.0,
+     0.26,
+     -0.091,
+     0.0
+    ],
+    [
+     4.5,
+     0.307,
+     -0.107,
+     0.0
+    ],
+    [
+     5.0,
+     0.354,
+     -0.124,
+     0.0
+    ],
+    [
+     5.5,
+     0.401,
+     -0.14,
+     0.0
+    ],
+    [
+     6.0,
+     0.448,
+     -0.157,
+     0.0
+    ],
+    [
+     6.5,
+     0.496,
+     -0.173,
+     0.0
+    ],
+    [
+     7.0,
+     0.543,
+     -0.19,
+     0.0
+    ],
+    [
+     7.5,
+     0.59,
+     -0.206,
+     0.0
+    ],
+    [
+     8.0,
+     0.637,
+     -0.223,
+     0.0
+    ],
+    [
+     8.5,
+     0.684,
+     -0.24,
+     0.0
+    ],
+    [
+     9.0,
+     0.731,
+     -0.256,
+     0.0
+    ],
+    [
+     9.5,
+     0.779,
+     -0.273,
+     0.0
+    ],
+    [
+     10.0,
+     0.826,
+     -0.289,
+     0.0
+    ],
+    [
+     10.5,
+     0.873,
+     -0.306,
+     0.0
+    ],
+    [
+     11.0,
+     0.92,
+     -0.322,
+     0.0
+    ],
+    [
+     11.5,
+     0.967,
+     -0.339,
+     0.0
+    ],
+    [
+     12.0,
+     1.015,
+     -0.355,
+     0.0
+    ],
+    [
+     12.5,
+     1.062,
+     -0.372,
+     0.0
+    ],
+    [
+     13.0,
+     1.109,
+     -0.388,
+     0.0
+    ],
+    [
+     13.5,
+     1.156,
+     -0.405,
+     0.0
+    ],
+    [
+     14.0,
+     1.203,
+     -0.421,
+     0.0
+    ],
+    [
+     14.5,
+     1.251,
+     -0.438,
+     0.0
+    ],
+    [
+     15.0,
+     1.298,
+     -0.454,
+     0.0
+    ],
+    [
+     15.5,
+     1.345,
+     -0.471,
+     0.0
+    ],
+    [
+     16.0,
+     1.392,
+     -0.487,
+     0.0
+    ],
+    [
+     16.5,
+     1.439,
+     -0.504,
+     0.0
+    ],
+    [
+     17.0,
+     1.487,
+     -0.52,
+     0.0
+    ],
+    [
+     17.5,
+     1.534,
+     -0.537,
+     0.0
+    ],
+    [
+     18.0,
+     1.581,
+     -0.553,
+     0.0
+    ],
+    [
+     18.5,
+     1.628,
+     -0.57,
+     0.0
+    ],
+    [
+     19.0,
+     1.675,
+     -0.586,
+     0.0
+    ],
+    [
+     19.5,
+     1.723,
+     -0.603,
+     0.0
+    ],
+    [
+     20.0,
+     1.77,
+     -0.619,
+     0.0
+    ],
+    [
+     20.5,
+     1.817,
+     -0.636,
+     0.0
+    ],
+    [
+     21.0,
+     1.864,
+     -0.652,
+     0.0
+    ],
+    [
+     21.5,
+     1.911,
+     -0.669,
+     0.0
+    ],
+    [
+     22.0,
+     1.959,
+     -0.685,
+     0.0
+    ],
+    [
+     22.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     23.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     23.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     24.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     24.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     25.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     25.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     26.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     26.5,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     27.0,
+     2.0,
+     -0.7,
+     0.0
+    ],
+    [
+     27.5,
+     2.015,
+     -0.68,
+     0.0
+    ],
+    [
+     28.0,
+     2.046,
+     -0.641,
+     0.0
+    ],
+    [
+     28.5,
+     2.077,
+     -0.601,
+     0.0
+    ],
+    [
+     29.0,
+     2.107,
+     -0.562,
+     0.0
+    ],
+    [
+     29.5,
+     2.138,
+     -0.522,
+     0.0
+    ],
+    [
+     30.0,
+     2.169,
+     -0.483,
+     0.0
+    ],
+    [
+     30.5,
+     2.2,
+     -0.443,
+     0.0
+    ],
+    [
+     31.0,
+     2.23,
+     -0.404,
+     0.0
+    ],
+    [
+     31.5,
+     2.261,
+     -0.365,
+     0.0
+    ],
+    [
+     32.0,
+     2.292,
+     -0.325,
+     0.0
+    ],
+    [
+     32.5,
+     2.322,
+     -0.286,
+     0.0
+    ],
+    [
+     33.0,
+     2.35,
+     -0.25,
+     0.0
+    ],
+    [
+     33.5,
+     2.365,
+     -0.23,
+     0.0
+    ],
+    [
+     34.0,
+     2.394,
+     -0.19,
+     0.0
+    ],
+    [
+     34.5,
+     2.424,
+     -0.149,
+     0.0
+    ],
+    [
+     35.0,
+     2.453,
+     -0.109,
+     0.0
+    ],
+    [
+     35.5,
+     2.483,
+     -0.069,
+     0.0
+    ],
+    [
+     36.0,
+     2.513,
+     -0.028,
+     0.0
+    ],
+    [
+     36.5,
+     2.542,
+     0.012,
+     0.0
+    ],
+    [
+     37.0,
+     2.572,
+     0.052,
+     0.0
+    ],
+    [
+     37.5,
+     2.601,
+     0.093,
+     0.0
+    ],
+    [
+     38.0,
+     2.631,
+     0.133,
+     0.0
+    ],
+    [
+     38.5,
+     2.66,
+     0.173,
+     0.0
+    ],
+    [
+     39.0,
+     2.69,
+     0.214,
+     0.0
+    ],
+    [
+     39.5,
+     2.72,
+     0.254,
+     0.0
+    ],
+    [
+     40.0,
+     2.749,
+     0.294,
+     0.0
+    ],
+    [
+     40.5,
+     2.779,
+     0.335,
+     0.0
+    ],
+    [
+     41.0,
+     2.808,
+     0.375,
+     0.0
+    ],
+    [
+     41.5,
+     2.838,
+     0.415,
+     0.0
+    ],
+    [
+     42.0,
+     2.867,
+     0.456,
+     0.0
+    ],
+    [
+     42.5,
+     2.897,
+     0.496,
+     0.0
+    ],
+    [
+     43.0,
+     2.927,
+     0.536,
+     0.0
+    ],
+    [
+     43.5,
+     2.956,
+     0.577,
+     0.0
+    ],
+    [
+     44.0,
+     2.986,
+     0.617,
+     0.0
+    ],
+    [
+     44.5,
+     3.015,
+     0.657,
+     0.0
+    ],
+    [
+     45.0,
+     3.045,
+     0.698,
+     0.0
+    ],
+    [
+     45.5,
+     3.074,
+     0.738,
+     0.0
+    ],
+    [
+     46.0,
+     3.104,
+     0.778,
+     0.0
+    ],
+    [
+     46.5,
+     3.134,
+     0.818,
+     0.0
+    ],
+    [
+     47.0,
+     3.163,
+     0.859,
+     0.0
+    ],
+    [
+     47.5,
+     3.193,
+     0.899,
+     0.0
+    ],
+    [
+     48.0,
+     3.222,
+     0.939,
+     0.0
+    ],
+    [
+     48.5,
+     3.252,
+     0.98,
+     0.0
+    ],
+    [
+     49.0,
+     3.281,
+     1.02,
+     0.0
+    ],
+    [
+     49.5,
+     3.311,
+     1.06,
+     0.0
+    ],
+    [
+     50.0,
+     3.341,
+     1.101,
+     0.0
+    ],
+    [
+     50.5,
+     3.37,
+     1.141,
+     0.0
+    ],
+    [
+     51.0,
+     3.4,
+     1.181,
+     0.0
+    ],
+    [
+     51.5,
+     3.429,
+     1.222,
+     0.0
+    ],
+    [
+     52.0,
+     3.459,
+     1.262,
+     0.0
+    ],
+    [
+     52.5,
+     3.488,
+     1.302,
+     0.0
+    ],
+    [
+     53.0,
+     3.518,
+     1.343,
+     0.0
+    ],
+    [
+     53.5,
+     3.548,
+     1.383,
+     0.0
+    ],
+    [
+     54.0,
+     3.577,
+     1.423,
+     0.0
+    ],
+    [
+     54.5,
+     3.607,
+     1.464,
+     0.0
+    ],
+    [
+     55.0,
+     3.636,
+     1.504,
+     0.0
+    ],
+    [
+     55.5,
+     3.666,
+     1.544,
+     0.0
+    ],
+    [
+     56.0,
+     3.695,
+     1.585,
+     0.0
+    ],
+    [
+     56.5,
+     3.725,
+     1.625,
+     0.0
+    ],
+    [
+     57.0,
+     3.754,
+     1.665,
+     0.0
+    ],
+    [
+     57.5,
+     3.784,
+     1.706,
+     0.0
+    ],
+    [
+     58.0,
+     3.814,
+     1.746,
+     0.0
+    ],
+    [
+     58.5,
+     3.843,
+     1.786,
+     0.0
+    ],
+    [
+     59.0,
+     3.873,
+     1.826,
+     0.0
+    ],
+    [
+     59.5,
+     3.902,
+     1.867,
+     0.0
+    ],
+    [
+     60.0,
+     3.932,
+     1.907,
+     0.0
+    ],
+    [
+     60.5,
+     3.961,
+     1.947,
+     0.0
+    ],
+    [
+     61.0,
+     3.991,
+     1.988,
+     0.0
+    ],
+    [
+     61.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     62.0,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     62.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     63.0,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     63.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     64.0,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     64.5,
+     4.0,
+     2.0,
+     0.0
+    ],
+    [
+     65.0,
+     3.993,
+     2.024,
+     0.0
+    ],
+    [
+     65.5,
+     3.98,
+     2.072,
+     0.0
+    ],
+    [
+     66.0,
+     3.966,
+     2.12,
+     0.0
+    ],
+    [
+     66.5,
+     3.953,
+     2.169,
+     0.0
+    ],
+    [
+     67.0,
+     3.939,
+     2.217,
+     0.0
+    ],
+    [
+     67.5,
+     3.926,
+     2.265,
+     0.0
+    ],
+    [
+     68.0,
+     3.913,
+     2.313,
+     0.0
+    ],
+    [
+     68.5,
+     3.899,
+     2.361,
+     0.0
+    ],
+    [
+     69.0,
+     3.886,
+     2.409,
+     0.0
+    ],
+    [
+     69.5,
+     3.872,
+     2.457,
+     0.0
+    ],
+    [
+     70.0,
+     3.859,
+     2.506,
+     0.0
+    ],
+    [
+     70.5,
+     3.845,
+     2.554,
+     0.0
+    ],
+    [
+     71.0,
+     3.832,
+     2.602,
+     0.0
+    ],
+    [
+     71.5,
+     3.818,
+     2.65,
+     0.0
+    ],
+    [
+     72.0,
+     3.805,
+     2.698,
+     0.0
+    ],
+    [
+     72.5,
+     3.791,
+     2.746,
+     0.0
+    ],
+    [
+     73.0,
+     3.778,
+     2.795,
+     0.0
+    ],
+    [
+     73.5,
+     3.764,
+     2.843,
+     0.0
+    ],
+    [
+     74.0,
+     3.751,
+     2.891,
+     0.0
+    ],
+    [
+     74.5,
+     3.738,
+     2.939,
+     0.0
+    ],
+    [
+     75.0,
+     3.724,
+     2.987,
+     0.0
+    ],
+    [
+     75.5,
+     3.711,
+     3.035,
+     0.0
+    ],
+    [
+     76.0,
+     3.697,
+     3.083,
+     0.0
+    ],
+    [
+     76.5,
+     3.684,
+     3.132,
+     0.0
+    ],
+    [
+     77.0,
+     3.67,
+     3.18,
+     0.0
+    ],
+    [
+     77.5,
+     3.657,
+     3.228,
+     0.0
+    ],
+    [
+     78.0,
+     3.643,
+     3.276,
+     0.0
+    ],
+    [
+     78.5,
+     3.63,
+     3.324,
+     0.0
+    ],
+    [
+     79.0,
+     3.616,
+     3.372,
+     0.0
+    ],
+    [
+     79.5,
+     3.605,
+     3.413,
+     0.0
+    ],
+    [
+     80.0,
+     3.605,
+     3.413,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": true,
+    "error": null,
+    "reply": null,
+    "source": "keyword",
+    "rooms": [
+     "room A",
+     "room B",
+     "room D"
+    ],
+    "avoid": [],
+    "summary": "through door A-B; through door B-D; stop between the mannequin in room D (the kitchen) and the chair in room D (the kitchen)",
+    "waypoints": [
+     {
+      "x": 2.0,
+      "y": -0.7,
+      "kind": "door",
+      "room": null,
+      "label": "door A-B"
+     },
+     {
+      "x": 4.0,
+      "y": 2.0,
+      "kind": "door",
+      "room": null,
+      "label": "door B-D"
+     },
+     {
+      "x": 3.605,
+      "y": 3.413,
+      "kind": "stop",
+      "room": "room D",
+      "label": "between the mannequin in room D (the kitchen) and the chair in room D (the kitchen)",
+      "landmark": {
+       "id": 8,
+       "class": "mannequin",
+       "color": "",
+       "x": 2.989178785287646,
+       "y": 2.915063476061359,
+       "label": "the mannequin in room D (the kitchen)"
+      }
+     }
+    ],
+    "goal": {
+     "kind": "point",
+     "x": 3.605,
+     "y": 3.413,
+     "radius": 0.5,
+     "room": "room D"
+    },
+    "length_m": 6.95,
+    "notes": []
+   },
+   "result": {
+    "ok": true,
+    "code": "ARRIVED",
+    "reply": "I'm between the mannequin in room D (the kitchen) and the chair in room D (the kitchen).",
+    "claims": [
+     {
+      "type": "arrived"
+     },
+     {
+      "type": "in_room",
+      "room": "room D"
+     }
+    ]
+   },
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 1,
+    "keyword_used": 1,
+    "repaired": 0,
+    "model_errors": [
+     {
+      "kind": "rejected",
+      "error": "BAD_SCHEMA",
+      "notes": [],
+      "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"mannequin\"}}}, {\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"chair\"}}}], \"avoid\": []}"
+     }
+    ]
+   },
+   "calls": [
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 2.0,
+       "y": -0.7
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 4.0,
+       "y": 2.0
+      }
+     }
+    ],
+    [
+     "go_to",
+     {
+      "point": {
+       "x": 3.605,
+       "y": 3.413
+      }
+     }
+    ]
+   ],
+   "errors": []
+  },
+  "c15": {
+   "status": "ok",
+   "reply": "There is no room G. I know rooms A, B, C and D.",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "plan": null,
+   "result": null,
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "unknown_room"
+    }
+   ],
+   "verdict_code": "UNKNOWN_ROOM",
+   "planner": {
+    "calls": 0,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [],
+   "errors": []
+  },
+  "c16": {
+   "status": "ok",
+   "reply": "I don't know a place or landmark called the bookshelf, so I can't plan that walk. The rooms are room A (the hallway), room B (the office), room C (the living room), room D (the kitchen).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": false,
+    "error": "UNKNOWN_LANDMARK",
+    "reply": "I don't know a place or landmark called the bookshelf, so I can't plan that walk. The rooms are room A (the hallway), room B (the office), room C (the living room), room D (the kitchen).",
+    "source": "prefilter",
+    "rooms": [],
+    "avoid": [],
+    "summary": "",
+    "waypoints": [],
+    "goal": null,
+    "length_m": 0.0,
+    "notes": []
+   },
+   "result": null,
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 0,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [],
+   "errors": []
+  },
+  "c17": {
+   "status": "ok",
+   "reply": "I haven't seen the yellow barrel yet, so I can't use it as a landmark. Shall I explore first?",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": false,
+    "error": "LANDMARK_NOT_FOUND",
+    "reply": "I haven't seen the yellow barrel yet, so I can't use it as a landmark. Shall I explore first?",
+    "source": "llm",
+    "rooms": [],
+    "avoid": [],
+    "summary": "",
+    "waypoints": [],
+    "goal": null,
+    "length_m": 0.0,
+    "notes": []
+   },
+   "result": null,
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [],
+   "errors": []
+  },
+  "c18": {
+   "status": "ok",
+   "reply": "I haven't seen the toolbox in room C yet, so I can't use it as a landmark. Shall I explore first?",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": false,
+    "error": "LANDMARK_NOT_FOUND",
+    "reply": "I haven't seen the toolbox in room C yet, so I can't use it as a landmark. Shall I explore first?",
+    "source": "keyword",
+    "rooms": [],
+    "avoid": [],
+    "summary": "",
+    "waypoints": [],
+    "goal": null,
+    "length_m": 0.0,
+    "notes": []
+   },
+   "result": null,
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 1,
+    "keyword_used": 1,
+    "repaired": 0,
+    "model_errors": [
+     {
+      "kind": "rejected",
+      "error": "BAD_SCHEMA",
+      "notes": [],
+      "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"toolbox\", \"in_room\": \"room C\"}}}, {\"action\": \"stop\", \"target\": {\"room\": \"room C\"}}], \"avoid\": []}"
+     }
+    ]
+   },
+   "calls": [],
+   "errors": []
+  },
+  "c19": {
+   "status": "ok",
+   "reply": "I know more than one traffic cone: the traffic cone in room A (the hallway) or the traffic cone in room D (the kitchen). Which one?",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": false,
+    "error": "AMBIGUOUS",
+    "reply": "I know more than one traffic cone: the traffic cone in room A (the hallway) or the traffic cone in room D (the kitchen). Which one?",
+    "source": "llm",
+    "rooms": [],
+    "avoid": [],
+    "summary": "",
+    "waypoints": [],
+    "goal": null,
+    "length_m": 0.0,
+    "notes": []
+   },
+   "result": null,
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [],
+   "errors": []
+  },
+  "c20": {
+   "status": "ok",
+   "reply": "I know more than one box: the red box in room A (the hallway) or the blue box in room B (the office) or the yellow box in room C (the living room). Which one?",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": false,
+    "error": "AMBIGUOUS",
+    "reply": "I know more than one box: the red box in room A (the hallway) or the blue box in room B (the office) or the yellow box in room C (the living room). Which one?",
+    "source": "llm",
+    "rooms": [],
+    "avoid": [],
+    "summary": "",
+    "waypoints": [],
+    "goal": null,
+    "length_m": 0.0,
+    "notes": []
+   },
+   "result": null,
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [],
+   "errors": []
+  },
+  "c21": {
+   "status": "ok",
+   "reply": "You asked me to avoid room B (the office), but the blue box in room B (the office) is in room B (the office).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": false,
+    "error": "IMPOSSIBLE",
+    "reply": "You asked me to avoid room B (the office), but the blue box in room B (the office) is in room B (the office).",
+    "source": "llm",
+    "rooms": [],
+    "avoid": [],
+    "summary": "",
+    "waypoints": [],
+    "goal": null,
+    "length_m": 0.0,
+    "notes": []
+   },
+   "result": null,
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [],
+   "errors": []
+  },
+  "c22": {
+   "status": "ok",
+   "reply": "I can't reach room D (the kitchen) without going through room B (the office) or room C (the living room).",
+   "gt_traj": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "plan": {
+    "ok": false,
+    "error": "IMPOSSIBLE",
+    "reply": "I can't reach room D (the kitchen) without going through room B (the office) or room C (the living room).",
+    "source": "llm",
+    "rooms": [],
+    "avoid": [],
+    "summary": "",
+    "waypoints": [],
+    "goal": null,
+    "length_m": 0.0,
+    "notes": []
+   },
+   "result": null,
+   "verdicts": [
+    {
+     "outcome": "none",
+     "rule": "vln"
+    }
+   ],
+   "verdict_code": null,
+   "planner": {
+    "calls": 1,
+    "failures": 0,
+    "rejected": 0,
+    "keyword_used": 0,
+    "repaired": 0,
+    "model_errors": []
+   },
+   "calls": [],
+   "errors": []
+  }
+ }
+}

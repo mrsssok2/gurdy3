@@ -1,0 +1,22 @@
+== gurdy-vln-v2
+  WRONG q02 'first walk into room C and then go to the toolbox': error NOT_PLANNED: I couldn't turn that into a route I'm sure of, so I haven't moved. Could you say it again, one place at a time?
+        raw '{"kind": "go", "steps": [{"action": "enter", "target": {"room": "room C"}}, {"action": "stop", "target": {"object": {"class": "toolbox"}}}, {"action": "enter", "target": {"room": "room C"}}], "avoid": []}'
+  WRONG q03 'visit room B and afterwards stop next to the mannequin': error LANDMARK_NOT_FOUND: I haven't seen the mannequin in room B yet, so I can't use it as a landmark. Shall I explore first?
+        raw '{"kind": "go", "steps": [{"action": "enter", "target": {"room": "room B"}}, {"action": "stop", "target": {"object": {"class": "mannequin", "in_room": "room B"}}}], "avoid": []}'
+  WRONG r01 'stop to the left of the blue barrel': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "stop", "target": {"object": {"class": "barrel", "color": "blue", "in_room": "hallway"}}}], "avoid": []}'
+  WRONG r08 'stop to the left of the mannequin': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "stop", "target": {"object": {"class": "mannequin", "in_room": "living room"}}}], "avoid": []}'
+  WRONG r02 'wait to the right of the mannequin': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "stop", "target": {"object": {"class": "mannequin", "in_room": "living room"}}}, {"action": "stop", "target": {"object": {"class": "mannequin", "in_room": "living room"}}}], "avoid": []}'
+  WRONG r03 'go between the mannequin and the toolbox': error NOT_PLANNED: I couldn't turn that into a route I'm sure of, so I haven't moved. Could you say it again, one place at a time?
+        raw '{"kind": "go", "steps": [{"action": "stop", "target": {"object": {"class": "mannequin"}}}, {"action": "stop", "target": {"object": {"class": "toolbox"}}}, {"action": "stop", "target": {"object": {"class": "mannequin"}}}, {"action": "stop", "target": {"object": {"class": "toolbox"}}}], "avoid": []}'
+  WRONG r04 'stand behind the yellow box': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "stop", "target": {"object": {"class": "box", "color": "yellow", "in_room": "hallway"}}}], "avoid": []}'
+  WRONG r09 'stand behind the mannequin': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "stop", "target": {"object": {"class": "mannequin", "in_room": "living room"}}}], "avoid": []}'
+  WRONG r06 'go next to the extinguisher': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "stop", "target": {"object": {"class": "fire_extinguisher", "in_room": "office"}}}], "avoid": []}'
+  WRONG r07 'park between the red box and the cone': error NOT_PLANNED (expected AMBIGUOUS)
+        raw '{"kind": "go", "steps": [{"action": "stop", "target": {"object": {"class": "box", "color": "red"}}}, {"action": "stop", "target": {"object": {"class": "traffic_cone"}}}], "avoid": []}'
+{'n': 46, 'ok': 36, 'by_type': {'object goal': '5/5', 'room with X': '6/6', 'sequential': '2/4', 'past / through': '6/6', 'relational': '1/9', 'negation': '7/7', 'failure': '5/5', 'not nav': '4/4'}, 'calls': 43, 'failures': 0, 'rejected': 10, 'keyword_used': 0, 'repaired': 0, 'repair_final_pass': True, 'latency_p50_s': 3.624, 'latency_p95_s': 6.998}
