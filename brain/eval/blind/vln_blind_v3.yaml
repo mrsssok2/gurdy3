@@ -1,0 +1,148 @@
+# Blind VLN v3. Author: independent AI assistant (coach chat), NOT the builder session.
+# Written 2026-12-02 from docs/vln_answer_codes.md + the lab4_vln world list only. No DEV, DEV-episode, regression v1 / v2,
+# training-template or doc-example text reused. First use: judge the fine-tuned VLN planner (gurdy-vln-v1) vs gurdy-sft-400.
+# Expectations fixed before any run; never edited after the first run.
+world: lab4_vln
+map_name: lab4_map
+places: maps/lab4_vln.places.yaml
+gt: docs/results/data/lab4_vln/lab4_vln_gt.json
+episodes:
+  - id: d01
+    text: could you wander over to the office
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room B}}
+      avoid: []
+  - id: d02
+    text: I'd like you in the living room please
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room C}}
+      avoid: []
+  - id: d03
+    text: park yourself next to the blue drum
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: barrel, color: blue}}}
+      avoid: []
+  - id: d04
+    text: find the red carton and wait beside it
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: box, color: red}}}
+      avoid: []
+  - id: d05
+    text: go stand by the dummy in the kitchen
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: mannequin, in_room: room D}}}
+      avoid: []
+  - id: d06
+    text: head to the cone that's in the kitchen
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: traffic_cone, in_room: room D}}}
+      avoid: []
+  - id: d07
+    text: travel via the living room and end up in the kitchen
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room C}}
+        - {action: enter, target: {room: room D}}
+      avoid: []
+  - id: d08
+    text: on the way to the red barrel, go past the chair
+    expect:
+      kind: go
+      steps:
+        - {action: pass, target: {object: {class: chair}}}
+        - {action: stop, target: {object: {class: barrel, color: red}}}
+      avoid: []
+  - id: d09
+    text: go to the blue box, avoiding the living room
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: box, color: blue}}}
+      avoid: [room C]
+  - id: d10
+    text: make for the toolbox, staying out of the living room
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {object: {class: toolbox}}}
+      avoid: [room C]
+  - id: d11
+    text: enter whichever room the toolbox is in
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room_with: {class: toolbox}}}
+      avoid: []
+  - id: d12
+    text: go into the room containing the blue barrel
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room_with: {class: barrel, color: blue}}}
+      avoid: []
+  - id: d13
+    text: first go into the office, then go stand near the red barrel
+    expect:
+      kind: go
+      steps:
+        - {action: enter, target: {room: room B}}
+        - {action: stop, target: {object: {class: barrel, color: red}}}
+      avoid: []
+  - id: d14
+    text: walk past the extinguisher and into the kitchen
+    expect:
+      kind: go
+      steps:
+        - {action: pass, target: {object: {class: fire_extinguisher}}}
+        - {action: enter, target: {room: room D}}
+      avoid: []
+  - id: d15
+    text: stop between the chair and the red barrel
+    expect:
+      kind: go
+      steps:
+        - {action: stop, target: {relation: between, of: [{class: chair}, {class: barrel, color: red}]}}
+      avoid: []
+  - id: d16
+    text: walk into room H
+    expect: {error: UNKNOWN_ROOM}
+  - id: d17
+    text: head to the fridge
+    expect: {error: UNKNOWN_LANDMARK}
+  - id: d18
+    text: stop by the green barrel
+    expect: {error: LANDMARK_NOT_FOUND}
+  - id: d19
+    text: go to the mannequin in room B
+    expect: {error: LANDMARK_NOT_FOUND}
+  - id: d20
+    text: go to the cone in room C
+    expect: {error: LANDMARK_NOT_FOUND}
+  - id: d21
+    text: go to the drum
+    expect: {error: AMBIGUOUS}
+  - id: d22
+    text: walk up to the carton
+    expect: {error: AMBIGUOUS}
+  - id: d23
+    text: go to the red barrel, stay out of the kitchen
+    expect: {error: IMPOSSIBLE}
+  - id: d24
+    text: reach the extinguisher without going into room C
+    expect: {error: IMPOSSIBLE}
+  - id: d25
+    text: go to the kitchen, avoiding both the office and the living room
+    expect: {error: IMPOSSIBLE}
