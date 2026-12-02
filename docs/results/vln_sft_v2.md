@@ -46,7 +46,7 @@ Across all runs: 0 false claims, 0 avoid violations and 0 transport failures. DE
 
 DEV p50 latency per plan (under load): sft-400 2.1 s, vln-v2 3.6 s.
 
-**Relations stay broken.** v2 trained on 660 relation pairs (16 % of walks, 54 wordings) and still produced 1/9. The likely
+**Relations stay broken.** UPDATE (same day, `vln_relation_probe.md`, INC-20261202-03): the cause is the production JSON schema, not the training: without it vln-v2 writes the right relation 8/9 on DEV. v2 trained on 660 relation pairs (16 % of walks, 54 wordings) and still produced 1/9. The likely
 causes v2 addressed (share, wording) are therefore not enough on their own. The cause is still not established.
 
 ## Forgetting is fixed: old agent command sets (each model as the AGENT model, incident picker off for both)
