@@ -154,6 +154,8 @@ class OllamaFetchLLM:
         self.model = model or os.environ.get("GURDY_FETCH_PICKER_MODEL") or os.environ.get("GURDY_PICKER_MODEL") or "gurdy-sft-400"
         self.host = (host or os.environ.get("OLLAMA_URL") or "http://127.0.0.1:11435").rstrip("/")
         self.timeout, self.keep_alive, self.schema, self.num_predict = timeout, keep_alive, schema, num_predict
+        if os.environ.get("GURDY_OLLAMA_TIMEOUT_S", "").strip():      # eval-only override (CPU-only evals); unset = unchanged
+            self.timeout = float(os.environ["GURDY_OLLAMA_TIMEOUT_S"])
 
     def body(self, system: str, user: str) -> dict:
         return {"model": self.model, "stream": False, "think": False, "keep_alive": self.keep_alive,

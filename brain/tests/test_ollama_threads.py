@@ -52,3 +52,16 @@ def test_every_client_sends_num_thread_only_when_set(monkeypatch, val, has):
     for o in bodies:
         assert ("num_thread" in o) is has and (not has or o["num_thread"] == 4)
         assert o["temperature"] == 0                          # the rest unchanged
+
+
+@pytest.mark.parametrize("val,exp", [(None, 20.0), ("120", 120.0)])
+def test_vln_and_fetch_client_timeout_override(monkeypatch, val, exp):
+    """GURDY_OLLAMA_TIMEOUT_S: eval-only override of the 20 s VLN / fetch client timeout (a CPU-only eval at 4 threads must not
+    score slow answers as model failures). Unset = 20 s, unchanged."""
+    if val is None:
+        monkeypatch.delenv("GURDY_OLLAMA_TIMEOUT_S", raising=False)
+    else:
+        monkeypatch.setenv("GURDY_OLLAMA_TIMEOUT_S", val)
+    from brain.fetch.picker import OllamaFetchLLM
+    from brain.vln.planner import _ollama_vln
+    assert OllamaFetchLLM(model="m").timeout == exp and _ollama_vln("m").timeout == exp
