@@ -27,7 +27,18 @@ def test_select_success_only_and_seed_range(tmp_path):
     sel = X.select_episodes([tmp_path])
     assert [p.name for p in sel] == ["0000_o0"]
     s = X.selection_report([tmp_path])
-    assert s == {"recorded": 4, "success": 3, "selected": 1, "rejected_seed": 1, "rejected_short": 1, "by_class": {"can": 1}}
+    assert s == {"recorded": 4, "success": 3, "selected": 1, "rejected_seed": 1, "rejected_short": 1, "rejected_rate": 0,
+                 "by_class": {"can": 1}}
+
+
+def test_reject_wrong_row_rate(tmp_path):
+    w = R.EpisodeWriter(tmp_path / "chunk_1", 0, {"object": "o", "class": "can", "plan_seed": 1, "record_hz": 10.0},
+                        encode=lambda rgb: b"x")
+    img = np.zeros((2, 2, 3), np.uint8)
+    for k in range(30):
+        w.add(k * 0.043, [0] * 5, [0, 0], None, None, img, img)          # 23 rows per sim s (wall-clock timer at RTF 0.43)
+    w.close({"outcome": "success"})
+    assert X.select_episodes([tmp_path]) == [] and X.selection_report([tmp_path])["rejected_rate"] == 1
 
 
 def test_frames_state_action_fill(tmp_path):

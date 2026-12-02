@@ -34,8 +34,14 @@ def _classify(meta_path) -> str:
     seed = meta.get("plan_seed", -1)
     if seed is None or not 0 <= int(seed) < SEED_MAX:
         return "seed"
-    n = sum(1 for x in (meta_path.parent / "steps.jsonl").read_text().splitlines() if x.strip())
-    return "short" if n < MIN_FRAMES else "ok"
+    rows = [json.loads(x) for x in (meta_path.parent / "steps.jsonl").read_text().splitlines() if x.strip()]
+    if len(rows) < MIN_FRAMES:
+        return "short"
+    span = float(rows[-1]["t"]) - float(rows[0]["t"])
+    hz = float(meta.get("record_hz") or 10.0)
+    if span <= 0 or abs((len(rows) - 1) / span / hz - 1) > 0.25:     # rows not at record_hz in SIM time (INC-20261202-06)
+        return "rate"
+    return "ok"
 
 
 def select_episodes(roots) -> list[Path]:
@@ -43,13 +49,14 @@ def select_episodes(roots) -> list[Path]:
 
 
 def selection_report(roots) -> dict:
-    out = {"recorded": 0, "success": 0, "selected": 0, "rejected_seed": 0, "rejected_short": 0, "by_class": {}}
+    out = {"recorded": 0, "success": 0, "selected": 0, "rejected_seed": 0, "rejected_short": 0, "rejected_rate": 0, "by_class": {}}
     for m in _episodes(roots):
         out["recorded"] += 1
         c = _classify(m)
         out["success"] += c != "fail"
         out["rejected_seed"] += c == "seed"
         out["rejected_short"] += c == "short"
+        out["rejected_rate"] += c == "rate"
         if c == "ok":
             out["selected"] += 1
             cls = json.loads(m.read_text()).get("class", "?")
