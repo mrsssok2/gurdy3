@@ -1,0 +1,59 @@
+{
+ "counts": {
+  "train": {
+   "ambiguous": 120,
+   "avoid": 540,
+   "impossible": 60,
+   "multi": 360,
+   "none": 1500,
+   "not_found": 120,
+   "object": 840,
+   "pass_room": 240,
+   "relation": 420,
+   "room": 600,
+   "room_with": 300,
+   "unknown_room": 60,
+   "via_first": 420,
+   "via_last": 420
+  },
+  "val": {
+   "ambiguous": 12,
+   "avoid": 54,
+   "impossible": 6,
+   "multi": 36,
+   "none": 150,
+   "not_found": 12,
+   "object": 84,
+   "pass_room": 24,
+   "relation": 42,
+   "room": 60,
+   "room_with": 30,
+   "unknown_room": 6,
+   "via_first": 42,
+   "via_last": 42
+  }
+ },
+ "drops": {
+  "avoid:IMPOSSIBLE": 110,
+  "duplicate": 43,
+  "relation:NO_FREE_SPOT": 54,
+  "structure": 1498
+ },
+ "guard_files": [
+  "brain/eval/vln_dev.py",
+  "brain/eval/vln_episodes_dev.yaml",
+  "brain/eval/vln_regression_v1.yaml",
+  "brain/eval/vln_regression_v2.yaml"
+ ],
+ "guard_hits": 181,
+ "jaccard_max": 0.8,
+ "seed": 0,
+ "templates": {
+  "train": 180,
+  "val": 31
+ },
+ "worlds": {
+  "train": 480,
+  "val": 60
+ }
+}

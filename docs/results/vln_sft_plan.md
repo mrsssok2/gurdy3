@@ -19,7 +19,7 @@ fallback. The fallback, the validator and fixes 1-11 all stay.
 
 ## What
 
-**1. Data: `brain/data_gen/vln_pairs.py` (step 1, NOT written yet; tests first).**
+**1. Data: `brain/data_gen/vln_pairs.py` (step 1, DONE 2026-12-02; tests `brain/tests/test_vln_pairs.py`).**
 * Pairs of (system = `brain/vln/prompt.txt` with the classes + that world's room list, user = instruction, assistant = plan JSON).
   The gold plan is built by code from the sampled structure, never by a model. Every pair must pass `validate(raw, text, world)` the
   way its kind expects: ok for walks, the expected answer code for answers, `kind: none` for non-walks. Pairs that fail are dropped
@@ -99,11 +99,30 @@ DEV run (regression v2, as `queue_vln_fixes711.sh`), and blind v3 for any claim.
 
 | # | where | what | status |
 |---|---|---|---|
-| 1 | laptop, CPU | `brain/data_gen/vln_pairs.py` + per-example system in `sft.py` (tests first), generate `brain/data/vln_sft_v1` | NOT written |
+| 1 | laptop, CPU | `brain/data_gen/vln_pairs.py` + per-example system in `sft.py` (tests first), generate `brain/data/vln_sft_v1` | DONE (see below) |
 | 2 | laptop, CPU | `nice -n 19 ionice -c3 scripts/vln_sft_vast.sh pack` -> upload `~/vast_upload/vln_sft_v1/vln_sft_v1_upload.tar` to Drive | after 1 |
 | 3 | Vast | the box commands printed by `pack` (gdown, sha check, `box /workspace`, stop at the probe) | after 2 |
 | 4 | laptop | `scripts/vln_sft_vast.sh unpack vln_sft_v1_results.tar <sha256>` then `scripts/vln_sft_vast.sh eval` | after 3 |
 | 5 | laptop | write `docs/results/vln_sft_v1.md` (both models, the 4 conditions), regenerate RESULTS.md | after 4 |
+
+## Step 1 result (2026-12-02, CPU only)
+
+`python3 -m brain.data_gen.vln_pairs --out brain/data/vln_sft_v1` (seed 0, ~11 s): **6,000 train / 600 val**. Metadata
+`data/vln_sft_v1/gen_meta.json`, sha256 of the files `data/vln_sft_v1/data_sha256.txt` (the data itself is gitignored; it travels in the
+upload tar).
+
+* Kinds (fixed quotas, train): none 1500 (25 %), object 840, room 600, avoid 540, via_first 420, via_last 420, relation 420, multi 360,
+  room_with 300, pass_room 240, not_found 120, ambiguous 120, unknown_room 60, impossible 60. Val has the same shares.
+* Every kept pair passed `validate(..., goal_role=True)` as its kind expects (re-checked by the test). Dropped: see `drops` in
+  gen_meta.json (mostly structures a world cannot give, e.g. no second object of another class; plus avoid walks that came out
+  IMPOSSIBLE and relations with no free spot).
+* Contamination guard: 181 generated texts were dropped as equal to / within 0.8 token-Jaccard of a DEV / episodes / regression text.
+* Split: 180 train templates / 31 val templates (disjoint); 480 train worlds (lab4 with names, lab4 letters only, procedural) / 60 val
+  worlds (procedural, disjoint). lab4 is in train only.
+* Longest example ~2.7k characters (system + user + answer), well under `--max-len 1536` tokens.
+* `sft.py`: an example's own `system` wins over the run-wide one; system.txt is optional when every example has one; the module now
+  imports without torch (lazy `no_grad`). The tiny CPU smoke test needs torch, so it was NOT run on the host (the box's 10-step probe is
+  the first real run of the change).
 
 ## Risks
 

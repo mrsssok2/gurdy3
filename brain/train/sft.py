@@ -28,9 +28,13 @@ def load_examples(path: Path) -> list[dict]:
     return [json.loads(l) for l in open(path) if l.strip()]
 
 
-def encode_example(tok, system: str, ex: dict, max_len: int):
-    """-> (input_ids, n_answer_tokens) or None if longer than max_len."""
-    msgs = [{"role": "system", "content": system}, {"role": "user", "content": ex["user"]}]
+def encode_example(tok, system: str | None, ex: dict, max_len: int):
+    """-> (input_ids, n_answer_tokens) or None if longer than max_len. An example's own "system" (VLN pairs: each world has its own
+    room list, brain/data_gen/vln_pairs.py) wins over the run-wide one."""
+    sysp = ex.get("system") or system
+    if not sysp:
+        raise ValueError("no system prompt: neither the example nor the run (system.txt / --system-file) has one")
+    msgs = [{"role": "system", "content": sysp}, {"role": "user", "content": ex["user"]}]
     prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
     p = tok(prompt, add_special_tokens=False)["input_ids"]
     a = tok(ex["assistant"] + "<|im_end|>", add_special_tokens=False)["input_ids"]
@@ -78,13 +82,14 @@ def lm_loss_batch(model, items, device):
     return tot
 
 
-@__import__("torch").no_grad()
 def evaluate(model, data, device, limit=None):
+    import torch                                     # (lazy: the module imports without torch, for host tests)
     model.eval()
     tot, n = 0.0, 0
-    for ids, n_ans in data[:limit]:
-        tot += lm_loss(model, ids, n_ans, device).item()
-        n += n_ans
+    with torch.no_grad():
+        for ids, n_ans in data[:limit]:
+            tot += lm_loss(model, ids, n_ans, device).item()
+            n += n_ans
     model.train()
     return tot / max(n, 1)
 
@@ -151,7 +156,8 @@ def main(argv=None):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     d = Path(args.data)
-    system = Path(args.system_file or d / "system.txt").read_text()
+    sf = Path(args.system_file or d / "system.txt")
+    system = sf.read_text() if sf.exists() else None             # VLN pairs carry a per-example system; then no system.txt is needed
     tok = AutoTokenizer.from_pretrained(args.tokenizer or args.model)
 
     def enc(path):
