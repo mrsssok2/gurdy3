@@ -128,3 +128,8 @@ def smoke_verdict(root) -> dict:
     if errs > SMOKE_MAX_ERRORS:
         why.append(f"errors {errs} > {SMOKE_MAX_ERRORS}")
     return {"pass": not why, "episodes": eps, "successes": succ, "errors": errs, "worst_frame_fill": round(fill, 3), "why_not": why}
+
+
+def row_due(t_sim: float, last_t: float | None, hz: float) -> bool:
+    """Record a row when SIM time has advanced by 1 / hz since the last row (INC-20261202-06: a wall timer over-sampled at RTF < 1)."""
+    return last_t is None or t_sim - last_t >= 1.0 / hz - 1e-6

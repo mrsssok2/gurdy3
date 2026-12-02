@@ -130,11 +130,11 @@ class Rig(Node):
             self.mg = ac if ac.wait_for_server(timeout_sec=15.0) else None
         self.poses = PoseStream(f"/world/{WORLD}/dynamic_pose/info")
         # VLA demo recording (--record DIR, default off; gurdy_core.demo_recorder, docs/results/vla_plan.md)
-        self.q_cmd, self.grip_cmd, self.rec_ep, self.rgb = None, None, None, {}
+        self.q_cmd, self.grip_cmd, self.rec_ep, self.rgb, self.rec_last_t = None, None, None, {}, None
         if getattr(a, "record", ""):
             for key, topic in (("wrist", "/wrist_camera/image"), ("body", "/camera/image")):
                 self.create_subscription(Image, topic, lambda m, k=key: self._rgb(k, m), 2)
-            self.create_timer(1.0 / a.record_hz, self._rec_tick)
+            self.create_timer(0.02, self._rec_tick)                 # polls at 50 Hz wall; a row is due on SIM time (INC-20261202-06)
 
     def _rgb(self, key, m):
         a = np.frombuffer(m.data, dtype=np.uint8)
@@ -145,13 +145,18 @@ class Rig(Node):
     def rec_begin(self):
         if self.rec_meta is not None and self.rec_ep is None:
             self.rec_ep = DR.EpisodeWriter(self.a.record, self.rec_meta["index"], self.rec_meta)
+            self.rec_last_t = None
 
     def _rec_tick(self):
         if self.rec_ep is None:
             return
+        t = self.now()
+        if not DR.row_due(t, self.rec_last_t, self.a.record_hz):
+            return
+        self.rec_last_t = t
         self.trig.publish(self.Bool(data=True))                    # triggered wrist camera: one frame per tick while recording
         w, b = self.rgb.pop("wrist", None), self.rgb.pop("body", None)
-        self.rec_ep.add(self.now(), self.q_arm(), self.fingers(), self.q_cmd, self.grip_cmd, w, b)
+        self.rec_ep.add(t, self.q_arm(), self.fingers(), self.q_cmd, self.grip_cmd, w, b)
 
     def rec_end(self, result):
         if self.rec_ep is not None:

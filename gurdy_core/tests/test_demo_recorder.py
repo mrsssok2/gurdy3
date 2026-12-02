@@ -73,3 +73,11 @@ def test_smoke_verdict(tmp_path):
         _ep(tmp_path / "c", i, "success", gap=(i == 0))
     assert R.smoke_verdict(tmp_path / "c")["pass"] is False                  # wrist frames missing in one episode
     assert R.smoke_verdict(tmp_path / "none")["pass"] is False               # missing data = fail
+
+
+def test_row_due_on_sim_time():
+    """INC-20261202-06: rows were taken by a WALL-clock timer (10 Hz wall = 23.5 rows per sim s at RTF 0.43); now a row is due
+    when SIM time advanced by 1 / hz since the last row."""
+    assert R.row_due(5.0, None, 10.0)
+    assert not R.row_due(5.05, 5.0, 10.0) and R.row_due(5.1, 5.0, 10.0)
+    assert not R.row_due(4.0, 5.0, 10.0)                                    # sim clock went back (reset): no row
