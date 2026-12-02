@@ -1,0 +1,28 @@
+== gurdy-sft-400
+  WRONG w01 'go to the room with the red barrel': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "enter", "target": {"room_with": "red barrel"}}], "avoid": []}'
+  WRONG w02 'take me into the room that has the extinguisher': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "enter", "target": {"room_with": "fire_extinguisher"}}], "avoid": []}'
+  WRONG w03 'go to the room with the blue barrel': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "enter", "target": {"room_with": "blue barrel"}}], "avoid": []}'
+  WRONG w04 'find your way to the room with the yellow box': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "stop", "target": {"relation": "in_front_of", "of": [{"class": "box"}, {"color": "yellow"}]}}], "avoid": []}'
+  WRONG w05 'go to the room with the cone': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "enter", "target": {"room_with": "{"}}], "avoid": []}'
+  WRONG w06 'go to the room with the toolbox, but stay out of room C': error NOT_PLANNED: I couldn't turn that into a route I'm sure of, so I haven't moved. Could you say it again, one place at a time?
+        raw '{"kind": "go", "steps": [{"action": "enter", "target": {"room_with": "toolbox"}}], "avoid": ["room C"]}'
+  WRONG r04 'stand behind the yellow box': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "box", "color": "yellow"}}}, {"action": "stop", "target": {"relation": "behind", "of": {"object": {"class": "box", "color": "yellow"}}}}], "avoid": []}'
+  WRONG r05 'go in front of the red barrel': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"relation": "in_front_of", "of": {"object": {"class": "barrel", "color": "red"}}}}], "avoid": []}'
+  WRONG r06 'go next to the extinguisher': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"relation": "next_to", "of": [{"class": "fire_extinguisher"}]}}], "avoid": []}'
+  WRONG n06 'go to the blue barrel but avoid room B': error NOT_PLANNED (expected IMPOSSIBLE)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "barrel", "color": "blue"}}}], "avoid": ["room B"]}'
+  WRONG f02 'go to the green barrel': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "barrel", "color": "green"}}}], "avoid": []}'
+  WRONG f04 'go to room E': no plan (rejected / not routed)
+        raw '{"kind": "none"}'
+  WRONG f05 'go over to the box': no plan (rejected / not routed)
+        raw '{"kind": "go", "steps": [{"action": "pass", "target": {"object": {"class": "box"}}}], "avoid": []}'
+{'n': 46, 'ok': 33, 'by_type': {'object goal': '5/5', 'room with X': '0/6', 'sequential': '4/4', 'past / through': '6/6', 'relational': '6/9', 'negation': '6/7', 'failure': '2/5', 'not nav': '4/4'}, 'calls': 43, 'failures': 0, 'rejected': 14, 'keyword_used': 0, 'repaired': 6, 'repair_final_pass': True, 'latency_p50_s': 2.647, 'latency_p95_s': 4.557}
