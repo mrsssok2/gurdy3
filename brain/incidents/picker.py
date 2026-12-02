@@ -18,6 +18,7 @@ import urllib.request
 from typing import Any, Callable
 
 from ..agent.routing import named_objects
+from ..ollama_threads import thread_options
 from . import nlu
 from .tools import INCIDENT_TOOLS
 
@@ -153,6 +154,10 @@ def validate(raw: Any, text: str, rooms: list[str]) -> dict | None:
     return plan
 
 
+def request_options() -> dict:
+    return {"temperature": 0, "num_ctx": 2048, "num_predict": 80, **thread_options()}
+
+
 class IncidentPicker:
     def __init__(self, model: str | None = None, host: str | None = None, timeout: float = 20.0, keep_alive: str = "30m",
                  transport: Callable[[str, str], str] | None = None):
@@ -165,7 +170,7 @@ class IncidentPicker:
 
     def _ollama(self, system: str, user: str) -> str:
         body = {"model": self.model, "stream": False, "think": False, "keep_alive": self.keep_alive, "format": "json",
-                "options": {"temperature": 0, "num_ctx": 2048, "num_predict": 80},
+                "options": request_options(),
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         req = urllib.request.Request(self.host + "/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
         return json.load(urllib.request.urlopen(req, timeout=self.timeout))["message"]["content"]

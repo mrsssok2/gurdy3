@@ -27,9 +27,11 @@ import os
 import re
 import time
 import urllib.request
+
 from pathlib import Path
 from typing import Any, Callable
 
+from ..ollama_threads import thread_options
 from .catalog import COLOURS, PICKABLE, TOO_BIG, label
 from .router import find_object
 from .specs import KNOWN_CLASSES
@@ -156,7 +158,7 @@ class OllamaFetchLLM:
     def body(self, system: str, user: str) -> dict:
         return {"model": self.model, "stream": False, "think": False, "keep_alive": self.keep_alive,
                 "format": json_schema() if self.schema else "json",
-                "options": {"temperature": 0, "num_ctx": NUM_CTX, "num_predict": self.num_predict},
+                "options": {"temperature": 0, "num_ctx": NUM_CTX, "num_predict": self.num_predict, **thread_options()},
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
 
     def __call__(self, system: str, user: str) -> str:

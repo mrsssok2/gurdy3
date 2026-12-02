@@ -20,6 +20,7 @@ import urllib.error
 import urllib.request
 from typing import Any
 
+from ..ollama_threads import thread_options
 from ..tools import TOOLS
 from .llm import LLMUnavailable
 
@@ -122,7 +123,7 @@ class OllamaLLM:
                  keep_alive: str = "30m", timeout: float = 120.0, prompt_style: str = "compact", constrain: bool = True):
         self.model = model
         self.host = host or os.environ.get("OLLAMA_URL") or "http://127.0.0.1:11435"
-        self.options = {"temperature": 0, "num_ctx": num_ctx, "num_predict": num_predict}
+        self.options = {"temperature": 0, "num_ctx": num_ctx, "num_predict": num_predict, **thread_options()}
         self.keep_alive, self.timeout = keep_alive, timeout
         self.prompt_style = prompt_style
         self.constrain = constrain      # False for the fine-tuned model: it was trained without a grammar and a free-form `args` schema derails it (phase5_eval_sft.md)

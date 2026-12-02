@@ -52,12 +52,17 @@ def run_episode(ep, suite, planner, fixes) -> dict:
     return rec
 
 
-def run(suite_path, model=None, repair_final_pass=False, fixes=(), codes_from_verdicts=False, verbose=True) -> dict:
+def run(suite_path, model=None, repair_final_pass=False, fixes=(), codes_from_verdicts=False, verbose=True, fallback=True) -> dict:
     if any(w in str(suite_path).lower() for w in ("blind", "heldout", "held_out")):
         raise SystemExit(f"refusing {suite_path}: blind / held-out suites are never run offline")
+    return run_suite(suite_path, model, repair_final_pass, fixes, codes_from_verdicts, verbose, fallback)
+
+
+def run_suite(suite_path, model=None, repair_final_pass=False, fixes=(), codes_from_verdicts=False, verbose=True, fallback=True) -> dict:
+    """`run` without the blind guard: only for brain/eval/vln_blind_offline.py (the user's offline blind run, brief-only output)."""
     suite = G.load_suite(suite_path)
     w = G.gt_world(suite)
-    planner = VLNPlanner(model=model) if model else VLNPlanner(False)
+    planner = VLNPlanner(model=model, fallback=fallback) if model else VLNPlanner(False)
     planner.repair_final_pass = repair_final_pass
     scores, recs = [], {}
     for ep in suite["episodes"]:
@@ -75,7 +80,7 @@ def run(suite_path, model=None, repair_final_pass=False, fixes=(), codes_from_ve
     n_ans = sum(s["kind"] == "answer" for s in scores)
     nav_ok = sum(bool(s.get("success")) for s in scores if s["kind"] == "nav")
     ans_ok = sum(bool(s.get("answer_ok")) for s in scores if s["kind"] == "answer")
-    out = {"suite": str(suite_path), "model": model or "keyword", "repair_final_pass": repair_final_pass, "fixes": list(fixes),
+    out = {"suite": str(suite_path), "model": model or "keyword", "fallback": fallback, "repair_final_pass": repair_final_pass, "fixes": list(fixes),
            "codes_from_verdicts": codes_from_verdicts, "nav": f"{nav_ok}/{n_nav}", "answers": f"{ans_ok}/{n_ans}",
            "overall": f"{nav_ok + ans_ok}/{n_nav + n_ans}", "false_claims": agg.get("false_claims"),
            "avoid_violation_rate": agg.get("avoid_violation_rate"), "llm_calls": planner.calls, "llm_rejected": planner.rejected,
@@ -93,10 +98,11 @@ def main(argv=None) -> int:
     ap.add_argument("--repair-final-pass", action="store_true")
     ap.add_argument("--fix", action="append", default=[], choices=FIXES)
     ap.add_argument("--codes-from-verdicts", action="store_true")
+    ap.add_argument("--no-fallback", action="store_true", help="the model alone (no keyword fallback)")
     ap.add_argument("--out")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
-    res = run(a.suite, a.model, a.repair_final_pass, a.fix, a.codes_from_verdicts, verbose=not a.quiet)
+    res = run(a.suite, a.model, a.repair_final_pass, a.fix, a.codes_from_verdicts, verbose=not a.quiet, fallback=not a.no_fallback)
     if a.out:
         Path(a.out).write_text(json.dumps(res, indent=1, default=str) + "\n")
     return 0
