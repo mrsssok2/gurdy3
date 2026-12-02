@@ -24,6 +24,7 @@ Older hand-written per-phase details (locomotion, mapping, navigation) and the R
 | ood_v1 (casual commands, held out from training): % correct | **75** | - | held-out | `docs/results/phase7c_overrefusal.md:35` | 2026-11-26 | offline; written by the assistant, so not blind |
 | VLN blind_v1 (Gazebo, landmark positions from ground truth): nav / answers / overall | **14/22** | 22 | blind | `docs/results/vln_blind_v1.md:17` | 2026-12-01 | suite by an independent AI assistant (not the user); single run; refusals with another code not counted |
 | VLN blind_v2 (Gazebo, landmark positions from ground truth, blind v1 fixes on): overall | **19/22** | 22 | blind | `docs/results/vln_blind_v2.md:18` | 2026-12-01 | suite by an independent AI assistant (not the user); single run; one false claim (see source) |
+| VLN blind_v3 OFFLINE (planner on the mock, no Gazebo), gurdy-sft-400 + keyword fallback: overall | **20/25** | 25 | blind | `docs/results/vln_sft_v1.md:58` | 2026-12-02 | suite by an independent coach chat; offline planner path only, Gazebo run pending; gurdy-vln-v1 in the source |
 
 ## Detector (YOLO) evaluations: test split
 
@@ -69,6 +70,7 @@ Older hand-written per-phase details (locomotion, mapping, navigation) and the R
 | VLN DEV set with gurdy-sft-400 (Ollama), with keyword fallback | **45/46** | 46 | dev | `docs/results/vln_planner_dev.md:8` | 2026-11-29 | the keyword parser was tuned on this DEV set; model alone: see vln_planner_dev.md |
 | VLN Gazebo dev run: success rate (keyword planner, GT landmarks) | **1** | 2 | dev | `docs/results/overnight_1129_vln.md:28`, `docs/results/overnight_1129_vln.md:27` | 2026-11-29 | DEV episodes; SPL in the source |
 | VLN regression v2 (spent blind v2 suite), Gazebo, after the blind v2 fixes: overall | **22/22** | 22 | dev | `docs/results/vln_fixes711_gazebo.md:15` | 2026-12-02 | fixes were written for this suite's failures; single run; the frozen blind result is separate |
+| VLN DEV 46, gurdy-vln-v1 (VLN LoRA, NOT adopted) model alone, CPU Ollama | **36/46** | 46 | dev | `docs/results/vln_sft_v1.md:14` | 2026-12-02 | gurdy-sft-400 in the same run and the decision rule: vln_sft_v1.md |
 | VLM eval on rendered frames: qwen2.5vl:3b object precision | **0.5882** | 60 | dev | `docs/results/overnight_1129_bc.md:32`, `docs/results/overnight_1129_bc.md:27` | 2026-11-29 | moondream in the source; DEV frames |
 
 ## CI: dev
