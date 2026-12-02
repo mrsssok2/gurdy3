@@ -92,3 +92,39 @@ class EpisodeWriter:
                           "detail": result.get("detail"), "time_s": result.get("time_s")})
         (self.dir / "meta.json").write_text(json.dumps(self.meta, indent=1, default=float))
         self.closed = True
+
+
+# ------------------------------------------------------------------ smoke test verdict (fixed 2026-12-02, before the smoke run)
+SMOKE_MIN_EPISODES = 8          # of 10 tries: an episode dir with meta.json and >= 10 frames
+SMOKE_MIN_SUCCESS = 6           # by sim ground truth (grasp-only tries succeeded 9/9 and 13/15 before)
+SMOKE_MIN_FRAME_FILL = 0.9      # share of rows (after the first 1 s) with BOTH a wrist and a body image
+SMOKE_MAX_ERRORS = 2            # outcome 'error' (stack / teleport / servo exceptions)
+
+
+def smoke_verdict(root) -> dict:
+    """Pass / fail of the 10-try ROS smoke from the recorded episode dirs alone (missing data = fail)."""
+    eps, succ, errs, fills = 0, 0, 0, []
+    for m in sorted(Path(root).glob("*/meta.json")):
+        meta = json.loads(m.read_text())
+        rows = [json.loads(x) for x in (m.parent / "steps.jsonl").read_text().splitlines() if x.strip()]
+        if meta.get("outcome") == "error":
+            errs += 1
+        if len(rows) < 10:
+            continue
+        eps += 1
+        succ += bool(meta.get("success"))
+        t0 = rows[0]["t"]
+        late = [r for r in rows if r["t"] - t0 >= 1.0]
+        if late:
+            fills.append(sum(bool(r["wrist"]) and bool(r["body"]) for r in late) / len(late))
+    fill = min(fills) if fills else 0.0
+    why = []
+    if eps < SMOKE_MIN_EPISODES:
+        why.append(f"episodes {eps} < {SMOKE_MIN_EPISODES}")
+    if succ < SMOKE_MIN_SUCCESS:
+        why.append(f"successes {succ} < {SMOKE_MIN_SUCCESS}")
+    if fill < SMOKE_MIN_FRAME_FILL:
+        why.append(f"worst frame fill {fill:.2f} < {SMOKE_MIN_FRAME_FILL}")
+    if errs > SMOKE_MAX_ERRORS:
+        why.append(f"errors {errs} > {SMOKE_MAX_ERRORS}")
+    return {"pass": not why, "episodes": eps, "successes": succ, "errors": errs, "worst_frame_fill": round(fill, 3), "why_not": why}

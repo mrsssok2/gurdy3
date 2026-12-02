@@ -51,3 +51,25 @@ def test_writer_frames_steps_meta(tmp_path):
     w2 = R.EpisodeWriter(tmp_path, 4, {"object": "x"}, encode=lambda rgb: b"")
     w2.close({"outcome": "slipped"})
     assert json.loads((tmp_path / "0004_x/meta.json").read_text())["success"] is False
+
+
+def _ep(root, i, outcome, n=30, gap=False):
+    w = R.EpisodeWriter(root, i, {"object": "o"}, encode=lambda rgb: b"x")
+    img = np.zeros((2, 2, 3), np.uint8)
+    for k in range(n):
+        w.add(k * 0.1, [0] * 5, [0, 0], None, None, None if (gap and k % 2) else img, img)
+    w.close({"outcome": outcome})
+
+
+def test_smoke_verdict(tmp_path):
+    for i in range(8):
+        _ep(tmp_path / "a", i, "success")
+    assert R.smoke_verdict(tmp_path / "a")["pass"] is True
+    for i in range(10):
+        _ep(tmp_path / "b", i, "success" if i < 5 else "slipped")
+    v = R.smoke_verdict(tmp_path / "b")
+    assert v["pass"] is False and "successes 5 < 6" in v["why_not"]
+    for i in range(9):
+        _ep(tmp_path / "c", i, "success", gap=(i == 0))
+    assert R.smoke_verdict(tmp_path / "c")["pass"] is False                  # wrist frames missing in one episode
+    assert R.smoke_verdict(tmp_path / "none")["pass"] is False               # missing data = fail

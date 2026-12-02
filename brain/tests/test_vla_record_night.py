@@ -39,3 +39,24 @@ def test_grasp_test_flags_default_off():
         assert flag in t
     assert "else [(c, k) for c in a.classes for k in range(a.tries)])" in t          # default order unchanged
     assert 'if getattr(a, "record", ""):' in t
+
+
+Q = ROOT / "scripts/queue_vla_smoke_night.sh"
+
+
+def test_smoke_queue_order_and_gate(tmp_path):
+    t = Q.read_text()
+    assert os.access(Q, os.X_OK) and 'main "$@"' in t and "pkill" not in t
+    t = t[t.index("main() {"):]
+    i_smoke, i_verdict, i_night = t.index("CHUNKS=1 TRIES_PER_CLASS=2"), t.index("vla_smoke_verdict.py"), t.rindex("scripts/vla_record_night.sh")
+    assert i_smoke < i_verdict < i_night and "full night NOT started\"; return 1" in t
+    t = Q.read_text()
+    assert "2026-12-03 11:30" in t and "2026-12-03 13:30" in t and "2026-12-03 16:30" in t      # 17:00 / 19:00 / 22:00 IST
+    r = subprocess.run(["bash", str(Q)], capture_output=True, text=True, cwd=ROOT,
+                       env={**os.environ, "DRY_RUN": "1", "LOG_DIR": str(tmp_path)})
+    assert r.returncode == 0 and "dry run" in r.stdout
+
+
+def test_verdict_cli(tmp_path):
+    v = subprocess.run(["python3", str(ROOT / "scripts/vla_smoke_verdict.py"), str(tmp_path)], capture_output=True, text=True)
+    assert v.returncode == 1 and '"pass": false' in v.stdout                                     # nothing recorded = fail
