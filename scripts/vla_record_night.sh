@@ -25,7 +25,7 @@ CHUNKS=${CHUNKS:-8}; TPC=${TRIES_PER_CLASS:-10}; SEED0=${SEED0:-1}; OUT_ROOT=${O
 NOW=$(date -u -d "${NOW_UTC:-now}" +%s)
 if [ -n "${END_UTC:-}" ]; then END=$(date -u -d "$END_UTC" +%s)
 else END=$(date -u -d "$(date -u -d @"$NOW" +%F) 01:15" +%s); [ "$END" -gt "$NOW" ] || END=$(( END + 86400 )); fi
-LOGD=docs/results/data/vla_record; mkdir -p "$LOGD" "$OUT_ROOT"; LOG=$LOGD/night.log
+LOGD=${LOG_DIR:-docs/results/data/vla_record}; mkdir -p "$LOGD" "$OUT_ROOT"; LOG=$LOGD/night.log
 log() { echo "$(date -u '+%F %T') UTC $*" | tee -a "$LOG"; }
 EST=${EST_TRY_S:-75}; STARTUP=${STARTUP_S:-300}; N=$(( TPC * 5 ))
 log "plan: $CHUNKS chunks x $N tries (seeds $SEED0..$(( SEED0 + CHUNKS - 1 ))), out $OUT_ROOT, end $(date -u -d @"$END" '+%F %T') UTC (06:45 IST)"

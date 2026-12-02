@@ -18,7 +18,7 @@ def test_fits_rule():
 
 
 def test_dry_run_end_is_0645_ist(tmp_path):
-    env = {**os.environ, "DRY_RUN": "1", "NOW_UTC": "2026-12-03 16:30", "OUT_ROOT": str(tmp_path / "d")}
+    env = {**os.environ, "DRY_RUN": "1", "NOW_UTC": "2026-12-03 16:30", "OUT_ROOT": str(tmp_path / "d"), "LOG_DIR": str(tmp_path / "l")}
     r = subprocess.run(["bash", str(S)], capture_output=True, text=True, cwd=ROOT, env=env)
     assert r.returncode == 0 and "end 2026-12-04 01:15:00 UTC (06:45 IST)" in r.stdout and "chunk 1 fits now" in r.stdout
     env["NOW_UTC"] = "2026-12-04 00:30"
