@@ -49,6 +49,7 @@ from gurdy_core import arm as A  # noqa: E402
 from gurdy_core import grasp_test as G  # noqa: E402
 from gurdy_core.visual_servo import VIEW_POSE, ServoParams, VisualServo  # noqa: E402
 from gurdy_core import wrist_yaw as WY  # noqa: E402
+from gurdy_core import demo_recorder as DR  # noqa: E402
 
 WORLD, ROBOT_MODEL = "lab4_fetch", "gurdy"
 BASE_Z = 0.115
@@ -121,12 +122,41 @@ class Rig(Node):
         self.cmd = self.create_publisher(Twist, "/cmd_vel", 2)
         self.arm = ActionClient(self, FollowJointTrajectory, "/arm_controller/follow_joint_trajectory")
         self.mg = None
+        self.rec_meta = None
         if a.moveit != "off":
             from moveit_msgs.action import MoveGroup
             self.MoveGroup = MoveGroup
             ac = ActionClient(self, MoveGroup, "/move_action")
             self.mg = ac if ac.wait_for_server(timeout_sec=15.0) else None
         self.poses = PoseStream(f"/world/{WORLD}/dynamic_pose/info")
+        # VLA demo recording (--record DIR, default off; gurdy_core.demo_recorder, docs/results/vla_plan.md)
+        self.q_cmd, self.grip_cmd, self.rec_ep, self.rgb = None, None, None, {}
+        if getattr(a, "record", ""):
+            for key, topic in (("wrist", "/wrist_camera/image"), ("body", "/camera/image")):
+                self.create_subscription(Image, topic, lambda m, k=key: self._rgb(k, m), 2)
+            self.create_timer(1.0 / a.record_hz, self._rec_tick)
+
+    def _rgb(self, key, m):
+        a = np.frombuffer(m.data, dtype=np.uint8)
+        ch = len(a) // (m.height * m.width) if m.height * m.width else 0
+        if ch >= 3:
+            self.rgb[key] = a.reshape(m.height, m.width, ch)[:, :, :3].copy()
+
+    def rec_begin(self):
+        if self.rec_meta is not None and self.rec_ep is None:
+            self.rec_ep = DR.EpisodeWriter(self.a.record, self.rec_meta["index"], self.rec_meta)
+
+    def _rec_tick(self):
+        if self.rec_ep is None:
+            return
+        self.trig.publish(self.Bool(data=True))                    # triggered wrist camera: one frame per tick while recording
+        w, b = self.rgb.pop("wrist", None), self.rgb.pop("body", None)
+        self.rec_ep.add(self.now(), self.q_arm(), self.fingers(), self.q_cmd, self.grip_cmd, w, b)
+
+    def rec_end(self, result):
+        if self.rec_ep is not None:
+            self.rec_ep.close(result)
+        self.rec_ep = None
 
     def _js(self, m):
         self.js.update(dict(zip(m.name, m.position)))
@@ -170,6 +200,7 @@ class Rig(Node):
         g = self.FJT.Goal()
         g.trajectory.joint_names = A.ARM_JOINTS
         qs = [qs] if np.ndim(qs[0]) == 0 else qs
+        self.q_cmd = [float(v) for v in qs[-1]]                     # recorded as the commanded target (VLA demos)
         for i, q in enumerate(qs):
             pt = JointTrajectoryPoint(positions=[float(v) for v in q])
             t = seconds * (i + 1) / len(qs)
@@ -187,6 +218,7 @@ class Rig(Node):
     def move_moveit(self, q):
         from moveit_msgs.msg import Constraints, JointConstraint, MoveItErrorCodes
         goal = self.MoveGroup.Goal()
+        self.q_cmd = [float(v) for v in q]
         goal.request.group_name = "arm"
         goal.request.num_planning_attempts = 3
         goal.request.allowed_planning_time = 5.0
@@ -288,6 +320,7 @@ class Rig(Node):
         return err
 
     def gripper(self, effort):
+        self.grip_cmd = float(effort)
         self.grip.publish(self.F64(data=[float(effort), float(effort)]))
 
     # ---- body (visual servo interface)
@@ -329,7 +362,7 @@ class Rig(Node):
 # ------------------------------------------------------------------ one try
 def one_try(rig: Rig, obj: dict, k: int, a) -> dict:
     cls, name = obj["class"], obj["model"]
-    off = G.TRY_OFFSETS[k % len(G.TRY_OFFSETS)]
+    off = tuple(obj["_offset"]) if obj.get("_offset") is not None else G.TRY_OFFSETS[k % len(G.TRY_OFFSETS)]
     rec = {"class": cls, "object": obj["name"], "try": k, "offset": off, "log": [], "phase_s": {}}
     tt = lambda: round(rig.now(), 3)                                # noqa: E731
     # 0. reset
@@ -372,6 +405,7 @@ def one_try(rig: Rig, obj: dict, k: int, a) -> dict:
         gt_b = math.atan2(math.sin(obj.get("yaw", 0.0) - yaw), math.cos(obj.get("yaw", 0.0) - yaw))
         rec["yaw"] = {"method": "gt", "used": gt_b if a.yaw == "gt" else (0.0 if a.yaw == "none" else gt_b), "used_src": "gt",
                       "confidence": 1.0, "err_deg": 0.0}
+        rig.rec_begin()
         return _grasp_and_lift(rig, obj, a, rec, est, rec["yaw"]["used"], rest, t0)
     # 1. view pose + 2. servo
     rig.move(ARM.poses[VIEW_POSE[cls]], 3.0, rec["log"])
@@ -390,6 +424,7 @@ def one_try(rig: Rig, obj: dict, k: int, a) -> dict:
     if not sres.ok:
         return {**rec, "outcome": "missed", "detail": f"servo {sres.code}", "time_s": None}
     est = np.array(sres.obs.xy)
+    rig.rec_begin()                                                 # VLA segment: from the aligned pose to lifted + held
     rec["est_xy_base"] = [round(float(v), 4) for v in est]
     # 3. yaw (wrist estimate always recorded and compared with ground truth) + plan
     gt_b = math.atan2(math.sin(obj.get("yaw", 0.0) - yaw), math.cos(obj.get("yaw", 0.0) - yaw))
@@ -519,6 +554,11 @@ def main():
                     help="put the target object into MoveIt's scene for the big moves (removed for the final approach)")
     ap.add_argument("--centre", choices=("on", "off"), default="on",
                     help="settle at the pre-grasp and shift the target by the measured finger-midpoint error (default on)")
+    ap.add_argument("--record", default="", help="VLA demos: record each try's grasp segment into this dir (default off)")
+    ap.add_argument("--record-hz", type=float, default=10.0)
+    ap.add_argument("--plan-seed", type=int, default=-1,
+                    help="random offsets / object yaws / instances from gurdy_core.demo_recorder.episode_plan (seed < 10000; default off)")
+    ap.add_argument("--deadline-utc", default="", help="'YYYY-MM-DD HH:MM': start no try that would end after it (default none)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -540,16 +580,42 @@ def main():
             (out / "floor.json").write_text(json.dumps(fl, indent=1))
             print(f"floor in MoveIt: added {fl['added']}, fitted {fl['fitted']}, z {fl['z0']:.4f} m", flush=True)
         print(f"grasp test: locate {a.locate}, moveit {'yes' if rig.mg else 'no (direct joint goals)'}, step {a.step}, yaw {a.yaw}, grip {a.grip_effort} N", flush=True)
+        inst = {c: [o["name"] for o in GT if o["class"] == c] for c in a.classes}
+        plan = DR.episode_plan(a.plan_seed, a.classes, inst, a.tries) if a.plan_seed >= 0 else None
+        deadline = None
+        if a.deadline_utc:
+            import datetime as _dt
+            deadline = _dt.datetime.strptime(a.deadline_utc, "%Y-%m-%d %H:%M").replace(tzinfo=_dt.timezone.utc).timestamp()
+        walls_s, n_ep = [], len(list(Path(a.record).glob("[0-9]*_*"))) if a.record else 0
         with open(out / "tries.jsonl", "w") as fh:
-            for cls in a.classes:
-                obj = next(o for o in GT if o["class"] == cls)
-                for k in range(a.tries):
+            order = ([(c, k) for k in range(a.tries) for c in a.classes] if plan is not None   # try-major: a deadline stop keeps classes balanced
+                     else [(c, k) for c in a.classes for k in range(a.tries)])                # default: unchanged class-major order
+            for cls, k in order:
+                if True:
+                    obj = next(o for o in GT if o["class"] == cls)
+                    if plan is not None:
+                        p = plan[(cls, k)]
+                        obj = {**next(o for o in GT if o["name"] == p["object"]), "_offset": p["offset"]}
+                        if p["object_yaw"] is not None:
+                            obj["yaw"] = p["object_yaw"]
+                    est = (sum(walls_s) / len(walls_s)) if walls_s else 90.0
+                    if not DR.can_start(time.time(), deadline, 1.5 * est):
+                        print(f"deadline {a.deadline_utc} UTC: not starting more tries (mean {est:.0f} s per try)", flush=True)
+                        break
+                    if a.record:
+                        rig.rec_meta = {"index": n_ep, "object": obj["name"], "class": cls, "color": obj.get("color"),
+                                        "instruction": DR.instruction(obj), "offset": list(obj.get("_offset") or G.TRY_OFFSETS[k % 3]),
+                                        "object_yaw": obj.get("yaw"), "plan_seed": a.plan_seed, "try": k, "record_hz": a.record_hz}
+                        n_ep += 1
                     t_wall = time.time()
                     try:
                         r = one_try(rig, obj, k, a)
                     except Exception as e:                          # noqa: BLE001
                         r = {"class": cls, "object": obj["name"], "try": k, "outcome": "error", "detail": repr(e)}
+                    rig.rec_end(r)
+                    rig.rec_meta = None
                     r["wall_s"] = round(time.time() - t_wall, 1)
+                    walls_s.append(r["wall_s"])
                     rows.append(r)
                     fh.write(json.dumps(r, default=float) + "\n")
                     fh.flush()
