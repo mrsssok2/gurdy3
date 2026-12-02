@@ -53,6 +53,7 @@ class RclpyPort:
         self._policy = None
         self._objects = None
         self._candidates = None
+        self._detector_t = None
         self._map = None
         self._gcm = None
         self._lc: dict = {}
@@ -74,6 +75,7 @@ class RclpyPort:
         n.create_subscription(Imu, "/imu", self._on_imu, qos_profile_sensor_data)
         n.create_subscription(String, "/policy/status", lambda m: setattr(self, "_policy", m.data), 10)
         n.create_subscription(String, "semantic_map/objects", self._on_objects, _LATCHED)
+        n.create_subscription(String, "detector/boxes", self._on_boxes, 1)    # one message per processed frame: detector liveness
         n.create_subscription(OccupancyGrid, "/map", lambda m: setattr(self, "_map", m), _LATCHED)
         n.create_subscription(OccupancyGrid, "/global_costmap/costmap", lambda m: setattr(self, "_gcm", m), _LATCHED)
         n.create_subscription(LaserScan, "/scan", lambda m: setattr(self, "_scan", m), qos_profile_sensor_data)
@@ -123,6 +125,9 @@ class RclpyPort:
         except (ValueError, AttributeError):
             pass
 
+    def _on_boxes(self, _m):
+        self._detector_t = self.now()
+
     def _on_alert(self, m):
         try:
             a = json.loads(m.data)
@@ -170,6 +175,9 @@ class RclpyPort:
 
     def semantic_candidates(self):
         return self._candidates
+
+    def detector_frame_t(self):
+        return self._detector_t
 
     def map_id(self) -> str:
         return self._map_id

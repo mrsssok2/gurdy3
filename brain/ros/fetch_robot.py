@@ -287,6 +287,7 @@ class RosFetchRobot:
     def search(self, ref: dict) -> bool:
         """Look for an object nobody has seen (RosBackend.find: room sweep + explore). True when the map has one now.
         cfg.search_view_radius_m (default None) switches the backend's multi-viewpoint room sweep on for this search only."""
+        self.search_detector_down = False
         eng = self.engine                       # set on the RosBackend: on a wrapper it would only shadow the attribute
         prev = getattr(eng, "search_view_radius_m", None)
         if self.cfg.search_view_radius_m:
@@ -306,7 +307,9 @@ class RosFetchRobot:
         finally:
             eng.search_view_radius_m = prev            # also on an e-stop (FetchAborted)
         m = self.engine.missions[-1] if self.engine.missions else {}
-        return bool((m.get("result") or {}).get("found"))
+        res = m.get("result") or {}
+        self.search_detector_down = bool(res.get("detector_down"))     # RosBackend.detector_check (INC-20261202-01)
+        return bool(res.get("found"))
 
     def search_limit_s(self) -> float:
         """cfg.search_timeout_s if set, else the map-sized sweep budget (call with search_view_radius_m already applied)."""
