@@ -28,7 +28,8 @@ def run(tmp_path_factory):
 
 def test_configs_match_the_users_request():
     c = B.CONFIGS
-    assert set(c) == {"sft400_alone", "sft400_fallback", "vlnv1_alone", "vlnv1_fallback", "blindv2_config"}
+    assert set(c) == {"sft400_alone", "sft400_fallback", "vlnv1_alone", "vlnv1_fallback", "blindv2_config",
+                      "vlnv2_alone", "vlnv2_fallback"}   # v2 added 2026-12-02 (same request, the second fine-tune)
     assert c["vlnv1_alone"]["model"] == "gurdy-vln-v1" and c["vlnv1_alone"]["fallback"] is False
     assert c["sft400_fallback"]["model"] == "gurdy-sft-400" and c["sft400_fallback"]["fallback"] is True
     assert c["vlnv1_fallback"]["fixes"] == c["sft400_alone"]["fixes"] == list(B.FIXES_1_11)   # same code for both models
@@ -87,3 +88,14 @@ def test_fallback_flag_reaches_the_planner(monkeypatch):
     with pytest.raises(RuntimeError):
         S.run(DEV, model="m", fallback=False)
     assert seen == {"model": "m", "fallback": False}
+
+
+def test_v2_configs_and_eval_driver_version():
+    from pathlib import Path
+    from brain.eval import vln_blind_offline as B
+    from brain.eval.agents import AGENTS
+    assert B.CONFIGS["vlnv2_alone"] == {"model": "gurdy-vln-v2", "fallback": False, "fixes": list(B.FIXES_1_11)}
+    assert B.CONFIGS["vlnv2_fallback"]["fallback"] is True and "gurdy-vln-v2" in AGENTS
+    t = (Path(__file__).resolve().parents[2] / "scripts/vln_sft_eval_1202.sh").read_text()
+    assert "VERSION=${VERSION:-v1}; NAME=vln_sft_$VERSION; MODEL_NAME=gurdy-vln-$VERSION" in t
+    assert "--config ${BC}_alone --config ${BC}_fallback" in t and "warm_vln gurdy-vln-v1" not in t

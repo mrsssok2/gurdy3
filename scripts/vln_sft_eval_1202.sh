@@ -8,7 +8,7 @@
 # step STARTS when it could still run into 14:40-16:00 IST (each step has its own margin; it waits until 16:00 instead).
 #   nohup scripts/vln_sft_eval_1202.sh > /tmp/vln_sft_eval_1202.out 2>&1 &
 # Warm-up before each model group (and before the blind step), incident picker OFF in the agent sets (see main).
-#   STEPS="dev blind agent" (default all), MODELS (default "gurdy-sft-400 gurdy-vln-v1"), DRY_RUN=1 (print the steps only)
+#   VERSION=v1|v2 (default v1), STEPS="dev blind agent" (default all), MODELS (default "gurdy-sft-400 gurdy-vln-v1"), DRY_RUN=1 (print the steps only)
 set -u
 
 ist_min() { local h m; read -r h m < <(TZ=Asia/Kolkata date +'%-H %-M'); echo $((h * 60 + m)); }
@@ -58,7 +58,8 @@ warm_agent() {                                             # one agent planning 
 
 main() {
   cd "$(dirname "$0")/.." || return 1
-  NAME=vln_sft_v1; MODEL_NAME=gurdy-vln-v1
+  # VERSION=v1 (default: the 2026-12-02 morning run, unchanged) | v2 (gurdy-vln-v2, docs/results/vln_sft_v2_proposal.md)
+  VERSION=${VERSION:-v1}; NAME=vln_sft_$VERSION; MODEL_NAME=gurdy-vln-$VERSION; local BC=vln${VERSION}
   OUTD=docs/results/data/$NAME; mkdir -p "$OUTD/logs"
   local P=${EVAL_PORT:-11437} OB=${OLLAMA_BIN:-$HOME/ollama/bin/ollama} G=models/llm/$MODEL_NAME-q4km.gguf
   PY=${PY:-$HOME/projects/.venv-gurdy3/bin/python}; local STEPS=${STEPS:-"dev blind agent"} MODELS=${MODELS:-"gurdy-sft-400 $MODEL_NAME"}
@@ -96,9 +97,9 @@ main() {
   if [[ " $STEPS " == *" blind "* ]]; then
     local BR=brain/runs/vln_blind_offline/v3_$(date -u +%Y%m%d_%H%M%S)
     mkdir -p brain/runs/vln_blind_offline
-    gate 45; warm_vln gurdy-vln-v1 && warm_vln gurdy-sft-400 || return 1      # both stay loaded (OLLAMA_MAX_LOADED_MODELS=2)
+    gate 45; warm_vln $MODEL_NAME && warm_vln gurdy-sft-400 || return 1      # both stay loaded (OLLAMA_MAX_LOADED_MODELS=2)
     LOGDIR=brain/runs/vln_blind_offline step 45 blind_v3_offline -- "$PY" -m brain.eval.vln_blind_offline brain/eval/blind/vln_blind_v3.yaml --run-dir "$BR" \
-      --config sft400_alone --config sft400_fallback --config blindv2_config --config vlnv1_alone --config vlnv1_fallback
+      --config sft400_alone --config sft400_fallback --config blindv2_config --config ${BC}_alone --config ${BC}_fallback
     log "blind brief: $BR/brief.txt (the run's own log stays in brain/runs, gitignored: it may hold tracebacks with case text)"
   fi
   if [[ " $STEPS " == *" agent "* ]]; then

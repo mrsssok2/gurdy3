@@ -31,6 +31,8 @@ CONFIGS = {
     "sft400_fallback": {"model": "gurdy-sft-400", "fallback": True, "fixes": list(FIXES_1_11)},
     "vlnv1_alone": {"model": "gurdy-vln-v1", "fallback": False, "fixes": list(FIXES_1_11)},
     "vlnv1_fallback": {"model": "gurdy-vln-v1", "fallback": True, "fixes": list(FIXES_1_11)},
+    "vlnv2_alone": {"model": "gurdy-vln-v2", "fallback": False, "fixes": list(FIXES_1_11)},
+    "vlnv2_fallback": {"model": "gurdy-vln-v2", "fallback": True, "fixes": list(FIXES_1_11)},
     "blindv2_config": {"model": "gurdy-sft-400", "fallback": True, "fixes": list(FIXES_1_5)},
 }
 
