@@ -585,7 +585,7 @@ def main():
         deadline = None
         if a.deadline_utc:
             import datetime as _dt
-            deadline = _dt.datetime.strptime(a.deadline_utc, "%Y-%m-%d %H:%M").replace(tzinfo=_dt.timezone.utc).timestamp()
+            deadline = _dt.datetime.strptime(a.deadline_utc.replace("T", " "), "%Y-%m-%d %H:%M").replace(tzinfo=_dt.timezone.utc).timestamp()
         walls_s, n_ep = [], len(list(Path(a.record).glob("[0-9]*_*"))) if a.record else 0
         with open(out / "tries.jsonl", "w") as fh:
             order = ([(c, k) for k in range(a.tries) for c in a.classes] if plan is not None   # try-major: a deadline stop keeps classes balanced

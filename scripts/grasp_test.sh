@@ -21,7 +21,7 @@ RUN=${1:-$(date +%Y%m%d_%H%M%S)}; shift || true
 RARGS="$*"
 BASE=docs/results/data/grasp_test
 OUT=$BASE/$RUN
-SUMMARY=$BASE/summary.txt
+SUMMARY=${GRASP_SUMMARY:-$BASE/summary.txt}       # GRASP_SUMMARY: batch runs keep it out of the tracked file (INC-20261202-05)
 MOVEIT=${MOVEIT:-auto}
 mkdir -p "$OUT"
 

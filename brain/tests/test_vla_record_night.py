@@ -60,3 +60,15 @@ def test_smoke_queue_order_and_gate(tmp_path):
 def test_verdict_cli(tmp_path):
     v = subprocess.run(["python3", str(ROOT / "scripts/vla_smoke_verdict.py"), str(tmp_path)], capture_output=True, text=True)
     assert v.returncode == 1 and '"pass": false' in v.stdout                                     # nothing recorded = fail
+
+
+def test_deadline_arg_has_no_space_and_summary_not_tracked():
+    """INC-20261202-04: grasp_test.sh word-splits its args ($RARGS), so a deadline with a space broke the smoke (0 tries);
+    INC-20261202-05: its summary line went into a TRACKED file, so blind v3 refused (modified tracked files)."""
+    t = S.read_text()
+    assert "tryd=$(date -u -d @$(( END - 900 )) '+%Y-%m-%dT%H:%M')" in t
+    assert 'GRASP_SUMMARY="$LOGD/grasp_summary.txt"' in t
+    g = (ROOT / "scripts/grasp_test.sh").read_text()
+    assert "SUMMARY=${GRASP_SUMMARY:-$BASE/summary.txt}" in g                 # default unchanged
+    p = (ROOT / "scripts/grasp_test.py").read_text()
+    assert 'a.deadline_utc.replace("T", " ")' in p

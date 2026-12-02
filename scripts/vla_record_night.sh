@@ -37,7 +37,7 @@ fi
 source scripts/lib_wait_quiet.sh
 source scripts/lib_yield.sh
 local i seed t0 dt done_n=0 empty=0 tryd
-tryd=$(date -u -d @$(( END - 900 )) '+%Y-%m-%d %H:%M')
+tryd=$(date -u -d @$(( END - 900 )) '+%Y-%m-%dT%H:%M')   # no space: grasp_test.sh word-splits its args (INC-20261202-04)
 for i in $(seq 0 $(( CHUNKS - 1 ))); do
   seed=$(( SEED0 + i ))
   yield_wait log
@@ -45,7 +45,7 @@ for i in $(seq 0 $(( CHUNKS - 1 ))); do
   NOW=$(date +%s)
   if ! fits "$NOW" "$END" "$N" "$EST" "$STARTUP"; then log "chunk seed $seed would not end by 06:45 IST (est $EST s/try): stopping"; break; fi
   log "chunk seed $seed: start (est $EST s/try)"; t0=$(date +%s)
-  GRASP_TIMEOUT=$(( END - NOW - 300 )) scripts/grasp_test.sh vla_rec_$seed -- --record "$OUT_ROOT/chunk_$seed" --plan-seed "$seed" \
+  GRASP_SUMMARY="$LOGD/grasp_summary.txt" GRASP_TIMEOUT=$(( END - NOW - 300 )) scripts/grasp_test.sh vla_rec_$seed -- --record "$OUT_ROOT/chunk_$seed" --plan-seed "$seed" \
     --tries "$TPC" --deadline-utc "$tryd" >> "$LOGD/chunk_$seed.out" 2>&1
   dt=$(( $(date +%s) - t0 ))
   local n ok
