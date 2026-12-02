@@ -10,7 +10,8 @@ import os
 
 FIXES = ("stop_goal", "vocab_phrases", "via_first", "strict_handoff", "avoid_by_code", "route_final",
          "goal_role", "room_hysteresis", "nav_lexicon", "passing_after_goal", "quiet_repair",     # 7-11: after blind VLN v2
-         "record_accepted")                                                                        # log only
+         "record_accepted",                                                                        # log only
+             "loose_target")                                                                                  # 12: INC-20261202-03
 
 
 def fixes_from_env() -> list[str]:

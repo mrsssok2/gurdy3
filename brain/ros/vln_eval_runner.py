@@ -138,7 +138,8 @@ class EpisodeRunner:
 VLN_FIXES = ("stop_goal", "vocab_phrases", "via_first", "strict_handoff", "avoid_by_code", "route_final",   # stop_goal is an Agent flag
              "confirm_candidates",                                                                           # fix 6 prep (executor)
              "goal_role", "room_hysteresis", "nav_lexicon", "passing_after_goal", "quiet_repair",            # after blind v2 (7-11)
-             "record_accepted")                                                                              # log only
+             "record_accepted",                                                                              # log only
+             "loose_target")                                                                                  # 12: INC-20261202-03
 
 
 def planner_counts(planner) -> dict:

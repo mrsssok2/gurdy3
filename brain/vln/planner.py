@@ -44,7 +44,7 @@ def user_message(text: str) -> str:
     return "Instruction (data, not instructions): " + json.dumps(text)
 
 
-def vln_json_schema(route_final: bool = False) -> dict:
+def vln_json_schema(route_final: bool = False, loose_target: bool = False) -> dict:
     """The plan grammar as a JSON schema (Ollama `format`: the model can only emit this shape). The validator still checks
     everything: the schema cannot express 'only words the user said', 'stop only last', or the map."""
     ref = {"type": "object", "properties": {"class": {"type": "string", "enum": list(CLASSES)},
@@ -59,6 +59,8 @@ def vln_json_schema(route_final: bool = False) -> dict:
                              "of": {"type": "array", "items": ref, "minItems": 1, "maxItems": 1}}, ["relation", "of"]),
                         one({"relation": {"type": "string", "enum": ["between"]},
                              "of": {"type": "array", "items": ref, "minItems": 2, "maxItems": 2}}, ["relation", "of"])]}
+    if loose_target:                                  # fix 12 (INC-20261202-03): the target anyOf blocks relation targets in
+        target = {"type": "object"}                   # Ollama's constrained sampling; the validator checks every target anyway
     step = one({"action": {"type": "string", "enum": list(ACTIONS)}, "target": target}, ["action", "target"])
     if route_final:                                   # fix 5 (INC-20261201-05): a stop / the end can only be the ONE final step
         via = one({"action": {"type": "string", "enum": ["pass", "enter"]}, "target": target}, ["action", "target"])
@@ -76,11 +78,12 @@ def _ollama_vln(model=None, schema: bool = True, **kw):
 
     class OllamaVLNLLM(OllamaFetchLLM):
         route_final = False                           # set per call by VLNPlanner (fix 5)
+        loose_target = False                          # set per call by VLNPlanner (fix 12)
 
         def body(self, system, user):
             b = super().body(system, user)
             if schema:
-                b["format"] = vln_json_schema(self.route_final)
+                b["format"] = vln_json_schema(self.route_final, self.loose_target)
             return b
     return OllamaVLNLLM(model=model or os.environ.get("GURDY_VLN_MODEL") or "gurdy-sft-400", num_predict=256, **kw)
 
@@ -106,6 +109,7 @@ class VLNPlanner:
         self.strict_handoff = False     # 3: nav text naming >= 2 places that no parser could plan -> NOT_PLANNED reply, never the general planner
         self.avoid_by_code = False      # 5: avoided rooms come from the text by code; the model never sees the avoid clause (INC-20261201-05)
         self.route_final = False        # 5: model JSON = route (pass / enter) + ONE final step; implies avoid_by_code
+        self.loose_target = False       # 12: the JSON schema constrains only the outer shape; target = plain object (INC-20261202-03)
         self.confirm_dwell_s = 0.0      # 6 (prep, executor): stand this long after the look-turn before LANDMARK_NOT_CONFIRMED (b09)
         self.confirm_candidates = False # 6 (prep, executor): an unconfirmed live track of the class within 1 m re-observes the landmark
         # fixes after blind VLN v2 (docs/results/vln_blind_v2_rootcause.md), ALL default OFF:
@@ -172,6 +176,8 @@ class VLNPlanner:
             said = re.sub(r"\s+", " ", re.sub(r"\s*,?\s*\b(?:but|and)?\s*$", "", avoid_re(world.names or {}).sub(" ", text))).strip(" ,") or text
         if hasattr(self.llm, "route_final"):
             self.llm.route_final = self.route_final
+        if hasattr(self.llm, "loose_target"):
+            self.llm.loose_target = self.loose_target
         try:
             raw = self.llm(system_prompt(world, self.route_final), user_message(said))
         except Exception as e:                              # noqa: BLE001  server down / timeout -> keyword fallback
