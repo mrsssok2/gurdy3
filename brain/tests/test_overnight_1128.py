@@ -171,3 +171,25 @@ def test_a_slow_but_moving_sim_is_never_cut_by_wall_time(tmp_path):
     out, ev, md, log = run(tmp_path, ONLY="mini_cone_3", SKIP_CONE=1, DRY_SAY_HANG="mini_cone_3", DRY_SIM_STEP=100, HANG_S=1)
     t, = tries(out)
     assert t["stop"] == "sim_limit"
+
+
+def _preflight(tmp_path, det_dir):
+    e = {**os.environ, "DRY_RUN": "1", "DRY_TOKEN": TOK, "MODEL_CHECK": "1", "DETECTOR_DIR": str(det_dir)}
+    return subprocess.run(["bash", str(ROOT / "scripts/overnight_1128.sh"), "--out", str(tmp_path / "out")], cwd=ROOT, env=e,
+                          capture_output=True, text=True, timeout=300)
+
+
+def test_a_missing_detector_model_stops_the_run_before_any_try(tmp_path):
+    """INC-20261202-01: a worktree without the (gitignored) ONNX ran 8 fetch tries with a dead detector."""
+    (tmp_path / "det").mkdir()
+    p = _preflight(tmp_path, tmp_path / "det")
+    assert p.returncode == 1 and "missing" in p.stdout
+    assert not (tmp_path / "out/fetch/tries.jsonl").exists()
+
+
+def test_a_present_detector_model_passes_the_preflight(tmp_path):
+    d = tmp_path / "det"; d.mkdir()
+    name = next(l for l in (ROOT / "ros2_ws/src/gurdy_perception/gurdy_perception/detector_node.py").read_text().splitlines()
+                if l.startswith("DEFAULT_MODEL = ")).split('"')[1]
+    (d / name).write_bytes(b"x")
+    assert _preflight(tmp_path, d).returncode == 0

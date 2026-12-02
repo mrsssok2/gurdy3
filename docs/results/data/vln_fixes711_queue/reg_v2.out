@@ -1,0 +1,72 @@
+gpu_lock: acquired by gurdy3:vln_eval.sh (pid 466030) after 0 s
+20:33:47 LLM preflight OK: {"text": "go to room D", "calls": 1, "failures": 0, "rejected": 0, "latency_s": 0.907, "source": "llm", "ok": true, "error": null, "raw": "{\"kind\":\"go\",\"steps\":[{\"action\":\"enter\",\"target\":{\"room\":\"room D\"}}]}", "pass": true, "model": "gurdy-sft-400"}
+20:33:47 VLN eval: 22 episodes of brain/eval/vln_regression_v2.yaml, world lab4_vln, model gurdy-sft-400, landmarks gt, run dir brain/runs/vln_fixes711/20261201_182744/reg_v2
+20:33:48 c01: attempt 1/3 (limit 900s sim, wall 3600s)
+20:37:19 c01: attempt 1 finished rc=0 result=ok
+20:37:19 c01: done
+20:37:20 c02: attempt 1/3 (limit 900s sim, wall 3600s)
+20:42:34 c02: attempt 1 finished rc=0 result=ok
+20:42:34 c02: done
+20:42:34 c03: attempt 1/3 (limit 900s sim, wall 3600s)
+20:44:01 c03: attempt 1 finished rc=0 result=ok
+20:44:01 c03: done
+20:44:01 c04: attempt 1/3 (limit 900s sim, wall 3600s)
+20:54:34 c04: attempt 1 finished rc=0 result=ok
+20:54:34 c04: done
+20:54:34 c05: attempt 1/3 (limit 900s sim, wall 3600s)
+20:56:16 c05: attempt 1 finished rc=0 result=ok
+20:56:16 c05: done
+20:56:16 c06: attempt 1/3 (limit 900s sim, wall 3600s)
+20:59:39 c06: attempt 1 finished rc=0 result=ok
+20:59:39 c06: done
+20:59:39 c07: attempt 1/3 (limit 900s sim, wall 3600s)
+21:06:30 c07: attempt 1 finished rc=0 result=ok
+21:06:30 c07: done
+21:06:30 c08: attempt 1/3 (limit 900s sim, wall 3600s)
+21:18:42 c08: attempt 1 finished rc=0 result=ok
+21:18:42 c08: done
+21:18:43 c09: attempt 1/3 (limit 900s sim, wall 3600s)
+21:29:34 c09: attempt 1 finished rc=0 result=ok
+21:29:34 c09: done
+21:29:34 c10: attempt 1/3 (limit 900s sim, wall 3600s)
+21:35:42 c10: attempt 1 finished rc=0 result=ok
+21:35:42 c10: done
+21:35:42 c11: attempt 1/3 (limit 900s sim, wall 3600s)
+21:40:14 c11: attempt 1 finished rc=0 result=ok
+21:40:14 c11: done
+21:40:14 c12: attempt 1/3 (limit 900s sim, wall 3600s)
+21:45:09 c12: attempt 1 finished rc=0 result=ok
+21:45:09 c12: done
+21:45:10 c13: attempt 1/3 (limit 900s sim, wall 3600s)
+22:01:01 c13: attempt 1 finished rc=0 result=ok
+22:01:01 c13: done
+22:01:02 c14: attempt 1/3 (limit 900s sim, wall 3600s)
+22:07:24 c14: attempt 1 finished rc=0 result=ok
+22:07:24 c14: done
+22:07:24 c15: attempt 1/3 (limit 900s sim, wall 3600s)
+22:08:45 c15: attempt 1 finished rc=0 result=ok
+22:08:45 c15: done
+22:08:45 c16: attempt 1/3 (limit 900s sim, wall 3600s)
+22:09:35 c16: attempt 1 finished rc=0 result=ok
+22:09:35 c16: done
+22:09:35 c17: attempt 1/3 (limit 900s sim, wall 3600s)
+22:10:31 c17: attempt 1 finished rc=0 result=ok
+22:10:31 c17: done
+22:10:31 c18: attempt 1/3 (limit 900s sim, wall 3600s)
+22:11:19 c18: attempt 1 finished rc=0 result=ok
+22:11:19 c18: done
+22:11:19 c19: attempt 1/3 (limit 900s sim, wall 3600s)
+22:12:08 c19: attempt 1 finished rc=0 result=ok
+22:12:08 c19: done
+22:12:09 c20: attempt 1/3 (limit 900s sim, wall 3600s)
+22:12:58 c20: attempt 1 finished rc=0 result=ok
+22:12:58 c20: done
+22:12:58 c21: attempt 1/3 (limit 900s sim, wall 3600s)
+22:13:51 c21: attempt 1 finished rc=0 result=ok
+22:13:51 c21: done
+22:13:51 c22: attempt 1/3 (limit 900s sim, wall 3600s)
+22:14:44 c22: attempt 1 finished rc=0 result=ok
+22:14:44 c22: done
+{"n_nav": 14, "n_answer": 8, "success_rate": 1, "spl": 0.4441, "spl_f": 0.5717, "oracle_success": 1, "wrong_room_rate": 0, "avoid_violation_rate": 0, "false_claims": 0, "answer_accuracy": 1, "n": 22, "infra_failures": 0, "over_refusals": 0, "mean_path_len": 15.461, "mean_path_len_f": 11.245, "plans_llm": 13, "plans_keyword": 7, "plans_prefilter": 1, "llm_calls": 20, "llm_failures": 0, "llm_rejected": 7, "llm_repaired": 1}
+22:14:44 finished: brain/runs/vln_fixes711/20261201_182744/reg_v2/report.md
+22:14:44 exiting

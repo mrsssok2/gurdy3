@@ -147,6 +147,12 @@ fetch_try() { # fetch_try RAWDIR REPODIR MODEL X Y YAW COMMAND -> sets TRY_FIELD
 # ---------------------------------------------------------------- preflight
 if docker_busy; then echo "docker ps not empty: not starting (one heavy workload at a time)"; docker ps --format '  {{.Names}}'; trap - EXIT; exit 1; fi
 [ -f "$PLAN" ] || { echo "no $PLAN"; trap - EXIT; exit 1; }
+# the detector model must exist IN THIS CHECKOUT (the container mounts it; *.onnx is gitignored, so a fresh worktree has none):
+# without it detector_node dies at launch and every fetch searches blind (INC-20261202-01). Skipped in DRY_RUN unless MODEL_CHECK=1.
+if [ "${SKIP_FETCH:-0}" != 1 ] && { [ "${DRY_RUN:-0}" != 1 ] || [ "${MODEL_CHECK:-0}" = 1 ]; }; then
+  DET_FILE="${DETECTOR_DIR:-models/detector}/$(detector_default)"
+  [ -s "$DET_FILE" ] || { echo "detector model $DET_FILE missing in $(pwd): not starting (copy it from the main checkout)"; trap - EXIT; exit 1; }
+fi
 RESUMED=0; [ -s "$EVENTS" ] && RESUMED=1
 log "overnight_1128 start (dry=${DRY_RUN:-0}, resumed=$RESUMED, deadline $(( DEADLINE_S / 3600 )) h, out $OUT, detector $(detector_default))"
 event run_start resumed="$RESUMED"
