@@ -1,0 +1,1751 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-01-19-47-15-419191-fb298f516781-35
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [odom_tf_node-1]: process started with pid [41]
+[INFO] [scan_self_filter_node-2]: process started with pid [42]
+[INFO] [map_server-3]: process started with pid [43]
+[INFO] [amcl-4]: process started with pid [44]
+[INFO] [lifecycle_manager-5]: process started with pid [45]
+[INFO] [controller_server-6]: process started with pid [46]
+[INFO] [smoother_server-7]: process started with pid [47]
+[INFO] [planner_server-8]: process started with pid [48]
+[INFO] [route_server-9]: process started with pid [49]
+[INFO] [behavior_server-10]: process started with pid [50]
+[INFO] [bt_navigator-11]: process started with pid [51]
+[INFO] [waypoint_follower-12]: process started with pid [52]
+[INFO] [velocity_smoother-13]: process started with pid [53]
+[INFO] [collision_monitor-14]: process started with pid [54]
+[INFO] [opennav_docking-15]: process started with pid [55]
+[INFO] [lifecycle_manager-16]: process started with pid [56]
+[INFO] [cmd_vel_min_speed_node-17]: process started with pid [57]
+[INFO] [gazebo-18]: process started with pid [58]
+[INFO] [robot_state_publisher-19]: process started with pid [60]
+[INFO] [parameter_bridge-20]: process started with pid [61]
+[INFO] [create-21]: process started with pid [64]
+[INFO] [parameter_bridge-22]: process started with pid [77]
+[INFO] [policy_node-23]: process started with pid [80]
+[INFO] [estop_gate_node-24]: process started with pid [81]
+[INFO] [detector_node-25]: process started with pid [86]
+[controller_server-6] [INFO] [1796154436.919461414] [controller_server]: 
+[controller_server-6] 	controller_server lifecycle node launched. 
+[controller_server-6] 	Waiting on external lifecycle transitions to activate
+[controller_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-6] [INFO] [1796154436.954491142] [controller_server]: Creating controller server
+[velocity_smoother-13] [INFO] [1796154436.966672374] [velocity_smoother]: 
+[velocity_smoother-13] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-13] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-16] [INFO] [1796154436.984562002] [lifecycle_manager_navigation]: Creating
+[amcl-4] [INFO] [1796154437.007681869] [amcl]: 
+[amcl-4] 	amcl lifecycle node launched. 
+[amcl-4] 	Waiting on external lifecycle transitions to activate
+[amcl-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-8] [INFO] [1796154437.009980283] [planner_server]: 
+[planner_server-8] 	planner_server lifecycle node launched. 
+[planner_server-8] 	Waiting on external lifecycle transitions to activate
+[planner_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-4] [INFO] [1796154437.010163316] [amcl]: Creating
+[planner_server-8] [INFO] [1796154437.020472842] [planner_server]: Creating
+[lifecycle_manager-16] [INFO] [1796154437.023835212] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[waypoint_follower-12] [INFO] [1796154437.043556414] [waypoint_follower]: 
+[waypoint_follower-12] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-12] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1796154437.052334588] [waypoint_follower]: Creating
+[opennav_docking-15] [INFO] [1796154437.061902336] [docking_server]: 
+[opennav_docking-15] 	docking_server lifecycle node launched. 
+[opennav_docking-15] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-15] [INFO] [1796154437.062804592] [docking_server]: Creating docking_server
+[route_server-9] [INFO] [1796154437.070221155] [route_server]: 
+[route_server-9] 	route_server lifecycle node launched. 
+[route_server-9] 	Waiting on external lifecycle transitions to activate
+[route_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-5] [INFO] [1796154437.073317259] [lifecycle_manager_localization]: Creating
+[bt_navigator-11] [INFO] [1796154437.073637398] [bt_navigator]: 
+[bt_navigator-11] 	bt_navigator lifecycle node launched. 
+[bt_navigator-11] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1796154437.080381855] [bt_navigator]: Creating
+[robot_state_publisher-19] [INFO] [1796154437.087790894] [robot_state_publisher]: Robot initialized
+[collision_monitor-14] [INFO] [1796154437.089102944] [collision_monitor]: 
+[collision_monitor-14] 	collision_monitor lifecycle node launched. 
+[collision_monitor-14] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-10] [INFO] [1796154437.098586911] [behavior_server]: 
+[behavior_server-10] 	behavior_server lifecycle node launched. 
+[behavior_server-10] 	Waiting on external lifecycle transitions to activate
+[behavior_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-5] [INFO] [1796154437.114180879] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[create-21] [INFO] [1796154437.117316895] [ros_gz_sim]: Requesting list of world names.
+[parameter_bridge-22] [INFO] [1796154437.214273071] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/image (gz.msgs.Image) -> /wrist_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[planner_server-8] [INFO] [1796154437.241817659] [global_costmap.global_costmap]: 
+[planner_server-8] 	global_costmap lifecycle node launched. 
+[planner_server-8] 	Waiting on external lifecycle transitions to activate
+[planner_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[parameter_bridge-22] [INFO] [1796154437.242079322] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/depth_image (gz.msgs.Image) -> /wrist_camera/depth_image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-22] [INFO] [1796154437.244361351] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/camera_info (gz.msgs.CameraInfo) -> /wrist_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[controller_server-6] [INFO] [1796154437.243184890] [local_costmap.local_costmap]: 
+[controller_server-6] 	local_costmap lifecycle node launched. 
+[controller_server-6] 	Waiting on external lifecycle transitions to activate
+[controller_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-6] [INFO] [1796154437.252420455] [local_costmap.local_costmap]: Creating Costmap
+[planner_server-8] [INFO] [1796154437.257276103] [global_costmap.global_costmap]: Creating Costmap
+[parameter_bridge-22] [INFO] [1796154437.268505133] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/wrist_camera/trigger (std_msgs/msg/Bool) -> /wrist_camera/trigger (gz.msgs.Boolean)] (Lazy 0)
+[smoother_server-7] [INFO] [1796154437.302850873] [smoother_server]: 
+[smoother_server-7] 	smoother_server lifecycle node launched. 
+[smoother_server-7] 	Waiting on external lifecycle transitions to activate
+[smoother_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-7] [INFO] [1796154437.307903869] [smoother_server]: Creating smoother server
+[lifecycle_manager-5] [INFO] [1796154437.328531978] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-5] [INFO] [1796154437.328848087] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-3] [INFO] [1796154437.342094164] [map_server]: 
+[map_server-3] 	map_server lifecycle node launched. 
+[map_server-3] 	Waiting on external lifecycle transitions to activate
+[map_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-3] [INFO] [1796154437.343026421] [map_server]: Creating
+[map_server-3] [INFO] [1796154437.343788202] [map_server]: Configuring
+[map_server-3] [INFO] [1796154437.343874212] [map_io]: Loading yaml file: /home/ubuntu/gurdy2/maps/lab4_map.yaml
+[map_server-3] [INFO] [1796154437.349259848] [map_io]: resolution: 0.05
+[map_server-3] [INFO] [1796154437.349308919] [map_io]: origin[0]: -2.10602
+[map_server-3] [INFO] [1796154437.349319571] [map_io]: origin[1]: -2.06765
+[map_server-3] [INFO] [1796154437.349325452] [map_io]: origin[2]: 0
+[map_server-3] [INFO] [1796154437.349328582] [map_io]: free_thresh: 0.196
+[map_server-3] [INFO] [1796154437.349331378] [map_io]: occupied_thresh: 0.65
+[map_server-3] [INFO] [1796154437.349335543] [map_io]: mode: trinary
+[map_server-3] [INFO] [1796154437.349339641] [map_io]: negate: 0
+[map_server-3] [INFO] [1796154437.351746569] [map_io]: Loading image_file: /home/ubuntu/gurdy2/maps/lab4_map.pgm
+[map_server-3] [INFO] [1796154437.353290842] [map_io]: Read map /home/ubuntu/gurdy2/maps/lab4_map.pgm: 163 X 162 map @ 0.05 m/cell
+[lifecycle_manager-5] [INFO] [1796154437.390553299] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[lifecycle_manager-16] [INFO] [1796154437.924009600] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-16] [INFO] [1796154437.924122841] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-6] [INFO] [1796154437.924649430] [controller_server]: Configuring controller interface
+[controller_server-6] [INFO] [1796154437.924678935] [controller_server]: getting progress checker plugins..
+[controller_server-6] [INFO] [1796154437.925440414] [controller_server]: getting goal checker plugins..
+[controller_server-6] [INFO] [1796154437.925706347] [controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-6] [INFO] [1796154437.925767830] [local_costmap.local_costmap]: Configuring
+[amcl-4] [INFO] [1796154437.965122321] [amcl]: Configuring
+[amcl-4] [INFO] [1796154437.965302353] [amcl]: initTransforms
+[controller_server-6] [INFO] [1796154437.982593064] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[amcl-4] [INFO] [1796154437.991412334] [amcl]: initPubSub
+[controller_server-6] [INFO] [1796154437.995702506] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-6] [INFO] [1796154438.006497116] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-6] [INFO] [1796154438.006618785] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-6] [INFO] [1796154438.009261779] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[amcl-4] [INFO] [1796154438.014742726] [amcl]: Subscribed to map topic.
+[lifecycle_manager-5] [INFO] [1796154438.034666772] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-3] [INFO] [1796154438.035151725] [map_server]: Activating
+[map_server-3] [INFO] [1796154438.035465147] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-4] [INFO] [1796154438.035741948] [amcl]: Received a 163 X 162 map @ 0.050 m/pix
+[controller_server-6] [INFO] [1796154438.103718735] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-6] [INFO] [1796154438.104934725] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-6] [INFO] [1796154438.108853034] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-6] [INFO] [1796154438.109740215] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-6] [INFO] [1796154438.123061802] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-6] [INFO] [1796154438.130213693] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-6] [INFO] [1796154438.137315501] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-6] [INFO] [1796154438.137399775] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-6] [INFO] [1796154438.139299619] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-6] [INFO] [1796154438.139480315] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-6] [INFO] [1796154438.145882863] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-6] [INFO] [1796154438.146019478] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[lifecycle_manager-5] [INFO] [1796154438.150220518] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-5] [INFO] [1796154438.150502602] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-4] [INFO] [1796154438.151010539] [amcl]: Activating
+[amcl-4] [INFO] [1796154438.151101523] [amcl]: initialPoseReceived
+[amcl-4] [INFO] [1796154438.151236564] [amcl]: Setting pose (0.000000): 0.000 0.000 0.000
+[amcl-4] [INFO] [1796154438.151485432] [amcl]: Creating bond (amcl) to lifecycle manager.
+[controller_server-6] [INFO] [1796154438.152032876] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-6] [INFO] [1796154438.152094736] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-6] [INFO] [1796154438.158214842] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-6] [INFO] [1796154438.158274586] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-6] [INFO] [1796154438.160564028] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-6] [INFO] [1796154438.161942555] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-6] [INFO] [1796154438.161987480] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-6] [INFO] [1796154438.165062108] [controller_server]: Optimizer reset
+[controller_server-6] [INFO] [1796154438.175143116] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-6] [INFO] [1796154438.175211588] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-16] [INFO] [1796154438.219325904] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-7] [INFO] [1796154438.220132477] [smoother_server]: Configuring smoother server
+[smoother_server-7] [INFO] [1796154438.245406548] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-7] [INFO] [1796154438.246407824] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-16] [INFO] [1796154438.263787224] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-8] [INFO] [1796154438.264507554] [planner_server]: Configuring
+[planner_server-8] [INFO] [1796154438.264610470] [global_costmap.global_costmap]: Configuring
+[parameter_bridge-20] [INFO] [1796154438.266124697] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[lifecycle_manager-5] [INFO] [1796154438.271167979] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-5] [INFO] [1796154438.271247940] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-5] [INFO] [1796154438.271257432] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[parameter_bridge-20] [INFO] [1796154438.275066749] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu (gz.msgs.IMU) -> /imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-20] [INFO] [1796154438.290036323] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/gurdy/odometry (gz.msgs.Odometry) -> /odom/ground_truth (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-20] [INFO] [1796154438.296478597] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/image (gz.msgs.Image) -> /camera/image (sensor_msgs/msg/Image)] (Lazy 1)
+[planner_server-8] [INFO] [1796154438.299164753] [global_costmap.global_costmap]: Using plugin "static_layer"
+[parameter_bridge-20] [INFO] [1796154438.305972816] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/depth_image (gz.msgs.Image) -> /camera/depth_image (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-20] [INFO] [1796154438.313174480] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 1)
+[planner_server-8] [INFO] [1796154438.316728219] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[parameter_bridge-20] [INFO] [1796154438.323346181] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/points (gz.msgs.PointCloudPacked) -> /camera/points (sensor_msgs/msg/PointCloud2)] (Lazy 1)
+[planner_server-8] [INFO] [1796154438.328447052] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-8] [INFO] [1796154438.328514602] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-8] [INFO] [1796154438.331117514] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[parameter_bridge-20] [INFO] [1796154438.340103571] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan_raw (sensor_msgs/msg/LaserScan)] (Lazy 1)
+[planner_server-8] [INFO] [1796154438.342270093] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-8] [INFO] [1796154438.344917060] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-8] [INFO] [1796154438.346097503] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-8] [INFO] [1796154438.451942106] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 163 X 162 at 0.050000 m/pix
+[planner_server-8] [INFO] [1796154438.456033983] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-8] [INFO] [1796154438.456127153] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-8] [INFO] [1796154438.458855554] [planner_server]: Planner Server has GridBased  planners available.
+[detector_node-25] Traceback (most recent call last):
+[detector_node-25]   File "/home/ubuntu/gurdy2/ros2_ws/install/gurdy_perception/lib/gurdy_perception/detector_node", line 33, in <module>
+[detector_node-25]     sys.exit(load_entry_point('gurdy-perception', 'console_scripts', 'detector_node')())
+[detector_node-25]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[detector_node-25]   File "/home/ubuntu/gurdy2/ros2_ws/build/gurdy_perception/gurdy_perception/detector_node.py", line 285, in main
+[detector_node-25]     node = DetectorNode()
+[detector_node-25]            ^^^^^^^^^^^^^^
+[detector_node-25]   File "/home/ubuntu/gurdy2/ros2_ws/build/gurdy_perception/gurdy_perception/detector_node.py", line 98, in __init__
+[detector_node-25]     self.det = OnnxDetector(model, g("providers"), conf=g("conf"), iou=g("iou"))
+[detector_node-25]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[detector_node-25]   File "/home/ubuntu/gurdy2/gurdy_core/gurdy_core/vision/detector.py", line 108, in __init__
+[detector_node-25]     self.sess = ort.InferenceSession(path, so, providers=order)
+[lifecycle_manager-16] [INFO] [1796154438.491437406] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[detector_node-25]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[detector_node-25]   File "/usr/local/lib/python3.12/dist-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 465, in __init__
+[route_server-9] [INFO] [1796154438.492191814] [route_server]: Configuring
+[detector_node-25]     self._create_inference_session(providers, provider_options, disabled_optimizers)
+[detector_node-25]   File "/usr/local/lib/python3.12/dist-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 526, in _create_inference_session
+[detector_node-25]     sess = C.InferenceSession(session_options, self._model_path, True, self._read_config_from_model)
+[detector_node-25]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[detector_node-25] onnxruntime.capi.onnxruntime_pybind11_state.NoSuchFile: [ONNXRuntimeError] : 3 : NO_SUCHFILE : Load model from /home/ubuntu/gurdy2/models/detector/det_v32_s.onnx failed:Load model /home/ubuntu/gurdy2/models/detector/det_v32_s.onnx failed. File doesn't exist
+[policy_node-23] [INFO] [1796154438.566943673] [policy_node]: policy node: mode=policy model=terrain_dr2_15M.onnx (checkpoint rl/runs/terrain_dr2/checkpoints/ppo_latest.zip) 50 Hz
+[route_server-9] [INFO] [1796154438.597338838] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-9] [INFO] [1796154438.597407363] [route_server]: Configuring geojson graph file loader
+[route_server-9] [INFO] [1796154438.597415622] [route_server]: No graph file provided to load yet.
+[route_server-9] [INFO] [1796154438.605639179] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-9] [INFO] [1796154438.605718798] [route_server]: Configuring distance scorer.
+[route_server-9] [INFO] [1796154438.606874767] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[route_server-9] [INFO] [1796154438.606919437] [route_server]: Configuring costmap scorer.
+[route_server-9] [INFO] [1796154438.610637399] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-9] [INFO] [1796154438.610716371] [route_server]: Configuring Adjust speed limit operation.
+[route_server-9] [INFO] [1796154438.613817049] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-9] [INFO] [1796154438.613872600] [route_server]: Configuring Rerouting service operation.
+[route_server-9] [INFO] [1796154438.619110910] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[route_server-9] [INFO] [1796154438.619626691] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[lifecycle_manager-16] [INFO] [1796154438.628726571] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796154438.629305185] [behavior_server]: Configuring
+[behavior_server-10] [INFO] [1796154438.643233061] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-10] [INFO] [1796154438.646674730] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-10] [INFO] [1796154438.649230881] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-10] [INFO] [1796154438.652978452] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[behavior_server-10] [INFO] [1796154438.657227301] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[create-21] [INFO] [1796154438.658412388] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-21] [INFO] [1796154438.673264082] [ros_gz_sim]: Entity creation successful.
+[behavior_server-10] [INFO] [1796154438.673286992] [behavior_server]: Configuring spin
+[behavior_server-10] [INFO] [1796154438.693635634] [behavior_server]: Configuring backup
+[behavior_server-10] [INFO] [1796154438.711459110] [behavior_server]: Configuring drive_on_heading
+[behavior_server-10] [INFO] [1796154438.723425679] [behavior_server]: Configuring assisted_teleop
+[behavior_server-10] [INFO] [1796154438.743281980] [behavior_server]: Configuring wait
+[ERROR] [detector_node-25]: process has died [pid 86, exit code 1, cmd '/home/ubuntu/gurdy2/ros2_ws/install/gurdy_perception/lib/gurdy_perception/detector_node --ros-args --params-file /tmp/launch_params_aixfpf2a'].
+[lifecycle_manager-16] [INFO] [1796154438.754892830] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796154438.755499402] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-16] [INFO] [1796154438.764209185] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-14] [INFO] [1796154438.764744702] [collision_monitor]: Configuring
+[collision_monitor-14] [INFO] [1796154438.776653606] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-14] [INFO] [1796154438.780367821] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-14] [INFO] [1796154438.780679557] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-14] [INFO] [1796154438.783515410] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[lifecycle_manager-16] [INFO] [1796154438.803990889] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796154438.804401504] [bt_navigator]: Configuring
+[INFO] [create-21]: process has finished cleanly [pid 64]
+[bt_navigator-11] [INFO] [1796154438.814581545] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[INFO] [spawner-26]: process started with pid [456]
+[bt_navigator-11] [INFO] [1796154439.081726999] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-16] [INFO] [1796154439.150262000] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796154439.151087932] [waypoint_follower]: Configuring
+[waypoint_follower-12] [INFO] [1796154439.203008319] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-16] [INFO] [1796154439.204535593] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[opennav_docking-15] [INFO] [1796154439.205109792] [docking_server]: Configuring docking_server
+[opennav_docking-15] [INFO] [1796154439.205209911] [docking_server]: Controller frequency set to 50.0000Hz
+[opennav_docking-15] [INFO] [1796154439.254702501] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-15] [WARN] [1796154439.264177455] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-15] [INFO] [1796154439.264238503] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-16] [INFO] [1796154439.268153088] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-6] [INFO] [1796154439.268668469] [controller_server]: Activating
+[controller_server-6] [INFO] [1796154439.268831541] [local_costmap.local_costmap]: Activating
+[controller_server-6] [INFO] [1796154439.268852999] [local_costmap.local_costmap]: Checking transform
+[controller_server-6] [INFO] [1796154439.268996677] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawner-26] [INFO] [1796154439.481032024] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[gazebo-18] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="gurdy"]/link[@name="base_link"]/sensor[@name="depth_camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-18] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="gurdy"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-18] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="gurdy"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-18] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="gurdy"]/link[@name="arm_palm_link"]/sensor[@name="wrist_camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[controller_server-6] [INFO] [1796154439.769114106] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [INFO] [1796154439.892894272] [gz_ros_control]: Loading controller_manager
+[gazebo-18] [INFO] [1796154439.938099228] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-18] [WARN] [1796154439.938155637] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-18] [INFO] [1796154439.952333009] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gazebo-18] [WARN] [1796154439.952444173] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[controller_server-6] [INFO] [1796154440.269043292] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796154440.769019853] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [WARN] [1796154440.953313408] [controller_manager]: Waiting for data on 'robot_description' topic to finish initialization
+[controller_server-6] [INFO] [1796154441.269002221] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796154441.769023281] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [WARN] [1796154441.952659225] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-18] [WARN] [1796154441.952959357] [controller_manager]: Waiting for data on 'robot_description' topic to finish initialization
+[controller_server-6] [INFO] [1796154442.269018029] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796154442.769051933] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [WARN] [1796154442.952535321] [controller_manager]: Waiting for data on 'robot_description' topic to finish initialization
+[controller_server-6] [INFO] [1796154443.269095753] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-18] [INFO] [1796154443.488550072] [controller_manager]: Received robot description from topic.
+[gazebo-18] [INFO] [1796154443.488816402] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[gazebo-18] [INFO] [1796154443.497478363] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-18] [INFO] [1796154443.497596937] [gz_ros_control]: Loading joint: lf_hip_yaw
+[gazebo-18] [INFO] [1796154443.497619031] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.497631032] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.497655205] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1796154443.497669740] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.497682024] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.497686686] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.497690923] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.497721787] [gz_ros_control]: Loading joint: lf_hip_pitch
+[gazebo-18] [INFO] [1796154443.497726729] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.497730639] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.497734798] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1796154443.497739554] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.497743987] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.497747919] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.497751083] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.497762757] [gz_ros_control]: Loading joint: lf_knee
+[gazebo-18] [INFO] [1796154443.497766503] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.497769667] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.497773100] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1796154443.497777262] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.497781486] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.497785809] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.497788604] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.497798515] [gz_ros_control]: Loading joint: lm_hip_yaw
+[gazebo-18] [INFO] [1796154443.497801945] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.497805891] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.497808305] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1796154443.497810904] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.497816965] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.497819229] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.497821833] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.497828002] [gz_ros_control]: Loading joint: lm_hip_pitch
+[gazebo-18] [INFO] [1796154443.497830298] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.497832456] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.497834695] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1796154443.497837281] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.497839359] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.497841435] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.497843425] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.497850669] [gz_ros_control]: Loading joint: lm_knee
+[gazebo-18] [INFO] [1796154443.497853399] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.497855519] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.497857472] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1796154443.497940869] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.497956172] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.497960752] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.497964077] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.497978885] [gz_ros_control]: Loading joint: lr_hip_yaw
+[gazebo-18] [INFO] [1796154443.497983637] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.497987643] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.497991878] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1796154443.497997346] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.498001125] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498036470] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.498041629] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498056561] [gz_ros_control]: Loading joint: lr_hip_pitch
+[gazebo-18] [INFO] [1796154443.498061741] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.498066200] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.498069579] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1796154443.498074478] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.498078455] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498081739] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.498086437] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498096334] [gz_ros_control]: Loading joint: lr_knee
+[gazebo-18] [INFO] [1796154443.498105056] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.498107520] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.498109903] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1796154443.498112858] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.498115229] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498117390] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.498119541] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498128035] [gz_ros_control]: Loading joint: rf_hip_yaw
+[gazebo-18] [INFO] [1796154443.498130775] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.498135950] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.498142764] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1796154443.498147552] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.498152806] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498157997] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.498162997] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498175687] [gz_ros_control]: Loading joint: rf_hip_pitch
+[gazebo-18] [INFO] [1796154443.498182794] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.498187866] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.498191419] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1796154443.498196549] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.498201286] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498217296] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.498220891] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498232081] [gz_ros_control]: Loading joint: rf_knee
+[gazebo-18] [INFO] [1796154443.498236007] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.498239300] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.498243716] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1796154443.498246431] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.498251612] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498253943] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.498256377] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498265760] [gz_ros_control]: Loading joint: rm_hip_yaw
+[gazebo-18] [INFO] [1796154443.498269668] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.498277941] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.498280100] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1796154443.498282782] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.498285250] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498287730] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.498291580] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498357196] [gz_ros_control]: Loading joint: rm_hip_pitch
+[gazebo-18] [INFO] [1796154443.498450231] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.498454669] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.498458693] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1796154443.498463509] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.498484786] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498488699] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.498492159] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498506217] [gz_ros_control]: Loading joint: rm_knee
+[gazebo-18] [INFO] [1796154443.498510322] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.498513812] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.498517054] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1796154443.498520810] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.498524366] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498527687] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.498534409] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498542810] [gz_ros_control]: Loading joint: rr_hip_yaw
+[gazebo-18] [INFO] [1796154443.498546616] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.498550161] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.498553494] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1796154443.498557675] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.498561021] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498564148] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.498567219] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498575598] [gz_ros_control]: Loading joint: rr_hip_pitch
+[gazebo-18] [INFO] [1796154443.498579582] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.498583382] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.498586650] [gz_ros_control]: 			 found initial value: 0.307439
+[gazebo-18] [INFO] [1796154443.498590626] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.498593706] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498597082] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.498600190] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498612213] [gz_ros_control]: Loading joint: rr_knee
+[gazebo-18] [INFO] [1796154443.498615881] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.498619543] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.498622884] [gz_ros_control]: 			 found initial value: 1.763391
+[gazebo-18] [INFO] [1796154443.498626751] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.498630376] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498636215] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.498639419] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.498774110] [gz_ros_control]: Loading sensor: imu
+[gazebo-18] [INFO] [1796154443.498784215] [gz_ros_control]: 	State:
+[gazebo-18] [WARN] [1796154443.498789001] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-18] [INFO] [1796154443.498971962] [controller_manager]: Initialize hardware 'GazeboSimSystem' 
+[gazebo-18] [WARN] [1796154443.499008974] [controller_manager.hardware_component.system.GazeboSimSystem]: Executor is not available during hardware component initialization for 'GazeboSimSystem'. Skipping node creation!
+[gazebo-18] [INFO] [1796154443.499310425] [controller_manager]: Successful initialization of hardware 'GazeboSimSystem'
+[gazebo-18] [INFO] [1796154443.499933131] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-18] [INFO] [1796154443.500005309] [gz_ros_control]: Loading joint: arm_yaw
+[gazebo-18] [INFO] [1796154443.500039867] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.500052847] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.500063309] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1796154443.500095455] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.500108416] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500118472] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.500126728] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500165265] [gz_ros_control]: Loading joint: arm_shoulder
+[gazebo-18] [INFO] [1796154443.500182345] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.500192748] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.500201760] [gz_ros_control]: 			 found initial value: 2.475000
+[gazebo-18] [INFO] [1796154443.500243733] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.500277250] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500322385] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.500326825] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500345298] [gz_ros_control]: Loading joint: arm_elbow
+[gazebo-18] [INFO] [1796154443.500349216] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.500362779] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.500369162] [gz_ros_control]: 			 found initial value: 0.225000
+[gazebo-18] [INFO] [1796154443.500374276] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.500376778] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500380362] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.500382529] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500390143] [gz_ros_control]: Loading joint: arm_wrist_pitch
+[gazebo-18] [INFO] [1796154443.500392605] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.500394797] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.500396802] [gz_ros_control]: 			 found initial value: 1.725000
+[gazebo-18] [INFO] [1796154443.500399348] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.500401381] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500407260] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.500409369] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500415447] [gz_ros_control]: Loading joint: arm_wrist_roll
+[gazebo-18] [INFO] [1796154443.500417774] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.500419919] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.500422020] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-18] [INFO] [1796154443.500424478] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.500426614] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500428649] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.500430983] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500438129] [gz_ros_control]: Loading joint: arm_finger_left_joint
+[gazebo-18] [INFO] [1796154443.500440499] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.500442672] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.500445011] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.500448316] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500450514] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.500454085] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500459367] [gz_ros_control]: Loading joint: arm_finger_right_joint
+[gazebo-18] [INFO] [1796154443.500461704] [gz_ros_control]: 	State:
+[gazebo-18] [INFO] [1796154443.500464333] [gz_ros_control]: 		 position
+[gazebo-18] [INFO] [1796154443.500466652] [gz_ros_control]: 		 velocity
+[gazebo-18] [INFO] [1796154443.500468834] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500470939] [gz_ros_control]: 	Command:
+[gazebo-18] [INFO] [1796154443.500472955] [gz_ros_control]: 		 effort
+[gazebo-18] [INFO] [1796154443.500485353] [gz_ros_control]: Loading sensor: imu
+[gazebo-18] [INFO] [1796154443.500488067] [gz_ros_control]: 	State:
+[gazebo-18] [WARN] [1796154443.500490614] [gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-18] [INFO] [1796154443.500518811] [controller_manager]: Initialize hardware 'GurdyArmSystem' 
+[gazebo-18] [WARN] [1796154443.500542393] [controller_manager.hardware_component.system.GurdyArmSystem]: Executor is not available during hardware component initialization for 'GurdyArmSystem'. Skipping node creation!
+[gazebo-18] [INFO] [1796154443.500630796] [controller_manager]: Successful initialization of hardware 'GurdyArmSystem'
+[gazebo-18] [INFO] [1796154443.500837181] [controller_manager]: Activating component 'GurdyArmSystem'.
+[gazebo-18] [INFO] [1796154443.500854756] [resource_manager]: 'configure' hardware 'GurdyArmSystem' 
+[gazebo-18] [INFO] [1796154443.500859473] [gz_ros_control]: System Successfully configured!
+[gazebo-18] [INFO] [1796154443.500864116] [resource_manager]: Successful 'configure' of hardware 'GurdyArmSystem'
+[gazebo-18] [INFO] [1796154443.500871831] [resource_manager]: 'activate' hardware 'GurdyArmSystem' 
+[gazebo-18] [INFO] [1796154443.500885887] [resource_manager]: Successful 'activate' of hardware 'GurdyArmSystem'
+[gazebo-18] [INFO] [1796154443.501174574] [controller_manager]: Activating component 'GazeboSimSystem'.
+[gazebo-18] [INFO] [1796154443.501189983] [resource_manager]: 'configure' hardware 'GazeboSimSystem' 
+[gazebo-18] [INFO] [1796154443.501193546] [gz_ros_control]: System Successfully configured!
+[gazebo-18] [INFO] [1796154443.501199536] [resource_manager]: Successful 'configure' of hardware 'GazeboSimSystem'
+[gazebo-18] [INFO] [1796154443.501212344] [resource_manager]: 'activate' hardware 'GazeboSimSystem' 
+[gazebo-18] [INFO] [1796154443.501216353] [resource_manager]: Successful 'activate' of hardware 'GazeboSimSystem'
+[gazebo-18] [WARN] [1796154443.501241125] [controller_manager]: Component 'GurdyArmSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-18] [WARN] [1796154443.501343032] [controller_manager]: Component 'GazeboSimSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-18] [INFO] [1796154443.501381257] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[gazebo-18] [INFO] [1796154443.742634465] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-18] [INFO] [1796154443.742787540] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-18] [INFO] [1796154443.757869103] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /tmp/gurdy_controllers_2cyr36sf.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[controller_server-6] [INFO] [1796154443.769097412] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawner-26] [INFO] [1796154443.824632125] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gazebo-18] [INFO] [1796154443.831425796] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-18] [INFO] [1796154443.831782198] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gazebo-18] [INFO] [1796154443.861177866] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[gazebo-18] [WARN] [1796154444.030909046] [gz_ros_control]:  Desired controller update period (0.002 s) is slower than the gazebo simulation period (0.001 s).
+[gazebo-18] [INFO] [1796154444.034626491] [controller_manager]: Successfully switched controllers!
+[controller_server-6] [INFO] [1796154444.269053337] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796154444.769046198] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796154445.269031192] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796154445.769049808] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796154446.269105560] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796154446.769062946] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[spawner-26] [INFO] [1796154446.839832354] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[policy_node-23] [INFO] [1796154446.840357759] [policy_node]: status: stand:cmd_vel timeout
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/l4_cone_a_p0.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/l4_cone_a_p1.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/l4_cone_d_p0.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/l4_cone_d_p1.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/f_orange_cone_p1.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-18] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/ubuntu/gurdy2/ros2_ws/install/gurdy_gazebo/share/gurdy_gazebo/worlds/meshes/f_green_cone_p1.obj[0m[1;33m][0m[1;33m[0m
+[INFO] [spawner-26]: process has finished cleanly [pid 456]
+[INFO] [spawner-27]: process started with pid [589]
+[controller_server-6] [INFO] [1796154447.269010033] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-4] [INFO] [1796154447.524669727] [amcl]: createLaserObject
+[controller_server-6] [INFO] [1796154447.769257183] [local_costmap.local_costmap]: start
+[spawner-27] [INFO] [1796154447.882252532] [spawner_joint_pd_controller]: waiting for service /controller_manager/list_controllers to become available...
+[controller_server-6] [WARN] [1796154447.972625385] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-6] [INFO] [1796154447.974238876] [controller_server]: Optimizer reset
+[controller_server-6] [INFO] [1796154447.974645112] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-6] [INFO] [1796154447.975216327] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796154448.092232596] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796154448.092293702] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-7] [INFO] [1796154448.092709080] [smoother_server]: Activating
+[smoother_server-7] [INFO] [1796154448.092770548] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796154448.205015476] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796154448.205068434] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-8] [INFO] [1796154448.205575030] [planner_server]: Activating
+[planner_server-8] [INFO] [1796154448.205632133] [global_costmap.global_costmap]: Activating
+[planner_server-8] [INFO] [1796154448.205682258] [global_costmap.global_costmap]: Checking transform
+[planner_server-8] [INFO] [1796154448.205802372] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.420000 but the earliest data is at time 1.100000, when looking up transform from frame [base_link] to frame [map]
+[gazebo-18] [INFO] [1796154448.637000052] [controller_manager]: Loading controller : 'joint_pd_controller' of type 'gurdy_control/JointPDController'
+[gazebo-18] [INFO] [1796154448.637104659] [controller_manager]: Loading controller 'joint_pd_controller'
+[gazebo-18] [INFO] [1796154448.645733870] [controller_manager]: Controller 'joint_pd_controller' node arguments: --ros-args --params-file /tmp/gurdy_controllers_2cyr36sf.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-27] [INFO] [1796154448.690285158] [spawner_joint_pd_controller]: Loaded joint_pd_controller
+[gazebo-18] [INFO] [1796154448.693246200] [controller_manager]: Configuring controller: 'joint_pd_controller'
+[gazebo-18] [INFO] [1796154448.698611631] [joint_pd_controller]: configured 18 joints, kp=20.000 kd=0.050 effort_limit=2.500
+[gazebo-18] [INFO] [1796154448.703471663] [controller_manager]: Activating controllers: [ joint_pd_controller ]
+[planner_server-8] [INFO] [1796154448.705963028] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.680000 but the earliest data is at time 1.100000, when looking up transform from frame [base_link] to frame [map]
+[gazebo-18] [INFO] [1796154448.706887202] [controller_manager]: Successfully switched controllers!
+[spawner-27] [INFO] [1796154448.711391673] [spawner_joint_pd_controller]: Configured and activated joint_pd_controller
+[INFO] [spawner-27]: process has finished cleanly [pid 589]
+[INFO] [spawner-28]: process started with pid [606]
+[planner_server-8] [INFO] [1796154449.205978581] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.920000 but the earliest data is at time 1.100000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-8] [INFO] [1796154449.706426523] [global_costmap.global_costmap]: start
+[spawner-28] [INFO] [1796154449.994238339] [spawner_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[planner_server-8] [INFO] [1796154450.710151226] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-8] [INFO] [1796154450.712305069] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[gazebo-18] [INFO] [1796154450.748021165] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[gazebo-18] [INFO] [1796154450.748105677] [controller_manager]: Loading controller 'arm_controller'
+[gazebo-18] [INFO] [1796154450.772919872] [controller_manager]: Controller 'arm_controller' node arguments: --ros-args --params-file /tmp/gurdy_controllers_2cyr36sf.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[lifecycle_manager-16] [INFO] [1796154450.826770829] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796154450.826987202] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[route_server-9] [INFO] [1796154450.828562005] [route_server]: Activating
+[route_server-9] [INFO] [1796154450.829086330] [route_server]: Creating bond (route_server) to lifecycle manager.
+[spawner-28] [INFO] [1796154450.852694501] [spawner_arm_controller]: Loaded arm_controller
+[gazebo-18] [INFO] [1796154450.855574036] [controller_manager]: Configuring controller: 'arm_controller'
+[gazebo-18] [INFO] [1796154450.855797128] [arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gazebo-18] [INFO] [1796154450.855907856] [arm_controller]: Command interfaces are [effort] and state interfaces are [position velocity].
+[gazebo-18] [INFO] [1796154450.855941110] [arm_controller]: Using 'splines' interpolation method.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] Using the legacy anti-windup technique is deprecated. This option will be removed by the ROS 2 Kilted Kaiju release.
+[gazebo-18] [INFO] [1796154450.862880724] [arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[gazebo-18] [INFO] [1796154450.884006076] [arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[gazebo-18] [INFO] [1796154450.888290182] [controller_manager]: Activating controllers: [ arm_controller ]
+[gazebo-18] [INFO] [1796154450.889326886] [controller_manager]: Successfully switched controllers!
+[spawner-28] [INFO] [1796154450.893781819] [spawner_arm_controller]: Configured and activated arm_controller
+[gazebo-18] [INFO] [1796154450.895419748] [controller_manager]: Loading controller : 'gripper_controller' of type 'gurdy_control/CoupledGripperController'
+[gazebo-18] [INFO] [1796154450.895479170] [controller_manager]: Loading controller 'gripper_controller'
+[gazebo-18] [INFO] [1796154450.896605895] [controller_manager]: Controller 'gripper_controller' node arguments: --ros-args --params-file /tmp/gurdy_controllers_2cyr36sf.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[lifecycle_manager-16] [INFO] [1796154450.949400477] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796154450.949444780] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796154450.950789471] [behavior_server]: Activating
+[behavior_server-10] [INFO] [1796154450.950835890] [behavior_server]: Activating spin
+[behavior_server-10] [INFO] [1796154450.950845282] [behavior_server]: Activating backup
+[behavior_server-10] [INFO] [1796154450.950852214] [behavior_server]: Activating drive_on_heading
+[behavior_server-10] [INFO] [1796154450.950858331] [behavior_server]: Activating assisted_teleop
+[behavior_server-10] [INFO] [1796154450.950863543] [behavior_server]: Activating wait
+[behavior_server-10] [INFO] [1796154450.950876442] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[spawner-28] [INFO] [1796154451.002519052] [spawner_arm_controller]: Loaded gripper_controller
+[gazebo-18] [INFO] [1796154451.004560910] [controller_manager]: Configuring controller: 'gripper_controller'
+[gazebo-18] [INFO] [1796154451.008578162] [gripper_controller]: coupled gripper arm_finger_left_joint + arm_finger_right_joint, coupling kp=120.0 N/m kd=0.400 N s/m, effort_limit=10.0 N
+[gazebo-18] [INFO] [1796154451.013133544] [controller_manager]: Activating controllers: [ gripper_controller ]
+[gazebo-18] [INFO] [1796154451.015267067] [controller_manager]: Successfully switched controllers!
+[spawner-28] [INFO] [1796154451.021494825] [spawner_arm_controller]: Configured and activated gripper_controller
+[lifecycle_manager-16] [INFO] [1796154451.062295569] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796154451.062400496] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796154451.063870949] [velocity_smoother]: Activating
+[velocity_smoother-13] [INFO] [1796154451.064142259] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796154451.180906596] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-16] [INFO] [1796154451.180970953] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-14] [INFO] [1796154451.181550489] [collision_monitor]: Activating
+[collision_monitor-14] [INFO] [1796154451.181643908] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[INFO] [spawner-28]: process has finished cleanly [pid 606]
+[INFO] [ros2-29]: process started with pid [642]
+[lifecycle_manager-16] [INFO] [1796154451.294949988] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-16] [INFO] [1796154451.295020130] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796154451.295712741] [bt_navigator]: Activating
+[bt_navigator-11] [INFO] [1796154451.522771995] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796154451.635158047] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-16] [INFO] [1796154451.635244541] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796154451.635945691] [waypoint_follower]: Activating
+[waypoint_follower-12] [INFO] [1796154451.636030969] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796154451.767740813] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-16] [INFO] [1796154451.767823732] [lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[opennav_docking-15] [INFO] [1796154451.769242075] [docking_server]: Activating docking_server
+[opennav_docking-15] [INFO] [1796154451.849204242] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796154451.969259344] [lifecycle_manager_navigation]: Server docking_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796154451.969413230] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-16] [INFO] [1796154451.969432793] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[ros2-29] Waiting for an action server to become available...
+[ros2-29] Sending goal:
+[ros2-29]      trajectory:
+[ros2-29]   header:
+[ros2-29]     stamp:
+[ros2-29]       sec: 0
+[ros2-29]       nanosec: 0
+[ros2-29]     frame_id: ''
+[ros2-29]   joint_names:
+[ros2-29]   - arm_yaw
+[ros2-29]   - arm_shoulder
+[ros2-29]   - arm_elbow
+[ros2-29]   - arm_wrist_pitch
+[ros2-29]   - arm_wrist_roll
+[ros2-29]   points:
+[ros2-29]   - positions:
+[ros2-29]     - 0.0
+[ros2-29]     - 2.475
+[ros2-29]     - 0.225
+[ros2-29]     - 1.725
+[ros2-29]     - 0.0
+[ros2-29]     velocities: []
+[ros2-29]     accelerations: []
+[ros2-29]     effort: []
+[ros2-29]     time_from_start:
+[ros2-29]       sec: 2
+[ros2-29]       nanosec: 0
+[ros2-29] multi_dof_trajectory:
+[ros2-29]   header:
+[ros2-29]     stamp:
+[ros2-29]       sec: 0
+[ros2-29]       nanosec: 0
+[ros2-29]     frame_id: ''
+[ros2-29]   joint_names: []
+[ros2-29]   points: []
+[ros2-29] path_tolerance: []
+[ros2-29] component_path_tolerance: []
+[ros2-29] goal_tolerance: []
+[ros2-29] component_goal_tolerance: []
+[ros2-29] goal_time_tolerance:
+[ros2-29]   sec: 0
+[ros2-29]   nanosec: 0
+[ros2-29] 
+[gazebo-18] [INFO] [1796154452.627156378] [arm_controller]: Received new action goal
+[gazebo-18] [INFO] [1796154452.627315335] [arm_controller]: Accepted new action goal
+[ros2-29] Goal accepted with ID: d49c256109c14584b85a34ef2195fd6b
+[ros2-29] 
+[gazebo-18] [INFO] [1796154455.902284412] [arm_controller]: Goal reached, success!
+[ros2-29] Result:
+[ros2-29]     error_code: 0
+[ros2-29] error_string: Goal successfully reached!
+[ros2-29] 
+[ros2-29] Goal finished with status: SUCCEEDED
+[INFO] [ros2-29]: process has finished cleanly [pid 642]
+[gazebo-18] NodeShared::Publish() Error: Interrupted system call
+[planner_server-8] [WARN] [1796154501.730404697] [planner_server]: No planners specified in action call. Server will use only plugin GridBased  in server. This warning will appear once.
+[bt_navigator-11] [INFO] [1796154501.768885052] [bt_navigator]: Begin navigating from current location (0.00, 0.00) to (0.00, 0.00)
+[controller_server-6] [INFO] [1796154501.790734636] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-6] [WARN] [1796154501.791042582] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-6] [WARN] [1796154501.791086756] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[policy_node-23] [INFO] [1796154501.860393059] [policy_node]: status: policy
+[controller_server-6] [INFO] [1796154502.891233036] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154503.891301012] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154504.891273674] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154505.891245761] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154506.991230942] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154507.991895252] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154508.991286313] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154509.991227833] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154511.091241119] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154512.091254247] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154513.091276816] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154514.191280656] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154515.191633206] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154516.191381206] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154517.191441725] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154518.191273857] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154519.291246051] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154520.291242900] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154521.291313163] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154522.065327871] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.42 ms, max 2.70 ms over 500 ticks
+[controller_server-6] [INFO] [1796154522.291220123] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154523.391613495] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154524.392539690] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154525.391241897] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154526.391229480] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154527.488858142] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154528.189062423] [controller_server]: Reached the goal!
+[controller_server-6] [INFO] [1796154528.189819626] [controller_server]: Optimizer reset
+[bt_navigator-11] [INFO] [1796154528.219220573] [bt_navigator]: Goal succeeded
+[policy_node-23] [INFO] [1796154528.879110912] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1796154528.917702419] [policy_node]: status: policy
+[policy_node-23] [INFO] [1796154543.937634605] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.45 ms, max 6.55 ms over 500 ticks
+[policy_node-23] [INFO] [1796154563.865353505] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.38 ms, max 1.58 ms over 500 ticks
+[policy_node-23] [INFO] [1796154564.977616635] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1796154565.835149790] [policy_node]: status: stand:cmd_vel timeout
+[bt_navigator-11] [INFO] [1796154568.875295794] [bt_navigator]: Begin navigating from current location (0.09, 0.04) to (4.00, 0.00)
+[controller_server-6] [INFO] [1796154568.897226002] [controller_server]: Received a goal, begin computing control effort.
+[policy_node-23] [INFO] [1796154569.048691983] [policy_node]: status: policy
+[controller_server-6] [INFO] [1796154569.997534302] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154570.997576163] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154571.997638530] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154573.097549698] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154574.097563848] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154575.097571864] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154576.097528826] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154577.200344607] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154578.197800823] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154579.197894931] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154580.297592475] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154581.297706322] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154582.297565780] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154583.299640943] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154584.297808123] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154585.400194374] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154586.402340412] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154587.397698614] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154588.393738089] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154589.493751900] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154590.493783561] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154591.493742947] [controller_server]: Passing new path to controller.
+[gazebo-18] NodeShared::Publish() Error: Interrupted system call
+[controller_server-6] [INFO] [1796154592.494086196] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154593.593847788] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154594.593737864] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154595.593731538] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154595.770863471] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.54 ms, max 9.30 ms over 500 ticks
+[controller_server-6] [INFO] [1796154596.596598030] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154597.693804261] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154598.693739812] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154599.693755238] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154600.793753155] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154601.793737000] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154602.793745886] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154603.793751987] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154604.893749242] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154605.893821934] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154606.893758564] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154607.893743962] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154608.993779252] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154609.993869261] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154610.994577554] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154611.993797988] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154613.093793775] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154614.093811058] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154615.093712116] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154616.194014409] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154617.193806906] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154617.961085379] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.46 ms, max 7.62 ms over 500 ticks
+[controller_server-6] [INFO] [1796154618.193115247] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154619.192491195] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154620.292422956] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154621.292449689] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154622.292468283] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154623.292516495] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154624.392531395] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154625.392447346] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154626.392481892] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154627.392440328] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154628.392794649] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154629.494208337] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154630.492453899] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154631.492444248] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154632.492680730] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154633.592428074] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154634.592452240] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154635.592457018] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154636.592519477] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154637.692480215] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154638.292911708] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.42 ms, max 3.90 ms over 500 ticks
+[controller_server-6] [INFO] [1796154638.692482631] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154639.692482321] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154640.692473619] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154641.692442052] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154642.792477087] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154643.792448825] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154644.792445995] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154645.792650907] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154646.792848354] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154647.889628383] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154648.889638297] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154649.889605706] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154650.889614419] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154651.989601998] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154652.989624626] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154653.989589020] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154654.989599409] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154656.089615344] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154657.089815728] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154658.089600278] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154659.089611499] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154660.030625391] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.42 ms, max 4.40 ms over 500 ticks
+[controller_server-6] [INFO] [1796154660.189613155] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154661.189794853] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154662.189643179] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154663.189597424] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154664.189623575] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154665.290341096] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154666.289604429] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154667.289596020] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154668.389597601] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154669.389590161] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154670.389637011] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154671.389788649] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154672.389602162] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154673.489625218] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154674.489625986] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154675.489619996] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154676.489614801] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154677.486508358] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154678.586497880] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154679.586543109] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154680.586515973] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154681.586511862] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154682.586567510] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154683.686516294] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154684.211339296] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.48 ms, max 5.39 ms over 500 ticks
+[controller_server-6] [INFO] [1796154684.686532715] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154685.686549654] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154686.686515565] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154687.786573347] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154688.786514217] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154689.786560167] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154690.786516229] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154691.788181653] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154692.886705436] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154693.886497840] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154694.886764030] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154695.886685510] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154696.886544384] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154697.986519811] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154698.986559766] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154699.986554404] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154700.986525653] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154702.086551217] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154703.086525105] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154704.086542046] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154705.088195313] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154706.186538165] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154707.186853552] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154708.183867498] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154709.107132020] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.49 ms, max 3.52 ms over 500 ticks
+[controller_server-6] [INFO] [1796154709.183693810] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154710.283694859] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154711.283695553] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154712.283858093] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154713.284296907] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154714.383923927] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154715.394882629] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154716.383693296] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154717.385762200] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154718.483712396] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154719.483670220] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154720.483690057] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154721.483656134] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154722.489710034] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154723.583976015] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154724.583675649] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154725.583731712] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154726.583696563] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154727.583683144] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154728.683664546] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154729.684117200] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154730.683615231] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154731.683702571] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154732.783712555] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154733.783682232] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154734.783673898] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154735.402990522] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.47 ms, max 4.16 ms over 500 ticks
+[controller_server-6] [INFO] [1796154735.783706156] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154736.883660142] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154737.881939089] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154738.881911686] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154739.881890358] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154740.981928734] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154741.981910866] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154742.981915611] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154744.082055138] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154745.081873991] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154746.081926900] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154747.081899615] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154748.181880792] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154749.181852369] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154750.181894229] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154751.181860594] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154752.281906141] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154753.281875388] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154754.281887579] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154755.281887838] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154756.282006923] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154757.381876262] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154758.284785694] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.45 ms, max 2.59 ms over 500 ticks
+[controller_server-6] [INFO] [1796154758.381992537] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154759.381916287] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154760.381935710] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154761.481874735] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154762.481921948] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154763.481897473] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154764.481909435] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154765.581857494] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154766.581873474] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154767.579064795] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154768.578976598] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154769.678992736] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154770.678981646] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154771.678989029] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154772.779036891] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154773.778999529] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154774.779025250] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154775.779026713] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154776.879403093] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154777.879012912] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154778.879004877] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154779.432029714] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.44 ms, max 4.44 ms over 500 ticks
+[controller_server-6] [INFO] [1796154779.879113751] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154780.878980519] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154781.979000670] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154782.979100259] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154783.979008017] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154784.979168442] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154786.080085385] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154787.079561509] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154788.079002125] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154789.079056152] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154790.079133337] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154791.179037246] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154792.179188391] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154793.178997312] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154794.178996061] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154795.279149450] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154796.279031455] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154797.280129556] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154798.378380651] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154799.376847233] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154800.376926002] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154801.090706321] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.44 ms, max 3.26 ms over 500 ticks
+[controller_server-6] [INFO] [1796154801.376870727] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154802.476911199] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154803.476832692] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154804.476959419] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154805.476857831] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154806.576868295] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154807.576856272] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154808.576863303] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154809.576851172] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154810.576846749] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154811.677062785] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154812.676847148] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154813.676928151] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154814.776873654] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154815.776874930] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154816.777006502] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154817.776875046] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154818.776899788] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154819.876874965] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154820.876944984] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154821.877022516] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154822.877168895] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154823.742352864] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.43 ms, max 3.06 ms over 500 ticks
+[controller_server-6] [INFO] [1796154823.976887036] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154824.976888236] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154825.976907853] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154826.980607602] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154828.075049086] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154829.074470532] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154830.074273530] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154831.074769100] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154832.074298839] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154833.174275889] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154834.174268558] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154835.174327489] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154836.174298420] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154837.274264708] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154838.274339185] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154839.275902392] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154840.274276459] [controller_server]: Passing new path to controller.
+[gazebo-18] NodeShared::Publish() Error: Interrupted system call
+[controller_server-6] [INFO] [1796154841.374348265] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154842.374340324] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154843.374316553] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154844.474294607] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154845.474499025] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154846.474878802] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154847.080571878] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.44 ms, max 4.47 ms over 500 ticks
+[controller_server-6] [INFO] [1796154847.474302976] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154848.574276290] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154849.574846217] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154850.574302048] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154851.574540204] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154852.674322255] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154853.674262081] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154854.674325738] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154855.774276034] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154856.774297949] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154857.771510992] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154858.771515941] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154859.771595639] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154859.772039533] [controller_server]: Reached the goal!
+[controller_server-6] [INFO] [1796154859.772559059] [controller_server]: Optimizer reset
+[bt_navigator-11] [INFO] [1796154859.814241432] [bt_navigator]: Goal succeeded
+[policy_node-23] [INFO] [1796154860.083875549] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1796154860.120529871] [policy_node]: status: policy
+[policy_node-23] [INFO] [1796154861.093491783] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1796154861.139254538] [policy_node]: status: policy
+[policy_node-23] [INFO] [1796154868.451754282] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.41 ms, max 2.32 ms over 500 ticks
+[policy_node-23] [INFO] [1796154874.635593953] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1796154875.719152825] [policy_node]: status: stand:cmd_vel timeout
+[bt_navigator-11] [INFO] [1796154879.875112413] [bt_navigator]: Begin navigating from current location (3.99, -0.08) to (4.00, 4.00)
+[controller_server-6] [INFO] [1796154879.897737092] [controller_server]: Received a goal, begin computing control effort.
+[policy_node-23] [INFO] [1796154880.455549576] [policy_node]: status: policy
+[controller_server-6] [INFO] [1796154880.999710593] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154881.999713640] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154883.000007508] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154883.999703054] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154885.102294481] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154886.099715582] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154887.099689711] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154888.195223281] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154889.195195940] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154890.195225411] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154891.195166031] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154892.295179924] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154893.295238907] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154894.295220493] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154895.295171732] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154896.295510507] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154897.395187466] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154898.395195899] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154899.395191763] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154899.981103943] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.50 ms, max 5.45 ms over 500 ticks
+[controller_server-6] [INFO] [1796154900.395193955] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154901.495695850] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154902.495205649] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154903.495980561] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154904.495199570] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154905.595223976] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154906.595282529] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154907.595202361] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154908.595185810] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154909.595178913] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154910.695189447] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154911.695176131] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154912.695751148] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154913.695215189] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154914.795183221] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154915.795210152] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154916.795258748] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154917.794406846] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154918.794344579] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154919.794447861] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154920.894367055] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154921.894325334] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154922.611440965] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.45 ms, max 3.31 ms over 500 ticks
+[controller_server-6] [INFO] [1796154922.894309287] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154923.894324852] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154924.894397727] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154925.994383070] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154926.994483300] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154927.994347813] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154928.994360281] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154930.094392340] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154931.094360339] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154932.094384797] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154933.094379933] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154934.194373005] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154935.194313824] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154936.194378331] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154937.194340601] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154938.294581806] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154939.294349195] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154940.294328342] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154941.294387709] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154942.394312378] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154943.394373858] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154944.247910014] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.42 ms, max 3.12 ms over 500 ticks
+[controller_server-6] [INFO] [1796154944.394397991] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154945.394353912] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154946.394983663] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154947.491869466] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154948.491895151] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154949.491573269] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154950.491669094] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154951.591544187] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154952.591593233] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154953.691538565] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154954.692686864] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154955.691587263] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154956.691661149] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154957.791609601] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154958.791555387] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154959.791545301] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154960.791558808] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154961.891620070] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154962.891555805] [controller_server]: Passing new path to controller.
+[gazebo-18] NodeShared::Publish() Error: Interrupted system call
+[controller_server-6] [INFO] [1796154963.891506226] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154964.891577633] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154965.891535451] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154966.991609049] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154967.991569844] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154968.991616427] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154969.991694153] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154971.005696589] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.52 ms, max 6.41 ms over 500 ticks
+[controller_server-6] [INFO] [1796154971.091518139] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154972.091569057] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154973.091544293] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154974.091556412] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154975.191569147] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154976.191566994] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154977.191566738] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154978.189462344] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154979.290788093] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154980.293676397] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154981.289788636] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154982.289476310] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154983.389583352] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154984.389461971] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154985.389527609] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154986.390207614] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154987.489485172] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154988.491915101] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154989.489458073] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154990.489469787] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154991.589547619] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154992.589468962] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154993.589460061] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796154994.035537923] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.48 ms, max 29.36 ms over 500 ticks
+[controller_server-6] [INFO] [1796154994.589455093] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154995.689510821] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154996.692127684] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154997.689486166] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154998.689476884] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796154999.789555469] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155000.789506264] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155001.789488578] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155002.789512243] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155003.889467594] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155004.889488856] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155005.889564220] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155006.889714025] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155007.986073806] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155008.986142600] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155009.986091861] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155010.986105121] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155012.086106033] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155013.086095146] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155014.086103515] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155015.086133731] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155016.186485295] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155017.186856632] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155017.925918956] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.50 ms, max 10.12 ms over 500 ticks
+[controller_server-6] [INFO] [1796155018.186099096] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155019.186074586] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155020.286075452] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155021.286120424] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155022.286130218] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155023.286091048] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155024.386081549] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155025.386109893] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155026.386078065] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155027.386090735] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155028.486135821] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155029.486112587] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155030.486122003] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155031.486228932] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155032.586084952] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155033.586092009] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155034.586352857] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155035.586147934] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155036.686105064] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155037.636837180] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.40 ms, max 3.74 ms over 500 ticks
+[controller_server-6] [INFO] [1796155037.684248437] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155038.684314525] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155039.784276383] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155040.784300829] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155041.784251065] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155042.784269806] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155043.784231955] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155044.884414412] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155045.884256330] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155046.884249657] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155047.884249830] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155048.984247954] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155049.984265952] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155050.984272367] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155051.984256750] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155052.984282040] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155054.084271387] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155055.084241494] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155055.848689627] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.35 ms, max 1.48 ms over 500 ticks
+[controller_server-6] [INFO] [1796155056.084258707] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155057.084304671] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155058.084271487] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155059.084250167] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155060.184272111] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155061.184229863] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155062.184318783] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155063.284226765] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155064.284271147] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155065.284302784] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155066.284235485] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155067.384248026] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155068.381531078] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155069.381457051] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155070.381628255] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155071.481478055] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155072.481869221] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155073.481495103] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155074.481649613] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155075.481591057] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155076.264188515] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.42 ms, max 1.53 ms over 500 ticks
+[controller_server-6] [INFO] [1796155076.581583994] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155077.581520869] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155078.581530202] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155079.582031393] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155080.581538917] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155081.681488317] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155082.681560064] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155083.681992218] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155084.681473943] [controller_server]: Passing new path to controller.
+[gazebo-18] NodeShared::Publish() Error: Interrupted system call
+[controller_server-6] [INFO] [1796155085.781475228] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155086.781485430] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155087.781491367] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155088.781484259] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155089.881530624] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155090.881462408] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155091.881526356] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155092.881480002] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155093.882363748] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155094.981456189] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155095.652420335] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.39 ms, max 2.37 ms over 500 ticks
+[controller_server-6] [INFO] [1796155095.981484306] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155096.981434535] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155097.979537657] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155099.079662409] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155100.079513476] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155101.079540007] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155102.079543863] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155103.179541933] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155104.179539094] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155105.179618073] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155106.179602538] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155107.179566948] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155108.279996045] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155109.279525698] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155110.279562809] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155111.279603578] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155112.379627771] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155113.379568552] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155114.379544381] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155115.379595866] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155116.479555389] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155117.328440460] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.41 ms, max 1.52 ms over 500 ticks
+[controller_server-6] [INFO] [1796155117.479547395] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155118.479513048] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155119.479542291] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155120.479534553] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155121.579511523] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155122.579515578] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155123.579634135] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155124.579539033] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155125.679603421] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155126.679580418] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155127.675066028] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155128.674780043] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155129.774767680] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155130.774859137] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155131.774763196] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155132.774814989] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155133.874819268] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155134.874801439] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155135.874766116] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155136.874779592] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155137.974759040] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155138.974855940] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155139.974803351] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155140.813659432] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.47 ms, max 4.30 ms over 500 ticks
+[controller_server-6] [INFO] [1796155140.974798611] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155141.974837117] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155143.074851173] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155144.075633704] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155145.074775292] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155146.174782763] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155147.174914439] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155148.174791665] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155149.174805005] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155150.174813022] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155151.274796214] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155152.274776366] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155153.274770647] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155154.274813416] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155155.374756629] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155156.374773671] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155157.374766834] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155158.374353578] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155159.474104740] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155160.474141760] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155161.476178906] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155162.474117275] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155163.474161383] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155164.574155835] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155165.518753463] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.46 ms, max 3.15 ms over 500 ticks
+[controller_server-6] [INFO] [1796155165.574351848] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155166.574673986] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155167.574108710] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155168.574092200] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155169.674089972] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155170.674167434] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155171.674115403] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155172.774126827] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155173.774124355] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155174.774095194] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155175.774145942] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155176.774132176] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155177.874167514] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155178.874177129] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155179.874111902] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155180.974078869] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155181.974152549] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155182.974564078] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155183.974157152] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155185.074109355] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155186.074123887] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155187.074120917] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155188.070059364] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155189.169513950] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155189.647534715] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.45 ms, max 3.79 ms over 500 ticks
+[controller_server-6] [INFO] [1796155190.169384232] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155191.169386695] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155192.169359075] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155193.169360276] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155194.269353105] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155195.269799732] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155196.269398795] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155197.269390905] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155198.369544348] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155199.269395209] [controller_server]: Reached the goal!
+[controller_server-6] [INFO] [1796155199.270066756] [controller_server]: Optimizer reset
+[bt_navigator-11] [INFO] [1796155199.296080828] [bt_navigator]: Goal succeeded
+[policy_node-23] [INFO] [1796155199.737531840] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1796155202.660556362] [policy_node]: status: stand:cmd_vel timeout
+[policy_node-23] [INFO] [1796155204.112553660] [policy_node]: status: policy
+[policy_node-23] [INFO] [1796155217.177166093] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.44 ms, max 6.73 ms over 500 ticks
+[policy_node-23] [INFO] [1796155232.622482906] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1796155233.610753324] [policy_node]: status: stand:cmd_vel timeout
+[bt_navigator-11] [INFO] [1796155236.776669673] [bt_navigator]: Begin navigating from current location (4.01, 3.87) to (0.00, 4.00)
+[controller_server-6] [INFO] [1796155236.798935065] [controller_server]: Received a goal, begin computing control effort.
+[policy_node-23] [INFO] [1796155236.893991766] [policy_node]: status: policy
+[controller_server-6] [INFO] [1796155237.899318176] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155238.899235100] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155239.899249694] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155240.999264058] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155241.025773247] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.40 ms, max 1.92 ms over 500 ticks
+[controller_server-6] [INFO] [1796155241.999323797] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155242.999254671] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155243.999212485] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155245.099348433] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155246.099317824] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155247.099238523] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155248.096192718] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155249.196202292] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155250.196318903] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155251.196293842] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155252.197554569] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155253.196199782] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155254.296175140] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155255.297589255] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155256.296207024] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155257.296166320] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155258.396867391] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155259.396186577] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155260.396163079] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155261.396183728] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155262.496160015] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155263.496180612] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155263.517942287] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.44 ms, max 2.58 ms over 500 ticks
+[controller_server-6] [INFO] [1796155264.496216020] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155265.496197075] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155266.496225287] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155267.601707992] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155268.596294026] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155269.596277251] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155270.596425699] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155271.696161026] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155272.696194628] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155273.696134131] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155274.696162342] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155275.696371967] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155276.796241724] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155277.793427196] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155278.793387952] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155279.893901121] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155280.893474421] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155281.893711624] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155282.650180623] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1796155282.687436287] [policy_node]: status: policy
+[controller_server-6] [INFO] [1796155282.893414536] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155283.993439802] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155284.993437015] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155285.993423997] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155286.958722219] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.45 ms, max 2.01 ms over 500 ticks
+[controller_server-6] [INFO] [1796155287.093412413] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155288.093524717] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155289.093442107] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155290.093433749] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155291.193530131] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155292.193379745] [controller_server]: Passing new path to controller.
+[collision_monitor-14] [INFO] [1796155292.332284194] [collision_monitor]: Robot to approach for 2.000000 seconds away from collision
+[collision_monitor-14] [INFO] [1796155292.372522632] [collision_monitor]: Robot to continue normal operation
+[collision_monitor-14] [INFO] [1796155293.130749373] [collision_monitor]: Robot to approach for 2.000000 seconds away from collision
+[collision_monitor-14] [INFO] [1796155293.181555453] [collision_monitor]: Robot to continue normal operation
+[controller_server-6] [INFO] [1796155293.193498193] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155294.194942039] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155295.293633959] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155296.294829067] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155297.294129960] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155298.293403871] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155299.393406630] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155300.393411044] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155301.393485316] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155302.393412410] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155303.393386025] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155304.493385755] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155305.493396088] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155306.493424197] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155307.590178962] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155307.880820926] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.42 ms, max 3.18 ms over 500 ticks
+[controller_server-6] [INFO] [1796155308.590115954] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155309.590106078] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155310.590148248] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155311.590129390] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155312.690101988] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155313.690105386] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155314.690085370] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155315.790080743] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155316.790414393] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155317.790622305] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155318.791203847] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155319.890111336] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155320.890105868] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155321.890291565] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155322.890111718] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155323.993585918] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155324.990132863] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155325.990120125] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155326.990101634] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155327.990233773] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155329.090115709] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155329.924568128] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.44 ms, max 4.09 ms over 500 ticks
+[controller_server-6] [INFO] [1796155330.090199893] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155331.090114379] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155332.090111937] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155333.190091492] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155334.190099291] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155335.190199013] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155336.190085542] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155337.190109495] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155338.287149261] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155339.287249781] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155340.287143301] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155341.287123314] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155342.287158529] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155343.387418972] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155344.387163648] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155344.458494727] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1796155344.575569165] [policy_node]: status: policy
+[controller_server-6] [INFO] [1796155345.387155537] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155346.387339724] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155347.487138341] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155348.487129614] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155348.597095924] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.37 ms, max 2.64 ms over 500 ticks
+[controller_server-6] [INFO] [1796155349.487148588] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155350.487140463] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155351.587111691] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155352.587139339] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155353.587147371] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155354.587118900] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155355.687647690] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155356.687144954] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155357.687946754] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155358.687330242] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155359.689315588] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155360.787971318] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155361.787123164] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155362.787204571] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155363.787172526] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155364.887589407] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155365.888204923] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155366.887125524] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155367.883933879] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155368.983906802] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155369.840500841] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.41 ms, max 1.88 ms over 500 ticks
+[controller_server-6] [INFO] [1796155369.983893946] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155370.983900277] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155371.983906953] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155373.084126945] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155374.083897813] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155375.083919431] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155376.084017402] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155377.184083665] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155378.183929953] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155379.183901097] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155380.183907667] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155381.183933855] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155382.283871357] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155383.283958670] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155384.283976348] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155385.283925812] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155386.285255197] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155387.384389947] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155388.383912079] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155389.383893016] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155390.383884197] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155391.483875034] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155391.752828681] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.42 ms, max 2.40 ms over 500 ticks
+[controller_server-6] [INFO] [1796155392.483917731] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155393.484194586] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155394.484017872] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155395.483948355] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155396.583912825] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155397.580076362] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155398.580249662] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155399.579959940] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155400.580018478] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155401.679947776] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155402.679971420] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155403.680561784] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155404.679988816] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155405.780000244] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155406.780290871] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155407.779955990] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155408.789094722] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155409.879986713] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155410.880148032] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155411.879970312] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155412.879987114] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155413.980001975] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155414.979948193] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155415.870720505] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.49 ms, max 4.63 ms over 500 ticks
+[controller_server-6] [INFO] [1796155415.980706420] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155416.979984640] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155417.979996308] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155419.080878605] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155420.079957951] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155421.080098172] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155422.079964969] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155423.179979808] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155424.180660814] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155425.179972322] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155426.280012694] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155427.279961822] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155428.277492841] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155429.277462803] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155430.277496481] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155431.377525788] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155432.377562688] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155433.381385998] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155434.377825487] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155435.477708670] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155436.477525635] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155437.477581890] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155438.477455064] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155439.477485290] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155440.577473432] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155441.577659631] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155441.773007324] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.49 ms, max 2.68 ms over 500 ticks
+[controller_server-6] [INFO] [1796155442.577878071] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155443.577521282] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155444.677508720] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155445.677512006] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155446.677974142] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155447.678228438] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155448.677486422] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155449.777599703] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155450.777524141] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155451.777496627] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155452.777575709] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155453.877485993] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155454.877483045] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155455.877549030] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155456.977516721] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155457.971871973] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155458.971909749] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155459.971845136] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155461.071808519] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155462.071940774] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155463.071806960] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155464.071852415] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155465.171786717] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155466.171859533] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155467.171822541] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155468.171819140] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155469.271820312] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155470.271954900] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155470.777531987] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.56 ms, max 3.94 ms over 500 ticks
+[controller_server-6] [INFO] [1796155471.271858920] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155472.271997399] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155473.275023650] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155474.371900379] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155475.371864911] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155476.371808794] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155477.371827738] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155478.471842886] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155479.471834327] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155480.471790980] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155481.471867922] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155482.573400124] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155483.571819462] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155484.571833226] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155485.571824950] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155486.571856387] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155487.671812433] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155488.670554526] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155489.671360766] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155490.670578804] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155491.770613469] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155492.770588683] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155493.770673801] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155494.770606379] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155495.278784118] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.51 ms, max 4.52 ms over 500 ticks
+[controller_server-6] [INFO] [1796155495.770584203] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155496.870704613] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155497.870554274] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155498.870641340] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155499.970700984] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155500.970572370] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155501.970736700] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155502.970561639] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155504.070916457] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155505.070535707] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155506.070919908] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155507.070718718] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155508.170695970] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155509.170590552] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155510.170568847] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155511.170973274] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155512.170798204] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155513.271560763] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155514.270593763] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155515.270652988] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155516.270562299] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155517.370555972] [controller_server]: Passing new path to controller.
+[gazebo-18] NodeShared::Publish() Error: Interrupted system call
+[controller_server-6] [INFO] [1796155518.369084279] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155519.367780559] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155520.367823411] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155521.467765842] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155522.467959975] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155522.534566005] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.51 ms, max 5.71 ms over 500 ticks
+[controller_server-6] [INFO] [1796155523.467864286] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155524.468570039] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155525.567818069] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155526.567745126] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155527.567906937] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155528.668162223] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155529.667809550] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155530.667760619] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155531.667742323] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155532.767766416] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155533.767751158] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155534.769428851] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155535.767760973] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155536.867724611] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155537.867734573] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155538.867782707] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155539.967766097] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155540.968924986] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155541.967734290] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155542.970089022] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155543.967739849] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155545.067755336] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155546.067968457] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155547.067719274] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155548.064776258] [controller_server]: Passing new path to controller.
+[policy_node-23] [INFO] [1796155549.052520573] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.47 ms, max 4.31 ms over 500 ticks
+[controller_server-6] [INFO] [1796155549.164803901] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155550.164792830] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155551.164791576] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155552.164791482] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155553.264781956] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155554.265059611] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155555.264820581] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155556.264770686] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155557.265302792] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155558.364795485] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155559.364926862] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155560.365485047] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796155560.664826889] [controller_server]: Reached the goal!
+[controller_server-6] [INFO] [1796155560.665509483] [controller_server]: Optimizer reset
+[bt_navigator-11] [INFO] [1796155560.694511023] [bt_navigator]: Goal succeeded
+[policy_node-23] [INFO] [1796155561.153439303] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1796155564.598655764] [policy_node]: status: stand:cmd_vel timeout
+[policy_node-23] [INFO] [1796155565.884336766] [policy_node]: status: policy
+[policy_node-23] [INFO] [1796155579.310410399] [policy_node]: policy tick (obs+ONNX+mapping): mean 0.48 ms, max 5.83 ms over 500 ticks
+[policy_node-23] [INFO] [1796155581.377620793] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1796155582.547371988] [policy_node]: status: stand:cmd_vel timeout
+[policy_node-23] [INFO] [1796155586.539262263] [policy_node]: status: stand:stop command
+[policy_node-23] [INFO] [1796155588.046655827] [policy_node]: status: stand:cmd_vel timeout
+[gazebo-18] NodeShared::Publish() Error: Interrupted system call

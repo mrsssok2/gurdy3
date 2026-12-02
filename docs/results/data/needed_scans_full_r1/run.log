@@ -1,0 +1,18 @@
+16:57:04 overnight_1128 start (dry=0, resumed=0, deadline 10 h, out docs/results/data/needed_scans_full_r1, detector det_v32_s.onnx)
+16:57:04 monitor: pid 123854 -> docs/results/data/needed_scans_full_r1/monitor/sysmon_20261201_165704.jsonl (10 s)
+16:57:04 estimate a) cone retrain: make ~5 + render ~68 + train 40 epochs ~33 (+10 load / export) + eval ~10 min = ~2 h, worst 253 min
+16:57:04 estimate b) fetch: 15 tries x ~10 min = ~150 min, worst 600 min; total ~4.5 h, hard limit 10 h
+16:57:04 per-try limit: 3000 SIM s (search_max_s 2400 + margin 600); hang guard 600 wall s without sim progress
+16:57:04 b) mini_toolbox_3: pick up the yellow mini toolbox at (0.1, 2.3), 2.3 m
+16:57:55 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+17:17:24   -> 1148 wall s, 443.4 sim s of 3000 (sim/wall 0.386, stop none): I don't know any yellow mini toolbox, and I won't guess another object.
+17:18:32 saved docs/results/data/needed_scans_full_r1/fetch/mini_toolbox_3 (redact_logs: 1 replacement(s))
+17:18:32 b) mini_cone_3: pick up the orange mini cone at (0.8, 2.2), 2.34 m
+17:19:32 stack ready (--fetch-gt log --fetch-log /tmp/chat/attempts.jsonl)
+17:35:27   -> 936 wall s, 402.1 sim s of 3000 (sim/wall 0.430, stop none): I don't know any orange mini cone, and I won't guess another object.
+17:36:31 saved docs/results/data/needed_scans_full_r1/fetch/mini_cone_3 (redact_logs: 1 replacement(s))
+17:36:31 all blocks done
+17:36:31 monitor (pid 123854) stopped
+17:36:31 summary: docs/results/needed_scans_full_r1.md
+17:36:31 end after 39 min; docker ps: 0 containers
+17:36:32 NO_COMMIT=1: results left on disk (docs/results/data/needed_scans_full_r1, docs/results/needed_scans_full_r1.md)
