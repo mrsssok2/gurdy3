@@ -334,6 +334,9 @@ class FetchSession:
                     ref = {"class": obj["class"], **({"color": obj["color"]} if obj.get("color") else {})}
                     if self.r.search(ref):
                         unseen = self._candidates(obj)
+                    if not unseen and getattr(self.r, "search_detector_down", False):
+                        return ("My camera detector isn't running, so I can't say whether there's a "
+                                f"{obj['color'] + ' ' if obj.get('color') else ''}{label(obj['class'])} here.")
                 if not unseen:
                     c = f"{obj['color']} " if obj.get("color") else ""
                     where = f" in {obj['room']}" if obj.get("room") else ""

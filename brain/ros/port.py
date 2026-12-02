@@ -20,6 +20,7 @@ class RosPort(Protocol):
     def policy_status(self) -> str | None: ...                    # /policy/status: policy | stand:<reason> | tripod
     def semantic_objects(self) -> list[dict] | None: ...          # semantic_map/objects JSON "objects" list
     def semantic_candidates(self) -> list[dict] | None: ...       # semantic_map/objects JSON "candidates": UNCONFIRMED tracks (hits >= 2)
+    def detector_frame_t(self) -> float | None: ...               # sim time the last detector/boxes message (= one processed frame) arrived; None = never
     def map_id(self) -> str: ...
     def map_cell(self, x: float, y: float) -> str | None: ...     # "free" | "occupied" | "unknown" (/map)
     def mapped_fraction(self) -> float | None: ...                # known share of the interior, 0..1 (frontier.map_stats)

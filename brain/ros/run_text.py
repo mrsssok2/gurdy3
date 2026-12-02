@@ -53,6 +53,8 @@ def main() -> None:
                     "for fetch searches (default: one viewpoint per room)")
     ap.add_argument("--fetch-approach", choices=("nav", "teleport"), default="nav",
                     help="teleport = gz set_pose to the grasp-zone pose instead of the Nav2 approach (variant A; sim only)")
+    ap.add_argument("--search-detector-check", action="store_true", help="a search that found nothing says the camera detector isn't "
+                    "running (no detector/boxes frame for 10 sim s) instead of 'not found' (INC-20261202-01; default off)")
     a = ap.parse_args()
     from ..agent.graph import Agent
     from ..agent.llm import KeywordLLM
@@ -64,6 +66,9 @@ def main() -> None:
         print("waiting for TF map->base_link ...")
         time.sleep(1.0)
     be = RosBackend(port, a.places)
+    if a.search_detector_check:
+        be.detector_check = True
+        print("search detector check: ON")
     if a.memory_db:
         from ..memory import MemoryBackend, MemoryStore
         be = MemoryBackend(be, MemoryStore(a.memory_db, a.map_id))

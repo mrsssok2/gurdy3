@@ -152,6 +152,9 @@ class FakePort:
     def semantic_candidates(self):
         return json.loads(json.dumps(self.candidates))
 
+    def detector_frame_t(self):
+        return None                                             # tests replace it (brain/tests/test_detector_check.py)
+
     def map_id(self) -> str:
         return "fake_lab"
 

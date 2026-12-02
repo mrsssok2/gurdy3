@@ -48,6 +48,10 @@ class _Task:
 
 
 class RosBackend:
+    # A live search that found nothing checks the detector is publishing before saying 'not found' (INC-20261202-01: detector_node died
+    # at launch, 8 fetch tries said 'not found'). Default OFF = unchanged; run_text --search-detector-check.
+    detector_check = False
+    DETECTOR_STALE_S = 10.0                # sim s since the last processed detector frame (detector/boxes) before it counts as not running
     def __init__(self, port: RosPort, places_file: str | Path | None = None):
         self.p = port
         self.places_file = Path(places_file) if places_file else None
@@ -1081,6 +1085,15 @@ class RosBackend:
                            final, max_time_s,
                            estimate={"distance_m": 0.0, "duration_s": float(max_time_s)})
 
+    def _detector_t(self) -> float | None:
+        f = getattr(self.p, "detector_frame_t", None)
+        return f() if callable(f) else None
+
+    def detector_running(self) -> bool:
+        """A processed detector frame arrived within DETECTOR_STALE_S sim seconds (no frame ever / no source = not running)."""
+        t = self._detector_t()
+        return t is not None and self.now() - t <= self.DETECTOR_STALE_S
+
     def find(self, object: dict, approach: bool = False, max_time_s: float = 300, in_place: str | None = None,
              cover_max_s: float | None = None) -> Result:
         """`in_place` (set by the agent's routing, never by the planner): only an object INSIDE that place counts; if none is known there the
@@ -1103,6 +1116,9 @@ class RosBackend:
             if source == "live":
                 d["rooms_scanned"] = list(t.rooms)
                 d["followed_up"] = list(t.follow["tried"]) if t.follow else []
+                if self.detector_check and not d["found"] and not self.detector_running():
+                    d["detector_down"] = True       # a negative result from missing data is never 'not found'
+                    d["detector_last_frame_s"] = self._detector_t()
             if in_place is not None:
                 d["in_place"] = in_place
             return d

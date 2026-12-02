@@ -272,6 +272,9 @@ def _finished(d: dict, failed: bool = False) -> str | None:
         o = d.get("object")
         if d.get("found") and o:
             return f"Found the {obj_where(o)}."
+        if d.get("detector_down"):              # INC-20261202-01: no detector frames -> no negative result
+            return ("My camera detector isn't running, so I can't say whether it's here. "
+                    f"I moved around for {d.get('searched_s', 0):.0f} seconds without it.")
         if d.get("in_place"):
             text = f"I did not find it in {rooms_canon(d['in_place'])} after {d.get('searched_s', 0):.0f} seconds."
         else:
