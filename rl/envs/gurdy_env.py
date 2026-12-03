@@ -53,6 +53,7 @@ DEFAULTS = {
     "command_deadband": False,      # 2.8: gurdy_core.rl_command.apply_deadband on every sampled command
     "terrain": {},                  # 2.8: see envs/terrain.py DEFAULTS (enabled false = floor plane only)
     "terrain_fixed": None,          # eval: {"type": "rough", "value": 0.02} (no curriculum)
+    "arm_load": None,               # faster gait v1: {"pose": "folded", "payload_kg": 0.08} = the folded arm as welded bodies (None = old model)
     "action_scale": {"hip_yaw": 0.3, "hip_pitch": 0.7, "knee": 0.6},
     "init_joint_noise": 0.05,
     "action_filter_alpha": 1.0,     # EMA on actions: a_f = alpha*a + (1-alpha)*a_f_prev (1.0 = off)
@@ -94,7 +95,7 @@ class GurdyEnv(gym.Env):
             self.elev = float(self.tcfg["max_elevation"])
             hf = {"n": self.tgen.n, "half": self.tgen.half, "elevation": self.elev, "z_offset": -self.elev / 2}
         self.curriculum = None
-        self.model = mujoco.MjModel.from_xml_string(build_mjcf(r, hfield=hf))
+        self.model = mujoco.MjModel.from_xml_string(build_mjcf(r, hfield=hf, arm_load=self.cfg["arm_load"]))
         self.data = mujoco.MjData(self.model)
         m = self.model
         self.policy_dt = 1.0 / r.control["policy_rate_hz"]
