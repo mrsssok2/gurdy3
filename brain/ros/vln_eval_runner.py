@@ -139,7 +139,8 @@ VLN_FIXES = ("stop_goal", "vocab_phrases", "via_first", "strict_handoff", "avoid
              "confirm_candidates",                                                                           # fix 6 prep (executor)
              "goal_role", "room_hysteresis", "nav_lexicon", "passing_after_goal", "quiet_repair",            # after blind v2 (7-11)
              "record_accepted",                                                                              # log only
-             "loose_target")                                                                                  # 12: INC-20261202-03
+             "loose_target",                                                                                  # 12: INC-20261202-03
+             "nav_lexicon_v3", "avoid_quantifier")                                                            # 13-14: after blind v3
 
 
 def planner_counts(planner) -> dict:

@@ -31,9 +31,28 @@ QUESTION = re.compile(r"^\s*(what|where|which|who|when|why|how|is|are|was|were|d
 NAV_EXTRA = re.compile(r"\b(make your way|find your way|proceed|travel|approach|visit|head over|go over|step into)\b", re.I)
 
 
-def might_be_nav(text: str, extended: bool = False) -> bool:
-    hit = NAV.search(text) or (extended and NAV_EXTRA.search(text))
+# fix 13 after blind VLN v3 (INC-20261203-01, flag VLNPlanner.nav_lexicon_v3, default off): casual movement phrasings that reached
+# the general planner ("could you wander over to the office", "I'd like you in the living room please", "make for the toolbox, ...":
+# 'Sorry, I did not understand that.' / 'I do not know a place called office'). "make for" / "I'd like you in" need a place after them.
+NAV_EXTRA_V3 = re.compile(r"\b(wander(?:s|ing)?|stroll|amble|mosey|pop over|swing by|over to|make for|"
+                          r"(?:i'd|i would|i want|i'd like)(?: like)? you (?:to be )?(?:in|into|at|over in|over at|by|near|to go))\b", re.I)
+
+
+def might_be_nav(text: str, extended: bool = False, v3: bool = False) -> bool:
+    hit = NAV.search(text) or (extended and NAV_EXTRA.search(text)) or (v3 and NAV_EXTRA_V3.search(text))
     return bool(hit) and not QUESTION.match(text) and len(text) <= 240
+
+
+# fix 14 after blind VLN v3 (INC-20261203-02, flag VLNPlanner.avoid_quantifier, default off): "avoiding BOTH the office and the living
+# room" -> the avoid parser stopped at "both" (no avoided room), the model's plan was rejected and the keyword fallback walked INTO
+# both rooms. The quantifier word after an avoid verb is dropped before planning (it adds nothing: every listed room is avoided).
+AVOID_QUANT = re.compile(r"(\b(?:avoid(?:ing)?|stay(?:ing)? out of|keep(?:ing)? out of|skip(?:ping)?|bypass(?:ing)?|"
+                         r"(?:don't|do not|dont|never) (?:go|walk|pass|enter)(?: through| into| in| via)?)\s+)(?:both|either|neither|all of)\s+",
+                         re.I)
+
+
+def drop_avoid_quantifier(text: str) -> str:
+    return AVOID_QUANT.sub(r"\1", text)
 
 
 def system_prompt(world: VLNWorld, route_final: bool = False) -> str:
@@ -119,12 +138,17 @@ class VLNPlanner:
         self.passing_after_goal = False # 10: keyword parser: "go to X, passing Y" = pass Y, then X (INC-20261201-06)
         self.quiet_repair = False       # 11: the internal "repaired: ..." note is not said to the user (INC-20261201-09)
         self.record_accepted = False    # record the model's raw output of ACCEPTED plans too (c13's had to be reconstructed)
+        # fixes after blind VLN v3 (docs/results/vln_blind_v3_rootcause.md), ALL default OFF:
+        self.nav_lexicon_v3 = False     # 13: "wander over to / make for / I'd like you in ..." reach the VLN planner (INC-20261203-01)
+        self.avoid_quantifier = False   # 14: "avoiding both X and Y" avoids X and Y (INC-20261203-02)
         self.model_accepted: list[dict] = []   # with record_accepted: {"kind": "accepted", "raw", "repaired", "used"}
 
     def plan(self, text: str, world: VLNWorld) -> Plan | None:
         self.last_raw = self.last_plan = None
-        if not might_be_nav(text, extended=self.nav_lexicon):
+        if not might_be_nav(text, extended=self.nav_lexicon, v3=self.nav_lexicon_v3):
             return None
+        if self.avoid_quantifier:
+            text = drop_avoid_quantifier(text)
         if (noun := keyword.unknown_landmark(text, world, world.places, phrases=self.vocab_phrases)) is not None:   # no model call: nothing to plan with
             p = Plan(False, "UNKNOWN_LANDMARK", f"I don't know a place or landmark called the {noun}, so I can't plan that walk. "
                                                 f"The rooms are {world.rooms_text()}.")
