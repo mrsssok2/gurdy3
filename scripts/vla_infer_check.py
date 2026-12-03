@@ -59,7 +59,10 @@ def main(argv=None):
     if dtype != torch.float32:
         policy.to(dtype)
     policy.eval()
-    pre, post = make_pre_post_processors(policy.config, pretrained_path=a.checkpoint)
+    # the saved preprocessor pins its device step to 'cuda' (training box); use the device of THIS run (INC-20261203-12: the CPU
+    # prepare failed on it). On the GPU run this is 'cuda' = the saved value: the measured path is unchanged.
+    pre, post = make_pre_post_processors(policy.config, pretrained_path=a.checkpoint,
+                                         preprocessor_overrides={"device_processor": {"device": str(dev)}})
     load_s = time.time() - t_load
 
     feats = policy.config.input_features

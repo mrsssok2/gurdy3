@@ -47,3 +47,8 @@ def test_queue_smoke_before_heldout_and_no_marker_on_signal():
     q = (R / "scripts/queue_vla_1203.sh").read_text()
     assert q.index("vla_smoke_dev.yaml") < q.index('scripts/vla_heldout_eval.sh "$SUITE"')
     assert "smoke FAIL: held-out eval NOT started" in q and "trap 'trap - EXIT;" in q
+
+
+def test_processor_device_follows_the_run():
+    for f in ("scripts/vla_infer_check.py", "scripts/vla_server.py"):
+        assert 'preprocessor_overrides={"device_processor": {"device": str(' in (R / f).read_text(), f

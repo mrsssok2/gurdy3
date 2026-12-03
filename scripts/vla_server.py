@@ -46,7 +46,8 @@ class Policy:
         if self.dtype != torch.float32:
             self.policy.to(self.dtype)
         self.policy.eval()
-        self.pre, self.post = make_pre_post_processors(self.policy.config, pretrained_path=checkpoint)
+        self.pre, self.post = make_pre_post_processors(self.policy.config, pretrained_path=checkpoint,   # device of THIS run (INC-20261203-12)
+                                                       preprocessor_overrides={"device_processor": {"device": str(self.dev)}})
         feats = self.policy.config.input_features
         self.img_keys = [k for k in feats if k.startswith("observation.image")]
         self.checkpoint, self.dtype_name = checkpoint, dtype
