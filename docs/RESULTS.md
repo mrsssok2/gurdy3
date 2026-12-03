@@ -26,8 +26,8 @@ Older hand-written per-phase details (locomotion, mapping, navigation) and the R
 | VLN blind_v2 (Gazebo, landmark positions from ground truth, blind v1 fixes on): overall | **19/22** | 22 | blind | `docs/results/vln_blind_v2.md:18` | 2026-12-01 | suite by an independent AI assistant (not the user); single run; one false claim (see source) |
 | VLN blind_v3 OFFLINE (planner on the mock, no Gazebo), gurdy-sft-400 + keyword fallback: overall | **20/25** | 25 | blind | `docs/results/vln_sft_v1.md:58` | 2026-12-02 | suite by an independent coach chat; offline planner path only, Gazebo run pending; gurdy-vln-v1 in the source |
 | VLN blind_v3 OFFLINE, gurdy-vln-v2 + keyword fallback (NOT adopted): overall | **19/25** | 25 | blind | `docs/results/vln_sft_v2.md:70` | 2026-12-02 | suite by an independent coach chat; offline planner path only, Gazebo run pending; sft-400 rows in the source |
-| VLA grasp held-out v1 (Gazebo, INFO ONLY: rule-4 runtime FAILED, pipeline stays): pipeline success | **60/60** | 60 | held-out | `docs/results/vla_heldout_v1.md:19` | 2026-12-03 | 2 runs x 30 cases; suite spent |
-| VLA grasp held-out v1 (Gazebo, INFO ONLY): VLA (vla_v1) success | **21/60** | 60 | held-out | `docs/results/vla_heldout_v1.md:20` | 2026-12-03 | 2 runs x 30 cases; rules 1, 2, 4 failed |
+| VLA grasp held-out v1 (Gazebo, INFO ONLY: rule-4 runtime FAILED, pipeline stays): pipeline success | **60/60** | 60 | held-out | `docs/results/vla_heldout_v1.md:19` | 2026-12-03 | both controllers, two runs each; suite spent |
+| VLA grasp held-out v1 (Gazebo, INFO ONLY): VLA (vla_v1) success | **21/60** | 60 | held-out | `docs/results/vla_heldout_v1.md:20` | 2026-12-03 | rules on success, damage and runtime failed (see source) |
 
 ## Detector (YOLO) evaluations: test split
 
