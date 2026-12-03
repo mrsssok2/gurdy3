@@ -67,7 +67,7 @@ class Policy:
         x = {k: (v.unsqueeze(0).to(self.dev) if torch.is_tensor(v) else v) for k, v in b.items()}
         x = self.pre(x)
         x = {k: (v.to(self.dtype) if torch.is_tensor(v) and v.is_floating_point() else v) for k, v in x.items()}
-        with torch.inference_mode():
+        with torch.inference_mode(), torch.autocast(self.dev.type, dtype=self.dtype, enabled=self.dtype != torch.float32):   # INC-20261203-16
             a = self.policy.select_action(x)
         a = self.post(a)
         return [float(v) for v in a.float().reshape(-1).cpu().numpy()[:6]]

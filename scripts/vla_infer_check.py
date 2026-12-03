@@ -91,7 +91,7 @@ def main(argv=None):
     def step():
         x = pre(batchify(sample()))
         x = {k: (v.to(dtype) if torch.is_tensor(v) and v.is_floating_point() else v) for k, v in x.items()}
-        with torch.inference_mode():
+        with torch.inference_mode(), torch.autocast(dev.type, dtype=dtype, enabled=dtype != torch.float32):   # INC-20261203-16
             act = policy.select_action(x)
         return post(act)
 

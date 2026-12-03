@@ -52,3 +52,16 @@ def test_queue_smoke_before_heldout_and_no_marker_on_signal():
 def test_processor_device_follows_the_run():
     for f in ("scripts/vla_infer_check.py", "scripts/vla_server.py"):
         assert 'preprocessor_overrides={"device_processor": {"device": str(' in (R / f).read_text(), f
+
+
+def test_queue_b_limits_order_and_marker():
+    q = (R / "scripts/queue_vla_1203b.sh").read_text()
+    body = q[q.index("\nmain() {"):]
+    assert "step check 2700" in body and "step smoke 3600" in body and "step heldout 21600" in body
+    assert body.index("AFTER_PIDS") < body.index("step check") < body.index("step smoke") < body.index("step heldout")
+    assert "timeout --signal=INT --kill-after=120" in body and "docker rm -f gurdy3_agent gurdy3_vla_check gurdy3_vla_server gurdy3_grasp" in body
+    assert "trap \"touch '$M'" in body and "trap 'trap - EXIT;" in body and "pkill" not in q
+    d = (R / "docker/vla/Dockerfile.ldpath").read_text()
+    assert 'ENV LD_LIBRARY_PATH=/home/ubuntu/.local/' in d and '/nvidia/cudnn/lib' in d and '/opt/conda' not in d.split('ENV')[1]
+    for f in ("scripts/vla_infer_check.py", "scripts/vla_server.py"):
+        assert "torch.autocast(" in (R / f).read_text()

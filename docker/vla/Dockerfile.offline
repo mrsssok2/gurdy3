@@ -10,3 +10,6 @@ RUN --network=none --mount=type=bind,source=wheels,target=/wh \
     python -c "import lerobot, torch; from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy; from lerobot.policies.factory import make_pre_post_processors; print('lerobot', lerobot.__version__, 'torch', torch.__version__)" && \
     (pip check || true)
 ENV HF_HOME=/hf
+
+# INC-20261203-15: torch's own nvidia libs only (same as Dockerfile.ldpath)
+ENV LD_LIBRARY_PATH=/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/cublas/lib:/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/cuda_cupti/lib:/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/cuda_nvrtc/lib:/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/cuda_runtime/lib:/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/cudnn/lib:/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/cufft/lib:/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/cufile/lib:/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/curand/lib:/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/cusolver/lib:/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/cusparse/lib:/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/nccl/lib:/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/nvjitlink/lib:/home/ubuntu/.local/lib/python3.11/site-packages/nvidia/nvtx/lib
