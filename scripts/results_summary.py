@@ -77,9 +77,9 @@ ENTRIES = [
   MD("docs/results/vln_sft_v2.md", r"^\| gurdy-vln-v2 \+ fallback \| (?P<v>\d+/(?P<n>\d+)) \|"),
   "suite by an independent coach chat; offline planner path only, Gazebo run pending; sft-400 rows in the source"),
  ("Held-out and blind suites", "VLA grasp held-out v1 (Gazebo, INFO ONLY: rule-4 runtime FAILED, pipeline stays): pipeline success", "held-out",
-  MD("docs/results/vla_heldout_v1.md", r"^\| pipeline \(today\) \| \*\*(?P<v>\d+/(?P<n>\d+))\*\* \|"), "2 runs x 30 cases; suite spent"),
+  MD("docs/results/vla_heldout_v1.md", r"^\| pipeline \(today\) \| \*\*(?P<v>\d+/(?P<n>\d+))\*\* \|"), "both controllers, two runs each; suite spent"),
  ("Held-out and blind suites", "VLA grasp held-out v1 (Gazebo, INFO ONLY): VLA (vla_v1) success", "held-out",
-  MD("docs/results/vla_heldout_v1.md", r"^\| VLA \(vla_v1\) \| \*\*(?P<v>\d+/(?P<n>\d+))\*\* \|"), "2 runs x 30 cases; rules 1, 2, 4 failed"),
+  MD("docs/results/vla_heldout_v1.md", r"^\| VLA \(vla_v1\) \| \*\*(?P<v>\d+/(?P<n>\d+))\*\* \|"), "rules on success, damage and runtime failed (see source)"),
  # ------------------------------------------------------------------ detector (YOLO) test splits
  ("Detector (YOLO) evaluations", "det_v1_s, synth_v1 test split: mAP50", "test split",
   MD("docs/results/phase4_detector.md", r"^\| det_v1_s \| (?P<v>0\.\d+) \|"), "synthetic Gazebo renders"),
