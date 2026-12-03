@@ -6,24 +6,30 @@
 #                are skipped, a bad file is deleted and fetched again; loops (ROUNDS) until all verified  -> WH/*.whl
 #   3) build     docker build with the wheels bind-mounted, pip --no-index --find-links (RUN --network=none: no network at all)
 # Re-runnable at any point. WH = docker/vla/wheels (git-ignored).  nohup scripts/vla_wheelhouse.sh all > ~/vla_wheelhouse.log 2>&1 &
-# Progress: scripts/vla_wheelhouse.sh status.  Body in main() (INC-20261129-12).
+# GPU lock (INC-20261203-07): resolve (docker run) and build (docker build) hold ~/projects/.gpu_lock for their duration; the host
+# download needs no lock. Progress: scripts/vla_wheelhouse.sh status.  Body in main() (INC-20261129-12).
 main() {
 set -uo pipefail
 cd "$(dirname "$0")/.."
 local WH=docker/vla/wheels BASE=gurdy2/vision:cuda IMG=gurdy3/vla:cuda REQ='lerobot[smolvla]==0.4.2'
 log() { echo "$(date -u '+%F %T') UTC $*"; }
 mkdir -p "$WH"
+source scripts/gpu_lock.sh
 resolve() {
   [ -s "$WH/report.json" ] && { log "resolve: report.json exists (delete it to re-resolve)"; return 0; }
+  gpu_lock_acquire "gurdy3:vla_wheelhouse_resolve" || return 1
   local i
   for i in 1 2 3 4 5 6 7 8; do
     log "resolve: try $i"
-    docker run --rm -v "$PWD/$WH:/wh" --entrypoint sh "$BASE" -c \
-      "pip install --dry-run --quiet --retries 20 --timeout 120 --report /wh/report.tmp.json '$REQ' && mv /wh/report.tmp.json /wh/report.json" \
-      && return 0
+    # pip 26 reads only the dependency metadata (PEP 658) instead of whole wheels; the http cache lives on the host (WH/.pipcache),
+    # so a retry reuses what a cut try fetched; each try is capped (RESOLVE_TIMEOUT_S, default 1800 s)
+    timeout "${RESOLVE_TIMEOUT_S:-1800}" docker run --rm --name gurdy3_vla_resolve -v "$PWD/$WH:/wh" --entrypoint sh "$BASE" -c \
+      "pip install -q --retries 20 --timeout 60 --cache-dir /wh/.pipcache 'pip==26.3' && pip install --dry-run --quiet --retries 20 --timeout 60 --cache-dir /wh/.pipcache --report /wh/report.tmp.json '$REQ' && mv /wh/report.tmp.json /wh/report.json" \
+      && { gpu_lock_release; return 0; }
+    docker rm -f gurdy3_vla_resolve >/dev/null 2>&1
     sleep 30
   done
-  log "resolve FAILED"; return 1; }
+  gpu_lock_release; log "resolve FAILED"; return 1; }
 download() {
   python3 - "$WH" "${ROUNDS:-30}" <<'PY'
 import hashlib, json, os, subprocess, sys, time
@@ -65,8 +71,9 @@ PY
 }
 build() {
   log "build (no network)"
+  gpu_lock_acquire "gurdy3:vla_wheelhouse_build" || return 1
   DOCKER_BUILDKIT=1 docker build -f docker/vla/Dockerfile.offline -t "$IMG" docker/vla && \
-    docker run --rm --entrypoint python "$IMG" -c "import lerobot, torch; print('lerobot', lerobot.__version__, 'torch', torch.__version__)"; }
+    docker run --rm --entrypoint python "$IMG" -c "import lerobot, torch; print('lerobot', lerobot.__version__, 'torch', torch.__version__)"; local rc=$?; gpu_lock_release; return $rc; }
 status() {
   [ -s "$WH/report.json" ] || { echo "not resolved yet"; return 0; }
   python3 - "$WH" <<'PY'
