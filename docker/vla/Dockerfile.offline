@@ -1,7 +1,12 @@
 # syntax=docker/dockerfile:1
 # gurdy3/vla:cuda from the LOCAL wheelhouse (scripts/vla_wheelhouse.sh; INC-20261203-06): no network during the build.
+# Installs EXACTLY the resolved set (wheels/report.json = pip's resolution for this base image) with --no-deps:
+#  - docopt (sdist, pure Python) is built with the image's own setuptools (--no-build-isolation: no network for build deps);
+#  - evdev (sdist, C extension) is NOT installed: the base image has no compiler, and only pynput (keyboard teleop) needs it,
+#    never the policy (INC-20261203-10). The import check below covers what the server / inference check import.
 FROM gurdy2/vision:cuda
 RUN --network=none --mount=type=bind,source=wheels,target=/wh \
-    pip install --no-index --find-links /wh "lerobot[smolvla]==0.4.2" && \
-    python -c "import lerobot, torch; print('lerobot', lerobot.__version__, 'torch', torch.__version__)"
+    pip install --no-index --no-deps --no-build-isolation /wh/*.whl /wh/docopt-0.6.2.tar.gz && \
+    python -c "import lerobot, torch; from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy; from lerobot.policies.factory import make_pre_post_processors; print('lerobot', lerobot.__version__, 'torch', torch.__version__)" && \
+    (pip check || true)
 ENV HF_HOME=/hf
