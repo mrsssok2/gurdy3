@@ -50,3 +50,11 @@ def test_runner_dry_run_starts_nothing():
     assert r.returncode == 0 and "dry run" in r.stdout and "gpu_lock_acquire" in r.stdout
     body = (ROOT / "scripts/vla_infer_check.sh").read_text()
     assert "\nmain() {" in body and 'kill -INT "$stack"' in body and "pkill" not in body and "killall" not in body
+
+
+def test_infer_check_and_box_use_the_camera_map():
+    from pathlib import Path
+    r = Path(__file__).resolve().parents[2]
+    assert "to_policy_keys(b, img_keys)" in (r / "scripts/vla_infer_check.py").read_text()
+    v = (r / "scripts/vla_vast.sh").read_text()
+    assert "rename_map_json" in v and 'RM=(--rename_map="$RMAP")' in v

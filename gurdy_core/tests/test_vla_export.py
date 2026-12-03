@@ -73,3 +73,19 @@ def test_features_shape():
     assert f["observation.state"]["shape"] == (6,) and f["action"]["shape"] == (6,)
     assert f["observation.images.wrist"]["shape"] == (240, 320, 3) and f["observation.images.body"]["dtype"] == "video"
     assert X.lerobot_features(240, 320, videos=False)["observation.images.body"]["dtype"] == "image"
+
+
+def test_camera_map_inc_20261203_05():
+    import json
+
+    import pytest
+
+    from gurdy_core.vla_export import CAMERA_MAP, lerobot_features, rename_map_json, to_policy_keys
+    assert CAMERA_MAP == {"observation.images.body": "observation.images.camera1",
+                          "observation.images.wrist": "observation.images.camera2"}
+    assert set(CAMERA_MAP) <= set(lerobot_features(240, 320)) and json.loads(rename_map_json()) == CAMERA_MAP
+    pol = ["observation.images.camera1", "observation.images.camera2", "observation.images.camera3"]
+    out = to_policy_keys({"observation.images.body": 1, "observation.images.wrist": 2, "observation.state": 3, "task": "x"}, pol)
+    assert out == {"observation.images.camera1": 1, "observation.images.camera2": 2, "observation.state": 3, "task": "x"}
+    with pytest.raises(KeyError):
+        to_policy_keys({"observation.images.body": 1}, ["observation.images.top"])

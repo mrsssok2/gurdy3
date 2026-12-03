@@ -8,7 +8,7 @@
 #   laptop: unpack RESULTS.tar SHA   -> models/vla/vla_v1/ (git-ignored) + docs/results/data/vla_v1/ (logs, selection)
 # Data: only ground-truth successes with seeds < 10000 (gurdy_core.vla_export), deterministic 10 % val split by name.
 # Env: STEPS (20000), BATCH (64), PROBE_STEPS (100), WORKERS (8), PRICE_PER_H, YES=1 (skip STOP), LEROBOT_VERSION (0.4.2),
-#      RENAME_MAP (JSON for lerobot-train --rename_map, default none), POLICY (lerobot/smolvla_base).
+#      RENAME_MAP (JSON for lerobot-train --rename_map, default gurdy_core.vla_export.CAMERA_MAP), POLICY (lerobot/smolvla_base).
 # Body in main() (INC-20261129-12).
 
 main() {
@@ -76,7 +76,8 @@ box)
   [ -f lerobot_ds/meta/info.json ] || { rm -rf lerobot_ds; PYTHONPATH=$R/gurdy_core python3 scripts/vla_to_lerobot.py --episodes train_eps.txt --out lerobot_ds $VID > convert.log 2>&1 \
     || { tail -20 convert.log; echo "convert FAILED"; return 1; }; }
   tail -1 convert.log
-  local RM=(); [ -n "${RENAME_MAP:-}" ] && RM=(--rename_map="$RENAME_MAP")
+  local RMAP=${RENAME_MAP:-$(PYTHONPATH=$R/gurdy_core python3 -c "from gurdy_core.vla_export import rename_map_json as r; print(r())")}
+  local RM=(--rename_map="$RMAP"); echo "$RMAP" > rename_map.json            # INC-20261203-05: body -> camera1, wrist -> camera2
   local TRAIN=(lerobot-train --policy.path="${POLICY:-lerobot/smolvla_base}" --dataset.repo_id=gurdy/vla_demos_v1 --dataset.root="$R/lerobot_ds"
                --batch_size="$BATCH" --num_workers="${WORKERS:-8}" --policy.device=cuda --policy.push_to_hub=false --wandb.enable=false "${RM[@]}")
   log "3) probe: $PS steps (thrown away)"
@@ -97,14 +98,14 @@ PY
   log "5) results tar"
   local CK; CK=$(ls -d runs/$NAME/checkpoints/last/pretrained_model 2>/dev/null || ls -d runs/$NAME/checkpoints/*/pretrained_model 2>/dev/null | tail -1)
   [ -n "$CK" ] || { echo "no checkpoint: nothing to return"; return 1; }
-  tar -cf vla_v1_results.tar "$CK" train.log probe.log convert.log torch_version.txt lerobot_ds/meta || return 1
+  tar -cf vla_v1_results.tar "$CK" rename_map.json train.log probe.log convert.log torch_version.txt lerobot_ds/meta || return 1
   sha256sum vla_v1_results.tar | tee vla_v1_results.tar.sha256
   log "DONE on the box. Download vla_v1_results.tar, then on the laptop: scripts/vla_vast.sh unpack vla_v1_results.tar <sha256>"
   ;;
 unpack)
   local T=${2:?usage: unpack RESULTS.tar SHA256} SHA=${3:?sha256}
   [ "$(sha256sum "$T" | cut -d' ' -f1)" = "$SHA" ] || { echo "sha256 MISMATCH: not extracting"; return 1; }
-  tar -tf "$T" | grep -v -E '^(runs/vla_v1/|train\.log$|probe\.log$|convert\.log$|torch_version\.txt$|lerobot_ds/meta)' && { echo "unexpected paths: not extracting"; return 1; }
+  tar -tf "$T" | grep -v -E '^(runs/vla_v1/|rename_map\.json$|train\.log$|probe\.log$|convert\.log$|torch_version\.txt$|lerobot_ds/meta)' && { echo "unexpected paths: not extracting"; return 1; }
   mkdir -p models/vla/vla_v1 docs/results/data/vla_v1
   tar -xf "$T" -C models/vla/vla_v1 && cp models/vla/vla_v1/*.log models/vla/vla_v1/torch_version.txt docs/results/data/vla_v1/ && log "unpacked to models/vla/vla_v1"
   ;;

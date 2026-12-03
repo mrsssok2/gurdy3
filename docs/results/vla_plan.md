@@ -101,3 +101,13 @@ decides so. A pass is a **sim-only** claim.
 4. One night of recording under the lock.
 5. Pack, then Vast fine-tune.
 6. Held-out eval of both controllers, then the decision by the rule above.
+
+
+## Camera mapping (2026-12-03, INC-20261203-05)
+The vla_v1 dataset names its cameras `observation.images.body` / `observation.images.wrist`; `lerobot/smolvla_base` expects
+`observation.images.camera1/2/3`. The first box probe failed on the names; the box run (training started 05:31 UTC, probe 5.2 h /
+$1.96 projected) uses `--rename_map '{"observation.images.body": "observation.images.camera1", "observation.images.wrist":
+"observation.images.camera2"}'`. The ONE source of this map is `gurdy_core.vla_export.CAMERA_MAP` (+ `to_policy_keys()`):
+`scripts/vla_vast.sh` defaults RENAME_MAP to it and returns `rename_map.json`, the laptop inference check feeds its 2 random
+images as body -> camera1, wrist -> camera2 (pass rule unchanged), and the VLA eval / ROS runtime (not written yet) must use
+`to_policy_keys()` too (refuses a camera that is not a policy input). camera3 stays unused.

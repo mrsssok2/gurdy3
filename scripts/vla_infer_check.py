@@ -16,6 +16,8 @@ Measured per dtype:
 """
 from __future__ import annotations
 
+import sys
+import os
 import argparse
 import json
 import statistics
@@ -63,16 +65,19 @@ def main(argv=None):
     feats = policy.config.input_features
     img_keys = [k for k, f in feats.items() if k.startswith("observation.image")]
     state_keys = [k for k, f in feats.items() if k == "observation.state"]
-    use_imgs = img_keys[: a.cameras]
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gurdy_core"))
+    from gurdy_core.vla_export import CAMERA_MAP, to_policy_keys      # same camera mapping as training (INC-20261203-05)
+    ours = list(CAMERA_MAP)[: a.cameras]                               # body, wrist
+    use_imgs = [CAMERA_MAP[k] for k in ours]
     g = torch.Generator().manual_seed(0)
 
     def sample():
         b = {"task": "pick up the red cube"}
-        for k in use_imgs:
+        for k in ours:
             b[k] = torch.rand(3, 240, 320, generator=g)                       # our cameras: 320x240 RGB in [0, 1]
         for k in state_keys:
             b[k] = torch.randn(tuple(feats[k].shape), generator=g)
-        return b
+        return to_policy_keys(b, img_keys)
 
     def batchify(b):
         out = {}

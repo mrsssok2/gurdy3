@@ -96,6 +96,29 @@ def split(names, val_frac: float = 0.1) -> dict:
     return out
 
 
+# Camera names: our dataset keys -> the policy's input keys. lerobot/smolvla_base expects camera1/2/3; vla_v1 was trained with
+# lerobot-train --rename_map of exactly this map (box 2026-12-03, INC-20261203-05). EVERY consumer of a vla_v1-family policy (the
+# laptop inference check, the ROS runtime, the VLA eval) must feed body -> camera1, wrist -> camera2 through to_policy_keys().
+CAMERA_MAP = {"observation.images.body": "observation.images.camera1",
+              "observation.images.wrist": "observation.images.camera2"}
+
+
+def to_policy_keys(obs: dict, policy_image_keys) -> dict:
+    """Rename our camera keys with CAMERA_MAP; refuses when a mapped camera is not a policy input (wrong checkpoint / map)."""
+    out = {}
+    for k, v in obs.items():
+        nk = CAMERA_MAP.get(k, k)
+        if k in CAMERA_MAP and nk not in policy_image_keys:
+            raise KeyError(f"{k} -> {nk}: not an image input of this policy ({sorted(policy_image_keys)})")
+        out[nk] = v
+    return out
+
+
+def rename_map_json() -> str:
+    import json
+    return json.dumps(CAMERA_MAP)
+
+
 def lerobot_features(h: int, w: int, videos: bool = True) -> dict:
     img = {"dtype": "video" if videos else "image", "shape": (h, w, 3), "names": ["height", "width", "channels"]}
     return {"observation.images.wrist": dict(img), "observation.images.body": dict(img),
