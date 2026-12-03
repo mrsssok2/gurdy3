@@ -1,5 +1,12 @@
 # VLA held-out grasp eval: method (fixed 2026-12-03, BEFORE any eval run)
 
+> **INFO ONLY (user decision 2026-12-03, written before the run).** The rule-4 laptop inference check FAILED
+> (`docs/results/data/vla_infer_check/20261203_125608/verdict.json`: full inference p95 847 ms > 100 ms; GPU peak 3457 MiB passed).
+> That verdict stands, and this held-out run changes nothing in the adoption decision: **today's pipeline stays.** The run is for
+> information only (`INFO_ONLY=1`: recorded in `frozen.json` and at the top of `brief.txt` / `report.md`). The suite
+> `vla_grasp_v1` is spent after it. The bench makes no "I'm holding it" claims, so false claims are reported as n/a (rule 3 lives
+> in the end-to-end fetch). Order: dev smoke first (stop on a failure), then the held-out suite, both controllers x 2 runs.
+
 Decision rule: `docs/results/vla_plan.md` ("Pre-registered decision rule", unchanged). Suite: `brain/eval/blind/vla_grasp_v1.yaml`
 (independent author, sha256 `ec2bcbf1...ec80`, 30 cases, loader check OK; never opened by the assistant).
 Checkpoint: `vla_v1` (SmolVLA fine-tune of `lerobot/smolvla_base`, 20k steps, batch 64, Vast RTX 4090; results tar sha256

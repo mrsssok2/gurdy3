@@ -22,7 +22,9 @@ def load_rows(run: Path):
 
 
 def main(argv=None):
-    a = argv if argv is not None else sys.argv[1:]
+    a = list(argv if argv is not None else sys.argv[1:])
+    info_only = "--info-only" in a
+    a = [x for x in a if x != "--info-only"]
     run, n = Path(a[0]), int(a[1])
     check = json.loads(Path(a[2]).read_text()) if len(a) > 2 and Path(a[2]).exists() else None
     rows = load_rows(run)
@@ -30,15 +32,21 @@ def main(argv=None):
     runtime = None if check is None else bool(check.get("pass"))
     v = VE.verdict(summ, runtime, 2 * n)
     (run / "result.json").write_text(json.dumps({"summary": summ, "verdict": v, "n_cases": n}, indent=1) + "\n")
-    lines = [f"VLA held-out grasp eval: {n} cases x 2 runs per controller (expected {2 * n} tries each)"]
+    lines = []
+    if info_only:
+        lines += ["INFO ONLY (user decision 2026-12-03): the rule-4 inference check FAILED (full inference p95 847 ms > 100 ms) and that",
+                  "verdict stands; this run changes nothing in the adoption decision: the pipeline stays. The suite is spent after this run."]
+        v["decision"] = "pipeline stays (rule 4 failed; this held-out run is information only)"
+    lines.append(f"VLA held-out grasp eval: {n} cases x 2 runs per controller (expected {2 * n} tries each)")
     for c in ("pipeline", "vla"):
         s = summ.get(c)
         if not s:
             lines.append(f"{c}: no tries")
             continue
         per_run = ", ".join(f"run {k} {r['success']}/{r['tries']}" for k, r in sorted(s["runs"].items()))
-        lines.append(f"{c}: success {s['success']}/{s['tries']} ({per_run}); dropped {s['dropped']}, slipped {s['slipped']}, "
-                     f"missed {s['missed']}, errors {s['error']}, knocked {s['knocked']}")
+        lines.append(f"{c}: success {s['success']}/{s['tries']} ({per_run}); knocked over {s['knocked']}, dropped {s['dropped']}, "
+                     f"slipped {s['slipped']}, missed {s['missed']}, errors {s['error']}; false 'holding' claims: n/a (the grasp bench "
+                     "makes no claims; the claim comes from the fetch hold check, rule 3)")
     for k, r in v["rules"].items():
         lines.append(f"rule {k}: {'PASS' if r['pass'] else ('FAIL' if r['pass'] is False else 'not run / not measured')} ({r['detail']})")
     lines.append(f"decision: {v['decision']}")

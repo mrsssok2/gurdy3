@@ -65,3 +65,19 @@ def test_queue_b_limits_order_and_marker():
     assert 'ENV LD_LIBRARY_PATH=/home/ubuntu/.local/' in d and '/nvidia/cudnn/lib' in d and '/opt/conda' not in d.split('ENV')[1]
     for f in ("scripts/vla_infer_check.py", "scripts/vla_server.py"):
         assert "torch.autocast(" in (R / f).read_text()
+
+
+def test_info_only_mode(tmp_path):
+    e = (R / "scripts/vla_heldout_eval.sh").read_text()
+    assert 'if [ "${INFO_ONLY:-0}" = 1 ]; then' in e and '"info_only": info == "1"' in e and "--info-only" in e
+    q = (R / "scripts/queue_vla_info_1203.sh").read_text()
+    body = q[q.index("\nmain() {"):]
+    assert body.index("step smoke 3600 env INFO_ONLY=1") < body.index("smoke FAIL: STOP") < body.index("step heldout 21600 env INFO_ONLY=1")
+    assert "20261203_125608/verdict.json" in q and "ec2bcbf1a67b243b" in q
+    d = tmp_path / "vla_r1"
+    d.mkdir()
+    (d / "tries.jsonl").write_text(json.dumps({"controller": "vla", "run": "1", "case": "x", "outcome": "success", "knocked": False}) + "\n")
+    subprocess.run([sys.executable, str(R / "scripts/vla_heldout_report.py"), str(tmp_path), "1", "/nonexistent", "--info-only"], check=True,
+                   capture_output=True)
+    b = (tmp_path / "brief.txt").read_text()
+    assert b.startswith("INFO ONLY") and "the pipeline stays" in b and "false 'holding' claims: n/a" in b

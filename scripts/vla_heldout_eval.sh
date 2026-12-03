@@ -23,18 +23,25 @@ mkdir -p "$RUN"
 [ "$(sha256sum "$SUITE" | cut -d' ' -f1)" = "$SHA" ] || { log "REFUSED: suite sha256 mismatch"; return 1; }
 PYTHONPATH=gurdy_core "$PY" -m brain.eval.vla_grasp_suite "$SUITE" > "$RUN/suite_check.txt" 2>&1 || { log "REFUSED: suite check failed"; return 1; }
 local N; N=$(sed -n 's/^OK (\([0-9]*\) cases)$/\1/p' "$RUN/suite_check.txt")
-python3 -c "import json,sys; sys.exit(0 if json.load(open('$CHECK')).get('pass') else 1)" 2>/dev/null \
-  || { log "REFUSED: the VLA inference check did not PASS ($CHECK)"; return 1; }
+# INFO_ONLY=1 (user decision 2026-12-03, after the rule-4 FAIL): runs with a FAILED check as information only; the FAIL verdict
+# stands, the pipeline stays, and brief / report / frozen.json say so at the top. Default: a check that did not PASS is refused.
+if [ "${INFO_ONLY:-0}" = 1 ]; then
+  [ -f "$CHECK" ] || { log "REFUSED: no check verdict ($CHECK)"; return 1; }
+  log "INFO ONLY: the rule-4 verdict ($CHECK) stands; this run changes no decision"
+else
+  python3 -c "import json,sys; sys.exit(0 if json.load(open('$CHECK')).get('pass') else 1)" 2>/dev/null \
+    || { log "REFUSED: the VLA inference check did not PASS ($CHECK)"; return 1; }
+fi
 [ -f "$CK/model.safetensors" ] || { log "REFUSED: no checkpoint $CK"; return 1; }
 docker image inspect "$IMG" >/dev/null 2>&1 || { log "REFUSED: image $IMG missing"; return 1; }
 local COMMIT; COMMIT=$(git rev-parse HEAD)
-python3 - "$RUN/frozen.json" "$COMMIT" "$SUITE" "$SHA" "$N" "$CK" "$CHECK" <<'PY'
+python3 - "$RUN/frozen.json" "$COMMIT" "$SUITE" "$SHA" "$N" "$CK" "$CHECK" "${INFO_ONLY:-0}" <<'PY'
 import hashlib, json, sys
-out, commit, suite, sha, n, ck, check = sys.argv[1:]
+out, commit, suite, sha, n, ck, check, info = sys.argv[1:]
 h = hashlib.sha256(open(f"{ck}/model.safetensors", "rb").read()).hexdigest()
 json.dump({"commit": commit, "suite": suite, "suite_sha256": sha, "n_cases": int(n), "checkpoint": ck, "checkpoint_sha256": h,
            "camera_map": "body -> camera1, wrist -> camera2 (gurdy_core.vla_export.CAMERA_MAP)", "dtype": "bf16",
-           "runs": 2, "order": ["pipeline r1", "vla r1", "pipeline r2", "vla r2"], "check_verdict": check,
+           "runs": 2, "order": ["pipeline r1", "vla r1", "pipeline r2", "vla r2"], "check_verdict": check, "info_only": info == "1",
            "scorer": "gurdy_core.vla_eval.window_outcome (fixed 2026-12-03 before the run)",
            "rule": "docs/results/vla_plan.md 'Pre-registered decision rule'"}, open(out, "w"), indent=1)
 PY
@@ -69,7 +76,7 @@ for r in $RUNS; do
     fi
   done
 done
-"$PY" scripts/vla_heldout_report.py "$RUN" "$N" "$CHECK" > /dev/null 2>> "$RUN/run.log"
+"$PY" scripts/vla_heldout_report.py "$RUN" "$N" "$CHECK" $([ "${INFO_ONLY:-0}" = 1 ] && echo --info-only) > /dev/null 2>> "$RUN/run.log"
 log "done: $RUN/brief.txt"
 echo "$RUN" > "$RUN/../last_${EVAL_NAME}.txt"
 }
