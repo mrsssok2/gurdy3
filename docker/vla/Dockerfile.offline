@@ -1,0 +1,7 @@
+# syntax=docker/dockerfile:1
+# gurdy3/vla:cuda from the LOCAL wheelhouse (scripts/vla_wheelhouse.sh; INC-20261203-06): no network during the build.
+FROM gurdy2/vision:cuda
+RUN --network=none --mount=type=bind,source=wheels,target=/wh \
+    pip install --no-index --find-links /wh "lerobot[smolvla]==0.4.2" && \
+    python -c "import lerobot, torch; print('lerobot', lerobot.__version__, 'torch', torch.__version__)"
+ENV HF_HOME=/hf
