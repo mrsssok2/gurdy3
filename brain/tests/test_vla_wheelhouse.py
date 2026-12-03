@@ -11,3 +11,9 @@ def test_docker_steps_hold_the_lock():
     assert bld.index('gpu_lock_acquire "gurdy3:vla_wheelhouse_build"') < bld.index("docker build")
     assert "gpu_lock_release" in res and "gpu_lock_release" in bld and "--network=none" in (Path(__file__).resolve().parents[2] / "docker/vla/Dockerfile.offline").read_text()
     assert "pkill" not in S and "killall" not in S
+
+
+def test_offline_dockerfile_installs_exact_set_without_evdev():
+    d = (Path(__file__).resolve().parents[2] / "docker/vla/Dockerfile.offline").read_text()
+    assert "--no-index --no-deps --no-build-isolation" in d and "evdev" not in d.split("RUN", 1)[1].split("ENV")[0].replace("evdev (", "")
+    assert "SmolVLAPolicy" in d and "--network=none" in d
