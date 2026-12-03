@@ -1,0 +1,13 @@
+# DEV smoke for the VLA eval plumbing (NOT held-out; written by the assistant 2026-12-03). Only checks that the VLA controller
+# runs end to end (server reachable, ticks, no errors, segment trace); its success numbers are not results.
+name: vla_smoke_dev
+author: assistant (dev plumbing check)
+written: 2026-12-03
+cases:
+  - id: s01
+    object: red_can
+    offset: [0.01, 0.0]
+  - id: s02
+    object: red_cube
+    offset: [0.0, -0.01]
+    object_yaw_deg: 20

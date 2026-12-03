@@ -14,7 +14,8 @@ cd "$(dirname "$0")/.."
 local SUITE=${1:?suite} SHA=${2:?expected sha256} CHECK=${3:?check verdict json}
 local CK=models/vla/vla_v1/runs/vla_v1/checkpoints/last/pretrained_model IMG=gurdy3/vla:cuda SRV=gurdy3_vla_server
 local TS; TS=$(date -u +%Y%m%d_%H%M%S)
-local RUN=brain/runs/vla_heldout/vla_grasp_v1_$TS
+local RUNS=${RUNS:-"1 2"} CTRLS=${CTRLS:-"pipeline vla"} EVAL_NAME=${EVAL_NAME:-vla_grasp_v1}   # smoke: RUNS=1 CTRLS=vla
+local RUN=brain/runs/vla_heldout/${EVAL_NAME}_$TS
 local PY=${PY:-$HOME/projects/.venv-gurdy3/bin/python}             # host venv: numpy + PIL for the suite check
 log() { echo "$(date -u '+%F %T') UTC $*" | tee -a "$RUN/run.log"; }
 mkdir -p "$RUN"
@@ -44,9 +45,9 @@ source scripts/gpu_lock.sh && gpu_lock_acquire "gurdy3:vla_heldout_eval" || { lo
 [ "$(git rev-parse HEAD)" = "$COMMIT" ] && [ -z "$(git status --porcelain --untracked-files=no)" ] \
   && [ "$(sha256sum "$SUITE" | cut -d' ' -f1)" = "$SHA" ] || { log "REFUSED after the gate: commit / tree / suite changed"; return 1; }
 local r c name
-for r in 1 2; do
-  for c in pipeline vla; do
-    name=vla_heldout_${TS}_${c}_r$r
+for r in $RUNS; do
+  for c in $CTRLS; do
+    name=${EVAL_NAME}_${TS}_${c}_r$r
     if [ "$c" = vla ]; then
       docker run -d --rm --gpus all --name "$SRV" -p 127.0.0.1:18777:18777 -v "$PWD:/w:ro" -v "$PWD/models/vla:/models:ro" \
         -v "$HOME/hf_cache:/hf" "$IMG" python3 /w/scripts/vla_server.py \
@@ -70,5 +71,6 @@ for r in 1 2; do
 done
 "$PY" scripts/vla_heldout_report.py "$RUN" "$N" "$CHECK" > /dev/null 2>> "$RUN/run.log"
 log "done: $RUN/brief.txt"
+echo "$RUN" > "$RUN/../last_${EVAL_NAME}.txt"
 }
 [ "${BASH_SOURCE[0]}" = "$0" ] && { main "$@"; exit $?; }

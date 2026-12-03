@@ -14,7 +14,7 @@ def test_runner_guards_and_order():
               "REFUSED: the VLA inference check did not PASS", "REFUSED after the gate"):
         assert g in body
     assert body.index("frozen.json") < body.index("wait_quiet log") < body.index('gpu_lock_acquire "gurdy3:vla_heldout_eval"')
-    assert "for r in 1 2; do" in body and "for c in pipeline vla; do" in body
+    assert 'RUNS=${RUNS:-"1 2"} CTRLS=${CTRLS:-"pipeline vla"}' in body and "for r in $RUNS; do" in body
     assert 'docker rm -f "$SRV"' in body and "pkill" not in s and "killall" not in s
     q = (R / "scripts/queue_vla_1203.sh").read_text()
     assert "trap 'touch \"$M\"" in q and "gpu_lock.sh run gurdy3:vla_prepare" in q
@@ -41,3 +41,9 @@ def test_report_brief_has_totals_only(tmp_path):
     b = (tmp_path / "brief.txt").read_text()
     assert "pipeline: success 3/4" in b and "vla: success 2/4" in b and "secret" not in b and "red_cube" not in b
     assert "rule 1_success: FAIL" in b and "pipeline stays" in b and "secret0" in (tmp_path / "report.md").read_text()
+
+
+def test_queue_smoke_before_heldout_and_no_marker_on_signal():
+    q = (R / "scripts/queue_vla_1203.sh").read_text()
+    assert q.index("vla_smoke_dev.yaml") < q.index('scripts/vla_heldout_eval.sh "$SUITE"')
+    assert "smoke FAIL: held-out eval NOT started" in q and "trap 'trap - EXIT;" in q

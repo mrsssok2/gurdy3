@@ -15,6 +15,7 @@ local D=docs/results/data/queue_vla_1203 M=${VLA_DONE:-$HOME/.gurdy/vla_tonight.
 mkdir -p "$D" "$(dirname "$M")"
 log() { echo "$(date -u '+%F %T') UTC $*" | tee -a "$D/queue.log"; }
 trap 'touch "$M"; log "marker $M written"' EXIT
+trap 'trap - EXIT; log "stopped by a signal: NO marker"; exit 143' TERM INT HUP
 log "queue_vla_1203 start, commit $(git rev-parse --short HEAD)"
 local t0; t0=$(date +%s)
 until docker image inspect gurdy3/vla:cuda >/dev/null 2>&1; do
@@ -36,7 +37,21 @@ local V; V=$(ls -d docs/results/data/vla_infer_check/*/ 2>/dev/null | tail -1)ve
 if ! python3 -c "import json,sys; sys.exit(0 if json.load(open('$V')).get('pass') else 1)"; then
   log "check FAIL ($V): no VLA eval (rule 4)"; return 0
 fi
-log "3) check PASS: held-out eval"
+log "3) check PASS: dev smoke of the VLA path (brain/eval/vla_smoke_dev.yaml, 2 cases, vla only; NOT held-out)"
+local SM; SM=$(sha256sum brain/eval/vla_smoke_dev.yaml | cut -d' ' -f1)
+RUNS=1 CTRLS=vla EVAL_NAME=vla_smoke_dev scripts/vla_heldout_eval.sh brain/eval/vla_smoke_dev.yaml "$SM" "$V" >> "$D/smoke.out" 2>&1
+log "smoke rc=$?"
+local SR; SR=$(cat brain/runs/vla_heldout/last_vla_smoke_dev.txt 2>/dev/null)
+if ! "$HOME/projects/.venv-gurdy3/bin/python" -c "
+import json, sys
+rows = [json.loads(x) for x in open('$SR/vla_r1/tries.jsonl') if x.strip()]
+ok = len(rows) == 2 and all(r.get('outcome') != 'error' and r.get('seg_samples', 0) > 0 and (r.get('vla') or {}).get('ticks', 0) >= 50
+                            and (r.get('vla') or {}).get('errors', 1) == 0 for r in rows)
+print('smoke', 'PASS' if ok else 'FAIL', [(r.get('outcome'), (r.get('vla') or {}).get('ticks'), (r.get('vla') or {}).get('errors'), r.get('detail')) for r in rows])
+sys.exit(0 if ok else 1)" >> "$D/queue.log" 2>&1; then
+  log "smoke FAIL: held-out eval NOT started (the suite stays unspent)"; return 0
+fi
+log "4) smoke PASS: held-out eval"
 scripts/vla_heldout_eval.sh "$SUITE" "$SUITE_SHA" "$V" >> "$D/eval.out" 2>&1
 log "eval rc=$?; brief: $(ls -d brain/runs/vla_heldout/vla_grasp_v1_*/ 2>/dev/null | tail -1)brief.txt"
 }
