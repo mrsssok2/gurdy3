@@ -36,6 +36,8 @@ def _arm_bodies(arm_load: dict) -> str:
     a = A.load_arm()
     q = a.poses[arm_load.get("pose", "folded")]
     payload = float(arm_load.get("payload_kg", 0.0))
+    if not payload and arm_load.get("payload_body"):      # training arm DR sets the payload mass per episode: the body must exist
+        payload = 1e-6
     d = yaml.safe_load(open(A.default_arm_yaml()))
     lk = d["links"]
     L = {"base": max(d["mount"]["base"]["size"]), "turret": max(lk["turret"]["size"]), "upper_arm": lk["upper_arm"]["length"],
@@ -52,7 +54,8 @@ def _arm_bodies(arm_load: dict) -> str:
 
 def build_mjcf(robot: Robot | None = None, fixed_base: bool = False, base_z: float | None = None,
                hfield: dict | None = None, arm_load: dict | None = None) -> str:
-    """arm_load (faster gait v1; default None = the old model, byte-identical): {"pose": "folded", "payload_kg": 0.08}.
+    """arm_load (faster gait v1; default None = the old model, byte-identical): {"pose": "folded", "payload_kg": 0.08}
+    (+ "payload_body": true = the payload body exists even at 0 kg, 1 mg, for the training arm DR).
     hfield (step 2.8 terrain): {"n": grid points per side, "half": half size [m],
     "elevation": height range [m], "z_offset": world z of data value 0}. Adds a heightfield geom
     "terrain" (same contact class as the floor) next to the floor plane; the env fills

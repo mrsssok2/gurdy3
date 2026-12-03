@@ -54,6 +54,12 @@ DEFAULTS = {
     "terrain": {},                  # 2.8: see envs/terrain.py DEFAULTS (enabled false = floor plane only)
     "terrain_fixed": None,          # eval: {"type": "rough", "value": 0.02} (no curriculum)
     "arm_load": None,               # faster gait v1: {"pose": "folded", "payload_kg": 0.08} = the folded arm as welded bodies (None = old model)
+    # faster gait v1 training (docs/results/speed_gait_v1_plan.md); all None / False = the old env:
+    "command_limits": None,         # [vx, vy, wz] instead of robot.yaml command_limits (e.g. [0.25, 0.15, 0.9])
+    "command_curriculum": None,     # {"start": 0.6, "step": 0.05, "err_up": 0.35, "err_down": 0.6}: per-env scale of the limits
+    "arm_dr": None,                 # {"p_arm": 0.6, "payload_kg": [0.0, 0.35], "payload_p": 0.5, "com_z": 0.02}: arm on / off + payload
+                                    # per episode (training DR only; needs arm_load so the arm bodies exist; eval: state = arm_load)
+    "load_inputs": False,           # actor obs + 2: arm on (0 / 1), payload kg (what hold_check reports); critic + 3 (arm, payload, com z)
     "action_scale": {"hip_yaw": 0.3, "hip_pitch": 0.7, "knee": 0.6},
     "init_joint_noise": 0.05,
     "action_filter_alpha": 1.0,     # EMA on actions: a_f = alpha*a + (1-alpha)*a_f_prev (1.0 = off)
@@ -107,7 +113,11 @@ class GurdyEnv(gym.Env):
         self.mapper = ActionMapper(r, self.cfg["action_scale"], self.cfg["action_filter_alpha"])
         self.q_stance, self.scale = self.mapper.q_stance, self.mapper.scale
         self.q_lo, self.q_hi = self.mapper.q_lo, self.mapper.q_hi
-        self.cmd_lim = np.array([r.command_limits[k] for k in ("vx", "vy", "wz")])
+        self.cmd_lim = (np.array(self.cfg["command_limits"], float) if self.cfg["command_limits"] is not None
+                        else np.array([r.command_limits[k] for k in ("vx", "vy", "wz")]))
+        cc = self.cfg["command_curriculum"]
+        self.cmd_scale = float(cc["start"]) if cc else 1.0         # per-env: commands drawn within cmd_scale x cmd_lim
+        self._arm_setup()
 
         self.qadr = np.array([m.joint(n).qposadr[0] for n in r.joint_names])
         self.vadr = np.array([m.joint(n).dofadr[0] for n in r.joint_names])
@@ -125,8 +135,10 @@ class GurdyEnv(gym.Env):
         self.key = m.key("stance").id
 
         self.action_space = gym.spaces.Box(-1.0, 1.0, (len(r.joint_names),), np.float32)
-        box = gym.spaces.Box(-np.inf, np.inf, (OBS_DIM,), np.float32)
-        self.priv_dim = PRIVILEGED_DIM + (FAILURE_PRIV_DIM if self.cfg["failure_privileged"] else 0)
+        self.n_load_in = 2 if self.cfg["load_inputs"] else 0
+        box = gym.spaces.Box(-np.inf, np.inf, (OBS_DIM + self.n_load_in,), np.float32)
+        self.priv_dim = (PRIVILEGED_DIM + (FAILURE_PRIV_DIM if self.cfg["failure_privileged"] else 0)
+                         + (3 if self.cfg["load_inputs"] else 0))
         if self.cfg["obs_mode"] == "asym":
             self.observation_space = gym.spaces.Dict({
                 "policy": box, "privileged": gym.spaces.Box(-np.inf, np.inf, (self.priv_dim,), np.float32)})
@@ -139,6 +151,62 @@ class GurdyEnv(gym.Env):
                                    nominal_joint_friction=float(r.joint_common["friction"]))
 
     # ------------------------------------------------------------------ helpers
+    def _arm_setup(self):
+        """Arm bodies (welded, from arm_load) and their nominal masses / inertias, for arm_dr and the load inputs."""
+        m = self.model
+        self.arm_ids = np.array([b for b in range(m.nbody) if m.body(b).name.startswith("arm_")], int)
+        self.payload_id = m.body("arm_payload").id if "arm_payload" in [m.body(b).name for b in self.arm_ids] else -1
+        self.arm_mass0 = m.body_mass[self.arm_ids].copy()
+        self.arm_inertia0 = m.body_inertia[self.arm_ids].copy()
+        self.payload_ipos0 = m.body_ipos[self.payload_id].copy() if self.payload_id >= 0 else None
+        al = self.cfg["arm_load"]
+        self.arm_on = 1.0 if al else 0.0
+        self.payload_kg = float(al.get("payload_kg", 0.0)) if al else 0.0
+        self.payload_dz = 0.0
+        if self.cfg["arm_dr"] and (not len(self.arm_ids) or self.payload_id < 0):
+            raise ValueError("arm_dr needs arm_load with payload_body: true (the arm + payload bodies must exist in the model)")
+
+    def _apply_arm(self):
+        """Arm off = every arm body (incl. payload) at mass ~0; on = nominal; payload body = payload_kg (+ CoM height jitter)."""
+        if not len(self.arm_ids):
+            return
+        m = self.model
+        k = 1.0 if self.arm_on else 1e-9
+        m.body_mass[self.arm_ids] = np.maximum(self.arm_mass0 * k, 1e-9)
+        m.body_inertia[self.arm_ids] = np.maximum(self.arm_inertia0 * k, 1e-12)
+        if self.payload_id >= 0:
+            i = int(np.where(self.arm_ids == self.payload_id)[0][0])
+            pm = self.payload_kg if self.arm_on else 0.0
+            m.body_mass[self.payload_id] = max(pm, 1e-9)
+            m.body_inertia[self.payload_id] = max(pm, 1e-9) * 0.05 ** 2 / 12 * np.ones(3)
+            m.body_ipos[self.payload_id] = self.payload_ipos0 + np.array([0.0, 0.0, self.payload_dz])
+            del i
+
+    def _sample_arm(self):
+        """Training DR (arm_dr + DR enabled): arm on with p_arm; payload > 0 with payload_p (uniform in payload_kg); CoM height jitter."""
+        a, rng = self.cfg["arm_dr"], self.np_random
+        dr_on = bool(self.cfg["domain_randomization"].get("enabled", False)) and self.cfg["dr_fixed"] is None
+        if not a or not dr_on:
+            al = self.cfg["arm_load"]
+            self.arm_on = 1.0 if al else 0.0
+            self.payload_kg = float(al.get("payload_kg", 0.0)) if al else 0.0
+            self.payload_dz = 0.0
+        else:
+            self.arm_on = float(rng.random() < a.get("p_arm", 0.6))
+            lo, hi = a.get("payload_kg", [0.0, 0.35])
+            self.payload_kg = float(rng.uniform(lo, hi)) if (self.arm_on and rng.random() < a.get("payload_p", 0.5)) else 0.0
+            self.payload_dz = float(rng.uniform(-1, 1) * a.get("com_z", 0.02)) if self.payload_kg > 0 else 0.0
+        self._apply_arm()
+
+    def _update_cmd_curriculum(self, terminated, err):
+        cc = self.cfg["command_curriculum"]
+        if not cc or self.fixed_command:
+            return
+        if terminated or (err is not None and err > cc.get("err_down", 0.6)):
+            self.cmd_scale = max(float(cc["start"]), self.cmd_scale - cc["step"])
+        elif err is not None and err < cc.get("err_up", 0.35):
+            self.cmd_scale = min(1.0, self.cmd_scale + cc["step"])
+
     def _sample_command(self) -> np.ndarray:
         c = self._sample_raw_command()
         return apply_deadband(c) if self.cfg["command_deadband"] else c
@@ -159,9 +227,9 @@ class GurdyEnv(gym.Env):
         if self.cfg["axis_aligned_prob"] > 0 and rng.random() < self.cfg["axis_aligned_prob"]:
             c = np.zeros(3)
             ax = int(rng.integers(3))
-            c[ax] = rng.choice([-1.0, 1.0]) * rng.uniform(0.3, 1.0) * self.cmd_lim[ax]
+            c[ax] = rng.choice([-1.0, 1.0]) * rng.uniform(0.3, 1.0) * self.cmd_lim[ax] * self.cmd_scale
             return c
-        return rng.uniform(-1.0, 1.0, 3) * self.cmd_lim
+        return rng.uniform(-1.0, 1.0, 3) * self.cmd_lim * self.cmd_scale
 
     def _new_command(self) -> np.ndarray:
         """Sample a command; with rest_start_prob it is delayed by 1-2 s of zero command, so the
@@ -196,9 +264,17 @@ class GurdyEnv(gym.Env):
         priv = [v_body, self.data.qvel[3:6], contact.astype(float), self.dr.privileged()]
         if self.cfg["failure_privileged"]:
             priv.append(self.dr.failure_privileged(self.leg_failed))
+        if self.cfg["load_inputs"]:
+            priv.append(np.array([self.arm_on, self.payload_kg, self.payload_dz]))
         return np.concatenate(priv)
 
+    def load_obs(self) -> np.ndarray:
+        """The 2 actor load inputs (load_inputs): arm on, payload kg -- known on the robot (arm state, hold_check)."""
+        return np.array([self.arm_on, self.payload_kg])
+
     def _obs(self, policy_obs, v_body, contact):
+        if self.n_load_in:
+            policy_obs = np.concatenate([policy_obs, self.load_obs()])
         if self.cfg["obs_mode"] != "asym":
             return policy_obs.astype(np.float32)
         return {"policy": policy_obs.astype(np.float32),
@@ -278,6 +354,9 @@ class GurdyEnv(gym.Env):
             self.q_lock = self.data.qpos[self.qadr][sl].copy()
             self.data.ctrl[sl] = self.q_lock
 
+    def _mg(self) -> float:
+        return float(np.sum(self.model.body_mass)) * float(-self.model.opt.gravity[2])
+
     def _fallen(self) -> bool:
         d = self.data
         g = gravity_in_body(d.qpos[3:7])
@@ -293,6 +372,7 @@ class GurdyEnv(gym.Env):
         m, d = self.model, self.data
         self.dr.sample(self.np_random, self.dr_scale, self.cfg["dr_fixed"])
         self.dr.apply(d)
+        self._sample_arm()                             # after DR (DR scales link masses; the arm bodies are not leg links)
         self._setup_terrain()
         mujoco.mj_resetDataKeyframe(m, d, self.key)
         if self.heights is not None:                   # lift so that the highest foot just touches the ground
@@ -370,8 +450,9 @@ class GurdyEnv(gym.Env):
             kappa=self.kappa, cfg=self.rcfg, joint_vel=qd, joint_vel_prev=self.qd_prev,
             dt=self.policy_dt, torque=d.actuator_force, action=a, action_prev=self.prev_action,
             foot_contact=contact, foot_vel_xy=self.foot_velocities_xy(),
-            air_bonus=self.air_timer.update(contact, self.rcfg["air_time_target"]),
-            q=d.qpos[self.qadr], q_stance=self.q_stance, fallen=terminated, action_prev2=self.prev_action2)
+            air_bonus=self.air_timer.update(contact, R.air_time_target(self.rcfg, cmd)),
+            q=d.qpos[self.qadr], q_stance=self.q_stance, fallen=terminated, action_prev2=self.prev_action2,
+            mg=self._mg(), torque_limit=self.model.actuator_forcerange[:, 1])
         reward, terms, clipped = R.combine(
             R.weighted(raw, self.rcfg["weights"], self.rcfg["curriculum_start_fraction"], self.eff_progress),
             self.penalty_scale, self.rcfg["only_positive"])
@@ -385,6 +466,8 @@ class GurdyEnv(gym.Env):
         if (terminated or truncated) and self.curriculum is not None and not self.leg_failed:   # failures must not demote the terrain level
             err = self.ep_err_sum / self.ep_err_n if self.ep_err_n else None
             level_change = self.curriculum.update(self.terrain_type, terminated, err, self.np_random)
+        if (terminated or truncated) and not self.leg_failed:
+            self._update_cmd_curriculum(terminated, self.ep_err_sum / self.ep_err_n if self.ep_err_n else None)
         self.prev_action2 = self.prev_action
         self.prev_action = a
         if self.pending_command is not None and self.steps >= self.rest_until:
@@ -397,5 +480,5 @@ class GurdyEnv(gym.Env):
         info = {"terrain": self.terrain_type, "terrain_level": self.terrain_level,
                 "terrain_value": self.terrain_value, "leg_failed": self.leg_failed, "terrain_level_change": level_change, "command": cmd, "body_vel": v, "yaw_rate": float(wz), "body_z": float(d.qpos[2]),
                 "foot_contact": contact, "track_vel": self.track_vel.copy(), "reward_terms": terms,
-                "reward_clipped": clipped, "energy_J": energy, "substeps": sub}
+                "reward_clipped": clipped, "energy_J": energy, "substeps": sub, "cmd_scale": self.cmd_scale}
         return obs, reward, terminated, truncated, info

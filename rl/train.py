@@ -143,6 +143,8 @@ def main():
                                             "(actor + critic + VecNormalize['policy'] copied)")
     ap.add_argument("--extend-from", help="start a NEW asymmetric run from an asymmetric checkpoint whose critic "
                                           "has fewer privileged inputs (Experiment B: +8 failure values)")
+    ap.add_argument("--widen-from", help="start a NEW asymmetric run from an asymmetric checkpoint with FEWER actor and / or "
+                                         "privileged inputs (faster gait v1 load inputs): new input columns start at 0")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
 
@@ -201,6 +203,24 @@ def main():
         warmup = int(tc.get("critic_warmup_steps", 0))
         print(f"[train] new run extended from {a.extend_from} (privileged {n_old} -> "
               f"{venv.obs_rms['privileged'].mean.shape[0]}); critic warm-up {warmup} steps", flush=True)
+    elif a.widen_from:
+        import pickle
+        from policies import widen_inputs, widen_running_stats
+        old = PPO.load(a.widen_from, device="cpu")
+        with open(vecnorm_for(a.widen_from), "rb") as f:
+            old_vn = pickle.load(f)
+        venv = VecNormalize(venv, norm_obs=pc["normalize_obs"], norm_reward=pc["normalize_reward"],
+                            clip_obs=10.0, gamma=pc["gamma"])
+        for k in ("policy", "privileged"):
+            widen_running_stats(venv.obs_rms[k], old_vn.obs_rms[k])
+        venv.ret_rms = old_vn.ret_rms
+        model = make_model(cfg, venv, run, a.seed)
+        o_pi, o_pr = old_vn.obs_rms["policy"].mean.shape[0], old_vn.obs_rms["privileged"].mean.shape[0]
+        n_pi, n_pr = venv.obs_rms["policy"].mean.shape[0], venv.obs_rms["privileged"].mean.shape[0]
+        widen_inputs(model.policy, old.policy, o_pi, n_pi, o_pr, n_pr)
+        warmup = int(tc.get("critic_warmup_steps", 0))
+        print(f"[train] new run widened from {a.widen_from} (actor {o_pi} -> {n_pi}, privileged {o_pr} -> {n_pr}); "
+              f"critic warm-up {warmup} steps", flush=True)
     elif a.init_from:
         venv = VecNormalize.load(vecnorm_for(a.init_from), venv)
         venv.training = True

@@ -1,0 +1,26 @@
+# Faster gait v1 (docs/results/speed_gait_v1_plan.md, held-out rl/heldout/speed_v1.yaml): fine-tune of terrain_dr2 15M
+#   train.py --config configs/speed_v1.yaml --name speed_v1 --widen-from runs/terrain_dr2/checkpoints/<15M>.zip
+# (the actor gets 2 load inputs and the critic 3 privileged load values, both appended with zero weights, so the start = terrain_dr2).
+# FIRST VALUES, NOT TUNED (nothing here has been trained yet); everything not listed = terrain_dr2 (DR incl. the Gazebo-gap set,
+# terrain curriculum, kappa 0.5 / penalties final, PPO).
+_base: terrain_dr2.yaml
+env:
+  obs_mode: asym
+  command_limits: [0.25, 0.15, 0.9]                 # deploy 0.22 / 0.13 / 0.8 (speed_v1 targets)
+  command_curriculum: {start: 0.6, step: 0.05, err_up: 0.35, err_down: 0.6}   # per env: 0.6 x limits (= the old 0.15 m/s) -> 1.0
+  arm_load: {pose: folded, payload_kg: 0.0, payload_body: true}   # arm + payload bodies exist; arm_dr switches / sets them
+  arm_dr: {p_arm: 0.6, payload_kg: [0.0, 0.35], payload_p: 0.5, com_z: 0.02}
+  load_inputs: true
+  domain_randomization:
+    effort_scale: [0.8, 1.15]                       # fast gaits run near saturation
+reward:
+  air_time_speed_gain: 0.5
+  weights:
+    energy: 0.0                                     # replaced by energy per metre
+    energy_per_m: -4.0e-3                           # ~ the old energy term at 0.15 m/s (power ~8 W, m g v ~2.2 W)
+    joint_speed: -0.01                              # per (rad/s)^2 above 5.4 rad/s
+    saturation: -0.1                                # share of actuators at >= 98 % effort
+training:
+  total_timesteps: 40000000
+  checkpoint_every: 5000000                         # selection rule 1: candidates every 5M
+  critic_warmup_steps: 409600                       # the critic has new inputs + a new reward mix

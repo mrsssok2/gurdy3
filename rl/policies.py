@@ -117,3 +117,40 @@ def extend_privileged(new: AsymmetricActorCriticPolicy, old: AsymmetricActorCrit
         else:
             ln.load_state_dict(lo.state_dict())
     new.value_net.load_state_dict(old.value_net.state_dict())
+
+
+@torch.no_grad()
+def widen_inputs(new: AsymmetricActorCriticPolicy, old: AsymmetricActorCriticPolicy, old_pi: int, new_pi: int,
+                 old_priv: int, new_priv: int) -> None:
+    """Faster gait v1 (load-aware): the new run has MORE actor inputs (old_pi -> new_pi, appended at the end of obs['policy']) and
+    more privileged inputs (old_priv -> new_priv, appended at the end). Everything is copied; the first-layer columns of the new
+    inputs start at 0, so the new policy and critic compute exactly what the old ones did until they learn to use them."""
+    def first_linear(seq):
+        return next(m for m in seq if isinstance(m, nn.Linear))
+
+    na, oa = first_linear(new.mlp_extractor.policy_net), first_linear(old.mlp_extractor.policy_net)
+    assert oa.in_features == old_pi and na.in_features == new_pi, (oa.in_features, na.in_features)
+    na.weight.zero_(); na.weight[:, :old_pi] = oa.weight; na.bias.copy_(oa.bias)
+    for ln, lo in zip(new.mlp_extractor.policy_net, old.mlp_extractor.policy_net):
+        if isinstance(lo, nn.Linear) and lo is not oa:
+            ln.load_state_dict(lo.state_dict())
+    new.action_net.load_state_dict(old.action_net.state_dict())
+    new.log_std.copy_(old.log_std)
+    nc, oc = first_linear(new.mlp_extractor.value_net), first_linear(old.mlp_extractor.value_net)
+    assert oc.in_features == old_pi + old_priv and nc.in_features == new_pi + new_priv
+    nc.weight.zero_()
+    nc.weight[:, :old_pi] = oc.weight[:, :old_pi]
+    nc.weight[:, new_pi:new_pi + old_priv] = oc.weight[:, old_pi:]
+    nc.bias.copy_(oc.bias)
+    for ln, lo in zip(new.mlp_extractor.value_net, old.mlp_extractor.value_net):
+        if isinstance(lo, nn.Linear) and lo is not oc:
+            ln.load_state_dict(lo.state_dict())
+    new.value_net.load_state_dict(old.value_net.state_dict())
+
+
+def widen_running_stats(new_rms, old_rms) -> None:
+    """VecNormalize RunningMeanStd: copy the old entries; the appended new ones keep mean 0 / var 1."""
+    n = old_rms.mean.shape[0]
+    new_rms.mean[:n] = old_rms.mean
+    new_rms.var[:n] = old_rms.var
+    new_rms.count = old_rms.count

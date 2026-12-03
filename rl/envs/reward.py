@@ -49,11 +49,21 @@ DEFAULTS = {
         "foot_slip": -1.0,
         "air_time": 0.5,
         "stand_still": -0.1,
+        # faster gait v1 (docs/results/speed_gait_v1_plan.md), all 0 = off (the old reward, unchanged):
+        "energy_per_m": 0.0,   # power / (m g max(speed, energy_speed_floor)): energy per metre, so fast walking is not penalised
+        "joint_speed": 0.0,    # sum relu(|qdot| - joint_speed_soft)^2
+        "saturation": 0.0,     # share of actuators at >= saturation_frac of their effort limit
     },
+    "energy_speed_floor": 0.05,     # m/s
+    "joint_speed_soft": 5.4,        # rad/s = 0.9 x the 6 rad/s servo limit
+    "saturation_frac": 0.98,
+    "air_time_speed_gain": 0.0,     # air-time target x (1 + gain x max(0, |c| / air_time_speed_ref - 1)); 0 = fixed target
+    "air_time_speed_ref": 0.15,     # m/s (command norm of vx, vy; the old vx limit)
 }
 
 _ZERO = 1e-6
-PENALTY_TERMS = ("tilt", "vz", "ang_xy", "energy", "torque", "joint_acc", "action_rate", "action_2nd", "foot_slip")
+PENALTY_TERMS = ("tilt", "vz", "ang_xy", "energy", "torque", "joint_acc", "action_rate", "action_2nd", "foot_slip",
+                 "energy_per_m", "joint_speed", "saturation")
 
 
 def is_moving(command) -> bool:
@@ -66,6 +76,30 @@ def tracking(v_xy, w_z, command, kappa, sigma_v_floor, sigma_w_floor) -> float:
     s_w = max(kappa * abs(float(c[2])), sigma_w_floor)
     e = float(np.sum((np.asarray(v_xy) - c[:2]) ** 2)) / s_v ** 2 + (float(w_z) - c[2]) ** 2 / s_w ** 2
     return float(np.exp(-e))
+
+
+def air_time_target(cfg, command) -> float:
+    """Faster gait v1: the air-time target grows with the commanded planar speed above air_time_speed_ref (gain 0 = fixed)."""
+    base = cfg["air_time_target"]
+    g = cfg.get("air_time_speed_gain", 0.0)
+    if not g:
+        return base
+    sp = float(np.linalg.norm(np.asarray(command, float)[:2]))
+    return base * (1.0 + g * max(0.0, sp / cfg["air_time_speed_ref"] - 1.0))
+
+
+def energy_per_metre(torque, joint_vel, speed, mg, floor) -> float:
+    """Mechanical power / (m g max(speed, floor)) = a dimensionless cost of transport per step."""
+    return float(np.sum(np.abs(np.asarray(torque) * np.asarray(joint_vel)))) / (mg * max(float(speed), floor))
+
+
+def joint_speed_excess(joint_vel, soft) -> float:
+    e = np.maximum(np.abs(np.asarray(joint_vel)) - soft, 0.0)
+    return float(np.sum(e ** 2))
+
+
+def saturation_share(torque, limit, frac) -> float:
+    return float(np.mean(np.abs(np.asarray(torque)) >= frac * np.asarray(limit)))
 
 
 def ema_update(filtered, value, dt, tau):
@@ -99,7 +133,7 @@ class FootAirTimer:
 
 def terms(*, v_body, w_body, track_vel, gravity_body, command, kappa, cfg, joint_vel, joint_vel_prev, dt,
           torque, action, action_prev, foot_contact, foot_vel_xy, air_bonus, q, q_stance,
-          fallen, action_prev2=None) -> dict:
+          fallen, action_prev2=None, mg=None, torque_limit=None) -> dict:
     """Unweighted term values for one policy step."""
     moving = is_moving(command)
     return {
@@ -117,6 +151,11 @@ def terms(*, v_body, w_body, track_vel, gravity_body, command, kappa, cfg, joint
         "foot_slip": float(np.sum(np.sum(np.asarray(foot_vel_xy) ** 2, axis=1)[np.asarray(foot_contact, bool)])),
         "air_time": float(air_bonus) if moving else 0.0,
         "stand_still": 0.0 if moving else float(np.sum(np.abs(q - q_stance))),
+        # faster gait v1 (weights default 0); computed only when the env passes mg / torque_limit
+        "energy_per_m": 0.0 if mg is None else energy_per_metre(torque, joint_vel, np.linalg.norm(track_vel[:2]), mg,
+                                                                 cfg["energy_speed_floor"]),
+        "joint_speed": joint_speed_excess(joint_vel, cfg["joint_speed_soft"]),
+        "saturation": 0.0 if torque_limit is None else saturation_share(torque, torque_limit, cfg["saturation_frac"]),
     }
 
 
