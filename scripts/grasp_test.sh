@@ -29,7 +29,8 @@ result() { echo "$1 $(date '+%F %T') [$RUN] $2" | tee -a "$SUMMARY"; }
 cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; }
 trap 'echo "interrupted: removing $NAME"; cleanup; exit 130' INT TERM
 
-if docker ps --format '{{.Names}}' | grep -q .; then
+# ALLOW_CONTAINER: ONE exact container name that may run alongside (the held-out eval's VLA server, gurdy3_vla_server)
+if docker ps --format '{{.Names}}' | grep -vxF "${ALLOW_CONTAINER:-__none__}" | grep -q .; then
   echo "other containers are running:"; docker ps --format '  {{.Names}}'
   result FAIL "grasp_setup not started: docker ps not empty"; exit 1
 fi

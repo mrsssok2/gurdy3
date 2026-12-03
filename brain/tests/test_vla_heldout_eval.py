@@ -1,0 +1,43 @@
+"""VLA held-out eval: runner guards (static), report = totals only in the brief, grasp_test wiring (static: needs rclpy)."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+R = Path(__file__).resolve().parents[2]
+
+
+def test_runner_guards_and_order():
+    s = (R / "scripts/vla_heldout_eval.sh").read_text()
+    body = s[s.index("\nmain() {"):]
+    for g in ("REFUSED: modified tracked files", "REFUSED: suite sha256 mismatch", "REFUSED: suite check failed",
+              "REFUSED: the VLA inference check did not PASS", "REFUSED after the gate"):
+        assert g in body
+    assert body.index("frozen.json") < body.index("wait_quiet log") < body.index('gpu_lock_acquire "gurdy3:vla_heldout_eval"')
+    assert "for r in 1 2; do" in body and "for c in pipeline vla; do" in body
+    assert 'docker rm -f "$SRV"' in body and "pkill" not in s and "killall" not in s
+    q = (R / "scripts/queue_vla_1203.sh").read_text()
+    assert "trap 'touch \"$M\"" in q and "gpu_lock.sh run gurdy3:vla_prepare" in q
+    assert q.index("vla_infer_check.sh run") < q.index("vla_heldout_eval.sh") and "ec2bcbf1a67b243b" in q
+
+
+def test_grasp_test_wiring():
+    g = (R / "scripts/grasp_test.py").read_text()
+    for s in ("--suite", "--controller", "_vla_rollout", "VE.window_outcome", "rig.seg_stop()", "VE.MAX_ROLLOUT_S", "VE.need_new_goal"):
+        assert s in g
+    assert 'grep -vxF "${ALLOW_CONTAINER:-__none__}"' in (R / "scripts/grasp_test.sh").read_text()
+
+
+def test_report_brief_has_totals_only(tmp_path):
+    for ctrl, succ in (("pipeline", 3), ("vla", 2)):
+        d = tmp_path / f"{ctrl}_r1"
+        d.mkdir()
+        rows = [{"controller": ctrl, "run": "1", "case": f"secret{i}", "object": "red_cube", "outcome": "success" if i < succ else "missed",
+                 "knocked": False, "window": {"best_window_s": 5.2, "top_rise": 0.04, "detail": ""}} for i in range(4)]
+        (d / "tries.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    (tmp_path / "check.json").write_text(json.dumps({"pass": True}))
+    subprocess.run([sys.executable, str(R / "scripts/vla_heldout_report.py"), str(tmp_path), "2", str(tmp_path / "check.json")],
+                   check=True, capture_output=True)
+    b = (tmp_path / "brief.txt").read_text()
+    assert "pipeline: success 3/4" in b and "vla: success 2/4" in b and "secret" not in b and "red_cube" not in b
+    assert "rule 1_success: FAIL" in b and "pipeline stays" in b and "secret0" in (tmp_path / "report.md").read_text()

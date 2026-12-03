@@ -50,6 +50,7 @@ from gurdy_core import grasp_test as G  # noqa: E402
 from gurdy_core.visual_servo import VIEW_POSE, ServoParams, VisualServo  # noqa: E402
 from gurdy_core import wrist_yaw as WY  # noqa: E402
 from gurdy_core import demo_recorder as DR  # noqa: E402
+from gurdy_core import vla_eval as VE  # noqa: E402
 
 WORLD, ROBOT_MODEL = "lab4_fetch", "gurdy"
 BASE_Z = 0.115
@@ -131,18 +132,46 @@ class Rig(Node):
         self.poses = PoseStream(f"/world/{WORLD}/dynamic_pose/info")
         # VLA demo recording (--record DIR, default off; gurdy_core.demo_recorder, docs/results/vla_plan.md)
         self.q_cmd, self.grip_cmd, self.rec_ep, self.rgb, self.rec_last_t = None, None, None, {}, None
-        if getattr(a, "record", ""):
+        self.seg, self.seg_obj, self.seg_done, self.seg_th = [], None, threading.Event(), None
+        self.last_rgb = {}
+        if getattr(a, "record", "") or getattr(a, "controller", "pipeline") == "vla":
             for key, topic in (("wrist", "/wrist_camera/image"), ("body", "/camera/image")):
                 self.create_subscription(Image, topic, lambda m, k=key: self._rgb(k, m), 2)
-            self.create_timer(0.02, self._rec_tick)                 # polls at 50 Hz wall; a row is due on SIM time (INC-20261202-06)
+            if getattr(a, "record", ""):
+                self.create_timer(0.02, self._rec_tick)             # polls at 50 Hz wall; a row is due on SIM time (INC-20261202-06)
 
     def _rgb(self, key, m):
         a = np.frombuffer(m.data, dtype=np.uint8)
         ch = len(a) // (m.height * m.width) if m.height * m.width else 0
         if ch >= 3:
             self.rgb[key] = a.reshape(m.height, m.width, ch)[:, :, :3].copy()
+            self.last_rgb[key] = self.rgb[key]
+
+    # ---- grasp-segment trace for the held-out scorer (gurdy_core.vla_eval.window_outcome; both controllers)
+    def seg_begin(self, model):
+        self.seg_stop()
+        self.seg, self.seg_obj = [], model
+        self.seg_done.clear()
+
+        def run():
+            while not self.seg_done.is_set():
+                p = self.poses.get(model)
+                if p:
+                    self.seg.append((round(self.now(), 3), p[2], p[0], p[1], self.fingers()))
+                time.sleep(0.05)
+        self.seg_th = threading.Thread(target=run, daemon=True)
+        self.seg_th.start()
+
+    def seg_stop(self):
+        if self.seg_th is not None:
+            self.seg_done.set()
+            self.seg_th.join()
+            self.seg_th = None
+        return list(self.seg)
 
     def rec_begin(self):
+        if self.seg_obj is not None and self.seg_th is None:
+            self.seg_begin(self.seg_obj)
         if self.rec_meta is not None and self.rec_ep is None:
             self.rec_ep = DR.EpisodeWriter(self.a.record, self.rec_meta["index"], self.rec_meta)
             self.rec_last_t = None
@@ -219,6 +248,17 @@ class Rig(Node):
         r = h.get_result_async()
         rclpy.spin_until_future_complete(self, r, timeout_sec=seconds + 10.0)
         return r.result() is not None and r.result().result.error_code == 0
+
+    def move_async(self, q, seconds):
+        """One-point trajectory goal, not waited for (a newer goal preempts it): VLA action execution."""
+        from trajectory_msgs.msg import JointTrajectoryPoint
+        g = self.FJT.Goal()
+        g.trajectory.joint_names = A.ARM_JOINTS
+        pt = JointTrajectoryPoint(positions=[float(v) for v in q])
+        pt.time_from_start.sec, pt.time_from_start.nanosec = int(seconds), int((seconds % 1) * 1e9)
+        g.trajectory.points.append(pt)
+        self.q_cmd = [float(v) for v in q]
+        self.arm.send_goal_async(g)
 
     def move_moveit(self, q):
         from moveit_msgs.msg import Constraints, JointConstraint, MoveItErrorCodes
@@ -400,6 +440,8 @@ def one_try(rig: Rig, obj: dict, k: int, a) -> dict:
     rest = rig.poses.get(name, 3.0)
     if rest is None:
         return {**rec, "outcome": "error", "detail": f"no pose of {name} in dynamic_pose/info"}
+    rec["rest_pose"] = [round(float(v), 4) for v in rest[:3]]
+    rig.seg_obj = name                                              # the segment trace starts at rec_begin (aligned pose)
     t0 = tt()
     if a.locate == "gt":                                            # first grasp: KNOWN ground-truth position, no servo
         _, x, y, _, yaw = rig.odom
@@ -431,6 +473,8 @@ def one_try(rig: Rig, obj: dict, k: int, a) -> dict:
     est = np.array(sres.obs.xy)
     rig.rec_begin()                                                 # VLA segment: from the aligned pose to lifted + held
     rec["est_xy_base"] = [round(float(v), 4) for v in est]
+    if getattr(a, "controller", "pipeline") == "vla":
+        return _vla_rollout(rig, obj, a, rec, t0)
     # 3. yaw (wrist estimate always recorded and compared with ground truth) + plan
     gt_b = math.atan2(math.sin(obj.get("yaw", 0.0) - yaw), math.cos(obj.get("yaw", 0.0) - yaw))
     try:
@@ -540,6 +584,99 @@ def _grasp_and_lift(rig, obj, a, rec, est, yaw_b, rest, t0):
     return rec
 
 
+def _http(url, obj=None, timeout=10.0):
+    import urllib.request
+    data = None if obj is None else json.dumps(obj).encode()
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"}, method="GET" if obj is None else "POST")
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
+def _img(rgb):
+    import base64
+    return {"h": int(rgb.shape[0]), "w": int(rgb.shape[1]), "b64": base64.b64encode(np.ascontiguousarray(rgb, dtype=np.uint8).tobytes()).decode()}
+
+
+def _vla_rollout(rig, obj, a, rec, t0):
+    """VLA controller for the grasp segment (gurdy_core.vla_eval: execution rule fixed before the run). Inputs as recorded in
+    the demos: task = demo_recorder.instruction(obj), state = 5 arm joints + finger opening, wrist + body RGB (latest frames;
+    the wrist camera is triggered every tick)."""
+    task = DR.instruction(obj)
+    v = {"ticks": 0, "goals": 0, "ms": [], "dt_sim": [], "errors": 0, "task": task}
+    rec["vla"] = v
+    try:
+        _http(a.vla_url + "/reset", {})
+    except Exception as e:                                          # noqa: BLE001
+        return {**rec, "outcome": "error", "detail": f"vla server reset: {e!r}", "time_s": None}
+    last_goal, last_grip, t_start = None, None, rig.now()
+    t_prev, t_success = None, None
+    while rig.now() - t_start < VE.MAX_ROLLOUT_S:
+        tick = rig.now()
+        rig.trig.publish(rig.Bool(data=True))
+        w, b = rig.last_rgb.get("wrist"), rig.last_rgb.get("body")
+        if w is None or b is None:
+            rig.spin_for(0.05)
+            continue
+        q = rig.q_arm()
+        f = rig.fingers()
+        state = [float(x) for x in q] + [float(f[0] + f[1])]
+        try:
+            r = _http(a.vla_url + "/act", {"task": task, "state": state, "wrist": _img(w), "body": _img(b)}, timeout=30.0)
+            arm_t, grip = VE.split_action(r["action"])
+        except Exception as e:                                      # noqa: BLE001
+            v["errors"] += 1
+            v["last_error"] = repr(e)[:300]
+            if v["errors"] >= 3:
+                rig.move_async(rig.q_arm(), 0.5)
+                return {**rec, "outcome": "error", "detail": f"vla server: {v['last_error']}", "time_s": round(rig.now() - t0, 2)}
+            continue
+        v["ticks"] += 1
+        v["ms"].append(r.get("ms"))
+        if t_prev is not None:
+            v["dt_sim"].append(round(tick - t_prev, 3))
+        t_prev = tick
+        if VE.need_new_goal(last_goal, arm_t):
+            rig.move_async(arm_t, VE.goal_duration(q, arm_t))
+            last_goal = arm_t
+            v["goals"] += 1
+        if grip != last_grip:
+            rig.gripper(grip)
+            last_grip = grip
+        if t_success is None:
+            w_ = VE.window_outcome(list(rig.seg), rec["rest_pose"][2], rec["rest_pose"][:2])
+            if w_["outcome"] == "success":
+                t_success = rig.now()
+        elif rig.now() - t_success >= 2.0:
+            break
+        while rig.now() - tick < 1.0 / VE.CONTROL_HZ:              # next tick on SIM time
+            rig.spin_for(0.01)
+    rig.move_async(rig.q_arm(), 0.5)                               # stop where it is
+    ms = [m for m in v["ms"] if m is not None]
+    v["ms"] = {"mean": round(float(np.mean(ms)), 1) if ms else None, "p95": round(float(np.percentile(ms, 95)), 1) if ms else None}
+    v["dt_sim"] = {"mean": round(float(np.mean(v["dt_sim"])), 3) if v["dt_sim"] else None,
+                   "p95": round(float(np.percentile(v["dt_sim"], 95)), 3) if v["dt_sim"] else None}
+    rec["fingers_end"] = rig.fingers()
+    rec["time_s"] = round(rig.now() - t0, 2)
+    rec["outcome"] = "vla_done"                                     # the window scorer decides (main)
+    return rec
+
+
+def suite_order(path):
+    """Held-out cases -> [(cls, k, obj)] in file order. The suite was checked on the host before the run
+    (scripts/vla_heldout_eval.sh: brain.eval.vla_grasp_suite, needs numpy + PIL); here only the fields are read."""
+    import yaml
+    out = []
+    for k, c in enumerate(yaml.safe_load(Path(path).read_text())["cases"]):
+        g = next(o for o in GT if o["name"] == c["object"])
+        obj = {**g, "_offset": [float(v) for v in c["offset"]], "_case": str(c["id"])}
+        if c.get("object_yaw_deg") is not None:
+            obj["yaw"] = math.radians(float(c["object_yaw_deg"]))
+        if c.get("object_xy") is not None:
+            obj["x"], obj["y"] = float(c["object_xy"][0]), float(c["object_xy"][1])
+        out.append((g["class"], k, obj))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -564,6 +701,10 @@ def main():
     ap.add_argument("--plan-seed", type=int, default=-1,
                     help="random offsets / object yaws / instances from gurdy_core.demo_recorder.episode_plan (seed < 10000; default off)")
     ap.add_argument("--deadline-utc", default="", help="'YYYY-MM-DD HH:MM': start no try that would end after it (default none)")
+    ap.add_argument("--suite", default="", help="held-out grasp suite yaml (brain/eval/vla_grasp_suite): run its cases instead of classes x tries")
+    ap.add_argument("--controller", choices=("pipeline", "vla"), default="pipeline", help="grasp segment controller (vla: scripts/vla_server.py)")
+    ap.add_argument("--vla-url", default="http://host.docker.internal:18777")
+    ap.add_argument("--run-label", default="", help="written into every row (held-out eval: run 1 / 2)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -578,6 +719,10 @@ def main():
             rig.spin_for(0.1)
             if rig.odom and rig.js:
                 break
+        if a.controller == "vla":
+            h = _http(a.vla_url + "/health")
+            (out / "vla_health.json").write_text(json.dumps(h, indent=1))
+            print(f"vla server: {h.get('checkpoint')} {h.get('dtype')}", flush=True)
         if rig.mg is not None and a.floor == "fitted":
             from moveit_floor import add_fitted_floor
             rig.spin_for(5.0)                                       # move_group's state monitor
@@ -595,9 +740,13 @@ def main():
         with open(out / "tries.jsonl", "w") as fh:
             order = ([(c, k) for k in range(a.tries) for c in a.classes] if plan is not None   # try-major: a deadline stop keeps classes balanced
                      else [(c, k) for c in a.classes for k in range(a.tries)])                # default: unchanged class-major order
+            cases = suite_order(a.suite) if a.suite else None
+            if cases is not None:
+                order = [(c, k) for c, k, _ in cases]
+                a.classes = sorted({c for c, _, _ in cases})
             for cls, k in order:
                 if True:
-                    obj = next(o for o in GT if o["class"] == cls)
+                    obj = next(o for o in GT if o["class"] == cls) if cases is None else cases[k][2]
                     if plan is not None:
                         p = plan[(cls, k)]
                         obj = {**next(o for o in GT if o["name"] == p["object"]), "_offset": p["offset"]}
@@ -617,6 +766,20 @@ def main():
                         r = one_try(rig, obj, k, a)
                     except Exception as e:                          # noqa: BLE001
                         r = {"class": cls, "object": obj["name"], "try": k, "outcome": "error", "detail": repr(e)}
+                    seg = rig.seg_stop()
+                    rig.seg_obj = None
+                    if cases is not None:
+                        r["case"], r["controller"], r["run"] = obj["_case"], a.controller, a.run_label
+                        r["outcome_bench"] = r.get("outcome")         # the pipeline's own classify (info); vla: 'vla_done'
+                        if r.get("rest_pose") and seg and r.get("outcome") != "error":
+                            w = VE.window_outcome(seg, r["rest_pose"][2], r["rest_pose"][:2],
+                                                  fingers_apart=lambda f, c=cls: G.fingers_apart(f, c))
+                            r.update({"outcome": w["outcome"], "knocked": w["knocked"], "window": w})
+                        elif r.get("outcome") in ("missed",) and not seg:   # servo / plan miss before the segment started
+                            r.update({"knocked": False, "window": None})
+                        elif r.get("outcome") != "error":
+                            r.update({"outcome": "error", "detail": (r.get("detail") or "") + " no segment trace"})
+                        r["seg_samples"] = len(seg)
                     rig.rec_end(r)
                     rig.rec_meta = None
                     r["wall_s"] = round(time.time() - t_wall, 1)
