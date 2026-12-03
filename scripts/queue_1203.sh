@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Queue of 2026-12-03 (user: "queue the VLA laptop inference check under the GPU lock behind today's Gurdy 4.0 queue"):
-#   1) wait until the VLA image + weights are ready (scripts/vla_infer_check.sh prepare done; max 4 h)
-#   2) scripts/vla_infer_check.sh run      (yields to other projects' waiting jobs, quiet gate, holds the lock for the whole check)
-#   3) VLN fixes 13-14 offline model check (CPU Ollama on :11437, nice 19, 4 threads) UNDER the lock (so no Gazebo measurement of
-#      anyone runs next to it): DEV 46 alone / + fallback, regression v1 / v2 / v3; base = blind v2 config + fixes 7-11, vs + 13-14
+#   1) VLN fixes 13-14 offline model check (CPU Ollama on :11437, nice 19, 4 threads) UNDER the lock (so no Gazebo measurement of
+#      anyone runs next to it): DEV 46 alone / + fallback, regression v1 / v2 / v3; base = blind v2 config + fixes 7-11, vs + 13-14;
+#      runs first because the VLA image was still downloading when the lock came free (2026-12-03 04:45 UTC); lock released after
+#   2) wait until the VLA image + weights are ready (scripts/vla_infer_check.sh prepare done; max 4 h), then
+#      scripts/vla_infer_check.sh run      (yields to other projects' waiting jobs, quiet gate, holds the lock for the whole check)
 #   nohup scripts/queue_1203.sh > docs/results/data/queue_1203/queue.out 2>&1 &
 # Only PIDs this script starts are stopped (the CPU Ollama it starts). Body in main() (INC-20261129-12). Do not edit while it runs.
 main() {
@@ -12,17 +13,7 @@ cd "$(dirname "$0")/.."
 local D=docs/results/data/queue_1203; mkdir -p "$D"
 log() { echo "$(date -u '+%F %T') UTC $*" | tee -a "$D/queue.log"; }
 log "queue_1203 start, commit $(git rev-parse --short HEAD)"
-local t0; t0=$(date +%s)
-until docker image inspect gurdy3/vla:cuda >/dev/null 2>&1 && [ -d "$HOME/hf_cache/hub/models--lerobot--smolvla_base" ] && [ -f /tmp/vla_prep/cpu_dry.json ]; do
-  [ $(( $(date +%s) - t0 )) -lt 14400 ] || { log "VLA image / weights not ready after 4 h: skipping the VLA check"; break; }
-  sleep 60
-done
-if [ -f /tmp/vla_prep/cpu_dry.json ]; then
-  log "1) VLA inference check"
-  scripts/vla_infer_check.sh run >> "$D/vla_infer_check.out" 2>&1; log "vla_infer_check rc=$?"
-  tail -1 "$(ls -d docs/results/data/vla_infer_check/*/ 2>/dev/null | tail -1)run.log" 2>/dev/null | tee -a "$D/queue.log"
-fi
-log "2) VLN fixes 13-14 offline (CPU Ollama)"
+log "1) VLN fixes 13-14 offline (CPU Ollama)"
 source scripts/lib_wait_quiet.sh; source scripts/lib_yield.sh
 yield_wait log; wait_quiet log
 source scripts/gpu_lock.sh && gpu_lock_acquire "gurdy3:vln_fix1314_offline" || { log "no lock"; return 1; }
@@ -48,6 +39,18 @@ for cfg in base fix1314; do
 done
 echo DONE >> "$O/run.log"
 ps -o pid,args -p "$OPID" | grep -q 'ollama serve' && kill "$OPID"; wait "$OPID" 2>/dev/null
-log "VLN offline done; queue_1203 done"
+gpu_lock_release
+log "VLN offline done"
+local t0; t0=$(date +%s)
+until docker image inspect gurdy3/vla:cuda >/dev/null 2>&1 && [ -d "$HOME/hf_cache/hub/models--lerobot--smolvla_base" ] && [ -f /tmp/vla_prep/cpu_dry.json ]; do
+  [ $(( $(date +%s) - t0 )) -lt 14400 ] || { log "VLA image / weights not ready after 4 h: skipping the VLA check"; break; }
+  sleep 60
+done
+if [ -f /tmp/vla_prep/cpu_dry.json ]; then
+  log "2) VLA inference check"
+  scripts/vla_infer_check.sh run >> "$D/vla_infer_check.out" 2>&1; log "vla_infer_check rc=$?"
+  tail -1 "$(ls -d docs/results/data/vla_infer_check/*/ 2>/dev/null | tail -1)run.log" 2>/dev/null | tee -a "$D/queue.log"
+fi
+log "queue_1203 done"
 }
 [ "${BASH_SOURCE[0]}" = "$0" ] && { main "$@"; exit $?; }
