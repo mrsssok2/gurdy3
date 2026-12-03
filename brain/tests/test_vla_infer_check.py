@@ -58,3 +58,9 @@ def test_infer_check_and_box_use_the_camera_map():
     assert "to_policy_keys(b, img_keys)" in (r / "scripts/vla_infer_check.py").read_text()
     v = (r / "scripts/vla_vast.sh").read_text()
     assert "rename_map_json" in v and 'RM=(--rename_map="$RMAP")' in v
+
+
+def test_stack_stop_cannot_hang():
+    from pathlib import Path
+    s = (Path(__file__).resolve().parents[2] / "scripts/vla_infer_check.sh").read_text()
+    assert "docker rm -f gurdy3_agent" in s and "[ $w -lt 60 ]" in s

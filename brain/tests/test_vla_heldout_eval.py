@@ -17,7 +17,7 @@ def test_runner_guards_and_order():
     assert 'RUNS=${RUNS:-"1 2"} CTRLS=${CTRLS:-"pipeline vla"}' in body and "for r in $RUNS; do" in body
     assert 'docker rm -f "$SRV"' in body and "pkill" not in s and "killall" not in s
     q = (R / "scripts/queue_vla_1203.sh").read_text()
-    assert "trap 'touch \"$M\"" in q and "gpu_lock.sh run gurdy3:vla_prepare" in q
+    assert 'trap "touch' in q and "gpu_lock.sh run gurdy3:vla_prepare" in q
     assert q.index("vla_infer_check.sh run") < q.index("vla_heldout_eval.sh") and "ec2bcbf1a67b243b" in q
 
 

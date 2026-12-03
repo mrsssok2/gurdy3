@@ -61,7 +61,11 @@ for dt in bf16 fp32; do
   if [ "$dt" = bf16 ]; then docker ps --format '{{.Names}}' | grep -qx gurdy3_agent && kill -0 "$stack" 2>/dev/null && echo yes > "$out/stack_alive.txt" || echo no > "$out/stack_alive.txt"; fi
 done
 kill "$pinger" 2>/dev/null
-kill -INT "$stack" 2>/dev/null; wait "$stack" 2>/dev/null
+kill -INT "$stack" 2>/dev/null
+local w=0                                             # bash runs the stack's INT trap only after its foreground `docker compose run`
+while kill -0 "$stack" 2>/dev/null && [ $w -lt 60 ]; do sleep 1; w=$((w + 1)); done      # ends (INC-20261203-13): after 60 s remove
+kill -0 "$stack" 2>/dev/null && { log "stack still up after SIGINT + 60 s: docker rm -f gurdy3_agent (the stack's own container)"; docker rm -f gurdy3_agent >/dev/null 2>&1; }
+wait "$stack" 2>/dev/null
 kill "$sampler" 2>/dev/null
 log "stack stopped; $(python3 scripts/vla_infer_verdict.py "$out")"
 }

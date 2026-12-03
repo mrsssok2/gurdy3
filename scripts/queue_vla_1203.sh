@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 local D=docs/results/data/queue_vla_1203 M=${VLA_DONE:-$HOME/.gurdy/vla_tonight.done}
 mkdir -p "$D" "$(dirname "$M")"
 log() { echo "$(date -u '+%F %T') UTC $*" | tee -a "$D/queue.log"; }
-trap 'touch "$M"; log "marker $M written"' EXIT
+trap "touch '$M'; echo 'marker $M written' >> '$D/queue.log'" EXIT     # expanded NOW: the trap runs after main's locals are gone (INC-20261203-14)
 trap 'trap - EXIT; log "stopped by a signal: NO marker"; exit 143' TERM INT HUP
 log "queue_vla_1203 start, commit $(git rev-parse --short HEAD)"
 local t0; t0=$(date +%s)
