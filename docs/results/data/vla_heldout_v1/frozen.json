@@ -1,0 +1,21 @@
+{
+ "commit": "f772ea9caaf9896ff5d1cde2fb89522596359803",
+ "suite": "brain/eval/blind/vla_grasp_v1.yaml",
+ "suite_sha256": "ec2bcbf1a67b243b582f9b841e8500ed9a9b0de4b9f5fa6e5c52a30db816ec80",
+ "n_cases": 30,
+ "checkpoint": "models/vla/vla_v1/runs/vla_v1/checkpoints/last/pretrained_model",
+ "checkpoint_sha256": "bce05b55d1e0277e1dc6464dea04742bbccd5a60eab56691cf3f60e652154d12",
+ "camera_map": "body -> camera1, wrist -> camera2 (gurdy_core.vla_export.CAMERA_MAP)",
+ "dtype": "bf16",
+ "runs": 2,
+ "order": [
+  "pipeline r1",
+  "vla r1",
+  "pipeline r2",
+  "vla r2"
+ ],
+ "check_verdict": "docs/results/data/vla_infer_check/20261203_125608/verdict.json",
+ "info_only": true,
+ "scorer": "gurdy_core.vla_eval.window_outcome (fixed 2026-12-03 before the run)",
+ "rule": "docs/results/vla_plan.md 'Pre-registered decision rule'"
+}

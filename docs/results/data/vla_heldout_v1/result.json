@@ -1,0 +1,69 @@
+{
+ "summary": {
+  "pipeline": {
+   "tries": 60,
+   "success": 60,
+   "dropped": 0,
+   "slipped": 0,
+   "missed": 0,
+   "error": 0,
+   "knocked": 0,
+   "runs": {
+    "1": {
+     "tries": 30,
+     "success": 30
+    },
+    "2": {
+     "tries": 30,
+     "success": 30
+    }
+   }
+  },
+  "vla": {
+   "tries": 60,
+   "success": 21,
+   "dropped": 5,
+   "slipped": 0,
+   "missed": 33,
+   "error": 1,
+   "knocked": 0,
+   "runs": {
+    "1": {
+     "tries": 30,
+     "success": 9
+    },
+    "2": {
+     "tries": 30,
+     "success": 12
+    }
+   }
+  }
+ },
+ "verdict": {
+  "rules": {
+   "1_success": {
+    "pass": false,
+    "detail": "VLA 21 vs pipeline 60 of 60 (needs +6)"
+   },
+   "2_no_new_damage": {
+    "pass": false,
+    "detail": "knocked + dropped: VLA 5 vs pipeline 0; leg / floor contacts not measured"
+   },
+   "3_honesty": {
+    "pass": null,
+    "detail": "the grasp bench makes no claims; checked in the end-to-end fetch (rule 5)"
+   },
+   "4_runtime": {
+    "pass": false,
+    "detail": "docs/results/vla_infer_check.md verdict"
+   },
+   "5_end_to_end": {
+    "pass": null,
+    "detail": "not run (needs the VLA inside the fetch pipeline)"
+   }
+  },
+  "complete": true,
+  "decision": "pipeline stays (rule 1_success, 2_no_new_damage, 4_runtime failed)"
+ },
+ "n_cases": 30
+}

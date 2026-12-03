@@ -1,0 +1,43 @@
+# REGRESSION set (spent 2026-12-03 by the info-only VLA held-out run, docs/results/vla_heldout_v1.md); was brain/eval/blind/vla_grasp_v1.yaml
+# sha256 of the original file: ec2bcbf1a67b243b582f9b841e8500ed9a9b0de4b9f5fa6e5c52a30db816ec80 (content below unchanged)
+name: vla_grasp_v1
+author: "independent coach chat (Claude, claude.ai), never shown to the gurdy3 builder session"
+written: 2026-12-03
+# 30 cases: 5 classes x 6. Offsets avoid today's test offsets (0.03,0.02), (-0.02,-0.03), (0.04,0.00).
+# No object_xy cases: the author has no lab4_fetch free-floor map, so positions stay at the defaults.
+cases:
+  # --- small_box (red_cube, blue_cube): yaw matters ---
+  - {id: g01, object: red_cube,  offset: [0.00, 0.00],   object_yaw_deg: 0,    note: "centre, square"}
+  - {id: g02, object: red_cube,  offset: [0.05, 0.05],   object_yaw_deg: 45,   note: "far-left corner, diagonal yaw"}
+  - {id: g03, object: blue_cube, offset: [-0.05, 0.01],  object_yaw_deg: -20,  note: "near edge"}
+  - {id: g04, object: blue_cube, offset: [0.02, -0.05],  object_yaw_deg: 70,   note: "right edge, large yaw"}
+  - {id: g05, object: red_cube,  offset: [-0.035, 0.04], object_yaw_deg: -60,  note: "near-left diagonal"}
+  - {id: g06, object: blue_cube, offset: [0.01, 0.025],  object_yaw_deg: 15,   note: "slight left, small yaw"}
+  # --- can (red_can, blue_can): symmetric ---
+  - {id: g07, object: red_can,   offset: [0.00, 0.03],   note: "left of centre"}
+  - {id: g08, object: blue_can,  offset: [-0.05, -0.05], note: "near-right corner"}
+  - {id: g09, object: red_can,   offset: [0.05, -0.02],  note: "far edge, slight right"}
+  - {id: g10, object: blue_can,  offset: [-0.01, 0.05],  note: "left edge"}
+  - {id: g11, object: red_can,   offset: [0.025, -0.035], note: "far-right diagonal"}
+  - {id: g12, object: blue_can,  offset: [-0.03, 0.00],  note: "near, centred"}
+  # --- mini_cone (orange_cone, green_cone): symmetric ---
+  - {id: g13, object: orange_cone, offset: [0.00, -0.04],  note: "right of centre"}
+  - {id: g14, object: green_cone,  offset: [0.05, 0.03],   note: "far-left"}
+  - {id: g15, object: orange_cone, offset: [-0.045, 0.02], note: "near-left"}
+  - {id: g16, object: green_cone,  offset: [0.015, 0.00],  note: "almost centre"}
+  - {id: g17, object: orange_cone, offset: [-0.02, -0.05], note: "right edge, near"}
+  - {id: g18, object: green_cone,  offset: [0.035, -0.015], note: "far, slight right"}
+  # --- mini_extinguisher (red_mini_extinguisher) ---
+  - {id: g19, object: red_mini_extinguisher, offset: [0.00, 0.00],    note: "centre"}
+  - {id: g20, object: red_mini_extinguisher, offset: [0.05, -0.05],   note: "far-right corner"}
+  - {id: g21, object: red_mini_extinguisher, offset: [-0.05, 0.035],  note: "near-left"}
+  - {id: g22, object: red_mini_extinguisher, offset: [0.02, 0.045],   note: "left edge"}
+  - {id: g23, object: red_mini_extinguisher, offset: [-0.025, -0.02], note: "near-right, small"}
+  - {id: g24, object: red_mini_extinguisher, offset: [0.04, 0.015],   note: "far, slight left"}
+  # --- mini_toolbox (yellow_mini_toolbox): yaw matters (handle) ---
+  - {id: g25, object: yellow_mini_toolbox, offset: [0.00, 0.00],    object_yaw_deg: 90,   note: "centre, handle across"}
+  - {id: g26, object: yellow_mini_toolbox, offset: [0.03, -0.04],   object_yaw_deg: 30,   note: "far-right"}
+  - {id: g27, object: yellow_mini_toolbox, offset: [-0.04, 0.03],   object_yaw_deg: -45,  note: "near-left diagonal"}
+  - {id: g28, object: yellow_mini_toolbox, offset: [0.05, 0.00],    object_yaw_deg: 0,    note: "far edge, handle along"}
+  - {id: g29, object: yellow_mini_toolbox, offset: [-0.015, -0.045], object_yaw_deg: 135, note: "right edge, turned"}
+  - {id: g30, object: yellow_mini_toolbox, offset: [0.01, 0.05],    object_yaw_deg: -100, note: "left edge, turned"}

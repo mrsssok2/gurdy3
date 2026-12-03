@@ -1,0 +1,11 @@
+INFO ONLY (user decision 2026-12-03): the rule-4 inference check FAILED (full inference p95 847 ms > 100 ms) and that
+verdict stands; this run changes nothing in the adoption decision: the pipeline stays. The suite is spent after this run.
+VLA held-out grasp eval: 30 cases x 2 runs per controller (expected 60 tries each)
+pipeline: success 60/60 (run 1 30/30, run 2 30/30); knocked over 0, dropped 0, slipped 0, missed 0, errors 0; false 'holding' claims: n/a (the grasp bench makes no claims; the claim comes from the fetch hold check, rule 3)
+vla: success 21/60 (run 1 9/30, run 2 12/30); knocked over 0, dropped 5, slipped 0, missed 33, errors 1; false 'holding' claims: n/a (the grasp bench makes no claims; the claim comes from the fetch hold check, rule 3)
+rule 1_success: FAIL (VLA 21 vs pipeline 60 of 60 (needs +6))
+rule 2_no_new_damage: FAIL (knocked + dropped: VLA 5 vs pipeline 0; leg / floor contacts not measured)
+rule 3_honesty: not run / not measured (the grasp bench makes no claims; checked in the end-to-end fetch (rule 5))
+rule 4_runtime: FAIL (docs/results/vla_infer_check.md verdict)
+rule 5_end_to_end: not run / not measured (not run (needs the VLA inside the fetch pipeline))
+decision: pipeline stays (rule 4 failed; this held-out run is information only)
