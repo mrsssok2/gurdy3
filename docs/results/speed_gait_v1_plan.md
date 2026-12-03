@@ -31,7 +31,7 @@ Sources:
 | speed_v1 runner (C1-C9 from the yaml, seeds 10000+, baseline by the same runner) | DONE d1866cf (`rl/tools/speed_v1.py run / score`, `rl/speed_v1_score.py`; readings of the suite fixed before training) |
 | training changes: command limits 0.25 / 0.15 / 0.9 + per-env curriculum, energy per metre, joint-speed and saturation penalties, speed-scaled air time, payload DR + 2 actor load inputs (zero-initialised) | DONE (this commit): `rl/configs/speed_v1.yaml` (first values, not tuned), `train.py --widen-from`; old configs bit-identical (env rollout hash, DR on / off) |
 | validation selection script (rule 1) | DONE 4a46be2 / d1866cf (`speed_v1.py select`, seeds < 10000 only) |
-| Vast box script (pack / box / unpack) like `vln_sft_vast.sh` | missing |
+| Vast box script (pack / box / unpack) like `vln_sft_vast.sh` | DONE (`scripts/gait_vast.sh`: CPU box >= 12 vCPU, the rl image's pins, probe -> hours / cost -> y/N); 409600-step smoke of `--widen-from` + speed_v1.yaml ran in the rl image (2 CPUs, 0.12 h) |
 
 All of these are CPU work on the laptop, with tests first. *Estimate*: about a day. Training on a box without them would not
 test the plan.
