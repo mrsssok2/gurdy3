@@ -1,0 +1,7 @@
+status: DONE 25/25 (18:50:07)
+landmarks: landmark positions from ground truth
+frozen: commit 41f3810e8b170ff41f3ad10ac04824ca6dce73ba, suite_sha256 4939f32f7dc81111203bc8135f672472d2f6abe4e2f799998e3718c6756ad9ea, model gurdy-sft-400, keyword_fallback True, repair_final_pass 1, pass_through 0, landmarks gt, config v2, vln_fixes stop_goal,vocab_phrases,via_first,strict_handoff,avoid_by_code, route_final False, codes_from_verdicts True
+config check: OK
+totals: n 25, n_nav 15, n_answer 10, infra_failures 0, success_rate 0.4667, spl 0.1305, spl_f 0.1638, oracle_success 0.4667, wrong_room_rate 0.4667, avoid_violation_rate 0, false_claims 0, over_refusals 1, answer_accuracy 0.9, plans_llm 12, plans_keyword 8, plans_prefilter 1, llm_calls 20, llm_failures 0, llm_rejected 8, llm_repaired 5
+failure codes: FAIL:robot_code=LEG_FAILED,wrong_room x1, FAIL:robot_code=None,wrong_room x3, FAIL:robot_code=WRONG_ROOM x1, FAIL:robot_code=WRONG_ROOM,wrong_room x2, REFUSED:NO_FREE_SPOT x1, WRONG_ANSWER:got=WRONG_ROOM,expected=IMPOSSIBLE x1
+unused model answers: rejected:BAD_SCHEMA x6, rejected:DROPPED x1, rejected:UNSAID x1

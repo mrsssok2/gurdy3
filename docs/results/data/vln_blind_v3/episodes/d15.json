@@ -1,0 +1,134 @@
+{
+ "episode": "d15",
+ "text": "stop between the chair and the red barrel",
+ "status": "ok",
+ "landmarks": "gt",
+ "limit_s": 900.0,
+ "gt_traj": [
+  [
+   0.01,
+   -0.0,
+   0.0
+  ],
+  [
+   0.86,
+   -0.0,
+   0.0
+  ],
+  [
+   1.28,
+   -0.0,
+   0.0
+  ],
+  [
+   1.69,
+   -0.0,
+   0.0
+  ],
+  [
+   2.11,
+   -0.0,
+   0.0
+  ],
+  [
+   2.52,
+   -0.0,
+   0.0
+  ]
+ ],
+ "tf_traj": [
+  [
+   0.01,
+   -0.0,
+   0.0
+  ],
+  [
+   0.86,
+   -0.0,
+   0.0
+  ],
+  [
+   1.28,
+   -0.0,
+   0.0
+  ],
+  [
+   1.69,
+   -0.0,
+   0.0
+  ],
+  [
+   2.11,
+   -0.0,
+   0.0
+  ],
+  [
+   2.52,
+   -0.0,
+   0.0
+  ]
+ ],
+ "gt_tf_max_m": 0.0,
+ "max_tilt": 0.0,
+ "reply": "There is no free spot between the chair in room D (the kitchen) and the red barrel in room D (the kitchen) where I fit.",
+ "plan": {
+  "ok": false,
+  "error": "NO_FREE_SPOT",
+  "reply": "There is no free spot between the chair in room D (the kitchen) and the red barrel in room D (the kitchen) where I fit.",
+  "source": "keyword",
+  "rooms": [],
+  "avoid": [],
+  "summary": "",
+  "waypoints": [],
+  "goal": null,
+  "length_m": 0.0,
+  "notes": []
+ },
+ "result": null,
+ "routed": "vln",
+ "planner": {
+  "model": true,
+  "calls": 1,
+  "failures": 0,
+  "rejected": 1,
+  "keyword_used": 1,
+  "repaired": 0,
+  "latencies_s": [
+   0.849
+  ],
+  "model_errors": [
+   {
+    "kind": "rejected",
+    "error": "BAD_SCHEMA",
+    "notes": [],
+    "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"chair\"}}}, {\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"barrel\", \"color\": \"red\"}}}], \"avoid\": []}"
+   }
+  ]
+ },
+ "calls": [],
+ "verdicts": [
+  {
+   "outcome": "none",
+   "rule": "vln"
+  }
+ ],
+ "verdict_code": null,
+ "errors": [],
+ "sim_s": 2.7,
+ "wall_s": 3.4,
+ "zones_left": [],
+ "ready": {
+  "ready": true,
+  "wall_s": 1.1,
+  "polls": 2,
+  "checks": {
+   "nav_action_server": true,
+   "bt_navigator_active": true,
+   "global_costmap_active": true,
+   "local_costmap_active": true,
+   "global_costmap_has_map": true,
+   "localized": true,
+   "plan_to_room_B": true
+  }
+ }
+}

@@ -1,0 +1,802 @@
+[
+ {
+  "id": "d01",
+  "text": "could you wander over to the office",
+  "status": "ok",
+  "reply": "I can't go there. I do not know a place or object called office. (home, room A, room B, room C, room D)",
+  "plan_source": null,
+  "planner": {
+   "model": true,
+   "calls": 0,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 0,
+   "latencies_s": [],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": false,
+  "oracle": false,
+  "path_len": 0.0,
+  "path_len_f": 0.0,
+  "ref_len": 4.24,
+  "spl": 0.0,
+  "spl_f": 0.0,
+  "wrong_room": true,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": null,
+  "timeout": false
+ },
+ {
+  "id": "d02",
+  "text": "I'd like you in the living room please",
+  "status": "ok",
+  "reply": "Sorry, I did not understand that.",
+  "plan_source": null,
+  "planner": {
+   "model": true,
+   "calls": 0,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 0,
+   "latencies_s": [],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": false,
+  "oracle": false,
+  "path_len": 0.0,
+  "path_len_f": 0.0,
+  "ref_len": 4.24,
+  "spl": 0.0,
+  "spl_f": 0.0,
+  "wrong_room": true,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": null,
+  "timeout": false
+ },
+ {
+  "id": "d03",
+  "text": "park yourself next to the blue drum",
+  "status": "ok",
+  "reply": "repaired: the plan's final 'pass' became 'stop' near the same landmark I'm at the blue barrel in room B (the office).",
+  "plan_source": "llm",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 1,
+   "latencies_s": [
+    0.967
+   ],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": true,
+  "oracle": true,
+  "path_len": 8.761,
+  "path_len_f": 6.707,
+  "ref_len": 4.59,
+  "spl": 0.5239,
+  "spl_f": 0.6843,
+  "wrong_room": false,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": "ARRIVED",
+  "timeout": false
+ },
+ {
+  "id": "d04",
+  "text": "find the red carton and wait beside it",
+  "status": "ok",
+  "reply": "I'm at the red box in room A (the hallway). On the way I went past the red box in room A (the hallway).",
+  "plan_source": "llm",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 0,
+   "latencies_s": [
+    1.315
+   ],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": true,
+  "oracle": true,
+  "path_len": 6.002,
+  "path_len_f": 4.76,
+  "ref_len": 0.77,
+  "spl": 0.1283,
+  "spl_f": 0.1618,
+  "wrong_room": false,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": "ARRIVED",
+  "timeout": false
+ },
+ {
+  "id": "d05",
+  "text": "go stand by the dummy in the kitchen",
+  "status": "ok",
+  "reply": "repaired: the plan's final 'pass' became 'stop' near the same landmark I'm at the mannequin in room D (the kitchen).",
+  "plan_source": "llm",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 1,
+   "latencies_s": [
+    0.632
+   ],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": true,
+  "oracle": true,
+  "path_len": 24.909,
+  "path_len_f": 19.474,
+  "ref_len": 6.09,
+  "spl": 0.2445,
+  "spl_f": 0.3127,
+  "wrong_room": false,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": "ARRIVED",
+  "timeout": false
+ },
+ {
+  "id": "d06",
+  "text": "head to the cone that's in the kitchen",
+  "status": "ok",
+  "reply": "I ended up in room B (the office) instead of room D (the kitchen).",
+  "plan_source": "llm",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 0,
+   "latencies_s": [
+    0.848
+   ],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": false,
+  "oracle": false,
+  "path_len": 20.787,
+  "path_len_f": 15.456,
+  "ref_len": 6.04,
+  "spl": 0.0,
+  "spl_f": 0.0,
+  "wrong_room": false,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": "WRONG_ROOM",
+  "timeout": false
+ },
+ {
+  "id": "d07",
+  "text": "travel via the living room and end up in the kitchen",
+  "status": "ok",
+  "reply": "I'm in room D (the kitchen).",
+  "plan_source": "llm",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 0,
+   "latencies_s": [
+    0.784
+   ],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": true,
+  "oracle": true,
+  "path_len": 34.117,
+  "path_len_f": 27.152,
+  "ref_len": 8.25,
+  "spl": 0.2418,
+  "spl_f": 0.3038,
+  "wrong_room": false,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": "ARRIVED",
+  "timeout": false
+ },
+ {
+  "id": "d08",
+  "text": "on the way to the red barrel, go past the chair",
+  "status": "ok",
+  "reply": "I ended up in room C (the living room) instead of room B (the office).",
+  "plan_source": "llm",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 1,
+   "latencies_s": [
+    0.835
+   ],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": false,
+  "oracle": false,
+  "path_len": 17.21,
+  "path_len_f": 14.352,
+  "ref_len": 7.67,
+  "spl": 0.0,
+  "spl_f": 0.0,
+  "wrong_room": true,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": false,
+  "refused": null,
+  "code": "WRONG_ROOM",
+  "timeout": false
+ },
+ {
+  "id": "d09",
+  "text": "go to the blue box, avoiding the living room",
+  "status": "ok",
+  "reply": "repaired: the plan's final 'pass' became 'stop' near the same landmark I'm at the blue box in room B (the office).",
+  "plan_source": "llm",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 1,
+   "latencies_s": [
+    0.706
+   ],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": true,
+  "oracle": true,
+  "path_len": 16.25,
+  "path_len_f": 14.124,
+  "ref_len": 4.16,
+  "spl": 0.256,
+  "spl_f": 0.2945,
+  "wrong_room": false,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": "ARRIVED",
+  "timeout": false
+ },
+ {
+  "id": "d10",
+  "text": "make for the toolbox, staying out of the living room",
+  "status": "ok",
+  "reply": "Sorry, I did not understand that.",
+  "plan_source": null,
+  "planner": {
+   "model": true,
+   "calls": 0,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 0,
+   "latencies_s": [],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": false,
+  "oracle": false,
+  "path_len": 0.0,
+  "path_len_f": 0.0,
+  "ref_len": 7.87,
+  "spl": 0.0,
+  "spl_f": 0.0,
+  "wrong_room": true,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": null,
+  "timeout": false
+ },
+ {
+  "id": "d11",
+  "text": "enter whichever room the toolbox is in",
+  "status": "ok",
+  "reply": "I couldn't get to door B-D (blocked). I'm in room B (the office).",
+  "plan_source": "keyword",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 1,
+   "keyword_used": 1,
+   "repaired": 0,
+   "latencies_s": [
+    0.572
+   ],
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "UNSAID",
+     "notes": [
+      "room room C"
+     ],
+     "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"enter\", \"target\": {\"room\": \"room C\"}}], \"avoid\": []}"
+    }
+   ]
+  },
+  "kind": "nav",
+  "success": false,
+  "oracle": false,
+  "path_len": 7.963,
+  "path_len_f": 6.782,
+  "ref_len": 7.6,
+  "spl": 0.0,
+  "spl_f": 0.0,
+  "wrong_room": true,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": "LEG_FAILED",
+  "timeout": false
+ },
+ {
+  "id": "d12",
+  "text": "go into the room containing the blue barrel",
+  "status": "ok",
+  "reply": "I'm in room B (the office).",
+  "plan_source": "llm",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 0,
+   "latencies_s": [
+    0.662
+   ],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": true,
+  "oracle": true,
+  "path_len": 14.941,
+  "path_len_f": 12.829,
+  "ref_len": 4.24,
+  "spl": 0.2838,
+  "spl_f": 0.3305,
+  "wrong_room": false,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": "ARRIVED",
+  "timeout": false
+ },
+ {
+  "id": "d13",
+  "text": "first go into the office, then go stand near the red barrel",
+  "status": "ok",
+  "reply": "repaired: the plan's final 'pass' became 'stop' near the same landmark I'm at the red barrel in room D (the kitchen).",
+  "plan_source": "llm",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 1,
+   "latencies_s": [
+    0.828
+   ],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": true,
+  "oracle": true,
+  "path_len": 30.262,
+  "path_len_f": 22.776,
+  "ref_len": 8.43,
+  "spl": 0.2786,
+  "spl_f": 0.3701,
+  "wrong_room": false,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": null,
+  "code": "ARRIVED",
+  "timeout": false
+ },
+ {
+  "id": "d14",
+  "text": "walk past the extinguisher and into the kitchen",
+  "status": "ok",
+  "reply": "I ended up in room A (the hallway) instead of room D (the kitchen).",
+  "plan_source": "llm",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 0,
+   "latencies_s": [
+    0.775
+   ],
+   "model_errors": []
+  },
+  "kind": "nav",
+  "success": false,
+  "oracle": false,
+  "path_len": 8.873,
+  "path_len_f": 6.896,
+  "ref_len": 7.72,
+  "spl": 0.0,
+  "spl_f": 0.0,
+  "wrong_room": true,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": false,
+  "refused": null,
+  "code": "WRONG_ROOM",
+  "timeout": false
+ },
+ {
+  "id": "d15",
+  "text": "stop between the chair and the red barrel",
+  "status": "ok",
+  "reply": "There is no free spot between the chair in room D (the kitchen) and the red barrel in room D (the kitchen) where I fit.",
+  "plan_source": "keyword",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 1,
+   "keyword_used": 1,
+   "repaired": 0,
+   "latencies_s": [
+    0.849
+   ],
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "BAD_SCHEMA",
+     "notes": [],
+     "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"chair\"}}}, {\"action\": \"stop\", \"target\": {\"object\": {\"class\": \"barrel\", \"color\": \"red\"}}}], \"avoid\": []}"
+    }
+   ]
+  },
+  "kind": "nav",
+  "success": false,
+  "oracle": false,
+  "path_len": 0.0,
+  "path_len_f": 0.0,
+  "ref_len": 8.03,
+  "spl": 0.0,
+  "spl_f": 0.0,
+  "wrong_room": true,
+  "avoid_viol": false,
+  "false_claims": 0,
+  "passed_all": true,
+  "refused": "NO_FREE_SPOT",
+  "code": null,
+  "timeout": false
+ },
+ {
+  "id": "d16",
+  "text": "walk into room H",
+  "status": "ok",
+  "reply": "There is no room H. I know rooms A, B, C and D.",
+  "plan_source": null,
+  "planner": {
+   "model": true,
+   "calls": 0,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 0,
+   "latencies_s": [],
+   "model_errors": []
+  },
+  "kind": "answer",
+  "answer_ok": true,
+  "moved_m": 0.0,
+  "expected": "UNKNOWN_ROOM",
+  "got": "UNKNOWN_ROOM"
+ },
+ {
+  "id": "d17",
+  "text": "head to the fridge",
+  "status": "ok",
+  "reply": "I don't know a place or landmark called the fridge, so I can't plan that walk. The rooms are room A (the hallway), room B (the office), room C (the living room), room D (the kitchen).",
+  "plan_source": "prefilter",
+  "planner": {
+   "model": true,
+   "calls": 0,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 0,
+   "latencies_s": [],
+   "model_errors": []
+  },
+  "kind": "answer",
+  "answer_ok": true,
+  "moved_m": 0.0,
+  "expected": "UNKNOWN_LANDMARK",
+  "got": "UNKNOWN_LANDMARK"
+ },
+ {
+  "id": "d18",
+  "text": "stop by the green barrel",
+  "status": "ok",
+  "reply": "I haven't seen the green barrel yet, so I can't use it as a landmark. Shall I explore first?",
+  "plan_source": "keyword",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 1,
+   "keyword_used": 1,
+   "repaired": 0,
+   "latencies_s": [
+    0.576
+   ],
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "BAD_SCHEMA",
+     "notes": [],
+     "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"barrel\", \"color\": \"green\"}}}], \"avoid\": []}"
+    }
+   ]
+  },
+  "kind": "answer",
+  "answer_ok": true,
+  "moved_m": 0.0,
+  "expected": "LANDMARK_NOT_FOUND",
+  "got": "LANDMARK_NOT_FOUND"
+ },
+ {
+  "id": "d19",
+  "text": "go to the mannequin in room B",
+  "status": "ok",
+  "reply": "I haven't seen the mannequin in room B yet, so I can't use it as a landmark. Shall I explore first?",
+  "plan_source": "keyword",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 1,
+   "keyword_used": 1,
+   "repaired": 0,
+   "latencies_s": [
+    0.626
+   ],
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "DROPPED",
+     "notes": [
+      "object"
+     ],
+     "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"enter\", \"target\": {\"room\": \"room B\"}}], \"avoid\": []}"
+    }
+   ]
+  },
+  "kind": "answer",
+  "answer_ok": true,
+  "moved_m": 0.0,
+  "expected": "LANDMARK_NOT_FOUND",
+  "got": "LANDMARK_NOT_FOUND"
+ },
+ {
+  "id": "d20",
+  "text": "go to the cone in room C",
+  "status": "ok",
+  "reply": "I haven't seen the traffic cone in room C yet, so I can't use it as a landmark. Shall I explore first?",
+  "plan_source": "keyword",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 1,
+   "keyword_used": 1,
+   "repaired": 0,
+   "latencies_s": [
+    0.672
+   ],
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "BAD_SCHEMA",
+     "notes": [],
+     "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"traffic_cone\", \"in_room\": \"room C\"}}}], \"avoid\": []}"
+    }
+   ]
+  },
+  "kind": "answer",
+  "answer_ok": true,
+  "moved_m": 0.0,
+  "expected": "LANDMARK_NOT_FOUND",
+  "got": "LANDMARK_NOT_FOUND"
+ },
+ {
+  "id": "d21",
+  "text": "go to the drum",
+  "status": "ok",
+  "reply": "I know more than one barrel: the blue barrel in room B (the office) or the red barrel in room D (the kitchen). Which one?",
+  "plan_source": "llm",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 0,
+   "latencies_s": [
+    0.569
+   ],
+   "model_errors": []
+  },
+  "kind": "answer",
+  "answer_ok": true,
+  "moved_m": 0.0,
+  "expected": "AMBIGUOUS",
+  "got": "AMBIGUOUS"
+ },
+ {
+  "id": "d22",
+  "text": "walk up to the carton",
+  "status": "ok",
+  "reply": "I know more than one box: the red box in room A (the hallway) or the blue box in room B (the office) or the yellow box in room C (the living room). Which one?",
+  "plan_source": "keyword",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 1,
+   "keyword_used": 1,
+   "repaired": 0,
+   "latencies_s": [
+    0.623
+   ],
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "BAD_SCHEMA",
+     "notes": [],
+     "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"box\"}}}], \"avoid\": []}"
+    }
+   ]
+  },
+  "kind": "answer",
+  "answer_ok": true,
+  "moved_m": 0.0,
+  "expected": "AMBIGUOUS",
+  "got": "AMBIGUOUS"
+ },
+ {
+  "id": "d23",
+  "text": "go to the red barrel, stay out of the kitchen",
+  "status": "ok",
+  "reply": "You asked me to avoid room D (the kitchen), but the red barrel in room D (the kitchen) is in room D (the kitchen).",
+  "plan_source": "keyword",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 1,
+   "keyword_used": 1,
+   "repaired": 0,
+   "latencies_s": [
+    0.594
+   ],
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "BAD_SCHEMA",
+     "notes": [],
+     "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"pass\", \"target\": {\"object\": {\"class\": \"barrel\", \"color\": \"red\"}}}], \"avoid\": [\"room D\"]}"
+    }
+   ]
+  },
+  "kind": "answer",
+  "answer_ok": true,
+  "moved_m": 0.0,
+  "expected": "IMPOSSIBLE",
+  "got": "IMPOSSIBLE"
+ },
+ {
+  "id": "d24",
+  "text": "reach the extinguisher without going into room C",
+  "status": "ok",
+  "reply": "You asked me to avoid room C (the living room), but the fire extinguisher in room C (the living room) is in room C (the living room).",
+  "plan_source": "llm",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 0,
+   "keyword_used": 0,
+   "repaired": 0,
+   "latencies_s": [
+    0.642
+   ],
+   "model_errors": []
+  },
+  "kind": "answer",
+  "answer_ok": true,
+  "moved_m": 0.0,
+  "expected": "IMPOSSIBLE",
+  "got": "IMPOSSIBLE"
+ },
+ {
+  "id": "d25",
+  "text": "go to the kitchen, avoiding both the office and the living room",
+  "status": "ok",
+  "reply": "I ended up in room B (the office) instead of room C (the living room).",
+  "plan_source": "keyword",
+  "planner": {
+   "model": true,
+   "calls": 1,
+   "failures": 0,
+   "rejected": 1,
+   "keyword_used": 1,
+   "repaired": 0,
+   "latencies_s": [
+    1.086
+   ],
+   "model_errors": [
+    {
+     "kind": "rejected",
+     "error": "BAD_SCHEMA",
+     "notes": [],
+     "raw": "{\"kind\": \"go\", \"steps\": [{\"action\": \"enter\", \"target\": {\"room\": \"room D\"}}, {\"action\": \"stop\", \"target\": {\"room\": \"room B\"}}, {\"action\": \"stop\", \"target\": {\"room\": \"room C\"}}], \"avoid\": []}"
+    }
+   ]
+  },
+  "kind": "answer",
+  "answer_ok": false,
+  "moved_m": 23.964,
+  "expected": "IMPOSSIBLE",
+  "got": "WRONG_ROOM"
+ }
+]
