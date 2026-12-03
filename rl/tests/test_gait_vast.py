@@ -32,3 +32,12 @@ def test_unpack_refuses_mismatch_and_foreign_paths(tmp_path):
     os.makedirs(tmp_path / "scripts", exist_ok=True)
     r = subprocess.run(["bash", str(S), "unpack", str(t), sha], capture_output=True, text=True, cwd=tmp_path, timeout=60)
     assert "unexpected paths" in r.stdout and not (tmp_path / "rl").exists()
+
+
+def test_gait_eval_queue_order():
+    q = (ROOT / "scripts/queue_gait_eval.sh").read_text()
+    body = q[q.index("\nmain() {"):]
+    assert body.index("vla_tonight.done") < body.index("wait_quiet log") < body.index('gpu_lock_acquire "gurdy3:gait_v1_eval"')
+    assert body.index("--split validation") < body.index("tools/speed_v1.py select") < body.index("--split heldout")
+    assert "--selection-only" in body and "terrain_dr2:latest" in body and "REFUSED: modified tracked files" in body
+    assert "pkill" not in q and "killall" not in q

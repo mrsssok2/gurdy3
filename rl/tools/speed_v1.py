@@ -67,9 +67,21 @@ def new_start_cmds():
     return out
 
 
+TRAIN_ONLY_KEYS = ("arm_dr", "command_curriculum", "command_limits")
+
+
+def eval_cfg(cfg, arm_load):
+    """The run's config for EVALUATION: its policy inputs (obs layout incl. load_inputs) stay, the training-only keys go
+    (arm_dr: loads are explicit here; command_curriculum / command_limits: every policy sees the SAME command distribution, the
+    baseline's default one, in the terrain cells). Fixed 2026-12-03 after training, BEFORE any validation / held-out number
+    (bug: the runner had only ever run the baseline, which has none of these keys; the first candidate smoke failed on arm_dr)."""
+    env = {k: v for k, v in cfg["env"].items() if k not in TRAIN_ONLY_KEYS}
+    return {**cfg, "env": {**env, "arm_load": arm_load}}
+
+
 def _env(cfg, episode_s, arm_load, scenario=None, terrain=None, obs_mode="flat"):
     import eval as E                                              # noqa: WPS433
-    env = E._env({**cfg, "env": {**cfg["env"], "arm_load": arm_load}}, episode_s, fixed=True, obs_mode=obs_mode,
+    env = E._env(eval_cfg(cfg, arm_load), episode_s, fixed=True, obs_mode=obs_mode,
                  scenario=scenario, terrain=terrain)
     return env
 
@@ -122,7 +134,7 @@ def terrain_job(args):
     path, cfg, load, arm_load, ttype, level, seeds = args
     import eval as E                                              # noqa: WPS433
     ctl = E.Controller(path)
-    env = E._env({**cfg, "env": {**cfg["env"], "arm_load": arm_load}}, cfg["env"]["episode_s"], fixed=False,
+    env = E._env(eval_cfg(cfg, arm_load), cfg["env"]["episode_s"], fixed=False,
                  obs_mode=ctl.obs_mode, terrain={"type": ttype, "value": level})
     lim = env.cmd_lim
     ok = 0
@@ -155,7 +167,7 @@ def start_job(args):
     ctl = E.Controller(path)
     ratios = []
     for d in E.START_DELAYS:
-        env = E._env(cfg, 12.0, fixed=True, obs_mode=ctl.obs_mode)
+        env = E._env(eval_cfg(cfg, None), 12.0, fixed=True, obs_mode=ctl.obs_mode)
         obs, _ = env.reset(seed=0, options={"command": (0, 0, 0)})
         ctl.reset(env)
         vel = []
@@ -171,10 +183,12 @@ def start_job(args):
     return name, int(sum(v < 0.2 for v in ratios))
 
 
-def plan_jobs(su, path, cfg, split, seeds, parts):
+def plan_jobs(su, path, cfg, split, seeds, parts, selection_only=False):
     proto = su["protocol"]
     jobs = {"command": [], "scenario": [], "terrain": [], "start": []}
     cmds = [tuple(c) for k in ("forward", "lateral", "turn", "mixed") for c in su["commands"][k]]
+    if selection_only:                                            # rule 1 uses only these cells (validation runs)
+        cmds = [c for c in cmds if S._key(c) in {S._key(x) for x in S.SELECTION_CMDS}]
     if "command" in parts:
         jobs["command"] = [("command", path, cfg, ld, load_cfg(ld, su), c, s, None, proto) for ld in su["loads"] for c in cmds
                            for s in seeds]
@@ -195,7 +209,9 @@ def run(a):
     seeds = seeds_for(a.split, su, a.n_seeds)
     _, path, cfg = E.resolve(a.policy)
     parts = a.parts or (["command", "scenario", "terrain", "start"] if a.split == "heldout" else ["command", "start"])
-    jobs = plan_jobs(su, path, cfg, a.split, seeds, parts)
+    if a.selection_only and a.split != "validation":
+        raise SystemExit("--selection-only is for validation runs only")
+    jobs = plan_jobs(su, path, cfg, a.split, seeds, parts, a.selection_only)
     t0 = time.time()
     out = {"policy": a.policy, "checkpoint": path, "split": a.split, "seeds": [seeds[0], seeds[-1]], "parts": parts,
            "suite_sha256": __import__("hashlib").sha256(open(SUITE_PATH, "rb").read()).hexdigest(), "rows": [], "terrain": {},
@@ -261,6 +277,7 @@ def main(argv=None):
     r.add_argument("--n-seeds", type=int, default=None)
     r.add_argument("--parts", nargs="+", choices=["command", "scenario", "terrain", "start"])
     r.add_argument("--workers", type=int, default=10)
+    r.add_argument("--selection-only", action="store_true", help="validation: only the rule-1 cells (S.SELECTION_CMDS x loads)")
     r.add_argument("--out", required=True)
     s = sub.add_parser("score")
     s.add_argument("--cand", required=True); s.add_argument("--base", required=True); s.add_argument("--out", default="")

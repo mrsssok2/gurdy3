@@ -52,3 +52,20 @@ def test_score_and_select_refuse_the_wrong_split(tmp_path):
         R.main(["score", "--cand", str(tmp_path / "v.json"), "--base", str(tmp_path / "h.json")])
     with pytest.raises(SystemExit):
         R.main(["select", str(tmp_path / "h.json")])
+
+
+def test_eval_cfg_strips_training_only_keys():
+    from tools.speed_v1 import eval_cfg
+    cfg = {"env": {"obs_mode": "asym", "load_inputs": True, "arm_dr": {"p_arm": 0.6}, "command_curriculum": {"start": 0.6},
+                   "command_limits": [0.25, 0.15, 0.9], "arm_load": {"payload_body": True}}, "reward": {}}
+    e = eval_cfg(cfg, {"pose": "folded", "payload_kg": 0.08})["env"]
+    assert e["load_inputs"] is True and e["arm_load"] == {"pose": "folded", "payload_kg": 0.08}
+    assert not {"arm_dr", "command_curriculum", "command_limits"} & set(e) and "arm_dr" in cfg["env"]
+
+
+def test_selection_only_cells():
+    su = R.suite()
+    full = R.plan_jobs(su, "p", {"env": {}}, "validation", [0, 1], ["command"])["command"]
+    sel = R.plan_jobs(su, "p", {"env": {}}, "validation", [0, 1], ["command"], selection_only=True)["command"]
+    keys = {R.S._key(j[5]) for j in sel}
+    assert keys == {R.S._key(c) for c in R.S.SELECTION_CMDS} and len(sel) == 3 * len(su["loads"]) * 2 < len(full)
