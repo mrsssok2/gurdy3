@@ -14,10 +14,11 @@ The comparison model det_v32_s (the runtime detector) was scored by the same box
 | (a) acceptance (`phase9b_v32_vs_v34.md`) | old classes >= det_v2_s - 0.01; small classes >= 0.80 wrist / 0.70 body | PASS | old 0.943 / 0.889 (det_v2_s 0.922 / 0.871); small 0.954-0.989 | **PASS** |
 | (b) far mini-cone recall, synth_v33_far test, all instances | >= det_v32_s + 0.10 = 0.844 | 0.744 (346 / 465) | **0.817** (380 / 465) | **FAIL** (+0.073) |
 | (c) coloured mini-cone recall, synth_v32 body + wrist test | >= det_v32_s - 0.02 = 0.780 | 0.800 (208 / 260) | 0.831 (216 / 260) | PASS |
-| (d) laptop RTX 4050 latency, CUDA provider | median <= 25 ms, p95 <= 40 ms | not measured yet | not measured yet | pending |
+| (d) laptop RTX 4050 latency, CUDA provider (300 frames, 2026-12-03 01:02 UTC, under the lock) | median <= 25 ms, p95 <= 40 ms | 5.2 / 10.0 ms (256x320) | 10.3 / 14.0 ms (512x640) | PASS |
 
-Check (d) cannot change the verdict: the rule needs ALL four checks. The bench is queued behind tonight's Gazebo chain, under the GPU lock, for the
-record. `scripts/p9b_v34_vast.sh decide` writes `decision.json` after it.
+`scripts/p9b_v34_vast.sh decide` (2026-12-03, no APPLY) -> `data/p9b_v34/decision.json`: `"switch": false`, the only reason is (b).
+Runtime detector unchanged (`detector_node.py` DEFAULT_MODEL det_v32_s.onnx). The 2x input costs about 2x latency on the laptop
+(median 5.2 -> 10.3 ms), within the budget.
 
 ## Far mini cones by distance (synth_v33_far test; `cone_far_det_v3{2,4}_s.md`)
 
@@ -44,6 +45,4 @@ The absolute target was not reachable by much, though:
 The rule is not re-scored and not changed after the fact. A next step would need a new plan with its rule fixed before the run,
 for example a different far-cone measure for labelled instances only. That would be a new claim, not this one.
 
-Missing for adoption, even if (b) had passed:
-- the laptop latency (d) at 512x640;
-- a Gazebo fetch check (only if the user decides).
+Missing for adoption, even if (b) had passed: a Gazebo fetch check (only if the user decides).
