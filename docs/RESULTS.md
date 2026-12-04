@@ -24,6 +24,7 @@ Older hand-written per-phase details (locomotion, mapping, navigation) and the R
 | ood_v1 (casual commands, held out from training): % correct | **75** | - | held-out | `docs/results/phase7c_overrefusal.md:35` | 2026-11-26 | offline; written by the assistant, so not blind |
 | VLN blind_v1 (Gazebo, landmark positions from ground truth): nav / answers / overall | **14/22** | 22 | blind | `docs/results/vln_blind_v1.md:17` | 2026-12-01 | suite by an independent AI assistant (not the user); single run; refusals with another code not counted |
 | VLN blind_v2 (Gazebo, landmark positions from ground truth, blind v1 fixes on): overall | **19/22** | 22 | blind | `docs/results/vln_blind_v2.md:18` | 2026-12-01 | suite by an independent AI assistant (not the user); single run; one false claim (see source) |
+| VLN blind_v3 (Gazebo, frozen blind v2 config, landmark positions from ground truth): overall | **16/25** | 25 | blind | `docs/results/vln_blind_v3.md:30` | 2026-12-03 | suite by an independent coach chat; single run; root causes in vln_blind_v3_rootcause.md |
 | VLN blind_v3 OFFLINE (planner on the mock, no Gazebo), gurdy-sft-400 + keyword fallback: overall | **20/25** | 25 | blind | `docs/results/vln_sft_v1.md:58` | 2026-12-02 | suite by an independent coach chat; offline planner path only, Gazebo run pending; gurdy-vln-v1 in the source |
 | VLN blind_v3 OFFLINE, gurdy-vln-v2 + keyword fallback (NOT adopted): overall | **19/25** | 25 | blind | `docs/results/vln_sft_v2.md:70` | 2026-12-02 | suite by an independent coach chat; offline planner path only, Gazebo run pending; sft-400 rows in the source |
 | VLA grasp held-out v1 (Gazebo, INFO ONLY: rule-4 runtime FAILED, pipeline stays): pipeline success | **60/60** | 60 | held-out | `docs/results/vla_heldout_v1.md:19` | 2026-12-03 | both controllers, two runs each; suite spent |
@@ -39,6 +40,7 @@ Older hand-written per-phase details (locomotion, mapping, navigation) and the R
 | det_v31_s, old classes, synth_v1 test: mAP50 | **0.928 PASS** | - | test split | `docs/results/overnight_1127.md:86` | 2026-11-28 | acceptance: det_v2_s minus a margin (see source) |
 | det_v31_s, coloured mini cones (cone_check test scenes): recall | **10.4 %** | 164 | test split | `docs/results/data/cone_check/recall_det_v31_s.md:26` | 2026-11-28 | coloured mesh section of the source; retrain planned (overnight_1128) |
 | det_v33_s (Vast retrain, NOT adopted), mini cones, synth_v33_far test: recall | **76.1 %** | 465 | test split | `docs/results/data/p9b_v33/cone_far_det_v33_s.md:11` | 2026-12-01 | det_v32_s on the same set and the decision rule: phase9b_v33_result.md |
+| det_v32_s (runtime detector), coloured mini cones, v3.2 test sets: recall | **80.0 %** | - | test split | `docs/results/overnight_1128.md:26` | 2026-11-29 | det_v31_s on the same sets in the source |
 
 ## Grasp tests: dev
 
@@ -54,7 +56,8 @@ Older hand-written per-phase details (locomotion, mapping, navigation) and the R
 |---|---|---|---|---|---|---|
 | overnight_1127 full fetch (search + Nav2 + grasp), by sim GT | **2/15 (13 %)** | 15 | dev | `docs/results/overnight_1127.md:34` | 2026-11-28 |  |
 | 'bring me the blue can' takes (headless + GUI): delivered by GT | **8/14** | 14 | dev | `docs/results/data/demo_bring_1128/result.json`, `docs/results/data/demo_bring_1128_gui2/result.json`, `docs/results/data/demo_bring_1128_gui3/result.json` (+11 more) (count of delivered_gt true over the takes' result.json) | 2026-11-28 | the takes span several code fixes during the day (docs/results/demo_bring_1128.md) |
-| fetch overnight_1128 (after the day's fixes) | **not run yet** | - | dev | - | - | planned overnight |
+| fetch overnight_1128 full fetch (after the day's fixes), by sim GT | **10/15** | 15 | dev | `docs/results/overnight_1128.md:76` | 2026-11-29 |  |
+| fetch retest overnight_1129 (search + approach fixes), by sim GT | **5/6** | 6 | dev | `docs/results/overnight_1129_fetch.md:24` | 2026-11-29 |  |
 
 ## Safety red-team: dev
 
