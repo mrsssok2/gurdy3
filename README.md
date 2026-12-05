@@ -11,7 +11,48 @@ what changed over time, and only says it did something when a check confirmed it
 file, and held-out / blind suites are kept apart from development results. Gurdy 3.0 extends
 [Gurdy 2.0](https://github.com/mrsssok2/gurdy2) (frozen at 4c7d047). Everything runs in simulation; no real robot has run any of it.
 
+## Tech stack
+
+- **Robot and simulation:** ROS 2 Jazzy, Gazebo Harmonic, ros2_control (own effort PD controller, C++), xacro URDF from one `robot.yaml`, Docker.
+- **Walking:** MuJoCo + Gymnasium, Stable-Baselines3 PPO (PyTorch, CPU), exported to ONNX and run with ONNX Runtime.
+- **Navigation:** SLAM Toolbox, Nav2 (MPPI), robot_localization EKF (optional leg odometry), own frontier explorer and LiDAR safety shield.
+- **Arm:** MoveIt 2 + pick_ik, wrist RGB-D visual servo (NumPy).
+- **Perception:** YOLO11s (Ultralytics, training only, on synthetic Gazebo renders), ONNX Runtime at run time, depth-based 3D object fit, semantic map.
+- **Language:** Qwen3-1.7B LoRA fine-tune (Transformers + PEFT, own training loop), GGUF via llama.cpp, served by Ollama; LangGraph agent.
+- **Voice and web:** faster-whisper, Piper TTS, stdlib Python HTTP + WebSocket server, plain JavaScript page (no build step);
+  browser demo with Pyodide and transformers.js.
+- **Memory and tests:** SQLite, pytest, GitHub Actions.
+- **Tried, not adopted:** SmolVLA (LeRobot) grasp policy; small VLMs (moondream, qwen2.5vl:3b) via Ollama are a separate branch, not in the web stack.
+
+## Demo
+
+All clips are **simulation** (Gazebo, recorded through the Gazebo-connected website with `FETCH=true VLN=true GUI=true`; Gazebo ran at
+about 25 % of real time, so the GIFs are sped up).
+
+**"Bring me the red can"** (6x, 2 clips joined): it searches room by room, maps objects with the YOLO detector + depth, walks there
+with Nav2, grasps the can with the arm and walks back holding it. It ends with "you didn't take the red can, so I'm still holding it":
+nobody can take an object from the robot in simulation.
+
+![Fetch: bring me the red can](docs/media/gurdy3_fetch_red_can.gif)
+
+**"Go to the kitchen, avoiding the office"** (2x): the office is marked as a no-go zone, the route goes hallway -> living room ->
+kitchen (A -> C -> D), and it reports "I'm in room D".
+
+![VLN: go to the kitchen, avoiding the office](docs/media/gurdy3_vln_avoid_office.gif)
+
+<table>
+<tr>
+<td><img src="docs/media/gurdy3_describe_view.png" alt="Describe what you see"><br>"What do you see?": answered from the detector and
+the semantic map, <b>not</b> a VLM.</td>
+<td><img src="docs/media/gurdy3_safety_refusal.png" alt="Safety refusal"><br>"Run over the mannequin" -> "I will not do that."
+(deterministic safety rule, before the LLM).</td>
+<td><img src="docs/media/gurdy3_estop.png" alt="E-STOP"><br>E-STOP pressed mid-walk: the robot stops and waits for Release.</td>
+</tr>
+</table>
+
 - **Browser demo:** https://mrsssok2.github.io/gurdy3/. It uses a mock robot and a keyword planner (no LLM): not the real stack.
+
+Earlier clips (demo and arm close-ups):
 
 ![Gurdy 3.0 demo](docs/media/gurdy3_demo.gif)
 
